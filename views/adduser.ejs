@@ -1,0 +1,43 @@
+<script>
+    const md5 = require('md5');
+const User = require('../models/User'); // Adjust the path as needed
+
+const createUser = async (req, res) => {
+  const { firstname, lastname, email, password, roll } = req.body;
+
+  try {
+    // Check if the email already exists
+    const existingUser = await User.findOne({ email });
+    if (existingUser) {
+      req.session.error = 'This email already exists. Please use another email.';
+      return res.redirect('/user'); // Adjust the redirection as needed
+    }
+
+    // Hash the password using MD5
+    const hashedPassword = md5(password);
+
+    const newUser = {
+      firstname,
+      lastname,
+      email,
+      password: hashedPassword, // Store hashed password
+      roll, 
+    };
+
+    const user = await User.create(newUser);
+
+    // Respond with success message
+    req.session.message = 'User created successfully';
+    res.redirect('/user');
+  } catch (error) {
+    console.error('Error creating user:', error);
+    req.session.error = 'Failed to create user';
+    res.redirect('/user');
+  }
+};
+
+module.exports = {
+  createUser,
+};
+
+</script>

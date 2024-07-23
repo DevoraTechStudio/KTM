@@ -1,0 +1,568 @@
+<%- include('header') %>
+
+<style>
+    #user{
+  background-color: var(--light-blue-color);
+  border-radius: 10px;
+  color: var(--white-color) !important;
+  padding: 4px !important;
+
+}
+#user span, #user i{ 
+  color: var(--white-color) !important; 
+}
+.dataTables_filter{
+  /* display: none !important; */
+  position: absolute;
+  content: 'search';
+  top: 0px;
+}
+@media (min-width: 682px) and (max-width: 1199px) {
+  .dataTables_filter {
+    top: 90px;
+
+}
+}
+@media (min-width: 300px) and (max-width: 681px) {
+.creat-driver{
+justify-content: center !important;
+}
+.creat-order {
+        margin-top: 0px !important;
+       
+        margin-bottom: 70px;
+    }
+
+}
+
+
+@media (min-width: 575px) and (max-width: 681px) {
+    .dataTables_filter {
+    top: 160px;
+left: 27%;
+}
+}
+
+
+@media (min-width: 460px) and (max-width: 574px) {
+    .dataTables_filter {
+        top: 169px;
+        left: 22%;
+}
+}
+
+
+
+@media (min-width: 260px) and (max-width: 459px) {
+    .dataTables_filter {
+        top: 169px;
+        left: 10%;
+}
+}
+</style>
+ <% if (message) { %>
+    <div class="alert alert-success custom-alert auto-hide">
+        <%= message %>
+    </div>
+<% } %>
+
+<% if (error) { %>
+    <div class="alert alert-danger custom-alert auto-hide">
+        <%= error %>
+    </div>
+<% } %>
+<%- include('sidebar') %> 
+
+  
+            <div class="row justify-content-between align-items-center  ">
+                <form action="" class="col-sm-5 col-xl-3 d-flex">
+                    <div class="form-group input-container ">
+                        <i class="ri-search-line input-icon" style="top:44%;"></i>
+                        <input type="email" class="col-12 form-input me-2" style="padding: 8px 50px; border-radius: 7px 0px 0px 7px;" id="customSearchBox"
+                            name="email" required="" placeholder="Search...">
+                    </div>
+                    <!-- <div class="filter-order text-center" style=" border-radius: 0px 7px 7px 0px; background-color: rgba(250, 251, 254, 1);">
+                        <i class="ri-sound-module-line" style="margin-right: 0px;"></i> 
+                    </div> -->
+                </form>
+                
+                <div class="col-12 text-end  d-flex justify-content-end creat-driver mt-3 mt-sm-0  align-items-center">
+                  
+                    <a href="adddriver" class="creat-order ms-3  "> <i class="ri-add-circle-line me-3" style="  font-size: 20px;"></i>
+                       Add New Driver</a>
+                </div>
+            </div>
+            <!-- order history start  -->
+            <div class="o mt-3 ">
+                <div class="history-head row align-items-center justify-content-between">
+                   
+                 
+                    <div class="table-responsive mt-3 w-100">
+                        <table  id="driversTable" class="table table-striped  table-bordered">
+                            <thead>
+                                <tr style="background: rgba(250, 250, 250, 1);
+">
+                                    <th scope="col" class="history-th">First Name</th>
+                                    <th scope="col" class="history-th">Last Name</th>
+                                    <th scope="col" class="history-th">Phone Number</th>
+                                    <th scope="col" class="history-th">Hire Date</th>
+
+                                    <th scope="col" class="history-th">Email </th>
+                                    <th scope="col" class="history-th">Address</th>
+                                    <th scope="col" class="history-th">Status</th>
+                                    <th scope="col" class="history-th">Action</th>
+
+                                </tr>
+                            </thead>
+                            <tbody class="driver-td">
+                                <% driver.forEach(drivers => { %>
+                               
+
+
+
+                                  <% 
+                                  function getFileNameWithoutDate(fileName) {
+                                    // Split the file name by hyphen and take the first part
+                                    return fileName.split('-')[0] + '.' + fileName.split('.').pop();
+                                  }
+                                  
+
+
+                                  function getFileNameWithoutExtension(fileName) {
+                                    // Find the last dot in the file name
+                                    const lastDotIndex = fileName.lastIndexOf('.');
+                                    // If there's no dot, return the original file name
+                                    if (lastDotIndex === -1) return fileName;
+                                    // Return the file name up to the last dot
+                                    return fileName.substring(0, lastDotIndex);
+                                  }
+                                %>
+
+                                
+
+
+
+
+                                    <tr class="">
+                                        <td><%= drivers.firstname %> </td>
+                                        <td><%= drivers.lastname %> </td>
+                                        <td><%= drivers.phonenumber %> </td>
+                                        <td><%= drivers.driverhiredate %> </td>
+                                        <td><%= drivers.email %> </td>
+                                        <td><%= drivers.driveraddress %> </td>
+                                        <td style="text-align: -webkit-center;">
+                                            <% if (drivers.active === 0) { %>
+                                              <a href="/blockdriver/<%= drivers._id %>" class="btn  active-btn" >Active</a><br/>
+                                            <% } else if (drivers.active === 1) { %>
+                                              <a href="/activedriver/<%= drivers._id %>" class="btn  block-btn" >Block</a><br/>
+
+                                            <% } %>
+                                          </td>
+                                        
+                                     
+                                          
+                                          <td class="position-relative"><i class="fa-solid fa-ellipsis-vertical actionellipsis fs-4 text-dark" actionid="<%= drivers._id %>"></i>
+                                            <div class="action-btn display" id="<%= drivers._id %>">
+                                                <a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal<%= drivers._id %>" type="button" ><i class="ri-eye-line me-3"></i>View</a><br/>
+                                                <a href="/editdriver/<%= drivers._id %>" ><i class="ri-pencil-line me-3"></i>Edit</a><br/>
+                                                <a href="#"  data-bs-toggle="modal" data-bs-target="#updatepassword<%= drivers._id %>" type="button" ><i class="ri-loop-left-fill me-3"></i>Update Password</a><br/>
+                                                <a href="/exportdriver/<%= drivers._id %>"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
+                                                <a href="/deletdriver/<%= drivers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
+
+                                            </div>
+                                        </td>
+                                  
+                                        
+                                    </tr>
+
+
+                                    <div class="modal fade" id="updatepassword<%= drivers._id %>" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered  ">
+                                          <div class="modal-content">
+                                            <div class="modal-header">
+                                              <h5 class="modal-title License-head" id="exampleModalLabel">Update  Password</h5>
+                                              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                              
+                                                <form action="updatdriverpassword" method="post">
+                        
+                                                    <div class="col-md-12">
+         
+                                                        <div class="form-group input-container mb-2">
+                                                            <img src="imges/Lock.png" alt="" class="input-icon">
+                                                             <label for="Password" class="input-label">Add New Password</label><br/>
+                                                             <input type="password" class="col-12 form-input"  name="password" required="" placeholder="Enter Password">
+                                                             <i class="ri-eye-line inputeye-icon  toggle-password"></i>
+                                                            <!-- <img src="imges/eye 1.png" alt="" class="inputeye-icon  toggle-password"> -->
+                                
+                                                         </div>
+                                                       </div>
+                                                    </div>
+                                                    <div class=" text-center my-2">
+                                                        <input type="hidden" name="id" value="<%= drivers._id %>">
+                                                        <input type="submit" name="submit" class="creat-order  col-8 border-0" value="Update Password" />
+                                
+                                                    </div>
+                                                </form>
+                                              </div>
+                                            </div>
+                                          </div>
+
+
+
+                                    <div class="modal fade" id="exampleModal<%= drivers._id %>" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                      <div class="modal-dialog modal-dialog-centered  modal-xl">
+                                        <div class="modal-content">
+                                          <div class="modal-header" style="border: none;">
+                                            <h5 class="modal-title License-head" id="exampleModalLabel">Driver  Info</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                          </div>
+                                          <div class="modal-body">
+                                            <div class="row mb-4">
+                                              <div class="col-md-4 truck-details">
+                                                <h6>First Name</h6>
+                                                <div>
+                                                  <p><%= drivers.firstname %></p>
+                                                </div>
+                                              </div>
+
+                                              <div class="col-md-4 truck-details">
+                                                <h6>Last Name</h6>
+                                                <div>
+                                                  <p><%= drivers.lastname %></p>
+                                                </div>
+                                              </div>
+                                              <div class="col-md-4 truck-details">
+                                                <h6>Phone Number</h6>
+                                                <div>
+                                                  <p><%= drivers.phonenumber %></p>
+                                                </div>
+                                              </div>
+                                             
+                                            </div>
+                                            <div class="row mb-4">
+                                                <div class="col-md-4 truck-details">
+                                                    <h6>Email</h6>
+                                                    <div>
+                                                      <p><%= drivers.email %></p>
+                                                    </div>
+                                                  </div>
+
+                                              <div class="col-md-4 truck-details">
+                                                <h6>Driver Address</h6>
+                                                <div>
+                                                  <p><%= drivers.driveraddress %></p>
+                                                </div>
+                                              </div>
+
+                                              <div class="col-md-2 truck-details">
+                                                <h6>Birth Date</h6>
+                                                <div>
+                                                  <p><%= drivers.driverbirthdate %></p>
+                                                </div>
+                                              </div>
+
+                                              <div class="col-md-2 truck-details">
+                                                <h6>Hire Date</h6>
+                                                <div>
+                                                  <p><%= drivers.driverhiredate %></p>
+                                                </div>
+                                              </div>
+                                           
+                                            </div>
+
+                                            <div class="row mb-4">
+                                              <div class="col-md-3 truck-details">
+                                                <h6>Lease Agreement</h6>
+ 
+
+                                                <div>
+                                                  <% if (drivers.leaseagreement) { 
+                                                    var ext = drivers.leaseagreement.split('.').pop().toLowerCase();
+                                                    if (ext === 'pdf') displayContent = '<img src="imges/pdficone.png" alt="PDF Icon" class="me-3" style="width: 25px; height:30px;">';
+                                                    else if (['jpg', 'jpeg'].includes(ext)) displayContent = '<img src="imges/jpgicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                    else if (['png'].includes(ext)) displayContent = '<img src="imges/pngicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                    else if (['doc', 'docx'].includes(ext)) displayContent = '<img src="imges/docicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                    else if (['xml','xmls','xls'].includes(ext)) displayContent = '<img src="imges/xmlicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                    const displayFileName = getFileNameWithoutDate(drivers.leaseagreement);
+                                                    const unqiuename = getFileNameWithoutExtension(drivers.leaseagreement);
+
+                                                %>
+                                            <div class="d-flex justify-content-between vehicle-doc  position-relative">
+                                              <a href="uploads/<%= drivers.leaseagreement %>" target="_blank" class="d-flex align-items-center "> <%- displayContent %> <%= displayFileName %>   </a> <i class="fa-solid fa-ellipsis-vertical docview  fs-4 text-dark"  docid="<%= unqiuename %>"></i>
+                                              <div class="action-doc-btn display" id="<%= unqiuename %>">
+                                                  <a href="uploads/<%= drivers.leaseagreement %>"  type="button" ><i class="ri-eye-line me-3"></i>View</a><br/>
+                                                  <a href="uploads/<%= drivers.leaseagreement %>" download="leaseagreement"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
+
+                                                  <a href="/deletdriver/<%= drivers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
+                                              </div>
+                                            </div>
+                                                 <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= drivers.leaseagreementexpiry %></p>
+
+                                                <% } %>
+                                              </div>
+                                              </div>
+
+                                              <div class="col-md-3 truck-details">
+                                                <h6>Rules and Regulation</h6>
+                                                <div>
+                                                  <div>
+                                                    <% if (drivers.rulesandregulation) { 
+                                                      var ext = drivers.rulesandregulation.split('.').pop().toLowerCase();
+                                                      if (ext === 'pdf') displayContent = '<img src="imges/pdficone.png" alt="PDF Icon" class="me-3" style="width: 25px; height:30px;">';
+                                                      else if (['jpg', 'jpeg'].includes(ext)) displayContent = '<img src="imges/jpgicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                      else if (['png'].includes(ext)) displayContent = '<img src="imges/pngicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                      else if (['doc', 'docx'].includes(ext)) displayContent = '<img src="imges/docicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                      else if (['xml','xmls','xls'].includes(ext)) displayContent = '<img src="imges/xmlicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                      const displayFileName = getFileNameWithoutDate(drivers.rulesandregulation);
+                                                      const unqiuename = getFileNameWithoutExtension(drivers.rulesandregulation);
+
+                                                  %>
+                                              <div class="d-flex justify-content-between vehicle-doc  position-relative">
+                                                <a href="uploads/<%= drivers.rulesandregulation %>" target="_blank" class="d-flex align-items-center "> <%- displayContent %> <%= displayFileName %>   </a> <i class="fa-solid fa-ellipsis-vertical docview  fs-4 text-dark"  docid="<%= unqiuename %>"></i>
+                                                <div class="action-doc-btn display" id="<%= unqiuename %>">
+                                                    <a href="uploads/<%= drivers.rulesandregulation %>"  type="button" ><i class="ri-eye-line me-3"></i>View</a><br/>
+                                                    <a href="uploads/<%= drivers.rulesandregulation %>" download="rulesandregulation"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
+
+                                                    <a href="/deletdriver/<%= drivers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
+                                                </div>
+                                              </div>
+                                                   <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= drivers.rulesandregulationexpiry %></p>
+
+                                                  <% } %>
+                                                </div>
+                                                </div>
+                                              </div>
+                                              <div class="col-md-3 truck-details">
+                                                <h6>Insurance</h6>
+                                                <div>
+                                                    <% if (drivers.insurance) { 
+                                                      var ext = drivers.insurance.split('.').pop().toLowerCase();
+                                                        if (ext === 'pdf') displayContent = '<img src="imges/pdficone.png" alt="PDF Icon" class="me-3" style="width: 25px; height:30px;">';
+                                                        else if (['jpg', 'jpeg'].includes(ext)) displayContent = '<img src="imges/jpgicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                        else if (['png'].includes(ext)) displayContent = '<img src="imges/pngicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                        else if (['doc', 'docx'].includes(ext)) displayContent = '<img src="imges/docicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                        else if (['xml','xmls','xls'].includes(ext)) displayContent = '<img src="imges/xmlicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                        const displayFileName = getFileNameWithoutDate(drivers.insurance);
+                                                        const unqiuename = getFileNameWithoutExtension(drivers.insurance);
+
+                                                    %>
+                                                <div class="d-flex justify-content-between vehicle-doc  position-relative">
+                                                  <a href="uploads/<%= drivers.insurance %>" target="_blank" class="d-flex align-items-center "> <%- displayContent %> <%= displayFileName %>   </a> <i class="fa-solid fa-ellipsis-vertical docview  fs-4 text-dark"  docid="<%= unqiuename %>"></i>
+                                                  <div class="action-doc-btn display" id="<%= unqiuename %>">
+                                                      <a href="uploads/<%= drivers.insurance %>"  type="button" ><i class="ri-eye-line me-3"></i>View</a><br/>
+                                                      <a href="uploads/<%= drivers.insurance %>" download="insurance"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
+
+                                                      <a href="/deletdriver/<%= drivers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
+                                                  </div>
+                                                </div>
+                                                     <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= drivers.insuranceexpiry %></p>
+
+                                                    <% } %>
+                                                </div>
+                                              </div>
+                                              <div class="col-md-3 truck-details">
+                                                <h6>Drug Test</h6>
+                                                <div>
+                                                  <div>
+                                                    <% if (drivers.drugtest) { 
+                                                      var ext = drivers.drugtest.split('.').pop().toLowerCase();
+                                                      if (ext === 'pdf') displayContent = '<img src="imges/pdficone.png" alt="PDF Icon" class="me-3" style="width: 25px; height:30px;">';
+                                                      else if (['jpg', 'jpeg'].includes(ext)) displayContent = '<img src="imges/jpgicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                      else if (['png'].includes(ext)) displayContent = '<img src="imges/pngicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                      else if (['doc', 'docx'].includes(ext)) displayContent = '<img src="imges/docicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                      else if (['xml','xmls','xls'].includes(ext)) displayContent = '<img src="imges/xmlicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                      const displayFileName = getFileNameWithoutDate(drivers.drugtest);
+                                                      const unqiuename = getFileNameWithoutExtension(drivers.drugtest);
+
+                                                  %>
+                                              <div class="d-flex justify-content-between vehicle-doc  position-relative">
+                                                <a href="uploads/<%= drivers.drugtest %>" target="_blank" class="d-flex align-items-center "> <%- displayContent %> <%= displayFileName %>   </a> <i class="fa-solid fa-ellipsis-vertical docview  fs-4 text-dark"  docid="<%= unqiuename %>"></i>
+                                                <div class="action-doc-btn display" id="<%= unqiuename %>">
+                                                    <a href="uploads/<%= drivers.drugtest %>"  type="button" ><i class="ri-eye-line me-3"></i>View</a><br/>
+                                                    <a href="uploads/<%= drivers.drugtest %>" download="drugtest"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
+
+                                                    <a href="/deletdriver/<%= drivers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
+                                                </div>
+                                              </div>
+                                                   <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= drivers.drugtestexpiry %></p>
+
+                                                  <% } %>
+                                                </div>
+                                                </div>
+                                              </div>
+                                            </div>
+
+                                            <div class="row mb-4">
+                                              <div class="col-md-3 truck-details">
+                                                <h6>Driver’s Front License</h6>
+                                                <div>
+                                                  <% if (drivers.driverfrontside) { 
+                                                    var ext = drivers.driverfrontside.split('.').pop().toLowerCase();
+                                                    if (ext === 'pdf') displayContent = '<img src="imges/pdficone.png" alt="PDF Icon" class="me-3" style="width: 25px; height:30px;">';
+                                                    else if (['jpg', 'jpeg'].includes(ext)) displayContent = '<img src="imges/jpgicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                    else if (['png'].includes(ext)) displayContent = '<img src="imges/pngicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                    else if (['doc', 'docx'].includes(ext)) displayContent = '<img src="imges/docicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                    else if (['xml','xmls','xls'].includes(ext)) displayContent = '<img src="imges/xmlicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                    const displayFileName = getFileNameWithoutDate(drivers.driverfrontside);
+                                                    const unqiuename = getFileNameWithoutExtension(drivers.driverfrontside);
+
+                                                %>
+                                            <div class="d-flex justify-content-between vehicle-doc  position-relative">
+                                              <a href="uploads/<%= drivers.driverfrontside %>" target="_blank" class="d-flex align-items-center "> <%- displayContent %> <%= displayFileName %>   </a> <i class="fa-solid fa-ellipsis-vertical docview  fs-4 text-dark"  docid="<%= unqiuename %>"></i>
+                                              <div class="action-doc-btn display" id="<%= unqiuename %>">
+                                                  <a href="uploads/<%= drivers.driverfrontside %>"  type="button" ><i class="ri-eye-line me-3"></i>View</a><br/>
+                                                  <a href="uploads/<%= drivers.driverfrontside %>" download="driverfrontside"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
+
+                                                  <a href="/deletdriver/<%= drivers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
+                                              </div>
+                                            </div>
+                                                 <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= drivers.driverfrontsideexpiry %></p>
+
+                                                <% } %>
+                                              </div>
+                                              </div>
+
+                                              <div class="col-md-3 truck-details">
+                                                <h6>Driver’s Back License</h6>
+                                                <div>
+                                                  <div>
+                                                    <% if (drivers.driverbackside) { 
+                                                      var ext = drivers.driverbackside.split('.').pop().toLowerCase();
+                                                      if (ext === 'pdf') displayContent = '<img src="imges/pdficone.png" alt="PDF Icon" class="me-3" style="width: 25px; height:30px;">';
+                                                      else if (['jpg', 'jpeg'].includes(ext)) displayContent = '<img src="imges/jpgicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                      else if (['png'].includes(ext)) displayContent = '<img src="imges/pngicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                      else if (['doc', 'docx'].includes(ext)) displayContent = '<img src="imges/docicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                      else if (['xml','xmls','xls'].includes(ext)) displayContent = '<img src="imges/xmlicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                      const displayFileName = getFileNameWithoutDate(drivers.driverbackside);
+                                                      const unqiuename = getFileNameWithoutExtension(drivers.driverbackside);
+
+                                                  %>
+                                              <div class="d-flex justify-content-between vehicle-doc  position-relative">
+                                                <a href="uploads/<%= drivers.driverbackside %>" target="_blank" class="d-flex align-items-center "> <%- displayContent %> <%= displayFileName %>   </a> <i class="fa-solid fa-ellipsis-vertical docview  fs-4 text-dark"  docid="<%= unqiuename %>"></i>
+                                                <div class="action-doc-btn display" id="<%= unqiuename %>">
+                                                    <a href="uploads/<%= drivers.driverbackside %>"  type="button" ><i class="ri-eye-line me-3"></i>View</a><br/>
+                                                    <a href="uploads/<%= drivers.driverbackside %>" download="driverbackside"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
+
+                                                    <a href="/deletdriver/<%= drivers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
+                                                </div>
+                                              </div>
+                                                   <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= drivers.driverbacksideexpiry %></p>
+
+                                                  <% } %>
+                                                </div>
+                                                </div>
+                                              </div>
+                                              <div class="col-md-3 truck-details">
+                                                <h6>DOT Medical Card</h6>
+                                                <div>
+                                                    <% if (drivers.dotmedical) { 
+                                                      var ext = drivers.dotmedical.split('.').pop().toLowerCase();
+                                                        if (ext === 'pdf') displayContent = '<img src="imges/pdficone.png" alt="PDF Icon" class="me-3" style="width: 25px; height:30px;">';
+                                                        else if (['jpg', 'jpeg'].includes(ext)) displayContent = '<img src="imges/jpgicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                        else if (['png'].includes(ext)) displayContent = '<img src="imges/pngicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                        else if (['doc', 'docx'].includes(ext)) displayContent = '<img src="imges/docicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                        else if (['xml','xmls','xls'].includes(ext)) displayContent = '<img src="imges/xmlicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                        const displayFileName = getFileNameWithoutDate(drivers.dotmedical);
+                                                        const unqiuename = getFileNameWithoutExtension(drivers.dotmedical);
+
+                                                    %>
+                                                <div class="d-flex justify-content-between vehicle-doc  position-relative">
+                                                  <a href="uploads/<%= drivers.dotmedical %>" target="_blank" class="d-flex align-items-center "> <%- displayContent %> <%= displayFileName %>   </a> <i class="fa-solid fa-ellipsis-vertical docview  fs-4 text-dark"  docid="<%= unqiuename %>"></i>
+                                                  <div class="action-doc-btn display" id="<%= unqiuename %>">
+                                                      <a href="uploads/<%= drivers.dotmedical %>"  type="button" ><i class="ri-eye-line me-3"></i>View</a><br/>
+                                                      <a href="uploads/<%= drivers.dotmedical %>" download="dotmedical"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
+
+                                                      <a href="/deletdriver/<%= drivers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
+                                                  </div>
+                                                </div>
+                                                     <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= drivers.dotmedicalexpiry %></p>
+
+                                                    <% } %>
+                                                </div>
+                                              </div>
+                                              <div class="col-md-3 truck-details">
+                                                <h6>Substance Participation</h6>
+                                                <div>
+                                                  <div>
+                                                    <% if (drivers.substances) { 
+                                                      var ext = drivers.substances.split('.').pop().toLowerCase();
+                                                        if (ext === 'pdf') displayContent = '<img src="imges/pdficone.png" alt="PDF Icon" class="me-3" style="width: 25px; height:30px;">';
+                                                        else if (['jpg', 'jpeg'].includes(ext)) displayContent = '<img src="imges/jpgicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                        else if (['png'].includes(ext)) displayContent = '<img src="imges/pngicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                        else if (['doc', 'docx'].includes(ext)) displayContent = '<img src="imges/docicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                        else if (['xml','xmls','xls'].includes(ext)) displayContent = '<img src="imges/xmlicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                        const displayFileName = getFileNameWithoutDate(drivers.substances);
+                                                        const unqiuename = getFileNameWithoutExtension(drivers.substances);
+
+                                                    %>
+                                                <div class="d-flex justify-content-between vehicle-doc  position-relative">
+                                                  <a href="uploads/<%= drivers.substances %>" target="_blank" class="d-flex align-items-center "> <%- displayContent %> <%= displayFileName %>   </a> <i class="fa-solid fa-ellipsis-vertical docview  fs-4 text-dark"  docid="<%= unqiuename %>"></i>
+                                                  <div class="action-doc-btn display" id="<%= unqiuename %>">
+                                                      <a href="uploads/<%= drivers.substances %>"  type="button" ><i class="ri-eye-line me-3"></i>View</a><br/>
+                                                      <a href="uploads/<%= drivers.substances %>" download="substances"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
+
+                                                      <a href="/deletdriver/<%= drivers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
+                                                  </div>
+                                                </div>
+                                                     <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= drivers.substancesexpiry %></p>
+
+                                                    <% } %>
+                                                </div>
+                                                </div>
+                                              </div>
+                                            </div>
+
+                                           
+
+
+
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    <% }) %>
+                               
+                               
+                             
+                            </tbody>  
+                        </table>
+
+                    </div>
+                </div>
+            </div>
+            <!-- order history end  -->
+            <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered  modal-lg">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h5 class="modal-title License-head" id="exampleModalLabel">License</h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                      <div class="row driver-license mb-4">
+                        <div class="col-md-4 mt-4">
+                            <h4>Front Side of Driver’s License</h4>
+                            <img src="imges/Group 1000005587.png" alt="">
+                        </div>
+                        <div class="col-md-4 mt-4">
+                            <h4>Back Side of Driver’s License</h4>
+                            <img src="imges/Group 1000005587 (1).png" alt="">
+                        </div>
+                        <div class="col-md-4 mt-4">
+                            <h4>Health Card</h4>
+                            <img src="imges/Rectangle 2.png" alt="">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+        </div>
+    </div>
+</body>
+
+</html>
+
+<%- include('footer') %>

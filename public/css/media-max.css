@@ -1,0 +1,100 @@
+/* max-width */
+:root {
+  --theam-color: rgba(1, 33, 55, 1);
+  --white-color: white;
+  --dark-color: black;
+  --blue-color: rgba(28, 144, 208, 1);
+  --orange-color: rgba(245, 126, 34, 1);
+
+
+
+}
+
+
+/* xl */
+@media (max-width:1399px) {
+  .container {
+    max-width: 1140px;
+  }
+
+
+  .Delivered-btn {
+    padding: 9px 0px ;
+}
+
+}
+
+@media (min-width: 1399px) and (max-width: 1525px) {
+  .sidear-width{
+    width: 21.666667% !important;
+}
+.dashboard-width{
+  width: 75.333333% ;
+}
+}
+@media (min-width: 1399px) and (max-width: 1707px) {
+  .ongoing-order{
+    height: 437px;
+  }
+}
+
+
+
+@media (min-width:200px) and (max-width:681px) {
+  .creat-order{
+    margin-top: 70px;
+  }
+.orde-main-div{
+  justify-content: center !important;
+}
+} 
+
+@media (min-width: 1525px) and (max-width: 1750px) {
+  .dashboard-width{
+    padding-left: 75px ;
+  }
+  .widthdispay {
+    margin-left: 5rem !important;
+}
+}
+/* md */
+@media (max-width:991px) {
+  .container {
+    max-width: 900px;
+  }
+
+  
+}
+/* sm */
+@media (max-width: 767px) {
+  .container {
+    max-width: 100%;
+
+  }
+
+
+
+}
+
+/* xs */
+@media (max-width:575px) {
+  .container {
+    max-width: 100%;
+
+  }
+
+  .map-botoom{
+    position: absolute;
+    bottom: 0px;
+    right:16%;
+  }
+ 
+}
+@media (max-width:481px) {
+  .container {
+    max-width: 100%;
+
+  }
+
+
+}

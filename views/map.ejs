@@ -1,0 +1,190 @@
+<%- include('header') %>
+
+    <style>
+        #mapview {
+            background-color: var(--light-blue-color);
+            border-radius: 10px;
+            color: var(--white-color) !important;
+            padding-top: 4px;
+
+        }
+
+        #mapview span,
+        #mapview i {
+            color: var(--white-color) !important;
+        }
+    </style>
+
+    <%- include('sidebar') %>
+        <div class="row ">
+            <div class="col-lg-5   ">
+                <div class="order-head d-flex align-items-center justify-content-between mt-0 mb-4  mt-xl-4">
+                    <form action="" class="d-flex col-12">
+                        <div class="form-group input-container  ">
+                            <i class="ri-search-line input-icon" style="top:44%;"></i>
+                            <input type="email" class="col-12 form-input me-2"
+                                style="padding: 8px 50px;    " id="customSearchBox"
+                                name="search" required="" placeholder="Search...">
+                        </div>
+                    </form>
+
+                </div>
+                <div class="overflow-auto" style="height: 90vh;">
+                    <% trips.forEach(trip => { %>
+                    <div class="order-item mt-4" data-trip-id="<%= trip._id %>" data-trip='<%= JSON.stringify(trip) %>' style=" background-color: rgba(250, 251, 254, 1)
+;">
+                        <div class="d-flex justify-content-between align-items-center mb-2  p-3 ">
+                            <h5 style="color: rgba(1, 98, 177, 1);">#<%= trip.uniquetripid %></h5>
+
+                            <div class="d-flex align-items-center">
+                                <% if (trip.temperature && trip.temperature.trim() !== '') { %>
+                                    <h6>Temperature</h6>
+                                    <a href="#" class="Delivered-btn ongoing-btn mx-3" style="background: rgba(0, 0, 255, 0.1); color: rgba(0, 0, 255, 1) !important;">
+                                        <%= trip.temperature %>
+                                        <% if (trip.temptype === 'celsius') { %>
+                                            <sup>&deg;</sup>C
+                                        <% } if (trip.temptype === 'fahrenheit') { %>
+                                            <sup>&deg;</sup>F
+                                        <% } %>
+                                    </a>
+                                <% } %>
+                                <a href="" class="Delivered-btn ongoing-btn "> En Route</a>
+
+                            </div>
+                        </div>
+                        
+
+
+
+
+             <div class="ps-3 mt-4">
+                <% trip.stops.forEach((stop, index) => { %>
+                    <% if (stop.stoptype === 'pickup') { %>
+                <div class=" d-flex  ">
+                    <img src="imges/pickuppoint.png" alt="" class="img-fluid round-icone"
+                        style="    width: 20px; height: 20px;">
+                    <h6 class="ms-1 mt-0" style="font-size: 14px;"><%= stop.stopadress %></h6>
+                </div>
+                <% } %>
+
+                <%  if (stop.stoptype === 'delivery') { %>
+                <div class="  d-flex ">
+                    <img src="imges//Group 1000005614.png" alt="" class=""
+                        style="    width: 20px; height: 20px;">
+
+                    <h6 class="ms-1 mt-0" style="font-size: 14px;"><%= stop.stopadress %></h6>
+
+                </div>
+                <% } %>
+
+
+                <% if (index < trip.stops.length - 1) { %>
+                    <img src="imges/Arrow 40 (2).png" alt="" style="width: 3%; height: 32px;" class=" mb-1">
+                <% } %>
+            <% }) %>
+             </div>
+
+
+                        <div class="mt-2"  style="background-color: white; border-radius: 0px 0px 10px 10px; border-top:  1px solid rgba(223, 229, 234, 1)" >
+<div class="row px-3">
+    <div class="col-6 d-flex ">
+        <p class="me-1">Client Name:</p>
+        <p class="text-dark fw-bold"><%= trip.clientname %></p>
+    </div>
+    <div class="col-6 d-flex justify-content-end ">
+        <p class="me-1">Driver Name:</p>
+        <p class="text-dark fw-bold"><%= trip.drivername.firstname %><%= trip.drivername.lastname%></p>
+
+    </div>
+</div>
+                        </div>
+                    </div>
+                    <% }) %>
+
+                </div>
+            </div>
+            <div class="col-lg-7 p-0 mt-4 mt-lg-0 position-relative">
+                <%- include('mapbox') %>
+                    <img src="imges/Basemap image.png" alt="" class="img-fluid" style="height: 100vh;" class="road-map">
+                    <div class="map-details position-absolute top-0 start-50 translate-middle-x mt-5">
+                        <div class="row ">
+                            <div class="col-xl-3 col-sm-6 col-12 p-0">
+                                <div class="d-flex ">
+                                    <i class="ri-telegram-2-line"></i>
+                                    <div class="">
+                                        <h6>Current Location</h6>
+
+                                        <div id="currentlocation">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-sm-6 col-12 p-0">
+                                <div class="d-flex ">
+                                    <i class="ri-flag-line"></i>
+                                    <div>
+                                        <h6>Next Stop</h6>
+                                     
+                                        <div id="nextlocations">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-sm-6 col-12 p-0">
+                                <div class="d-flex ">
+                                    <i class="ri-record-circle-line"></i>
+                                    <div>
+                                        <h6>Distance</h6>
+
+                                        <div id="distencekm">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-sm-6 col-12 p-0">
+                                <div class="d-flex ">
+                                    <i class="ri-dashboard-3-line"></i>
+                                    <div>
+                                        <h6>Estimated Time</h6>
+                                        <div id="travel-time"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="map-botoom d-flex ">
+
+               <div class="col-2 botoom-box d-flex align-items-center  me-3 " id="filtersearch" style="  width: 50px !important;
+                    
+                        ">
+                                                <img src="imges/Mask group (8).png" alt="">
+                                                </div>
+                   <div class="map-display display">
+
+
+                    <div class="col-2 botoom-box d-flex align-items-center  me-3" id="normal-btn" >
+                                                <div  class="mb-2">
+                                                    <img src="imges/image 481.png" alt="" style="    width: 30px;
+    height: 35px;">
+                                                </div>
+                                            </div>
+                                            <div  id="satellite-btn" class="col-2 botoom-box d-flex align-items-center"
+                                            >
+                                            <div  class="mb-2">
+                                                <img src="imges/image 482.png" alt="" style="    width: 30px;
+height: 35px;">
+                                            </div>
+                                            </div>
+                   </div>
+                    </div>
+            </div>
+        </div>
+
+
+        </div>
+        </div>
+        </body>
+
+        </html>
+
+        <%- include('footer') %>

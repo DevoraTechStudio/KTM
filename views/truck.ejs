@@ -1,0 +1,312 @@
+<%- include('header') %>
+
+<style>
+    #Vehicles{
+  background-color: var(--light-blue-color);
+  border-radius: 10px;
+  color: var(--white-color) !important;
+  padding-top: 4px;
+
+}
+#Vehicles span,
+#Vehicles i {
+  color: var(--white-color) !important;
+}
+</style>
+
+<%- include('sidebar') %>
+
+  <div class="my-5">
+    <a href="vehicles" class="back-btn"> <i class="fa-solid fa-angle-left"></i> Back</a>
+  </div>
+<form action="/updatetruck" method="post" enctype="multipart/form-data">
+    <div class="mt-4 form-box">
+
+
+        <div class="row">
+            <div class="col-lg-4 col-md-6">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/Mask group.png" alt="" class="input-icon">
+                    <label for="clientname" class="input-label">Make</label><br />
+                    <input type="text" class="col-12 form-input" id="Make" name="truckmake"
+                    placeholder="Enter  Make" value="<%= edittruck.truckmake %>">
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 ">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/Mask group (4).png" alt="" class="input-icon">
+                    <label for="Model" class="input-label">Model Name</label><br />
+                    <input type="text" class="col-12 form-input" id="Model" name="truckmodel"
+                        placeholder="Enter  Model" value="<%= edittruck.truckmodel %>">
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/calendar (2) 1.png" alt="" class="input-icon">
+                    <label for="productrate" class="input-label">Year</label><br />
+                    <input type="text" class="col-12 form-input" id="Year" name="truckyear"
+                        placeholder="Enter year" value="<%= edittruck.truckyear %>" >
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-6">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/pate_number.png" alt="" class="input-icon">
+                    <label for="clientname" class="input-label">Plate Number</label><br />
+                    <input type="number" class="col-12 form-input" id="PlateNumber" name="truckplatenumber"
+                    placeholder="Enter  Plate Number"  value="<%= edittruck.truckplatenumber %>">
+                </div>
+            </div>
+        </div>
+      
+        <div class="row">
+            <div class="col-lg-2 col-md-6">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/onenumber.png" alt="" class="input-icon">
+                    
+                    <label for="Model" class="input-label">VIN</label><br />
+                    <input type="number" style="    padding: 18px 50px;" class="col-12 form-input" id="VIN" name="truckvin"
+                        placeholder="Enter  VIN" value="<%= edittruck.truckodometer %>">
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/milemiteer.png" alt="" class="input-icon">
+                    
+                    <label for="productrate" class="input-label">Odometer</label><br />
+                    <input type="number" style="    padding: 18px 50px;" class="col-12 form-input" id="Odometer" name="truckodometer"
+                        placeholder="Enter Odometer" value="<%= edittruck.truckodometer %>">
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="form-group input-container mb-1">
+                    <label for="clientname" class="input-label">Registration</label><br />
+                    <input type="file" class="col-12 form-input form-file " id="Registration" name="truckregistration">
+                    <input type="hidden" class="col-12 form-input " id="Registration" name="existingtruckregistration" value="<%= edittruck.truckregistration %>">
+                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckregistrationexpiry"
+                    placeholder="Enter Expiry Date" value="<%= edittruck.truckregistrationexpiry %>">
+                </div>
+                <a href="uploads/<%= edittruck.truckregistration %>" class="" ="_blank"><%= edittruck.truckregistration %></a>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="form-group input-container mb-1">
+                    <label for="Model" class="input-label">Insurance</label><br />
+                    <input type="file" class="col-12 form-input form-file" id="Insurance" name="truckinsurance" >
+                    <input type="hidden" class="col-12 form-input " id="Insurance" name="existingtruckinsurance" value="<%= edittruck.truckinsurance %>">
+                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckinsuranceexpiry"
+                    placeholder="Enter Expiry Date" value="<%= edittruck.truckinsuranceexpiry %>">
+                </div>
+                <a href="uploads/<%= edittruck.truckinsurance %>" class="" ="_blank"><%= edittruck.truckinsurance %></a>
+
+            </div>
+       
+        </div>
+
+        <div class="row">
+        
+            <div class="col-md-4 mb-4">
+                <div class="form-group input-container mb-1">
+                    
+                    <label for="productrate" class="input-label">DOT Inspection</label><br />
+                    <input type="file" class="col-12 form-input form-file" id="dotinspection" name="truckdotinspection">
+                    <input type="hidden" class="col-12 form-input " id="dotinspection" name="existingtruckdotinspection" value="<%= edittruck.truckdotinspection %>">
+                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckdotinspectionexpiry"
+                    placeholder="Enter Expiry Date" value="<%= edittruck.truckdotinspectionexpiry %>">
+                </div>
+                <a href="uploads/<%= edittruck.truckdotinspection %>" class="" ="_blank"><%= edittruck.truckdotinspection %></a>
+
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="form-group input-container mb-1">
+                    
+                    <label for="clientname" class="input-label">FMSCA motor carrier certificate</label><br />
+                    <input type="file" class="col-12 form-input form-file" id="FMSCA" name="truckfmsca">
+                    <input type="hidden" class="col-12 form-input " id="dotinspection" name="existingtruckfmsca" value="<%= edittruck.truckfmsca %>">
+                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckfmscaexpiry"
+                    placeholder="Enter Expiry Date" value="<%= edittruck.truckfmscaexpiry %>">
+                </div>
+                <a href="uploads/<%= edittruck.truckfmsca %>" class="" ="_blank"><%= edittruck.truckfmsca %></a>
+
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="form-group input-container mb-1">
+                    
+                    <label for="Model" class="input-label">IFTA License</label><br />
+                    <input type="file" class="col-12 form-input form-file" id="iftalicense" name="truckiftalicense"
+                       >
+                    <input type="hidden" class="col-12 form-input " id="dotinspection" name="existingtruckiftalicense" value="<%= edittruck.truckiftalicense %>">
+                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckiftalicenseexpiry"
+                    placeholder="Enter Expiry Date" value="<%= edittruck.truckiftalicenseexpiry %>">
+                </div>
+                <a href="uploads/<%= edittruck.truckiftalicense %>" class="" ="_blank"><%= edittruck.truckiftalicense %></a>
+
+            </div>
+        </div>
+
+        <div class="row">
+      
+            <div class="col-md-4 mb-4">
+                <div class="form-group input-container mb-1">
+                    
+                    <label for="productrate" class="input-label">UCR Registration</label><br />
+                    <input type="file" class="col-12 form-input form-file" id="ucrregistration" name="truckucrregistration"
+                       >
+                    <input type="hidden" class="col-12 form-input " id="dotinspection" name="existingtruckucrregistration" value="<%= edittruck.truckucrregistration %>">
+                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckucrregistrationexpiry"
+                    placeholder="Enter Expiry Date" value="<%= edittruck.truckucrregistrationexpiry %>">
+                <a href="uploads/<%= edittruck.truckucrregistration %>" class="" ="_blank"><%= edittruck.truckucrregistration %></a>
+
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="form-group input-container mb-1">
+                    
+                    <label for="clientname" class="input-label">Kentucky Weigh Station Permit</label><br />
+                    <input type="file" class="col-12 form-input form-file" id="Kentucky" name="truckkentucky"
+                    >
+                    <input type="hidden" class="col-12 form-input " id="dotinspection" name="existingtruckkentucky" value="<%= edittruck.truckkentucky %>">
+                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckkentuckyexpiry"
+                    placeholder="Enter Expiry Date" value="<%= edittruck.truckkentuckyexpiry %>">
+                </div>
+                <a href="uploads/<%= edittruck.truckkentucky %>" class="" ="_blank"><%= edittruck.truckkentucky %></a>
+
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="form-group input-container mb-1">
+                    
+                    <label for="Model" class="input-label">New York Hub Sticker</label><br />
+                    <input type="file" class="col-12 form-input form-file" id="newyourk" name="trucknewyorksticker"
+                       >
+                    <input type="hidden" class="col-12 form-input " id="dotinspection" name="existingtrucknewyorksticker" value="<%= edittruck.trucknewyorksticker %>">
+
+                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="trucknewyorkstickerexpiry"
+                    placeholder="Enter Expiry Date" value="<%= edittruck.trucknewyorkstickerexpiry %>">
+                </div>
+                <a href="uploads/<%= edittruck.trucknewyorksticker %>" class="" ="_blank"><%= edittruck.trucknewyorksticker %></a>
+
+            </div>
+        </div>
+
+        
+        <div class="row">
+         
+            <div class="col-md-4 mb-4">
+                <div class="form-group input-container mb-1">
+                    
+                    <label for="productrate" class="input-label">Connecticut Hub Sticker</label><br />
+                    <input type="file" class="col-12 form-input form-file" id="Connecticut" name="truckconnecticut"
+                       >
+                    <input type="hidden" class="col-12 form-input " id="dotinspection" name="existingtruckconnecticut" value="<%= edittruck.truckconnecticut %>">
+
+                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckconnecticutexpiry"
+                    placeholder="Enter Expiry Date" value="<%= edittruck.truckconnecticutexpiry %>">
+                </div>
+                <a href="uploads/<%= edittruck.truckconnecticut %>" class="" ="_blank"><%= edittruck.truckconnecticut %></a>
+
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="form-group input-container mb-1">
+                    
+                    <label for="clientname" class="input-label">New Mexico Hub Sticker</label><br />
+                    <input type="file" class="col-12 form-input form-file" id="newmexico" name="trucknewmexico"
+                    >
+                    <input type="hidden" class="col-12 form-input " id="dotinspection" name="existingtrucknewmexico" value="<%= edittruck.trucknewmexico %>">
+                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="trucknewmexicoexpiry"
+                    placeholder="Enter Expiry Date" value="<%= edittruck.trucknewmexicoexpiry %>">
+                </div>
+                <a href="uploads/<%= edittruck.trucknewmexico %>" class="" ="_blank"><%= edittruck.trucknewmexico %></a>
+
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="form-group input-container mb-1">
+                    
+                    <label for="Model" class="input-label">SCAC</label><br />
+                    <input type="file" class="col-12 form-input form-file" id="scac" name="truckscac"
+                       >
+                    <input type="hidden" class="col-12 form-input " id="dotinspection" name="existingtruckscac" value="<%= edittruck.truckscac %>">
+                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckscacexpiry"
+                    placeholder="Enter Expiry Date" value="<%= edittruck.truckscacexpiry %>">
+                </div>
+                <a href="uploads/<%= edittruck.truckscac %>" class="" ="_blank"><%= edittruck.truckscac %></a>
+
+            </div>
+        </div>
+        <div class="row">
+         
+            <div class="col-md-4 mb-4">
+                <div class="form-group input-container mb-1">
+                    
+                    <label for="productrate" class="input-label">BOC-3</label><br />
+                    <input type="file" class="col-12 form-input form-file" id="boc3" name="truckboc"
+                       >
+                    <input type="hidden" class="col-12 form-input " id="dotinspection" name="existingtruckboc" value="<%= edittruck.truckboc %>">
+                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckbocexpiry"
+                    placeholder="Enter Expiry Date" value="<%= edittruck.truckbocexpiry %>">
+                </div>
+                <a href="uploads/<%= edittruck.truckboc %>" class="" ="_blank"><%= edittruck.truckboc %></a>
+
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="form-group input-container mb-1">
+                    
+                    <label for="clientname" class="input-label">ELD Manual</label><br />
+                    <input type="file" class="col-12 form-input form-file" id="eldmanual" name="truckeldmanual"
+                    >
+                    <input type="hidden" class="col-12 form-input " id="dotinspection" name="existingtruckeldmanual" value="<%= edittruck.truckeldmanual %>">
+                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckeldmanualexpiry"
+                    placeholder="Enter Expiry Date" value="<%= edittruck.truckeldmanualexpiry %>">
+                </div>
+                <a href="uploads/<%= edittruck.truckeldmanual %>" class="" ="_blank"><%= edittruck.truckeldmanual %></a>
+
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="form-group input-container mb-1">
+                    
+                    <label for="Model" class="input-label">2290</label><br />
+                    <input type="file" class="col-12 form-input form-file" id="2290" name="truck2290"
+                       >
+                    <input type="hidden" class="col-12 form-input " id="dotinspection" name="existingtruck2290" value="<%= edittruck.truck2290 %>">
+                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="truck2290expiry"
+                    placeholder="Enter Expiry Date" value="<%= edittruck.truck2290expiry %>">
+                </div>
+                <a href="uploads/<%= edittruck.truck2290 %>" class="" ="_blank"><%= edittruck.truck2290 %></a>
+
+            </div>
+        </div>
+
+
+        <div class="row">
+       
+            <div class="col-md-4 mb-4">
+                <div class="form-group input-container mb-1">
+                    
+                    <label for="productrate" class="input-label">MCS-150</label><br />
+                    <input type="file" class="col-12 form-input form-file" id="mcs" name="truckmcs"
+                       >
+                    <input type="hidden" class="col-12 form-input " id="dotinspection" name="existingtruckmcs" value="<%= edittruck.truckmcs %>">
+                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckmcsexpiry"
+                    placeholder="Enter Expiry Date" value="<%= edittruck.truckmcsexpiry %>">
+                </div>
+                <a href="uploads/<%= edittruck.truckmcs %>" class="" ="_blank"><%= edittruck.truckmcs %></a>
+
+            </div>
+        </div>
+    </div>
+    <div class="style9" id="trucktrip"></div>
+
+    <div class=" text-center my-5">
+        <input type="hidden" name="id" id="" value="<%= edittruck._id %>">
+        <input type="submit" name="submit" class="creat-order col-md-3 col-8 border-0" value="Update Truck" />
+
+    </div>
+</form>
+      
+        </div>
+    </div>
+</body>
+
+</html>
+<%- include('footer') %>

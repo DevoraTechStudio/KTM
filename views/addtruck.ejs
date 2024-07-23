@@ -1,0 +1,295 @@
+<%- include('header') %>
+
+<style>
+    #Vehicles{
+  background-color: var(--light-blue-color);
+  border-radius: 10px;
+  color: var(--white-color) !important;
+  padding-top: 4px;
+
+}
+#Vehicles span,
+#Vehicles i {
+  color: var(--white-color) !important;
+}
+</style>
+
+<%- include('sidebar') %>
+
+  <div class="my-5">
+    <a href="vehicles" class="back-btn"> <i class="fa-solid fa-angle-left"></i> Back</a>
+  </div>
+<form action="creattruck" method="post" enctype="multipart/form-data">
+    <div class="mt-4 form-box">
+
+
+        <div class="row">
+            <div class="col-lg-4 col-md-6">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/Mask group.png" alt="" class="input-icon">
+                    <label for="clientname" class="input-label">Make <span class="text-danger"> *</span></label><br />
+                    <input 
+required type="text" class="col-12 form-input" id="Make" name="truckmake"
+                    placeholder="Enter  Make">
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 ">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/Mask group (4).png" alt="" class="input-icon">
+                    
+                    <label for="Model" class="input-label">Model Name <span class="text-danger"> *</span></label><br />
+                    <input 
+required type="text" class="col-12 form-input" id="Model" name="truckmodel"
+                        placeholder="Enter  Model">
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6 ">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/calendar (2) 1.png" alt="" class="input-icon">
+                    
+                    <label for="productrate" class="input-label"> Truck Year <span class="text-danger"> *</span></label><br />
+                    <input 
+required type="text" class="col-12 form-input" id="Year" name="truckyear"
+                        placeholder="Enter year"> 
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/pate_number.png" alt="" class="input-icon">
+                    
+                    <label for="clientname" class="input-label">Plate Number <span class="text-danger"> *</span></label><br />
+                    <input 
+required type="number" class="col-12 form-input" id="PlateNumber" name="truckplatenumber"
+                    placeholder="Enter  Plate Number">
+                </div>
+            </div>
+        </div>
+      
+        <div class="row">
+           
+            <div class="col-lg-2 col-md-6">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/onenumber.png" alt="" class="input-icon">
+                    
+                    <label for="Model" class="input-label">VIN <span class="text-danger"> *</span></label><br />
+                    <input 
+required type="number" style="    padding: 18px 50px;" class="col-12 form-input" id="VIN" name="truckvin"
+                        placeholder="Enter  VIN">
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/milemiteer.png" alt="" class="input-icon">
+                    
+                    <label for="productrate" class="input-label">Odometer <span class="text-danger"> *</span></label><br />
+                    <input 
+required type="number" style="    padding: 18px 50px;" class="col-12 form-input" id="Odometer" name="truckodometer"
+                        placeholder="Enter Odometer">
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="form-group input-container mb-4">
+                    
+                    <label for="clientname" class="input-label">Registration <span class="text-danger"> *</span></label><br />
+                    <input 
+required type="file" class="col-12 form-input form-file" id="Registration" name="truckregistration"
+                    >
+                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckregistrationexpiry"
+                                            placeholder="Enter Expiry Date">
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="form-group input-container mb-4">
+                    
+                    <label for="Model" class="input-label">Insurance <span class="text-danger"> *</span></label><br />
+                    <input 
+required type="file" class="col-12 form-input form-file" id="Insurance" name="truckinsurance"
+                       >
+                       <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckinsuranceexpiry"
+                       placeholder="Enter Expiry Date">
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+           
+            <div class="col-md-4">
+                <div class="form-group input-container mb-4">
+                    
+                    <label for="productrate" class="input-label">DOT Inspection <span class="text-danger"> *</span></label><br />
+                    <input 
+required type="file" class="col-12 form-input form-file" id="dotinspection" name="truckdotinspection"
+                       >
+                       <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckdotinspectionexpiry"
+                       placeholder="Enter Expiry Date">
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="form-group input-container mb-4">
+                    
+                    <label for="clientname" class="input-label">FMSCA motor carrier certificate <span class="text-danger"> *</span></label><br />
+                    <input 
+required type="file" class="col-12 form-input form-file" id="FMSCA" name="truckfmsca"
+                    >
+                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckfmscaexpiry"
+                    placeholder="Enter Expiry Date">
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group input-container mb-4">
+                    
+                    <label for="Model" class="input-label">IFTA License <span class="text-danger"> *</span></label><br />
+                    <input 
+required type="file" class="col-12 form-input form-file" id="iftalicense" name="truckiftalicense"
+                       >
+                       <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckiftalicenseexpiry"
+                       placeholder="Enter Expiry Date">
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+           
+            <div class="col-md-4">
+                <div class="form-group input-container mb-4">
+                    
+                    <label for="productrate" class="input-label">UCR Registration <span class="text-danger"> *</span></label><br />
+                    <input 
+required type="file" class="col-12 form-input form-file" id="ucrregistration" name="truckucrregistration"
+                       >
+                       <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckucrregistrationexpiry"
+                       placeholder="Enter Expiry Date">
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="form-group input-container mb-4">
+                    
+                    <label for="clientname" class="input-label">Kentucky Weigh Station Permit <span class="text-danger"> *</span></label><br />
+                    <input 
+required type="file" class="col-12 form-input form-file" id="Kentucky" name="truckkentucky"
+                    >
+                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckkentuckyexpiry"
+                    placeholder="Enter Expiry Date">
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group input-container mb-4">
+                    
+                    <label for="Model" class="input-label">New York Hub Sticker <span class="text-danger"> *</span></label><br />
+                    <input 
+required type="file" class="col-12 form-input form-file" id="newyourk" name="trucknewyorksticker"
+                       >
+                       <input required type="text" class="col-12 form-expiry-input" id="Year" name="trucknewyorkstickerexpiry"
+                       placeholder="Enter Expiry Date">
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="row">
+         
+            <div class="col-md-4">
+                <div class="form-group input-container mb-4">
+                    
+                    <label for="productrate" class="input-label">Connecticut Hub Sticker <span class="text-danger"> *</span></label><br />
+                    <input 
+required type="file" class="col-12 form-input form-file" id="Connecticut" name="truckconnecticut"
+                       >
+                       <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckconnecticutexpiry"
+                       placeholder="Enter Expiry Date">
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group input-container mb-4">
+                    
+                    <label for="clientname" class="input-label">New Mexico Hub Sticker <span class="text-danger"> *</span></label><br />
+                    <input 
+required type="file" class="col-12 form-input form-file" id="newmexico" name="trucknewmexico"
+                    >
+                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="trucknewmexicoexpiry"
+                    placeholder="Enter Expiry Date">
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group input-container mb-4">
+                    
+                    <label for="Model" class="input-label">SCAC <span class="text-danger"> *</span></label><br />
+                    <input 
+required type="file" class="col-12 form-input form-file" id="scac" name="truckscac"
+                       >
+                       <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckscacexpiry"
+                       placeholder="Enter Expiry Date">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+        
+            <div class="col-md-4">
+                <div class="form-group input-container mb-4">
+                    
+                    <label for="productrate" class="input-label">BOC-3 <span class="text-danger"> *</span></label><br />
+                    <input 
+required type="file" class="col-12 form-input form-file" id="boc3" name="truckboc"
+                       >
+                       <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckbocexpiry"
+                       placeholder="Enter Expiry Date">
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="form-group input-container mb-4">
+                    
+                    <label for="clientname" class="input-label">ELD Manual <span class="text-danger"> *</span></label><br />
+                    <input 
+required type="file" class="col-12 form-input form-file" id="eldmanual" name="truckeldmanual"
+                    >
+                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckeldmanualexpiry"
+                    placeholder="Enter Expiry Date">
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group input-container mb-4">
+                    
+                    <label for="Model" class="input-label">2290 <span class="text-danger"> *</span></label><br />
+                    <input 
+required type="file" class="col-12 form-input form-file" id="2290" name="truck2290"
+                       >
+                       <input required type="text" class="col-12 form-expiry-input" id="Year" name="truck2290expiry"
+                       placeholder="Enter Expiry Date">
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row">
+          
+            <div class="col-md-4">
+                <div class="form-group input-container mb-4">
+                    
+                    <label for="productrate" class="input-label">MCS-150 <span class="text-danger"> *</span></label><br />
+                    <input 
+required type="file" class="col-12 form-input form-file" id="mcs" name="truckmcs"
+                       >
+                       <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckmcsexpiry"
+                       placeholder="Enter Expiry Date">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="style9" id="trucktrip"></div>
+
+    <div class=" text-center my-5">
+        <input 
+type="submit" name="submit" class="creat-order col-lg-3 col-8 border-0" value="Create Truck" />
+
+    </div>
+</form>
+      
+        </div>
+    </div>
+</body>
+
+</html>
+<%- include('footer') %>

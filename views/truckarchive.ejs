@@ -1,0 +1,198 @@
+<%- include('header') %>
+
+<style>
+    #Vehicles{
+  background-color: var(--light-blue-color);
+  border-radius: 10px;
+  color: var(--white-color) !important;
+  padding-top: 4px;
+
+}
+#Vehicles span,
+#Vehicles i {
+  color: var(--white-color) !important;
+}
+</style>
+<% if (message) { %>
+    <div class="alert alert-success custom-alert auto-hide">
+        <%= message %>
+    </div>
+<% } %>
+
+<% if (error) { %>
+    <div class="alert alert-danger custom-alert auto-hide">
+        <%= error %>
+    </div>
+<% } %>
+<%- include('sidebar') %>
+
+  
+            <div class="row  align-items-center  ">
+                <div class="my-5 col-md-1 ">
+                    <a href="vehicles" class="back-btn"> <i class="fa-solid fa-angle-left"></i> Back</a>
+                  </div>
+                <form action="" class="col-md-4 col-xl-3 d-flex mt-3 mt-md-0">
+                    <div class="form-group input-container ">
+                        <i class="ri-search-line input-icon" style="top:44%;"></i>
+                        <input type="email" class="col-12 form-input me-2" style="padding: 8px 50px; border-radius: 7px 0px 0px 7px;" id="emial"
+                            name="email" required="" placeholder="Search...">
+                    </div>
+                  
+                </form>
+                
+                
+            </div>
+            <!-- order history start  -->
+            <div class="o mt-3 ">
+                <div class="history-head row align-items-center justify-content-between">
+                    
+                 
+                    <div class="table-responsive mt-3 w-100">
+                        <table  id="driversTable" class="table table-striped  table-bordered">
+                            <thead>
+                                <tr style="background: rgba(250, 250, 250, 1);
+">
+                                    <th scope="col" class="history-th">No</th>
+                                    <th scope="col" class="history-th">Make</th>
+                                    <th scope="col" class="history-th">Model</th>
+                                    <th scope="col" class="history-th">Year</th>
+                                    <th scope="col" class="history-th">Plate Number</th>
+                                    <th scope="col" class="history-th">VIN</th>
+                                    <th scope="col" class="history-th">Odometer</th>
+                                    <th scope="col" class="history-th">Registration</th>
+                                    <th scope="col" class="history-th">Insurance</th>
+                                    <th scope="col" class="history-th"> DOT Inspection</th>
+                                    <th scope="col" class="history-th">FMSCA motor carrier certificate</th>
+                                    <th scope="col" class="history-th">IFTA License</th>
+                                    <th scope="col" class="history-th">UCR Registration</th>
+                                    <th scope="col" class="history-th"> 
+ 	
+                                        Kentucky Weigh Station Permit</th>
+                                    <th scope="col" class="history-th">New York Hub Sticker</th>
+                                    <th scope="col" class="history-th">Connecticut Hub Sticker</th>
+                                    <th scope="col" class="history-th">New Mexico Hub Sticker</th>
+                                    <th scope="col" class="history-th">SCAC</th>
+                                    <th scope="col" class="history-th">BOC-3</th>
+                                    <th scope="col" class="history-th">ELD Manual</th>
+                                    <th scope="col" class="history-th">2290</th>
+                                    <th scope="col" class="history-th"> 
+ 	
+                                        MCS-150</th>
+                                    <th scope="col" class="history-th">Action</th>
+
+                                </tr>
+                            </thead>
+                            <tbody class="driver-td">
+                                <% truck.forEach(trucks => { %>
+                               
+                                    <tr class="">
+                                        <td scope="row" class="history-td"><%= trucks._id %></td>
+                                        <td><%= trucks.truckmake %> </td>
+                                        <td><%= trucks.truckmodel %> </td>
+                                        <td><%= trucks.truckyear %> </td>
+                                        <td><%= trucks.truckplatenumber %> </td>
+                                        <td><%= trucks.truckvin %> </td>
+                                        <td><%= trucks.truckodometer %> </td>
+                                        <td style="text-align: -webkit-center;">
+                                            <% if (trucks.truckregistration) { %>
+                                                <a href="uploads/<%= trucks.truckregistration %>" target="_blank"><%= trucks.truckregistration %></a>
+                                            <% } %>
+                                          </td>
+                                          <td style="text-align: -webkit-center;">
+                                            <% if (trucks.truckinsurance) { %>
+                                                <a href="uploads/<%= trucks.truckinsurance %>" target="_blank"><%= trucks.truckinsurance %></a>
+                                            <% } %>
+                                          </td>
+                                          <td style="text-align: -webkit-center;">
+                                            <% if (trucks.truckdotinspection) { %>
+                                               <a href="uploads/<%= trucks.truckdotinspection %>" target="_blank"><%= trucks.truckdotinspection %></a>
+                                            <% } %>
+                                          </td>
+                                          <td style="text-align: -webkit-center;">
+                                            <% if (trucks.truckfmsca) { %>
+                                               <a href="uploads/<%= trucks.truckfmsca %>" target="_blank"><%= trucks.truckfmsca %></a>
+                                            <% } %>
+                                          </td>
+                                          <td style="text-align: -webkit-center;">
+                                            <% if (trucks.truckiftalicense) { %>
+                                               <a href="uploads/<%= trucks.truckiftalicense %>" target="_blank"><%= trucks.truckiftalicense %></a>
+                                            <% } %>
+                                          </td>
+                                          <td style="text-align: -webkit-center;">
+                                            <% if (trucks.truckucrregistration) { %>
+                                               <a href="uploads/<%= trucks.truckucrregistration %>" target="_blank"><%= trucks.truckucrregistration %></a>
+                                            <% } %>
+                                          </td>
+                                          <td style="text-align: -webkit-center;">
+                                            <% if (trucks.truckkentucky) { %>
+                                               <a href="uploads/<%= trucks.truckkentucky %>" target="_blank"><%= trucks.truckkentucky %></a>
+                                            <% } %>
+                                          </td>
+                                          <td style="text-align: -webkit-center;">
+                                            <% if (trucks.trucknewyorksticker) { %>
+                                               <a href="uploads/<%= trucks.trucknewyorksticker %>" target="_blank"><%= trucks.trucknewyorksticker %></a>
+                                            <% } %>
+                                          </td>
+                                          <td style="text-align: -webkit-center;">
+                                            <% if (trucks.truckconnecticut) { %>
+                                               <a href="uploads/<%= trucks.truckconnecticut %>" target="_blank"><%= trucks.truckconnecticut %></a>
+                                            <% } %>
+                                          </td>
+                                          <td style="text-align: -webkit-center;">
+                                            <% if (trucks.trucknewmexico) { %>
+                                               <a href="uploads/<%= trucks.trucknewmexico %>" target="_blank"><%= trucks.trucknewmexico %></a>
+                                            <% } %>
+                                          </td>
+                                          <td style="text-align: -webkit-center;">
+                                            <% if (trucks.truckscac) { %>
+                                               <a href="uploads/<%= trucks.truckscac %>" target="_blank"><%= trucks.truckscac %></a>
+                                            <% } %>
+                                          </td>
+                                          <td style="text-align: -webkit-center;">
+                                            <% if (trucks.truckboc) { %>
+                                               <a href="uploads/<%= trucks.truckboc %>" target="_blank"><%= trucks.truckboc %></a>
+                                            <% } %>
+                                          </td>
+                                          <td style="text-align: -webkit-center;">
+                                            <% if (trucks.truckeldmanual) { %>
+                                               <a href="uploads/<%= trucks.truckeldmanual %>" target="_blank"><%= trucks.truckeldmanual %></a>
+                                            <% } %>
+                                          </td>
+                                          <td style="text-align: -webkit-center;">
+                                            <% if (trucks.truck2290) { %>
+                                               <a href="uploads/<%= trucks.truck2290 %>" target="_blank"><%= trucks.truck2290 %></a>
+                                            <% } %>
+                                          </td>
+                                          <td style="text-align: -webkit-center;">
+                                            <% if (trucks.truckmcs) { %>
+                                               <a href="uploads/<%= trucks.truckmcs %>" target="_blank"><%= trucks.truckmcs %></a>
+                                            <% } %>
+                                          </td>
+                                          
+                                          <td class="position-relative"><i class="fa-solid fa-ellipsis-vertical actionellipsis fs-4 text-dark" actionid="<%= trucks._id %>"></i>
+                                            <div class="action-btn display" id="<%= trucks._id %>">
+                                                <a href="/unarchivetruck/<%= trucks._id %>"><i class="ri-inbox-unarchive-line me-3"></i>Un-Archive</a><br/>
+                                                <a href="/delettruck/<%= trucks._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
+                                            </div>
+                                        </td>
+                                  
+                                        
+                                    </tr>
+                                    <% }) %>
+                               
+                               
+                             
+                            </tbody>
+                        </table>
+
+                    </div>
+                </div>
+            </div>
+            <!-- order history end  -->
+      
+        </div>
+    </div>
+</body>
+
+</html>
+<%- include('footer') %>

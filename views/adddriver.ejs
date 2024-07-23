@@ -1,0 +1,235 @@
+<%- include('header') %>
+   
+
+<style>
+    #user{
+  background-color: var(--light-blue-color);
+  border-radius: 10px;
+  color: var(--white-color) !important;
+  padding: 4px !important;
+
+}
+#user span, #user i{ 
+  color: var(--white-color) !important; 
+}
+
+</style>
+<%- include('sidebar') %>
+      
+
+  <div class="my-5">
+    <a href="driver" class="back-btn"> <i class="fa-solid fa-angle-left"></i> Back</a>
+  </div>
+<form action="creatdriver" method="post" enctype="multipart/form-data">
+    <div class="mt-4 form-box">
+
+
+        <div class="row">
+            <div class="col-md-4 ">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/user (1) 1.png" alt="" class="input-icon">
+
+                    <label for="clientname" class="input-label">First Name <span class="text-danger"> *</span></label><br />
+                    <input 
+required type="text" class="col-12 form-input"  name="firstname"
+                    placeholder="Enter  First Name">
+                </div>
+            </div>
+            <div class="col-md-4 ">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/user (1) 1.png" alt="" class="input-icon">
+
+                    <label for="clientname" class="input-label">Last Name <span class="text-danger"> *</span></label><br />
+                    <input 
+required type="text" class="col-12 form-input"  name="lastname"
+                    placeholder="Enter  Last Name">
+                </div>
+            </div>
+            <div class="col-md-4  ">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/image 2 (1).png" alt="" class="input-icon" style="left: 20px;">
+                     <label for="phonenumber" class="input-label" >Phone Number</label><br/>
+                     <div class="d-flex">
+                     <input type="tel" class="col-1 form-input" style="padding: 15px 30px;"  id="countery" name="countery" required="" value="+977" placeholder="Enter Phone Number" >
+
+                     <input type="tel" class="col-10 ms-3 form-input" style="padding: 15px 10px;" id="phonenumber" name="phonenumber" required="" placeholder="Enter Phone Number" >
+
+                     </div>
+                 </div>
+            </div>
+        </div>
+      
+        <div class="row">
+           
+            <div class="col-md-4">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/mail 1.png" alt="" class="input-icon">
+
+                    
+                    <label for="Model" class="input-label">Email <span class="text-danger"> *</span></label><br />
+                    <input required type="email" class="col-12 form-input" id="VIN" name="email"
+                        placeholder="Enter Email">
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group input-container mb-2">
+                    <img src="imges/Lock.png" alt="" class="input-icon">
+                     <label for="Password" class="input-label">Password</label><br/>
+                     <input type="password" class="col-12 form-input" id="password" name="password" required="" placeholder="Enter Password">
+                     <i class="ri-eye-line inputeye-icon  toggle-password"></i>
+                    <!-- <img src="imges/eye 1.png" alt="" class="inputeye-icon  toggle-password"> -->
+
+                 </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/map-pin 1.png" alt="" class="input-icon">
+
+                    
+                    <label for="Model" class="input-label">Driver Address<span class="text-danger"> *</span></label><br />
+                <!-- <textarea name="driveraddress"  class="col-12 form-input"    id=""></textarea> -->
+                <input 
+                required type="text" class="col-12 form-input"  name="driveraddress"
+                                    placeholder="Enter Driver Address">
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xxl-2 col-md-6 ">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/calendar (2) 1.png" alt="" class="input-icon">
+                    
+                    <label for="productrate" class="input-label"> Birth Date <span class="text-danger"> *</span></label><br />
+                    <input 
+required type="date" class="col-12 form-input"  name="driverbirthdate"
+                        placeholder="Enter year"> 
+                </div>
+            </div>
+                <div class="col-xxl-2 col-md-6 ">
+                    <div class="form-group input-container mb-4">
+                        <img src="imges/calendar (2) 1.png" alt="" class="input-icon">
+                        
+                        <label for="productrate" class="input-label">Hire Date <span class="text-danger"> *</span></label><br />
+                        <input 
+    required type="date" class="col-12 form-input"  name="driverhiredate"
+                          >
+                    </div>
+                </div>
+
+            <div class="col-xxl-4 col-md-6">
+                <div class="form-group input-container mb-4">
+                    
+                    <label for="Model" class="input-label">Lease Agreement <span class="text-danger"> *</span></label><br />
+                    <input 
+required type="file" class="col-12 form-input form-file" id="leaseagreement" name="leaseagreement"
+                       >
+                       <input required type="text" class="col-12 form-expiry-input"  name="leaseagreementexpiry"
+                       placeholder="Enter Expiry Date">
+                </div>
+            </div>
+
+            <div class="col-xxl-4 col-md-6">
+                <div class="form-group input-container mb-4">
+                    
+                    <label for="Model" class="input-label">Rules and Regulation <span class="text-danger"> *</span></label><br />
+                    <input 
+required type="file" class="col-12 form-input form-file" id="rulesandregulation" name="rulesandregulation"
+                       >
+                       <input required type="text" class="col-12 form-expiry-input"  name="rulesandregulationexpiry"
+                       placeholder="Enter Expiry Date">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+           
+            <div class="col-md-4">
+                <div class="form-group input-container mb-4">
+                    
+                    <label for="productrate" class="input-label">Insurance <span class="text-danger"> *</span></label><br />
+                    <input 
+required type="file" class="col-12 form-input form-file" id="Insurance" name="insurance"
+                       >
+                       <input required type="text" class="col-12 form-expiry-input"  name="insuranceexpiry"
+                       placeholder="Enter Expiry Date">
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="form-group input-container mb-4">
+                    
+                    <label for="clientname" class="input-label">Drug Test<span class="text-danger"> *</span></label><br />
+                    <input 
+required type="file" class="col-12 form-input form-file" id="Kentucky" name="drugtest"
+                    >
+                    <input required type="text" class="col-12 form-expiry-input"  name="drugtestexpiry"
+                    placeholder="Enter Expiry Date">
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group input-container mb-4">
+                    
+                    <label for="Model" class="input-label">Driver’s License Front Side <span class="text-danger"> *</span></label><br />
+                    <input required type="file" class="col-12 form-input form-file" id="driverfrontside" name="driverfrontside"
+                       >
+                       <input required type="text" class="col-12 form-expiry-input"  name="driverfrontsideexpiry"
+                       placeholder="Enter Expiry Date">
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="row">
+         
+            <div class="col-md-4">
+                <div class="form-group input-container mb-4">
+                    
+                    <label for="Model" class="input-label">Driver’s License Back Side <span class="text-danger"> *</span></label><br />
+                    <input required type="file" class="col-12 form-input form-file" id="driverbackside" name="driverbackside"
+                       >
+                       <input required type="text" class="col-12 form-expiry-input"  name="driverbacksideexpiry"
+                       placeholder="Enter Expiry Date">
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group input-container mb-4">
+                    
+                    <label for="clientname" class="input-label">DOT Medical Card<span class="text-danger"> *</span></label><br />
+                    <input 
+required type="file" class="col-12 form-input form-file" id="newmexico" name="dotmedical"
+                    >
+                    <input required type="text" class="col-12 form-expiry-input"  name="dotmedicalexpiry"
+                    placeholder="Enter Expiry Date">
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group input-container mb-4">
+                    
+                    <label for="Model" class="input-label">Substances Participation </label><br />
+                    <input 
+ type="file" class="col-12 form-input form-file" id="scac" name="substances"
+                       >
+                       <input  type="text" class="col-12 form-expiry-input"  name="substancesexpiry"
+                       placeholder="Enter Expiry Date">
+                </div>
+            </div>
+        </div>
+ 
+    </div>
+    <div class="style9" id="trucktrip"></div>
+
+    <div class=" text-center my-5">
+        <input 
+type="submit" name="submit" class="creat-order col-lg-3 col-8 border-0" value="Register Driver" />
+
+    </div>
+</form>
+      
+        </div>
+    </div>
+</body>
+
+</html>
+<%- include('footer') %>

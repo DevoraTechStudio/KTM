@@ -1,0 +1,523 @@
+<%- include('header') %>
+
+<link href="https://fonts.googleapis.com/css?family=Rubik:300,400,500,600%7CIBM+Plex+Sans:300,400,500,600,700" rel="stylesheet">
+   <!-- Include Google Maps API script -->
+   <script type="text/javascript" async=""
+	src="https://maps.googleapis.com/maps/api/js?v=3.exp&key=AIzaSyB9uXDL7cIWZE6WW-Kf0qN9h9mvMA03rxI&amp;libraries=places&amp;callback=initialize"></script>
+<script>
+    function Createtrip() {
+
+        var div = document.getElementById('trucktrip');
+        var num = document.getElementById('trip_id').value;
+        var newdiv = document.createElement('div');
+        var divIdName = 'trucktrip' + num;
+        num = parseInt(num);
+        document.getElementById('trip_id').value = num + 1;
+        var j = num + 1;
+
+        newdiv.setAttribute('id', divIdName);
+        newdiv.setAttribute('answerimgid', j);
+
+        newdiv.classList.add('card-body');
+
+        var newHTML = ` 
+   <div class="mt-4 form-box">
+ <h6 class="mb-3 input-label">Stop ${j}</h6>
+
+                            <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group input-container mb-4">
+                                    <img src="imges/Mask group (5).png" alt="" class="input-icon">
+                                    <label for="clientname" class="input-label">Stop Type<span class="text-danger"> *</span></label><br />
+                                    <select class="col-12 form-input stoppointtype  " name="stoptype[]" required  onclick="selectvalue(this,${j},'placeholder${j}')">
+                                        <option value="" class="input-option"> Select Type</option>
+                                        <option value="pickup" class="input-option" > Pick Up</option>
+                                        <option value="delivery" class="input-option"> Delivery</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3">
+                                <div class="form-group input-container mb-4">
+                                    <img src="imges/user (1) 1.png" alt="" class="input-icon">
+                                    <label for="clientname" class="input-label">Customer Name<span class="text-danger"> *</span></label><br />
+                                    <input type="text"   class="col-12 form-input"  name="customername[]" required
+                                    placeholder="Enter  Customer Name">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group input-container mb-4">
+                                    <img src="imges/Mask group (4).png" alt="" class="input-icon pointclass">
+                                    <label for="tripid" class="input-label point-label " id="${j}"> Point<span class="text-danger"> *</span></label><br />
+                                    <input type="text" class="col-12 form-input searchTextField" id="placeholder${j}" name="stopadress[]" required
+                                        placeholder="Enter  Point"  onkeypress="initialize(event)">
+                                        <input type="hidden" id="Address_Lat">
+                                        <input type="hidden" id="Address_Lng">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+
+                         
+                            <div class="col-md-3">
+                                <div class="form-group input-container mb-4">
+                                    <label for="clientname" class="input-label">Appointment Time<span class="text-danger"> *</span></label><br />
+                                    <input type="date"  style="padding: 15px 12px;" class="col-12 form-input"  name="appointmenttime[]" required
+                                    placeholder="Enter  Stop">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group input-container mb-4">
+                                    <label for="clientname" class="input-label">Select Date/Time<span class="text-danger"> *</span></label><br />
+                                    <input type="datetime-local" style="padding: 15px 12px;" class="col-12 form-input"  name="stopdatetime[]" required
+                                    placeholder="Enter  Stop">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group input-container mb-4">
+                                    <img src="imges/Mask group (4).png" alt="" class="input-icon">
+                                    <label for="tripid" class="input-label">Notes*<span class="text-danger"> *</span></label><br />
+                                    <input type="text" class="col-12 form-input" id="tripid" name="notes[]" required
+                                        placeholder="Type Here....">
+                                </div>
+                            </div>
+                        </div>
+
+                     
+
+
+
+                    </div>
+    `;
+        newdiv.innerHTML = newHTML;
+        div.appendChild(newdiv);
+
+        j++;
+    }
+</script>
+<% if (message) { %>
+    <div class="alert alert-success custom-alert auto-hide">
+        <%= message %>
+    </div>
+<% } %>
+
+<% if (error) { %>
+    <div class="alert alert-danger custom-alert auto-hide">
+        <%= error %>
+    </div>
+<% } %>
+
+<%- include('sidebar') %>
+
+           
+            <div class=" px-5 row justify-content-between align-items-center mt-4 mt-xl-0  ">
+                <h1 class="dashboard-title  col-sm-3 d-none d-sm-block" style="font-size: 17px;">Add New Trip</h1>
+                <div class="col-sm-6 text-end  d-flex justify-content-end mt- mt-sm-0 align-items-center">
+                    <input name="tripadd" id="tripadd" class="creat-order border-0  " type="button" value="+  Add Stop"
+                        onclick="javascript:Createtrip();" />
+
+                </div>
+            </div>
+            <div class="">
+
+                <!-- Cret Order start -->
+
+                <form action="addorder" method="post"  enctype="multipart/form-data">
+                    <div class="mt-4 form-box">
+
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group input-container mb-4">
+                                    <img src="imges/user (1) 1.png" alt="" class="input-icon">
+                                    <label for="clientname" class="input-label">Client Name<span class="text-danger"> *</span></label><br />
+                                    <select class="col-12 form-input " name="clientname" id="clientname-select" required>
+                                        <option value="" class="input-option"> Client Name</option>
+                                        <option value="ruan" class="input-option"> Ruan</option>
+                                        <option value="nepal" class="input-option"> Nepal</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group input-container mb-4">
+                                    <img src="imges/Mask group (2).png" alt="" class="input-icon">
+                                    <label for="tripid" class="input-label">Customer Trip ID<span class="text-danger"> *</span></label><br />
+                                    <input type="text" class="col-12 form-input" id="tripid" name="tripid" 
+                                     value="<%= tripid %>" readonly >
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group input-container mb-4">
+                                    <img src="imges/Mask group (3).png" alt="" class="input-icon">
+                                    <label for="productrate" class="input-label">Product Rate<span class="text-danger"> *</span></label><br />
+                                    <input type="text" class="col-12 form-input" id="productrate" name="productrate" 
+                                        placeholder="Enter Product Rate" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row display" id="ruanfiled">
+                            <div class="col-md-4">
+                                <div class="form-group input-container mb-4">
+                                    <img src="imges/linerate.png" alt="" class="input-icon">
+                                    <label for="clientname" class="input-label">Line Rate</label><br />
+                                    <input type="text" class="col-12 form-input" id="productrate" name="linerate" 
+                                    placeholder="Enter Line Rate" >
+                                </div>
+                            </div>
+                        
+                            <div class="col-md-4">
+                                <div class="form-group input-container mb-4">
+                                    <img src="imges/detention.png" alt="" class="input-icon">
+                                    <label for="productrate" class="input-label">Detention</label><br />
+                                    <input type="text" class="col-12 form-input" id="productrate" name="detention"
+                                        placeholder="Enter Detention " >
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group input-container mb-4">
+                                    <img src="imges/fule.png" alt="" class="input-icon">
+                                    <label for="productrate" class="input-label">Fuel</label><br />
+                                    <input type="text" class="col-12 form-input" id="productrate" name="fule"
+                                        placeholder="Enter Fule" >
+                                </div>
+                            </div>
+                        </div>
+                      
+
+
+                        <div class="row">
+                            <div class="col-xxl-3 col-md-6  ">
+                                <div class="form-group input-container mb-4">
+                                    <img src="imges/Mask group (4).png" alt="" class="input-icon">
+                                    <label for="droppointt" class="input-label">Truck Info<span class="text-danger"> *</span></label><br />
+                                    <select class="col-12 form-input " name="truckinfo" required>
+                                        <option value="" class="input-option">Select Truck</option>
+
+                                        <% truck.forEach(trucks => { %>
+                                        <option value="<%= trucks._id %>" class="input-option"><%= trucks.truckmodel %></option>
+                                        <% }) %>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-xxl-3 col-md-6  ">
+                                <div class="form-group input-container mb-4">
+                                    <img src="imges/Frame 1000005506.png" alt="" class="input-icon">
+                                    <label for="tripid" class="input-label">Trailer Info<span class="text-danger"> *</span></label><br />
+                                    <select class="col-12 form-input " name="trailerinfo" id="trailerinfo" required>
+                                        <option value="" class="input-option">Select Trailer</option>
+
+                                        <% trailer.forEach(trailers => { %>
+                                        <option value="<%= trailers._id %>" type="<%= trailers.trailertype %>" class="input-option"><%= trailers.trailermodel %></option>
+                                        <% }) %>
+                                    </select>
+                                </div>
+                            </div>
+                        
+
+                            <div class="col-xxl-3 col-md-6   d-flex position-relative">
+                                <div class="form-group input-container mb-4">
+                                    <img src="imges/Mask group (7).png" alt="" class="input-icon">
+                                    <label for="tripid" class="input-label"> Temperature</label><br />
+                                    <input type="text" style="background-color: rgba(243, 243, 243, 1);" class="col-12 form-input temperature" name="temperature"
+                                        placeholder="Enter Temperature" disabled>
+                                 
+                                </div>
+                                <div class="checkboxbox d-flex">
+
+                                    <div class="checkbox-container me-3">
+                                        <label><input type="radio" name="temptype" value="celsius" class="temperature-checkbox" disabled> <span>
+                                            <sup>&deg;</sup>C
+                                        </span>
+                                        </label>
+                                        </div>
+                                    <div class="checkbox-container">
+    
+                                        <label><input type="radio" name="temptype" value="fahrenheit" class="temperature-checkbox" disabled>
+                                        <span>
+                                            <sup>&deg;</sup>F
+                                        </span>
+                                        </label>
+                                    </div>
+                                   </div>
+                            </div>
+                            
+                            <div class="col-xxl-3 col-md-6  ">
+                                <div class="form-group input-container mb-4">
+                                    <img src="imges/clock 1.png" alt="" class="input-icon">
+                                    <label for="tripid" class="input-label"> Temperture Set Time</label><br />
+                                    <input type="text" style="background-color: rgba(243, 243, 243, 1);" class="col-12 form-input temperature" name="temperaturetime"
+                                        placeholder="Enter Time" disabled>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row justify-content-between">
+                         
+
+                            <div class="col-xl-4 col-md-6 ">
+                                <div class="form-group input-container mb-4">
+                                    <img src="imges/user (1) 1.png" alt="" class="input-icon">
+                                    <label for="time" class="input-label">Driver Name<span class="text-danger"> *</span></label><br />
+                                    <select class="col-12 form-input " name="drivername" required>
+                                        <option value=" Driver Name" class="input-option"> Driver Name
+                                        </option>
+                                        <% driver.forEach(drivers => { %>
+                                            <option value="<%= drivers._id %>" class="input-option"><%= drivers.firstname %>&nbsp;<%= drivers.lastname %></option>
+                                            <% }) %>
+                                    </select>
+                                </div>
+                            </div>
+
+                      <div class="d-flex col-xl-4  col-md-6 col-12">
+                        <div class="col-md-10 me-2">
+                            <div class="form-group input-container mb-4">
+                                <label for="time" class="input-label">Tender Confirmation<span class="text-danger"> *</span></label><br />
+                                <input type="text" class="col-12 form-input"name="tenderconfirmation"
+                                placeholder="Type here..." required>
+                            </div>
+                        </div>
+                        <div class="col-lg-1  p-0" style="margin-top: 33px;">
+                            <div class="form-group input-container mb-4">
+                                <img src="imges/upload-cloud (1) 2.png" alt="" class="input-icon" style="left: 23px; top:50%;">
+                                <input type="file" class="col-12 form-input form-file-input" id="firstname" name="tenderimg"
+                                    placeholder="Enter First Name" required>
+                            </div>
+                        </div>
+                      </div>
+                            <div class="col-xl-2 col-md-6 ">
+                                <div class="form-group input-container mb-4">
+                                    <label for="time" class="input-label">Trip Start Date*<span class="text-danger"> *</span></label><br />
+                                    <input type="date"  style="padding: 15px 12px;" class="col-12 form-input"name="tripstartdate"
+                                   required>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-md-6  ">
+                                <div class="form-group input-container mb-4">
+                                    <label for="time" class="input-label">Trip End Date*<span class="text-danger"> *</span></label><br />
+                                    <input type="date"  style="padding: 15px 12px;" class="col-12 form-input"name="tripenddate"
+                                   required>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+                    <div class="mt-4 form-box">
+ <h6 class="mb-3 input-label">Stop 1</h6>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group input-container mb-4">
+                                    <img src="imges/Mask group (5).png" alt="" class="input-icon">
+                                    <label for="clientname" class="input-label">Stop Type<span class="text-danger"> *</span></label><br />
+                                    <select class="col-12 form-input " name="stoptype[]" required>
+                                        <option value="" class="input-option"> Select Type</option>
+                                        <option value="pickup" class="input-option" selected> Pick Up</option>
+                                        <option value="delivery" class="input-option"> Delivery</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                   
+                            <div class="col-md-3">
+                                <div class="form-group input-container mb-4">
+                                    <img src="imges/user (1) 1.png" alt="" class="input-icon">
+                                    <label for="clientname" class="input-label">Customer Name<span class="text-danger"> *</span></label><br />
+                                    <input type="text"   class="col-12 form-input"  name="customername[]" required
+                                    placeholder="Enter  Customer Name">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group input-container mb-4">
+                                    <img src="imges/Mask group (4).png" alt="" class="input-icon">
+                                    <label for="tripid" class="input-label">Pick Up Point<span class="text-danger"> *</span></label><br />
+                                    <input type="text" class="col-12 form-input searchTextField" name="stopadress[]" required
+                                        placeholder="Enter Pick Point" onkeypress="initialize(event)">
+                                        <input type="hidden" id="Address_Lat">
+                                        <input type="hidden" id="Address_Lng">
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <div class="row">
+
+                         
+                            <div class="col-md-3">
+                                <div class="form-group input-container mb-4">
+                                    <label for="clientname" class="input-label">Appointment Time<span class="text-danger"> *</span></label><br />
+                                    <input type="date"  style="padding: 15px 12px;" class="col-12 form-input"  name="appointmenttime[]" required
+                                    placeholder="Enter  Stop">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group input-container mb-4">
+                                    <label for="clientname" class="input-label">Select Date/Time<span class="text-danger"> *</span></label><br />
+                                    <input type="datetime-local" style="padding: 15px 12px;" class="col-12 form-input"  name="stopdatetime[]" required
+                                    placeholder="Enter  Stop">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group input-container mb-4">
+                                    <img src="imges/Mask group (4).png" alt="" class="input-icon">
+                                    <label for="tripid" class="input-label">Notes<span class="text-danger"> *</span></label><br />
+                                    <input type="text" class="col-12 form-input" id="tripid" name="notes[]" required
+                                        placeholder="Type Here....">
+                                </div>
+                            </div>
+                        </div>
+
+                     
+
+
+
+                    </div>
+                    <div class="style9" id="trucktrip"></div>
+                    <input type="hidden" name="trip_id" id="trip_id" value="1" />
+
+                    <div class=" text-center my-5">
+                        <input type="submit" name="submit" class="creat-order col-md-3 col-8 border-0" value="Create Order" />
+
+                    </div>
+                </form>
+                <!-- Cret Order end -->
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+
+<script src="https://code.jquery.com/jquery-3.7.1.slim.min.js" integrity="sha256-kmHvs0B+OpCW5GVHUNjv9rOmY0IvSIRcf7zGUDTDQM8=" crossorigin="anonymous"></script>
+<script type="text/javascript" async=""
+src="https://maps.googleapis.com/maps/api/js?v=3.exp&key=AIzaSyBVCjdibPBQN8s0Iy06ITwgMvrRZZRLcog&amp;libraries=places&amp;callback=initialize"></script>
+<script>
+
+
+
+function initialize() {
+    // Select all elements with the class 'search-text-field'
+    var searchFields = document.querySelectorAll('.searchTextField');
+    
+    searchFields.forEach(function(searchField) {
+        var autocomplete = new google.maps.places.Autocomplete(searchField, {
+            types: ['geocode'],
+        });
+
+        google.maps.event.addListener(autocomplete, 'place_changed', function() {
+            var place = autocomplete.getPlace();
+
+            // Check if the place has a geometry
+            if (place.geometry) {
+                var marker = new google.maps.Marker({
+                    position: place.geometry.location,
+                    map: map // Ensure you have a Google Maps instance available
+                });
+
+                // Call your function to handle latitude and longitude
+                get_lat_long(place.geometry.location);
+            }
+        });
+    });
+}
+
+// Dummy function for illustration
+function get_lat_long(location) {
+    console.log('Latitude:', location.lat());
+    console.log('Longitude:', location.lng());
+}
+
+// Call initialize function on window load or as needed
+document.querySelectorAll('.searchTextField').forEach(function(field) {
+    field.addEventListener('keyup', function() {
+        initialize();
+    });
+});
+</script>
+
+
+
+<script>
+    
+  document.getElementById('clientname-select').addEventListener('change', function() {
+    var selectedValue = this.value;
+    var lineRateField = document.getElementById('ruanfiled');
+    if (selectedValue === 'ruan') {
+        lineRateField.classList.remove('display');
+    } else {
+        lineRateField.classList.add('display');
+    }
+  });
+
+
+
+
+
+
+document.getElementById('trailerinfo').addEventListener('change', function() {
+    var selectedOption = this.options[this.selectedIndex];
+    var trailerType = selectedOption.getAttribute('type');
+    var temperatureFields = document.querySelectorAll('.temperature'); // Use querySelectorAll to get all elements with the temperature class
+    var temperatureCheckboxes = document.querySelectorAll('.temperature-checkbox'); // Use querySelectorAll to get all elements with the temperature class
+
+    temperatureFields.forEach(function(temperatureField) { // Iterate over each temperature field
+        if (trailerType === 'refrigerated') {
+            temperatureField.removeAttribute('disabled');
+            temperatureField.setAttribute('required', 'required');
+            temperatureField.style.background = 'rgba(250, 251, 254, 1)';
+        } else {
+            temperatureField.setAttribute('disabled', 'disabled');
+            temperatureField.removeAttribute('required');
+            temperatureField.style.background = 'rgba(243, 243, 243, 1)';
+        }
+    });
+
+    temperatureCheckboxes.forEach(function(temperatureCheckbox) {
+        if (trailerType === 'refrigerated') {
+            
+            temperatureCheckbox.removeAttribute('disabled');
+            temperatureCheckbox.setAttribute('required', 'required');
+
+        } else {
+            temperatureCheckbox.setAttribute('disabled', 'disabled');
+            temperatureCheckbox.removeAttribute('required');
+
+        }
+    });
+});
+
+
+  function selectvalue(selectElement, labelId, placeholderId) {
+    var selectedValue = selectElement.value;
+    var pointLabel = document.getElementById(labelId);
+    var placeholder = document.getElementById(placeholderId);
+
+    if (pointLabel && placeholder) {
+        if (selectedValue === 'pickup') {
+            pointLabel.textContent = 'Pickup Point ';
+            placeholder.placeholder = 'Enter Pickup Point';
+        } else if (selectedValue === 'delivery') {
+            pointLabel.textContent = 'Delivery Point';
+            placeholder.placeholder = 'Enter Delivery Point';
+        } else {
+            pointLabel.textContent = 'Point';
+            placeholder.placeholder = 'Enter Point';
+        }
+    } else {
+        console.error('Element with ID ' + labelId + ' or ' + placeholderId + ' not found.');
+    }
+}
+
+
+
+
+
+
+</script>
+
+<%- include('footer') %>
+    

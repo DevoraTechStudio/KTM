@@ -1,0 +1,15 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.continer{
+    max-width: 1140px;
+    padding: 0 15px;
+    margin: 0 auto;
+}
+.item{
+    background-color: pink;
+    padding: 30px;
+    text-align: center;
+}

@@ -1,0 +1,60 @@
+const express = require('express');
+const router = express.Router();
+const { createUser,deletuser,updateuser ,updatpassword,blockuser,activeuser} = require('../controllers/userController');
+const { checklogin,sendemail } = require('../controllers/loginController');
+const { addorder,exporttriptabel,holdtrip,unholdtrip,canceltrip} = require('../controllers/orderController');
+const { creattruck,delettruck,edittruck,updatetruck,archivetruck,unarchivetruck,exporttruck} = require('../controllers/truckController');
+const { creattrailer ,delettrailer,archivetrailer,unarchivetrailer,edittrailer,updatetrailer,exporttrailer} = require('../controllers/trailerController');
+const { creatdriver,activedriver,blockdriver,deletdriver,updatdriverpassword,editdriver,updatedriver,exportdriver} = require('../controllers/driverController');
+
+
+// Route for creating a new user
+router.post('/adduser', createUser);
+router.post('/sendemail', sendemail);
+router.post('/login', checklogin);
+router.post('/addorder', addorder);
+router.get('/deletuser/:id/:roll', deletuser);
+router.get('/activeuser/:id/:roll', activeuser);
+router.get('/blockuser/:id/:roll', blockuser);
+router.post('/updateuser', updateuser); 
+router.post('/updatpassword', updatpassword);
+router.get('/exporttriptabel/:id?', exporttriptabel);
+router.get('/holdtrip/:id?', holdtrip);
+router.get('/unholdtrip/:id?', unholdtrip); 
+router.get('/canceltrip/:id?', canceltrip);
+
+// truck 
+
+router.post('/creattruck', creattruck); 
+router.get('/delettruck/:id', delettruck);
+router.get('/edittruck/:id', edittruck);
+router.get('/archivetruck/:id', archivetruck);
+router.get('/unarchivetruck/:id', unarchivetruck);
+router.post('/updatetruck', updatetruck);
+router.get('/exporttruck/:id', exporttruck);
+
+// Trailer 
+
+
+router.post('/creattrailer', creattrailer);
+router.get('/delettrailer/:id', delettrailer);
+router.get('/archivetrailer/:id', archivetrailer);
+router.get('/unarchivetrailer/:id', unarchivetrailer);
+router.get('/edittrailer/:id', edittrailer);
+router.post('/updatetrailer', updatetrailer);
+router.get('/exporttrailer/:id', exporttrailer);
+
+
+// Driver
+router.post('/creatdriver', creatdriver);
+router.post('/updatdriverpassword', updatdriverpassword);
+router.get('/blockdriver/:id', blockdriver);
+router.get('/activedriver/:id', activedriver);
+router.get('/deletdriver/:id', deletdriver);
+router.get('/editdriver/:id', editdriver);
+router.post('/updatedriver', updatedriver);
+router.get('/exportdriver/:id', exportdriver);
+
+
+
+module.exports = router;

@@ -1,0 +1,220 @@
+
+// load more 
+
+
+// // sidebar
+// $(document).ready(function() {
+//   $('#tab-container .tabel-contaent-list ').click(function(event) {
+//     event.preventDefault();
+    
+//     // Remove active class from all divs
+//     $('#tab-container .tabel-contaent-list').removeClass('sidbaractive');
+    
+//     // Add active class to the parent div of the clicked link
+//     $(this).parent().addClass('sidbaractive');
+//   });
+// });
+// sidebar js
+const body = document.querySelector("body"),
+  sidebar = document.querySelector(".sidebar"),
+  toggle = document.querySelector(".toggle"),
+  modeSwitch = document.querySelector(".toggle-switch"),
+  modeText = document.querySelector(".mode-text"),
+  searchBtn = document.querySelector(".search-bar");
+
+modeSwitch.addEventListener("click", () => {
+  body.classList.toggle("dark");
+  //   document.querySelector(".mode-text").innertext=""
+
+  if (body.classList.contains("dark")) {
+    modeText.innerText = " Light Mode ";
+  } else modeText.innerText = " Dark Mode ";
+});
+
+toggle.addEventListener("click", () => {
+  sidebar.classList.toggle("close");
+});
+
+$(document).ready(function(){
+  $(".toggle").click(function(){
+    $(".dashboard-width").toggleClass("widthdispay");
+  });
+});
+$(document).ready(function(){
+  $(".mainfilter").click(function(){
+    $("#filter1").toggleClass("display");
+  });
+});
+
+$(document).ready(function(){
+  $("#filtersearch").click(function(){
+    $(".filter-display").toggleClass("display");
+    $(".map-display").toggleClass("display");
+  });
+});
+
+
+
+// logout
+
+document.getElementById('logout-link').addEventListener('click', function(event) {
+  event.preventDefault(); // Prevent the default action (navigation)
+  var confirmation = confirm('Are you sure you want to log out?');
+  if (confirmation) {
+      window.location.href = '/logout'; // Redirect to the logout URL
+  }
+});
+// Action btn
+
+
+$(document).ready(function(){
+  $(".actionellipsis").click(function(){
+    var id = $(this).attr("actionid"); // Get the actionid attribute of the clicked element
+    $("#" + id).toggleClass("display"); // Toggle class on elements with matching id
+  });
+});
+
+
+
+
+$(document).ready(function(){
+  $(".docview").click(function(){
+    var rid = $(this).attr("docid"); // Get the actionid attribute of the clicked element
+    // console.log(id);
+    $("#" + rid).toggleClass("display"); // Toggle class on elements with matching id
+  });
+});
+
+
+
+document.addEventListener("DOMContentLoaded", function() {
+  // Hide all elements with the class 'auto-hide' after 30 seconds
+  const autoHideAlerts = document.querySelectorAll('.auto-hide');
+  autoHideAlerts.forEach(alert => {
+    setTimeout(() => {
+      alert.style.display = 'none';
+    }, 10000); // 30000 milliseconds = 30 seconds
+  });
+});
+
+// password eye hide and shoe 
+
+
+$(".toggle-password").click(function() {
+  $(this).toggleClass("ri-eye-off-line");
+  input = $(this).parent().find("input");
+  if (input.attr("type") == "password") {
+      input.attr("type", "text");
+  } else {
+      input.attr("type", "password");
+  }
+});
+
+// owl careosel 
+ $(function() {
+    // Owl Carousel
+    var owl = $(".owl-carousel");
+    owl.owlCarousel({ 
+      items: 1,
+      margin: 10,
+      loop: true,
+      nav: false,
+      dots: true,
+      autoplay:true,
+      autoplayTimeout:2000,
+      autoplayHoverPause:true,
+      
+
+
+    });
+  });
+
+// chart
+// tbael paginatiom
+$(document).ready(function() {
+  $('#driversTable').DataTable({
+      "pageLength": 12 // Set the number of records per page
+  });
+});
+
+document.addEventListener("DOMContentLoaded", function() {
+  // Find the "Next" button by its ID
+  var nextButton = document.getElementById("driversTable_next");
+  
+  // Replace the innerHTML with the '>' character
+      nextButton.innerHTML = '>';
+  
+});
+
+
+document.addEventListener('DOMContentLoaded', function() {
+  var options = {
+    series: [{
+      name: 'Ongoing Orders',
+      data: [44, 55, 41, 67, 22, 43, 21, 49 ,22, 43, 21, 49]
+    }, {
+      name: 'Pending Orders',
+      data: [13, 23, 20, 8, 13, 27, 33, 34 ,24, 73, 25, 39]
+    }, {
+      name: 'Complete Orders',
+      data: [11, 17, 15, 15, 21, 14, 15, 13,11, 17, 15, 15,]
+    }, {
+      name: 'Total Orders',
+      data: [11, 17, 15, 15, 21, 14, 15, 13,41, 67, 22, 43]
+    }
+  
+  ],
+    
+    chart: {
+      type: 'bar',
+      height: 360,
+      stacked: true,
+      stackType: '100%' 
+    },
+    plotOptions: {
+      bar: {
+        borderRadius: 5, // Set the border radius
+        columnWidth: '50%', // Set the bar width
+      }
+    },
+    colors: ['rgba(117, 162, 191, 1)', 'rgba(70, 118, 156, 1)', 'rgba(48, 95, 139, 1)','rgba(22, 73, 123, 1)'],
+    responsive: [{
+      breakpoint: 480,
+      options: {
+        legend: {
+          position: 'bottom',
+          offsetX: -10,
+          offsetY: 0
+        }
+      }
+    }],
+    xaxis: {
+      categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'July', 'Aug', 'Set', 'Oct ', 'Nov', 'Dec'],
+    },
+  
+    fill: {
+      opacity: 1
+    },
+    legend: {
+      position: 'right',
+      offsetX: 0,
+      offsetY: 40
+    },
+  };
+
+  var chart = new ApexCharts(document.querySelector("#chart"), options);
+  chart.render();
+});
+
+
+
+// tabel search 
+$(document).ready(function() {
+  // Initialize DataTables
+  var table = $('#driversTable').DataTable();
+  
+  // Bind the custom search box input event
+  $('#customSearchBox').on('keyup', function() {
+      table.search(this.value).draw();
+  });
+});

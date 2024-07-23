@@ -1,0 +1,41 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.continer{
+    max-width: 1140px;
+    padding: 0 15px;
+    margin: 0 auto;
+}
+.item{
+    background-color: pink;
+    padding: 30px;
+    text-align: center;
+    margin: 0pc 20px;
+}
+h2{
+    text-align: center;
+    padding: 20px;
+}
+
+.slick-center {
+    background-color: navy;
+    transform: scale(1.1);
+}
+.slick-next,.slick-prev{
+  
+    background: black;
+    cursor: pointer;
+   height: 20px;
+   width: 20px;
+    border-radius: 50%;
+    color: black;
+}
+.slick-next:hover {
+    background:black;
+}
+.slick-prev:hover{
+    background: black;
+}
+

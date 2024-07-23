@@ -1,0 +1,122 @@
+<%- include('header') %>
+
+<style>
+    #Vehicles{
+  background-color: var(--light-blue-color);
+  border-radius: 10px;
+  color: var(--white-color) !important;
+  padding-top: 4px;
+
+}
+#Vehicles span,
+#Vehicles i {
+  color: var(--white-color) !important;
+}
+</style>
+<% if (message) { %>
+    <div class="alert alert-success custom-alert auto-hide">
+        <%= message %>
+    </div>
+<% } %>
+
+<% if (error) { %>
+    <div class="alert alert-danger custom-alert auto-hide">
+        <%= error %>
+    </div>
+<% } %>
+<%- include('sidebar') %>
+
+  
+            <div class="row  align-items-center  ">
+                <div class="my-5 col-md-1 ">
+                    <a href="trailer" class="back-btn"> <i class="fa-solid fa-angle-left"></i> Back</a>
+                  </div>
+                <form action="" class="col-md-4 col-xl-3 d-flex mt-3 mt-md-0">
+                    <div class="form-group input-container ">
+                        <i class="ri-search-line input-icon" style="top:44%;"></i>
+                        <input type="email" class="col-12 form-input me-2" style="padding: 8px 50px; border-radius: 7px 0px 0px 7px;" id="emial"
+                            name="email" required="" placeholder="Search...">
+                    </div>
+                  
+                </form>
+                
+                
+            </div>
+            <!-- order history start  -->
+            <div class="o mt-3 ">
+                <div class="history-head row align-items-center justify-content-between">
+                    
+                 
+                    <div class="table-responsive mt-3 w-100">
+                        <table  id="driversTable" class="table table-striped  table-bordered">
+                            <thead>
+                                <tr style="background: rgba(250, 250, 250, 1);
+">
+                                    <th scope="col" class="history-th">No</th>
+                                    <th scope="col" class="history-th">Make</th>
+                                    <th scope="col" class="history-th">Model</th>
+                                    <th scope="col" class="history-th">Year</th>
+                                    <th scope="col" class="history-th">Plate Number</th>
+                                    <th scope="col" class="history-th">VIN</th>
+                                    <th scope="col" class="history-th">Odometer</th>
+                                    <th scope="col" class="history-th">Registration</th>
+                                    <th scope="col" class="history-th">Insurance</th>
+                                    <th scope="col" class="history-th"> DOT Inspection</th>
+                                    <th scope="col" class="history-th">Action</th>
+
+                                </tr>
+                            </thead>
+                            <tbody class="driver-td">
+                                <% trailer.forEach(trailers => { %>
+                               
+                                    <tr class="">
+                                        <td scope="row" class="history-td"><%= trailers._id %></td>
+                                        <td><%= trailers.trailermake %> </td>
+                                        <td><%= trailers.trailermodel %> </td>
+                                        <td><%= trailers.traileryear %> </td>
+                                        <td><%= trailers.trailerplatenumber %> </td>
+                                        <td><%= trailers.trailervin %> </td>
+                                        <td><%= trailers.trailerodometer %> </td>
+                                        <td style="text-align: -webkit-center;">
+                                            <% if (trailers.trailerregistration) { %>
+                                                <a href="uploads/<%= trailers.trailerregistration %>" target="_blank"><%= trailers.trailerregistration %></a>
+                                            <% } %>
+                                          </td>
+                                          <td style="text-align: -webkit-center;">
+                                            <% if (trailers.trailerinsurance) { %>
+                                                <a href="uploads/<%= trailers.trailerinsurance %>" target="_blank"><%= trailers.trailerinsurance %></a>
+                                            <% } %>
+                                          </td>
+                                          <td style="text-align: -webkit-center;">
+                                            <% if (trailers.trailerdotinspection) { %>
+                                               <a href="uploads/<%= trailers.trailerdotinspection %>" target="_blank"><%= trailers.trailerdotinspection %></a>
+                                            <% } %>
+                                          </td>
+                                          
+                                          <td class="position-relative"><i class="fa-solid fa-ellipsis-vertical actionellipsis fs-4 text-dark" actionid="<%= trailers._id %>"></i>
+                                            <div class="action-btn display" id="<%= trailers._id %>">
+                                                <a href="/unarchivetrailer/<%= trailers._id %>"><i class="ri-inbox-unarchive-line me-3"></i>Un-Archive</a><br/>
+                                                <a href="/delettrailer/<%= trailers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
+                                            </div>
+                                        </td>
+                                  
+                                        
+                                    </tr>
+                                    <% }) %>
+                               
+                               
+                             
+                            </tbody>
+                        </table>
+
+                    </div>
+                </div>
+            </div>
+            <!-- order history end  -->
+      
+        </div>
+    </div>
+</body>
+
+</html>
+<%- include('footer') %>

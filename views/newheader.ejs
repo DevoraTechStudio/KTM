@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KTM Logistics</title>
+    <meta name="description" content="" />
+
+    <link rel="stylesheet" type="text/css" href="css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="fonts/stylesheet.css">
+    <link rel="stylesheet" type="text/css" href="css/animate.css">
+    <link rel="stylesheet" type="text/css" href="css/animate.min.css">
+
+    <link rel="stylesheet" type="text/css" href="css/charts/apexcharts.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="css/slick-theme.css">
+    <link rel="stylesheet" type="text/css" href="css/slick.css">
+    <link rel="stylesheet" type="text/css" href="css/slick-slider.css">
+    <!-- <link href="//cdn.jsdelivr.net/jquery.slick/1.6.0/slick.css" rel="stylesheet"/>
+<link href="//cdn.jsdelivr.net/jquery.slick/1.6.0/slick-theme.css" rel="stylesheet"/> -->
+    <link rel="stylesheet" type="text/css" href="css/owl.theme.default.css">
+    <link rel="stylesheet" type="text/css" href="css/owl.carousel.min.css">
+    <link rel="stylesheet" type="text/css" href="css/jquery.fancybox.min.css">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link rel="stylesheet" type="text/css" href="css/media-max.css">
+    <link rel="stylesheet" type="text/css" href="css/min-media.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+    <link href="https://cdn.datatables.net/1.10.25/css/jquery.dataTables.min.css" rel="stylesheet">
+    <!-- <script src="js/jquery.min.js" type="text/javascript"></script> -->
+
+    <link rel="stylesheet" type="text/css" href="css/hedline.css">
+
+    <link rel="icon" type="icon" href="imges/logo.png" />
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://threejs.org/examples/js/libs/stats.min.js"></script>
+</head>
+
+<body class="">
+
+    <div class="row ">
+        <div class="col-xxl-2 col-xl-3 sidebar-line sidear-width d-none d-xl-block " style="height: 100%;">
+            <div class="sidebar ">
+                <div class="dashboard-logo">
+                    <img src="imges/Group 1000005522.png" alt="" class="img-fluid">
+                </div>
+                <div class="sidebar-menu mt-5"> 
+                    
+                     <ul id="tab-container">
+                        <li class="  "  id="dashboard"><a href="dashboard" class="sidebar-list"> <i class="ri-function-line sidbar-icon me-3 "></i> Dashboard</a></li>
+                        <li class="" id="mapview"><a href="map" class="sidebar-list"> <i class="ri-map-2-line sidbar-icon me-3 "></i> Map View</a></li>
+                        <li class="" id="Deliveries"><a href="deliveries" class="sidebar-list"> <i class="ri-archive-line sidbar-icon me-3"></i> Deliveries</a></li>
+                        <li class="" id="financialdashboard"><a href="financialdashboard" class="sidebar-list"> <i  class="ri-artboard-line sidbar-icon  me-3"></i> Financial Dashboard</a></li>
+                   
+                        <div class="accordion" id="accordionExample">
+                            <div class="accordion-item">
+                              <h2 class="accordion-header" style="padding: 0px;">
+                                <button class="accordion-button sidebar-list  tabel-contaent-list"  id="user" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    <i class="ri-user-line sidbar-icon me-3"></i> Admin Panel
+                                </button>
+                              </h2>
+                              <div id="collapseOne" class="accordion-collapse collapse " data-bs-parent="#accordionExample">
+                                <div class="accordion-body" style="padding: 0px 0px 0px 45px;">
+                                 <ul>
+                                    <% if ( user.roll == 'superadmin') { %>
+                                    <li> <a  class="sidebar-list" style="margin-bottom: 0px !important;" href="/user?role=superadmin"><i class="fa-solid fa-circle me-2 mt-2 " style="font-size: 5px;"></i> Super Admin</a></li>
+                                    <li><a class="sidebar-list"  style="margin-bottom: 0px !important;"  href="/user?role=manager"> <i class="fa-solid fa-circle me-2 mt-2 " style="font-size: 5px;"></i> Mangers</a></li>
+                                    <% } else { %>
+                                    <li class="mb-3"><a class="sidebar-list "    style="margin-bottom: 0px !important;" href="driver"><i class="fa-solid fa-circle me-2 mt-2 " style="font-size: 5px;"></i> Driver</a></li>
+                                    <% } %>
+                                 </ul>
+                                </div>
+                              </div>
+                            </div>
+                        </div>
+
+                        <li class="" id="Vehicles"><a href="vehicles" class="sidebar-list"><i class="ri-truck-line sidbar-icon me-3"></i> Vehicles</a></li>
+                        <li class="" id="Client"><a href="client" class="sidebar-list">  <i class="ri-group-line sidbar-icon me-3"></i> Client</a></li>
+                        <li class="d-flex align-items-center  justify-content-between   " id="Messages"><a href="messages" class="sidebar-list" > <i class="ri-message-2-line sidbar-icon me-3"></i> Messages</a><p class="Notification-number ">10</p></li>
+                        <li class="d-flex align-items-center justify-content-between " id="Notification"><a href="notification" class="sidebar-list" ><i class="fa-regular fa-bell sidbar-icon me-3"></i> Notification</a><p class="Notification-number">4</p></li>
+                    </ul>
+
+                </div>
+            </div>
+            <div class="security mt-3 align-self-end  ">
+                <div class="d-flex " style="  
+  padding: 40px 30px 0px 30px;
+            
+            ">
+                    <div>
+                        <img src="imges/image 13.png" alt="" class="img-fluid">
+                    </div>
+                    <div class="me-3">
+                        <h6><%= user.firstname %></h6>
+                        <p><%= user.roll %></p>
+                    </div>
+
+                </div>
+                <div class="" style="  
+  padding: 10px 30px 0px 30px;">
+                    <div class="d-flex log-out mb-3 pt-3 ps-2">
+                        <img src="imges/log-out (1) 1.png" alt="">
+                        <p><a href="#" id="logout-link">Log Out</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>

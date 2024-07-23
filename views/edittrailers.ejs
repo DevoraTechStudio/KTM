@@ -1,0 +1,141 @@
+<%- include('header') %>
+
+<style>
+    #Vehicles{
+  background-color: var(--light-blue-color);
+  border-radius: 10px;
+  color: var(--white-color) !important;
+  padding-top: 4px;
+
+}
+#Vehicles span,
+#Vehicles i {
+  color: var(--white-color) !important;
+}
+</style>
+
+<%- include('sidebar') %>
+
+  <div class="my-5">
+    <a href="trailer" class="back-btn"> <i class="fa-solid fa-angle-left"></i> Back</a>
+  </div>
+<form action="/updatetrailer" method="post" enctype="multipart/form-data">
+    <div class="mt-4 form-box">
+
+
+        <div class="row">
+            <div class="col-lg-4 col-md-6">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/Mask group.png" alt="" class="input-icon">
+                    <label for="clientname" class="input-label">Make</label><br />
+                    <input type="text" class="col-12 form-input" id="Make" name="trailermake"
+                    placeholder="Enter  Make" value="<%= edittrailers.trailermake %>">
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 ">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/Mask group (4).png" alt="" class="input-icon">
+                    <label for="Model" class="input-label">Model Name</label><br />
+                    <input type="text" class="col-12 form-input" id="Model" name="trailermodel"
+                        placeholder="Enter  Model" value="<%= edittrailers.trailermodel %>">
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/calendar (2) 1.png" alt="" class="input-icon">
+                    <label for="productrate" class="input-label">Year</label><br />
+                    <input type="text" class="col-12 form-input" id="Year" name="traileryear"
+                        placeholder="Enter year" value="<%= edittrailers.traileryear %>" >
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-6">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/pate_number.png" alt="" class="input-icon">
+                    <label for="clientname" class="input-label">Plate Number</label><br />
+                    <input type="number" class="col-12 form-input" id="PlateNumber" name="trailerplatenumber"
+                    placeholder="Enter  Plate Number"  value="<%= edittrailers.trailerplatenumber %>">
+                </div>
+            </div>
+        </div>
+      
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/onenumber.png" alt="" class="input-icon">
+                    
+                    <label for="Model" class="input-label">VIN</label><br />
+                    <input type="number" style="    padding: 18px 50px;" class="col-12 form-input" id="VIN" name="trailervin"
+                        placeholder="Enter  VIN" value="<%= edittrailers.trailervin %>">
+                </div>
+            </div>
+
+
+            <div class="col-md-4">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/Frame 1000005506.png" alt="" class="input-icon">
+                    
+                    <label for="clientname" class="input-label">Trailer Type<span class="text-danger"> *</span></label><br />
+                    <select class="col-12 form-input " style="padding: 19px 50px;" name="trailertype" required>
+                        <option value="" class="input-option"> Select Trailer Type </option>
+                        <option value="nonerefrigerated" class="input-option" <%= edittrailers.trailertype === 'nonerefrigerated' ? 'selected' : '' %>  > Non - Refrigerated </option>
+                        <option value="refrigerated" class="input-option" <%= edittrailers.trailertype === 'refrigerated' ? 'selected' : '' %>  >  Refrigerated </option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="form-group input-container mb-1">
+                    <label for="clientname" class="input-label">Registration</label><br />
+                    <input type="file" class="col-12 form-input form-file " id="Registration" name="trailerregistration">
+                    <input type="hidden" class="col-12 form-input " id="Registration" name="existingtrailerregistration" value="<%= edittrailers.trailerregistration %>">
+                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="trailerregistrationexpiry"
+                    placeholder="Enter Expiry Date" value="<%= edittrailers.trailerregistrationexpiry %>">
+                  
+                </div>
+                <a href="uploads/<%= edittrailers.trailerregistration %>" class="" ="_blank"><%= edittrailers.trailerregistration %></a>
+            </div>
+           
+       
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="form-group input-container mb-1">
+                    <label for="Model" class="input-label">Insurance</label><br /> 
+                    <input type="file" class="col-12 form-input form-file" id="Insurance" name="trailerinsurance" >
+                    <input type="hidden" class="col-12 form-input " id="Insurance" name="existingtrailerinsurance" value="<%= edittrailers.trailerinsurance %>">
+                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="trailerinsuranceexpiry"
+                    placeholder="Enter Expiry Date" value="<%= edittrailers.trailerinsuranceexpiry %>">
+                </div>
+                <a href="uploads/<%= edittrailers.trailerinsurance %>" class="" ="_blank"><%= edittrailers.trailerinsurance %></a>
+
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="form-group input-container mb-1">
+                    
+                    <label for="productrate" class="input-label">DOT Inspection</label><br />
+                    <input type="file" class="col-12 form-input form-file" id="dotinspection" name="trailerdotinspection">
+                    <input type="hidden" class="col-12 form-input " id="dotinspection" name="existingtrailerdotinspection" value="<%= edittrailers.trailerdotinspection %>">
+                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="trailerdotinspectionexpiry"
+                    placeholder="Enter Expiry Date" value="<%= edittrailers.trailerdotinspectionexpiry %>">
+                </div>
+                <a href="uploads/<%= edittrailers.trailerdotinspection %>" class="" ="_blank"><%= edittrailers.trailerdotinspection %></a>
+
+            </div>
+        </div>
+
+
+    <div class=" text-center my-5">
+        <input type="hidden" name="id" id="" value="<%= edittrailers._id %>">
+        <input type="submit" name="submit" class="creat-order col-md-3 col-8 border-0" value="Update trailer" />
+
+    </div>
+</form>
+      
+        </div>
+    </div>
+</body>
+
+</html>
+<%- include('footer') %>

@@ -1,0 +1,817 @@
+:root {
+    --theam-color: rgba(1, 33, 55, 1);
+    --white-color: white;
+    --dark-color: black;
+    --blue-color: #1c90d0;
+    --lightblue-color: rgba(233, 245, 252, 1);
+    --orange-color: rgba(245, 126, 34, 1);
+  
+  
+  
+  }
+  
+  
+  @font-face {
+    font-family: 'Poppins';
+    src: url('fonts/Poppins-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }
+  
+  @font-face {
+    font-family: 'Poppins';
+    src: url('fonts/Poppins-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+  }
+  
+
+.dorne-welcome-area {
+    background-image: url("../img/learning-2.png");
+    background-repeat: no-repeat;
+    width: 100%;
+    height: 750px;
+}
+.fee-item{
+    background-color: var(--white-color) !important;
+
+}
+@media (max-width: 770px) {
+
+    .dorne-welcome-area {
+        background-image: url("../img/learning-3.jpg");
+    }
+
+}
+
+.bg-img {
+    background-position: center center;
+    background-size: cover;
+}
+
+.bg-overlay:after {
+    content: '';
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background-color: rgba(14, 2, 35, 0.5);
+}
+
+.display-3 {
+    font-weight: 500;
+    font-size: 48px;
+    margin-top: 180px;
+      font-family: 'Poppins', sans-serif;
+    border-bottom: 10px solid #F57E22;
+}
+
+@media (min-width: 325px) and (max-width: 500px) {
+
+
+    hr.new5 {
+        width: 320px !important;
+    }
+}
+
+hr.new5 {
+    border-bottom: 10px solid darkorange;
+    width: 640px;
+    opacity: 1;
+}
+
+@media (max-width: 770px) {
+    hr.new5 {
+        width: 390px;
+    }
+}
+
+.drone-catagory-area {
+    position: relative;
+    z-index: 9;
+    margin-top: -340px;
+    border-radius: 30px;
+}
+
+@media (min-width: 770px) and (max-width: 1000px) {
+    .drone-catagory-area {
+        margin-top: -255px;
+    }
+
+
+}
+
+@media (max-width: 770px) {
+    .drone-catagory-area {
+        margin-top: -290px;
+    }
+
+    .col-sm-2 {
+        margin-top: 40px;
+    }
+
+}
+
+.all-catagories {
+    position: relative;
+    top: -56%;
+    z-index: 15;
+}
+
+.single-catagory-area {
+    width: Fixed (298px)px;
+    height: 384px;
+    top: 513px;
+    left: 238px;
+    gap: 0px;
+    opacity: 0px;
+
+}
+
+.single-catagory-area .list {
+    width: Fill (298px)px;
+    height: 384px;
+    gap: 0px;
+    border-radius: 10px 10px 10px 10px;
+    border: 1px 0px 0px 0px;
+    opacity: 0px;
+    background: #FFFFFF;
+    border: 1px solid #F4F4F5;
+
+
+}
+
+.single-catagory-area .list .subject {
+    width: Fill (298px)px;
+    height: 64px;
+    padding: 0px 0px 0px 0px;
+    gap: 0px;
+    justify: space-between;
+    opacity: 0px;
+    background: #FFFFFF;
+
+}
+
+.single-catagory-area .list .subject .titel {
+    width: Fill (258px)px;
+    height: 24px;
+    gap: 10px;
+    opacity: 0px;
+
+}
+
+.single-catagory-area .list .subject .titel .chevron-right {
+    width: 24px;
+    height: 24px;
+    padding: 5px 8px 5px 8px;
+    gap: 0px;
+    opacity: 0px;
+    angle: 90 deg;
+
+}
+
+.single-catagory-area .list .subject .titel .heading {
+    width: Hug (145px)px;
+    height: 24px;
+    gap: 0px;
+    opacity: 0px;
+
+}
+
+.single-catagory-area .list .subject .titel .heading p {
+      font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+    text-align: left;
+
+}
+
+.single-catagory-area .list .search {
+    width: Fill (298px)px;
+    height: 320px !important;
+    padding: 20px 0px 0px 0px;
+    gap: 0px;
+    border: 1px 0px 0px 0px;
+    opacity: 0px;
+    background: #FFFFFF;
+    border: 1px solid #F4F4F5;
+    border-radius: 0px 0px 10px 10px;
+}
+
+
+@media (max-width: 770px) {
+    .single-catagory-area {
+        height: 64px;
+    }
+
+    .search {
+        display: none;
+    }
+
+}
+
+.search .accordion .fee-item {
+
+    border-radius: 10px;
+    height: 64px;
+    border-radius: 10px 10px 10px 10px;
+    border: 1px 0px 0px 0px;
+    opacity: 0px;
+    background: #FFFFFF;
+    border: 1px solid #F4F4F5;
+
+
+}
+
+.vl {
+    border-left: 6px solid lightgray;
+    border-radius: 10px;
+}
+
+.fee-item>p1 {
+    font-size: 16px;
+    font-weight: 500;
+      font-family: 'poppins', sans-serif;
+}
+
+.curriculum-details {
+    border-radius: 30px 30px 0px 0px;
+    background: linear-gradient(180deg, #FEF1E7 0%, #FDE6D5 100%);
+    padding: 25px;
+}
+
+@media (max-width: 770px) {
+    .curriculum-details {
+        /* width: 390px; */
+        height: 535px;
+        /* padding: 40px 0px 0px 0px; */
+        gap: 15px;
+        border-radius: 30px 30px 0px 0px;
+        opacity: 0px;
+        background: linear-gradient(180deg, #FEF1E7 0%, #FDE6D5 100%);
+
+    }
+
+    .cambridge-curriculum h1 {
+          font-family: 'Poppins', sans-serif;
+        font-size: 30px;
+        font-weight: 600;
+        line-height: 40px;
+        letter-spacing: -0.015em;
+        text-align: left;
+
+    }
+
+    .cambridge-curriculum p {
+          font-family: 'Poppins', sans-serif;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 30px;
+        letter-spacing: -0.015em;
+        text-align: left;
+
+    }
+
+}
+
+
+.cambridge-curriculum h1 {
+      font-family: 'Poppins', sans-serif;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 40px;
+    letter-spacing: -0.015em;
+    text-align: left;
+
+
+}
+
+.cambridge-curriculum p {
+      font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 30px;
+    letter-spacing: -0.015em;
+    text-align: left;
+
+}
+
+.curriculum-details h1 {
+    padding-top: 30px;
+}
+
+.IGCSE-details h1 {
+      font-family: 'Poppins', sans-serif;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 45px;
+    text-align: left;
+
+    height: 80px;
+    gap: 0px;
+    opacity: 0px;
+
+}
+
+.IGCSE-details p {
+    margin-top: 20px;
+      font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 30px;
+    letter-spacing: -0.015em;
+    text-align: left;
+
+}
+
+@media (max-width: 770px) {
+    .IGCSE-details p {
+        margin-top: 40px;
+    }
+
+}
+
+.learning-list-1 {
+
+    height: 370px;
+    padding: 40px 0px 0px 0px;
+    gap: 30px;
+    border-radius: 30px 0px 0px 0px;
+    opacity: 0px;
+    background: var(--Accent-Primary, #E9F5FC);
+    border-radius: 30px 30px 30px 30px;
+
+}
+
+
+.learning-details h1 {
+      font-family: 'Poppins', sans-serif;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 45px;
+    text-align: left;
+
+}
+
+.online-classes h2 {
+      font-family: 'Poppins', sans-serif;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 45px;
+    text-align: left;
+
+}
+
+.online-classes>p {
+      font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 30px;
+    letter-spacing: -0.015em;
+    text-align: left;
+
+}
+
+.learning-list-2 {
+    height: 370px;
+    padding: 40px 0px 0px 0px;
+    gap: 30px;
+    border-radius: 30px 0px 0px 0px;
+    opacity: 0px;
+    background: var(--Accent-Secondary, #FEF1E7);
+
+    border-radius: 30px 30px 30px 30px;
+
+}
+
+
+@media (min-width: 1000px) and (max-width: 1200px) {
+    .learning-list-1 {
+        height: 400px !important;
+    }
+
+    .learning-list-2 {
+        height: 400px !important;
+    }
+
+}
+
+@media (min-width: 770px) and (max-width: 1000px) {
+
+    .single-catagory-area {
+        width: 100%;
+        margin-bottom: 35px;
+    }
+
+    .fee-item {
+        width: 97%;
+    }
+
+    .learning-list-1 {
+        height: 450px !important;
+    }
+
+    .learning-list-2 {
+        height: 450px !important;
+    }
+
+}
+
+.subject-details {
+    border-radius: 10px 10px 10px 10px;
+    border: 1px;
+    background: #FFFFFF;
+    border-radius: 10px 10px 10px 10px;
+    border: 1px 0px 0px 0px;
+    opacity: 0px;
+    background: #FFFFFF;
+    border: 1px solid #F4F4F5;
+
+
+}
+
+.tabpanel .nav .nav-link {
+    width: 33.33%;
+    height: 55px;
+      font-family: 'Poppins', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 25.5px;
+    letter-spacing: -0.015em;
+    text-align: left;
+    border: 1px solid #F4F4F5;
+}
+
+.tabpanel .nav>button.active {
+    border-bottom: solid 6px #F57E22;
+
+}
+
+.tab-content .tab-pane .col-6 .head .fee-item {
+    height: 50px;
+    border-radius: 10px;
+}
+
+@media (min-width: 1000px) and (max-width: 1200px) {
+    
+
+    .tab-pane .col-6 {
+        margin-left: -2px !important;
+    }
+
+    .tab-pane .col-6 .head .fee-item {
+        width: 200px;
+    }
+
+    .fees-structure .fees-division .tabpanel .col-3 .fee-item {
+            /* width: 30% !important; */
+    }
+
+    .expenses-division .expenses-fee-items .amount-details .fee-item {
+        width: 400px !important;
+    }
+}
+
+@media (min-width: 770px) and (max-width: 1000px) {
+    .tabpanel .nav>button {
+        width: 33%;
+    }
+
+    .tab-pane .col-6 {
+        margin-left: -10px !important;
+    }
+
+    .tab-pane .col-6 .head .fee-item {
+        width: 100%;
+        height: 55px;
+    }
+
+    .fees-division .fees-details .row .col-3{
+        /* width: 47% !important; */
+    }
+
+    /* .term-condition .fee-item{
+        width: 100px;
+        height: 70px;
+    } */
+    /* .fees-structure .fees-division .tabpanel .col-3 .fee-item{
+        width: 100px;
+        height: 70px;
+    } */
+    .expenses-division .expenses-fee-items .amount-details .fee-item {
+        width: 280px !important;
+    }
+
+}
+
+@media (min-width: 770px) {
+    .fees-division .fees-details .row .col-md-3{
+        width: 33% !important;
+    }
+    
+}
+
+.fees-division {
+    border-radius: 10px 10px 10px 10px;
+    border: 1px 0px 0px 0px;
+    opacity: 0px;
+    background: #FFFFFF;
+    border: 1px solid #F4F4F5;
+
+}
+
+.fees-division .fees-details {
+    margin: -10px 0px 0px -20px;
+}
+
+.fees-structure .fees-division .tabpanel .fee-item {
+
+    width: 140px;
+    border-radius: 10px;
+    height: 50px;
+    
+}
+
+
+.expenses-division .expenses-fee-items{
+    margin: -20px 0px 0px -20px;
+}
+
+
+
+.expenses-division .expenses-details .head .fee-item {
+    height: 50px;
+    border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 25.5px;
+    letter-spacing: -0.015em;
+    text-align: left;
+}
+
+.expenses-division .expenses-fee-items .amount-details .fee-item {
+    width: 550px;
+      font-family: 'Poppins', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 25.5px;
+    letter-spacing: -0.015em;
+    text-align: left;
+}
+
+
+@media (min-width: 570px) and (max-width: 770px) {
+    .tabpanel .nav>button {
+        width: 33%;
+    }
+
+    .tab-pane .col-6 {
+        margin-left: -10px !important;
+    }
+
+    .tab-pane .col-6 .head .fee-item {
+        width: 100%;
+        height: 55px;
+    }
+
+    .tabpanel .nav>button>hr {
+        width: 140px !important;
+    }
+
+   
+
+    /* .term-condition .fee-item{
+        width: 100px;
+        height: 70px;
+    } */
+    /* .fees-structure .fees-division .tabpanel .col-3 .fee-item{
+        width: 100px;
+        height: 70px;
+    } */
+    .expenses-division .expenses-fee-items .amount-details .fee-item {
+        width: 140px;
+    }
+
+}
+
+@media (max-width: 770px) {
+    .fees-division .fees-details .row .col-sm-3{
+        width: 55% !important;
+    }
+    .fees-structure .fees-division .tabpanel .tab-pane h3{
+        margin-left: -45px;
+    }
+    
+}
+
+@media (max-width: 570px) {
+    .fees-division .fees-details{
+        margin-left: -60px;
+    }
+    .fees-structure .fees-division .tabpanel .fee-item {
+        width: 75px;
+        border-radius: 10px;
+        height: 50px;
+    }
+    .fees-division .fees-details .fee-item>p1{
+        font-weight: 100;
+        font-size: 10px;
+    }
+    .expenses-division .other-expenses{
+        margin-left: -45px;
+    }
+    .expenses-division .expenses-fee-items{
+        margin-left: -75px;
+    }
+    .expenses-division .expenses-fee-items .expenses-details .fee-item{
+        width: 95px;
+    }
+    .expenses-division .expenses-fee-items .amount-details .fee-item {
+        width: 100px;
+    }
+}
+
+.welcome-area {
+    margin-top: 138px;
+    border-radius: 30px;
+    background: linear-gradient(101.32deg, #012137 1.01%, #02345C 100%);
+    height: 450px;
+    transition: transform .2s;
+}
+
+.welcome-area:hover {
+    -ms-transform: scale(.5);
+    -webkit-transform: scale(.5);
+    transform: scale(1.0);
+}
+
+@media (max-width: 1200px) {
+    .welcome-area {
+        width: 935px;
+    }
+
+}
+
+@media (min-width: 750px) and (max-width: 1000px) {
+    .welcome-area {
+        margin-top: 130px;
+        width: 700px;
+        height: 766px;
+    }
+}
+
+@media (max-width: 1000px) {
+    .welcome-area .col-lg-6 .button {
+        margin-top: 260px;
+    }
+}
+
+.welcome-area .student-enroll .student-entry .button>button:hover {
+    background-color: rgba(233, 199, 10, 0.281);
+}
+
+@media (min-width: 750px) and (max-width: 1000px) {
+    .welcome-area .student-enroll {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .welcome-area .student-enroll .student-entry {
+        width: 400px;
+    }
+
+    .welcome-area .student-enroll .student-img {
+        margin-top: 50px;
+        margin-left: 35px;
+    }
+
+}
+
+.enroll-details {
+    width: 380px
+}
+
+.welcome-area .enroll-details>p {
+    font-size: 30px;
+    font-weight: 500;
+      font-family: 'poppins', sans-serif;
+    margin: 0px;
+}
+
+.welcome-area .enroll-details>p2 {
+    font-size: 70px;
+    font-weight: 500;
+      font-family: 'poppins', sans-serif;
+}
+
+.welcome-area .student-enroll .student-entry .button>button {
+    font-size: 16px;
+    background-color: #F57E22;
+    width: 215px;
+}
+
+.welcome-area .student-img {
+    margin-left: -30px;
+}
+
+@media (max-width: 1200px) {
+    .welcome-area .student-img {
+        margin-left: -210px;
+    }
+
+
+}
+
+
+
+.welcome-area .student-img .kite {
+    margin-left: 475px;
+    margin-top: 40px;
+    height: 55px;
+    width: 100px;
+    transition: transform .2s;
+}
+
+.welcome-area .student-enroll .student-img .kite:hover {
+    -ms-transform: scale(.5);
+    -webkit-transform: scale(.5);
+    transform: scale(.75);
+}
+
+.welcome-area .student-enroll .line {
+    margin-top: 87px;
+    margin-left: 65px;
+    width: 600px;
+    transition: transform .2s;
+}
+
+.welcome-area .student-enroll .student-img .line:hover {
+    -ms-transform: scale(.5);
+    -webkit-transform: scale(.5);
+    transform: scale(.80);
+    width: 640px;
+}
+
+.welcome-area .student-enroll .victory {
+    position: absolute;
+    margin-left: -450px;
+    margin-top: -168px;
+    height: 523px;
+    transition: transform .2s;
+}
+
+.welcome-area .student-enroll .student-img .victory:hover {
+    -ms-transform: scale(1.05);
+    -webkit-transform: scale(1.05);
+    transform: scale(1.5);
+    margin-top: -100px;
+    height: 364px;
+    width: 250px;
+    margin-left: -390px;
+}
+
+@media (max-width: 750px) {
+    .welcome-area {
+        width: 500px;
+        height: 766px;
+    }
+
+    .welcome-area .student-enroll {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .welcome-area .student-enroll .student-entry {
+        width: 400px;
+    }
+
+    .welcome-area .student-enroll .student-img {
+        margin-top: 50px;
+        margin-left: 35px;
+    }
+
+    .kite {
+        margin-left: 325px !important;
+    }
+
+    .line {
+        width: 325px !important;
+        height: 190px;
+        margin-left: 165px !important;
+    }
+
+    .victory {
+        width: 325px !important;
+        height: 470px !important;
+        margin-left: 165px !important;
+        margin-top: -392px !important;
+    }
+
+}
+
+
+/* Body Containt CSS End  */
+
+/* Footer CSS End  */

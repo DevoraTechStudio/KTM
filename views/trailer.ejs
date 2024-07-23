@@ -1,0 +1,295 @@
+<%- include('header') %>
+
+<style>
+    #Vehicles{
+  background-color: var(--light-blue-color);
+  border-radius: 10px;
+  color: var(--white-color) !important;
+  padding-top: 4px;
+
+}
+#Vehicles span,
+#Vehicles i {
+  color: var(--white-color) !important;
+}
+
+
+</style>
+<% if (message) { %>
+    <div class="alert alert-success custom-alert auto-hide">
+        <%= message %>
+    </div>
+<% } %>
+
+<% if (error) { %>
+    <div class="alert alert-danger custom-alert auto-hide">
+        <%= error %>
+    </div>
+<% } %>
+<%- include('sidebar') %>
+
+  
+<div class="row justify-content-between align-items-center  ">
+    <div class="col-lg-4">
+<div class="vehical-btn row align-items-center justify-content-center">
+<div class="col-xxl-6 text-center  mt-2 mt-xxl-0"><a href="vehicles"  class="d-flex justify-content-center align-items-center" ><i class="fa-solid fa-truck-fast me-3"></i>Truck Management</a></div>
+<div class="col-xxl-6 text-center  mt-3 mt-xxl-0 "><a href="trailer" class="d-flex align-items-center justify-content-center" style="background-color: white; color:  rgba(1, 98, 177, 1);";><img src="imges/Mask group (6).png" alt="" class="img-fluid me-3">Trailer Management</a></div>
+</div>
+    </div>
+     <form action="" class="col-lg-4 col-xl-3 d-flex mt-3 mt-lg-0">
+         <div class="form-group input-container ">
+             <i class="ri-search-line input-icon" style="top:44%;"></i>
+             <input type="search" class="col-12 form-input me-2" style="padding: 8px 50px; border-radius: 7px 0px 0px 7px;" id="customSearchBox"
+                 name="email" required="" placeholder="Search...">
+         </div>
+     </form>
+     
+     <div class="col-lg-4 text-end  d-flex justify-content-lg-end  mt-3 mt-lg-0 justify-content-center orde-main-div align-items-center">
+       <!-- <a href="/truckarchive" class=" ms-3  " >
+         <i class="ri-inbox-archive-line archive-box me-3 fs-3"></i></a> -->
+         <a href="/addtrailer" class="creat-order ms-3  " > <i class="ri-add-circle-line me-1 me-xxl-3" style="  font-size: 20px;"></i>
+            Add New Trailer</a>
+     </div>
+ </div>
+            <!-- order history start  -->
+            <div class="o mt-3 ">
+                <div class="history-head row align-items-center justify-content-between">
+                    
+                 
+                    <div class="table-responsive mt-3 w-100">
+                        <table  id="driversTable" class="table table-striped  table-bordered">
+                            <thead>
+                                <tr style="background: rgba(250, 250, 250, 1);
+">
+                                    <th scope="col" class="history-th">Make</th>
+                                    <th scope="col" class="history-th">Model</th>
+                                    <th scope="col" class="history-th">Year</th>
+                                    <th scope="col" class="history-th">Plate Number</th>
+                                    <th scope="col" class="history-th">VIN</th>
+                                    <th scope="col" class="history-th">Registration</th>
+                                    <th scope="col" class="history-th">Insurance</th>
+                                    <th scope="col" class="history-th"> DOT Inspection</th>
+                                    <th scope="col" class="history-th"> Action</th>
+
+                                </tr>
+                            </thead>
+                            <tbody class="driver-td">
+                                <% trailer.forEach(trailers => { %>
+                               
+                                  <% 
+                                  function getFileNameWithoutDate(fileName) {
+                                    // Split the file name by hyphen and take the first part
+                                    return fileName.split('-')[0] + '.' + fileName.split('.').pop();
+                                  }
+                                  
+
+
+                                  function getFileNameWithoutExtension(fileName) {
+                                    // Find the last dot in the file name
+                                    const lastDotIndex = fileName.lastIndexOf('.');
+                                    // If there's no dot, return the original file name
+                                    if (lastDotIndex === -1) return fileName;
+                                    // Return the file name up to the last dot
+                                    return fileName.substring(0, lastDotIndex);
+                                  }
+                                %>
+
+
+                                    <tr class="">
+                                        <td><%= trailers.trailermake %> </td>
+                                        <td><%= trailers.trailermodel %> </td>
+                                        <td><%= trailers.traileryear %> </td>
+                                        <td><%= trailers.trailerplatenumber %> </td>
+                                        <td><%= trailers.trailervin %> </td>
+                                        <td style="text-align: -webkit-center;">
+                                            <% if (trailers.trailerregistration) { %>
+                                                <a href="uploads/<%= trailers.trailerregistration %>" target="_blank"><%= trailers.trailerregistration   %></a>
+                                            <% } %>
+                                          </td> 
+                                          <td style="text-align: -webkit-center;">
+                                            <% if (trailers.trailerinsurance) { %>
+                                                <a href="uploads/<%= trailers.trailerinsurance %>" target="_blank"><%= trailers.trailerinsurance %></a>
+                                            <% } %>
+                                          </td>
+                                          <td style="text-align: -webkit-center;">
+                                            <% if (trailers.trailerdotinspection) { %>
+                                               <a href="uploads/<%= trailers.trailerdotinspection %>" target="_blank"><%= trailers.trailerdotinspection %></a>
+                                            <% } %>
+                                          </td>
+                                          
+                                          <td class="position-relative"><i class="fa-solid fa-ellipsis-vertical actionellipsis fs-4 text-dark" actionid="<%= trailers._id %>"></i>
+                                            <div class="action-btn display" id="<%= trailers._id %>">
+                                                <a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal<%= trailers._id %>" type="button" ><i class="ri-eye-line me-3"></i>View</a><br/>
+                                                <a href="/edittrailer/<%= trailers._id %>" ><i class="ri-pencil-line me-3"></i>Edit</a><br/>
+                                                <!-- <a href="/archivetrailer/<%= trailers._id %>"><i class="ri-inbox-archive-line me-3"></i>Archive</a><br/> -->
+                                                <a href="/delettrailer/<%= trailers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
+                                                <a href="/exporttrailer/<%= trailers._id %>"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
+                                            </div>
+                                        </td>
+                                  
+                                        
+                                    </tr>
+                                    <div class="modal fade" id="exampleModal<%= trailers._id %>" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered  modal-xl">
+                                          <div class="modal-content">
+                                            <div class="modal-header" style="border: none;">
+                                              <h5 class="modal-title License-head" id="exampleModalLabel">Trailers Management Info</h5>
+                                              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                              <div class="row mb-4">
+                                                <div class="col-md-3 truck-details">
+                                                  <h6>Make</h6>
+                                                  <div>
+                                                    <p><%= trailers.trailermake %></p>
+                                                  </div>
+                                                </div>
+  
+                                                <div class="col-md-3 truck-details">
+                                                  <h6>Modal</h6>
+                                                  <div>
+                                                    <p><%= trailers.trailermodel %></p>
+                                                  </div>
+                                                </div>
+                                                <div class="col-md-3 truck-details">
+                                                  <h6>Year</h6>
+                                                  <div>
+                                                    <p><%= trailers.traileryear %></p>
+                                                  </div>
+                                                </div>
+                                                <div class="col-md-3 truck-details">
+                                                  <h6>Plate Number</h6>
+                                                  <div>
+                                                    <p><%= trailers.trailerplatenumber %></p>
+                                                  </div>
+                                                </div>
+                                              </div>
+                                              <div class="row mb-4">
+                                                <div class="col-md-3 truck-details">
+                                                  <h6>VIN Number</h6>
+                                                  <div>
+                                                    <p><%= trailers.trailervin %></p>
+                                                  </div>
+                                                </div>
+                                                <div class="col-md-3 truck-details">
+                                                  <h6>Trailer Type</h6>
+                                                  <div>
+                                                    <p><%= trailers.trailertype %></p>
+                                                  </div>
+                                                </div>
+                                                <div class="col-md-4 truck-details">
+                                                  <h6>Registration</h6>
+                                                  <div>
+                                                      <% if (trailers.trailerregistration) { 
+                                                        var ext = trailers.trailerregistration.split('.').pop().toLowerCase();
+                                                        if (ext === 'pdf') displayContent = '<img src="imges/pdficone.png" alt="PDF Icon" class="me-3" style="width: 25px; height:30px;">';
+                                                        else if (['jpg', 'jpeg'].includes(ext)) displayContent = '<img src="imges/jpgicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                        else if (['png'].includes(ext)) displayContent = '<img src="imges/pngicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                        else if (['doc', 'docx'].includes(ext)) displayContent = '<img src="imges/docicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                        else if (['xml','xmls','xls'].includes(ext)) displayContent = '<img src="imges/xmlicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                        const displayFileName = getFileNameWithoutDate(trailers.trailerregistration);
+                                                        const unqiuename = getFileNameWithoutExtension(trailers.trailerregistration);
+
+                                                    %>
+                                                <div class="d-flex justify-content-between vehicle-doc  position-relative">
+                                                  <a href="uploads/<%= trailers.trailerregistration %>" target="_blank" class="d-flex align-items-center "> <%- displayContent %> <%= displayFileName %>   </a> <i class="fa-solid fa-ellipsis-vertical docview  fs-4 text-dark"  docid="<%= unqiuename %>"></i>
+                                                  <div class="action-doc-btn display" id="<%= unqiuename %>">
+                                                      <a href="uploads/<%= trailers.trailerregistration %>"  type="button" ><i class="ri-eye-line me-3"></i>View</a><br/>
+                                                      <a href="uploads/<%= trailers.trailerregistration %>" download="truckconnecticut"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
+
+                                                      <a href="#"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
+                                                  </div>
+                                                </div>
+                                                     <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= trailers.trailerregistrationexpiry %></p>
+
+                                                    <% } %>
+                                                  </div>
+                                                </div>
+                                              </div>
+                                              <div class="row mb-4">
+
+                                                <div class="col-md-4 truck-details">
+                                                  <h6>Insurance</h6>
+                                                  <div>
+                                                    <div>
+                                                      <% if (trailers.trailerinsurance) { 
+                                                        var ext = trailers.trailerinsurance.split('.').pop().toLowerCase();
+                                                        if (ext === 'pdf') displayContent = '<img src="imges/pdficone.png" alt="PDF Icon" class="me-3" style="width: 25px; height:30px;">';
+                                                        else if (['jpg', 'jpeg'].includes(ext)) displayContent = '<img src="imges/jpgicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                        else if (['png'].includes(ext)) displayContent = '<img src="imges/pngicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                        else if (['doc', 'docx'].includes(ext)) displayContent = '<img src="imges/docicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                        else if (['xml','xmls','xls'].includes(ext)) displayContent = '<img src="imges/xmlicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                        const displayFileName = getFileNameWithoutDate(trailers.trailerinsurance);
+                                                        const unqiuename = getFileNameWithoutExtension(trailers.trailerinsurance);
+
+                                                    %>
+                                                <div class="d-flex justify-content-between vehicle-doc  position-relative">
+                                                  <a href="uploads/<%= trailers.trailerinsurance %>" target="_blank" class="d-flex align-items-center "> <%- displayContent %> <%= displayFileName %>   </a> <i class="fa-solid fa-ellipsis-vertical docview  fs-4 text-dark"  docid="<%= unqiuename %>"></i>
+                                                  <div class="action-doc-btn display" id="<%= unqiuename %>">
+                                                      <a href="uploads/<%= trailers.trailerinsurance %>"  type="button" ><i class="ri-eye-line me-3"></i>View</a><br/>
+                                                      <a href="uploads/<%= trailers.trailerinsurance %>" download="truckconnecticut"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
+
+                                                      <a href="#"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
+                                                  </div>
+                                                </div>
+                                                     <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= trailers.trailerinsuranceexpiry %></p>
+
+                                                    <% } %>
+                                                  </div>
+                                                  </div>
+                                                </div>
+                                                <div class="col-md-4 truck-details">
+                                                    <h6>DOT Inspection</h6>
+                                                    <div>
+                                                      <% if (trailers.trailerdotinspection) { 
+                                                        var ext = trailers.trailerdotinspection.split('.').pop().toLowerCase();
+                                                        if (ext === 'pdf') displayContent = '<img src="imges/pdficone.png" alt="PDF Icon" class="me-3" style="width: 25px; height:30px;">';
+                                                        else if (['jpg', 'jpeg'].includes(ext)) displayContent = '<img src="imges/jpgicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                        else if (['png'].includes(ext)) displayContent = '<img src="imges/pngicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                        else if (['doc', 'docx'].includes(ext)) displayContent = '<img src="imges/docicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                        else if (['xml','xmls','xls'].includes(ext)) displayContent = '<img src="imges/xmlicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                        const displayFileName = getFileNameWithoutDate(trailers.trailerdotinspection);
+                                                        const unqiuename = getFileNameWithoutExtension(trailers.trailerdotinspection);
+
+                                                    %>
+                                                <div class="d-flex justify-content-between vehicle-doc  position-relative">
+                                                  <a href="uploads/<%= trailers.trailerdotinspection %>" target="_blank" class="d-flex align-items-center "> <%- displayContent %> <%= displayFileName %>   </a> <i class="fa-solid fa-ellipsis-vertical docview  fs-4 text-dark"  docid="<%= unqiuename %>"></i>
+                                                  <div class="action-doc-btn display" id="<%= unqiuename %>">
+                                                      <a href="uploads/<%= trailers.trailerdotinspection %>"  type="button" ><i class="ri-eye-line me-3"></i>View</a><br/>
+                                                      <a href="uploads/<%= trailers.trailerdotinspection %>" download="truckconnecticut"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
+
+                                                      <a href="#"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
+                                                  </div>
+                                                </div>
+                                                     <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= trailers.trailerdotinspectionexpiry %></p>
+
+                                                    <% } %>
+                                                  </div>
+                                                  </div>
+                                                </div>
+  
+                                            
+  
+  
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                    <% }) %>
+                               
+                               
+                             
+                            </tbody>
+                        </table>
+
+                    </div>
+                </div>
+            </div>
+            <!-- order history end  -->
+      
+        </div>
+    </div>
+</body>
+
+</html>
+<%- include('footer') %>

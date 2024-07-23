@@ -1,0 +1,281 @@
+<%- include('header') %>
+   
+
+<style>
+    #user{
+  background-color: var(--light-blue-color);
+  border-radius: 10px;
+  color: var(--white-color) !important;
+  padding: 4px !important;
+
+}
+#user span, #user i{ 
+  color: var(--white-color) !important; 
+}
+
+</style>
+<%- include('sidebar') %>
+      
+
+  <div class="my-5">
+    <a href="driver" class="back-btn"> <i class="fa-solid fa-angle-left"></i> Back</a>
+  </div>
+<form action="updatedriver" method="post" enctype="multipart/form-data">
+    <div class="mt-4 form-box">
+
+
+        <div class="row">
+            <div class="col-md-4 ">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/user (1) 1.png" alt="" class="input-icon">
+
+                    <label for="clientname" class="input-label">First Name <span class="text-danger"> *</span></label><br />
+                    <input 
+ type="text" class="col-12 form-input"  name="firstname"
+                    placeholder="Enter  First Name" value="<%= editdrivers.firstname %>">
+                </div>
+            </div>
+            <div class="col-md-4 ">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/user (1) 1.png" alt="" class="input-icon">
+
+                    <label for="clientname" class="input-label">Last Name <span class="text-danger"> *</span></label><br />
+                    <input 
+ type="text" class="col-12 form-input"  name="lastname"
+                    placeholder="Enter  Last Name"value="<%= editdrivers.lastname %>">
+                </div>
+            </div>
+            <div class="col-md-4  ">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/image 2.png" alt="" class="input-icon" style="left: 20px;">
+                     <label for="phonenumber" class="input-label" >Phone Number</label><br/>
+                     <div class="d-flex">
+                     <select type="tel"  disabled class="col-1 form-input select-dropdowen" style="padding: 15px 30px;" id="countery" name="countery"  placeholder="">
+                        <option value="11"></option>
+                        </select>
+                     <input type="tel" class="col-10 ms-3 form-input" style="padding: 15px 10px;" id="phonenumber" name="phonenumber" ="" placeholder="Enter Phone Number" value="<%= editdrivers.phonenumber %>">
+
+                     </div>
+                 </div>
+            </div>
+        </div>
+      
+        <div class="row">
+           
+            <div class="col-xxl-4 col-md-6 ">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/mail 1.png" alt="" class="input-icon">
+
+                    
+                    <label for="Model" class="input-label">Email <span class="text-danger"> *</span></label><br />
+                    <input 
+ type="email" class="col-12 form-input" id="VIN" name="email"
+                        placeholder="Enter Email"  value="<%= editdrivers.email %>">
+                </div>
+            </div>
+         
+            <div class="col-xxl-4 col-md-6 ">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/map-pin 1.png" alt="" class="input-icon">
+
+                    
+                    <label for="Model" class="input-label">Driver Address<span class="text-danger"> *</span></label><br />
+                <!-- <textarea name="driveraddress"  class="col-12 form-input"    id=""></textarea> -->
+                <input 
+                 type="text" class="col-12 form-input"  name="driveraddress"
+                                    placeholder="Enter Driver Address" value="<%= editdrivers.driveraddress %>">
+                </div>
+            </div>
+
+            <div class="col-xxl-2 col-md-6 ">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/calendar (2) 1.png" alt="" class="input-icon">
+                    
+                    <label for="productrate" class="input-label"> Birth Date <span class="text-danger"> *</span></label><br />
+                    <input 
+ type="date" class="col-12 form-input"  name="driverbirthdate"
+                        placeholder="Enter year"  value="<%= editdrivers.driverbirthdate %>"> 
+                </div>
+            </div>
+                <div class="col-xxl-2 col-md-6 ">
+                    <div class="form-group input-container mb-4">
+                        <img src="imges/calendar (2) 1.png" alt="" class="input-icon">
+                        
+                        <label for="productrate" class="input-label">Hire Date <span class="text-danger"> *</span></label><br />
+                        <input 
+     type="date" class="col-12 form-input"  name="driverhiredate"  value="<%= editdrivers.driverhiredate %>"
+                          >
+                    </div>
+                </div>
+
+
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="form-group input-container mb-1">
+                    <label for="clientname" class="input-label">Lease Agreement</label><br />
+                    <input type="file" class="col-12 form-input form-file " name="leaseagreement">
+                    <input type="hidden" class="col-12 form-input " name="existingleaseagreement" value="<%= editdrivers.leaseagreement %>">
+                    <input  type="text" class="col-12 form-expiry-input" id="Year" name="leaseagreementexpiry"
+                    placeholder="Enter Expiry Date" value="<%= editdrivers.leaseagreementexpiry %>">
+                  
+                </div>
+                <a href="uploads/<%= editdrivers.leaseagreement %>" class="" ="_blank"><%= editdrivers.leaseagreement %></a>
+            </div>
+
+
+            <div class=" col-md-4 mb-4">
+                <div class="form-group input-container mb-1">
+                    
+                    <label for="Model" class="input-label">Rules and Regulation <span class="text-danger"> *</span></label><br />
+                    <input 
+ type="file" class="col-12 form-input form-file" id="rulesandregulation" name="rulesandregulation"
+                       >
+                    <input type="hidden" class="col-12 form-input " name="existingrulesandregulation" value="<%= editdrivers.rulesandregulation %>">
+
+                       <input  type="text" class="col-12 form-expiry-input"  name="rulesandregulationexpiry"
+                       placeholder="Enter Expiry Date"  value="<%= editdrivers.rulesandregulationexpiry %>" >
+                </div>
+                <a href="uploads/<%= editdrivers.rulesandregulation %>" class="" ="_blank"><%= editdrivers.rulesandregulation %></a>
+
+            </div>
+
+            <div class=" col-md-4 mb-4">
+                <div class="form-group input-container mb-1">
+                    
+                    <label for="Model" class="input-label">Insurance <span class="text-danger"> *</span></label><br />
+                    <input 
+ type="file" class="col-12 form-input form-file" id="insurance" name="insurance"
+                       >
+                    <input type="hidden" class="col-12 form-input " name="existinginsurance" value="<%= editdrivers.insurance %>">
+
+                       <input  type="text" class="col-12 form-expiry-input"  name="insuranceexpiry"
+                       placeholder="Enter Expiry Date" value="<%= editdrivers.insuranceexpiry %>"  >
+                </div>
+                <a href="uploads/<%= editdrivers.insurance %>" class="" ="_blank"><%= editdrivers.insurance %></a>
+
+            </div>
+
+        
+
+
+        </div>
+
+        <div class="row">
+       
+         
+            <div class=" col-md-4 mb-4">
+                <div class="form-group input-container mb-1">
+                    
+                    <label for="Model" class="input-label">Drug Test <span class="text-danger"> *</span></label><br />
+                    <input 
+ type="file" class="col-12 form-input form-file" id="drugtest" name="drugtest"
+                       >
+                    <input type="hidden" class="col-12 form-input " name="existingdrugtest" value="<%= editdrivers.drugtest %>">
+
+                       <input  type="text" class="col-12 form-expiry-input"  name="drugtestexpiry"
+                       placeholder="Enter Expiry Date"   value="<%= editdrivers.drugtestexpiry %>" >
+                </div>
+                <a href="uploads/<%= editdrivers.drugtest %>" class="" ="_blank"><%= editdrivers.drugtest %></a>
+
+            </div>
+           
+
+            <div class=" col-md-4 mb-4">
+                <div class="form-group input-container mb-1">
+                    
+                    <label for="Model" class="input-label">Driver’s License Front Side <span class="text-danger"> *</span></label><br />
+                    <input 
+ type="file" class="col-12 form-input form-file" id="driverfrontside" name="driverfrontside"
+                       >
+                    <input type="hidden" class="col-12 form-input " name="existingdriverfrontside" value="<%= editdrivers.driverfrontside %>">
+
+                       <input  type="text" class="col-12 form-expiry-input"  name="driverfrontsideexpiry"
+                       placeholder="Enter Expiry Date" value="<%= editdrivers.driverfrontsideexpiry %>" >
+                </div>
+                <a href="uploads/<%= editdrivers.driverfrontside %>" class="" ="_blank"><%= editdrivers.driverfrontside %></a>
+
+            </div>
+
+
+
+            <div class=" col-md-4 mb-4">
+                <div class="form-group input-container mb-1">
+                    
+                    <label for="Model" class="input-label">Driver’s License Back Side <span class="text-danger"> *</span></label><br />
+                    <input 
+ type="file" class="col-12 form-input form-file" id="driverbackside" name="driverbackside"
+                       >
+                    <input type="hidden" class="col-12 form-input " name="existingdriverbackside" value="<%= editdrivers.driverbackside %>">
+
+                       <input  type="text" class="col-12 form-expiry-input"  name="driverbacksideexpiry"
+                       placeholder="Enter Expiry Date"  value="<%= editdrivers.driverbacksideexpiry %>">
+                </div>
+                <a href="uploads/<%= editdrivers.driverbackside %>" class="" ="_blank"><%= editdrivers.driverbackside %></a>
+
+            </div>
+
+
+
+         
+
+        </div>
+
+        
+        <div class="row">
+         
+
+            <div class=" col-md-4 mb-4">
+                <div class="form-group input-container mb-1">
+                    
+                    <label for="Model" class="input-label">DOT Medical Card <span class="text-danger"> *</span></label><br />
+                    <input 
+ type="file" class="col-12 form-input form-file" id="dotmedical" name="dotmedical"
+                       >
+                    <input type="hidden" class="col-12 form-input " name="existingdotmedical" value="<%= editdrivers.dotmedical %>">
+
+                       <input  type="text" class="col-12 form-expiry-input"  name="dotmedicalexpiry"
+                       placeholder="Enter Expiry Date"  value="<%= editdrivers.dotmedicalexpiry %>">
+                </div>
+                <a href="uploads/<%= editdrivers.dotmedical %>" class="" ="_blank"><%= editdrivers.dotmedical %></a>
+
+            </div>
+
+            <div class=" col-md-4 mb-4">
+                <div class="form-group input-container mb-1">
+                    
+                    <label for="Model" class="input-label">Substances Participation<span class="text-danger"> *</span></label><br />
+                    <input 
+ type="file" class="col-12 form-input form-file" id="substances" name="substances"
+                       >
+                    <input type="hidden" class="col-12 form-input " name="existingsubstances" value="<%= editdrivers.substances %>">
+
+                       <input  type="text" class="col-12 form-expiry-input"  name="substancesexpiry"
+                       placeholder="Enter Expiry Date"  value="<%= editdrivers.substancesexpiry %>">
+                </div>
+                <a href="uploads/<%= editdrivers.substances %>" class="" ="_blank"><%= editdrivers.substances %></a>
+
+            </div>
+
+
+        </div>
+ 
+    </div>
+    <div class="style9" id="trucktrip"></div>
+
+    <div class=" text-center my-5">
+        <input type="hidden" name="id" id="" value="<%= editdrivers._id %>">
+
+        <input 
+type="submit" name="submit" class="creat-order col-lg-3 col-8 border-0" value="Register Driver" />
+
+    </div>
+</form>
+      
+        </div>
+    </div>
+</body>
+
+</html>
+<%- include('footer') %>

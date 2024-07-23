@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapbox Truck Animation</title>
+    <link href="https://api.mapbox.com/mapbox-gl-js/v2.5.1/mapbox-gl.css" rel="stylesheet">
+    <style>
+        #map {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 100%;
+        }
+        .truck-marker {
+            background-image: url('imges/truck.png'); /* Replace with your truck image path */
+            background-size: cover;
+            width: 50px; /* Adjust size as needed */
+            height: 50px; /* Adjust size as needed */
+            border-radius: 50%;
+        }
+        .flag-marker {
+            background-image: url('path/to/flag.png'); /* Replace with your flag image path */
+            background-size: cover;
+            width: 30px; /* Adjust size as needed */
+            height: 30px; /* Adjust size as needed */
+            border-radius: 50%;
+        }
+        #instructions {
+  position: absolute;
+  margin: 20px;
+  width: 25%;
+  top: 0;
+  bottom: 20%;
+  padding: 20px;
+  background-color: #fff;
+  overflow-y: scroll;
+  font-family: sans-serif;
+  display: none;
+}
+    </style>
+</head>
+<body>
+<div id="map"></div>
+<div id="instructions"></div>
+
+<script src="https://api.mapbox.com/mapbox-gl-js/v2.5.1/mapbox-gl.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+        // Select all order items
+        const orderItems = document.querySelectorAll('.order-item');
+
+        orderItems.forEach(item => {
+            item.addEventListener('click', function () {
+                // Retrieve the trip data from the data attribute
+                const tripData = JSON.parse(this.getAttribute('data-trip'));
+
+                // Display the trip route on the map
+                showTripRouteOnMap(tripData);
+            });
+        });
+    });
+
+
+
+    function showTripRouteOnMap(trip) {
+
+mapboxgl.accessToken = 'pk.eyJ1IjoiYWtpYmx1ZTEyMyIsImEiOiJjbHhiemk0NGkwMTc0MmlwdXEzOGE3d2p2In0.h73V6sBZX27GhzZKct8UJQ'; // Replace with your Mapbox access token
+const map = new mapboxgl.Map({
+  container: 'map',
+  style: 'mapbox://styles/mapbox/streets-v12',
+  center: [trip.stops[0].longitude, trip.stops[0].latitude], // starting position (Surat, India)
+  zoom: 12
+});
+
+// const deliveryPath = [
+//   [72.831061, 21.170240], // Surat (Starting point)
+//   [73.0, 21.2], // Example intermediate point
+//   [73.1, 21.3], // Example intermediate point
+//   [73.2, 21.4], // Example intermediate point
+//   [73.3, 21.5], // Example intermediate point
+//   [73.4, 21.6], // Example intermediate point
+//   [73.5, 21.7], // Example intermediate point
+//   [73.6, 21.8], // Example intermediate point
+//   [73.774170, 22.299328]  // Vadodara (Endpoint)
+// ];
+const deliveryPath = trip.stops.map(stop => [stop.longitude, stop.latitude]);
+console.log(deliveryPath);
+
+async function getRoute(start, end) {
+  const coordinates = deliveryPath.map(coord => coord.join(',')).join(';');
+  const url = `https://api.mapbox.com/directions/v5/mapbox/driving/${coordinates}?steps=true&geometries=geojson&access_token=${mapboxgl.accessToken}`;
+
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+    const route = data.routes[0].geometry.coordinates;
+
+    const geojson = {
+      type: 'Feature',
+      properties: {},
+      geometry: {
+        type: 'LineString',
+        coordinates: route
+      }
+    };
+
+    if (map.getSource('route')) {
+      map.getSource('route').setData(geojson);
+    } else {
+      map.addLayer({
+        id: 'route',
+        type: 'line',
+        source: {
+          type: 'geojson',
+          data: geojson
+        },
+        layout: {
+          'line-join': 'round',
+          'line-cap': 'round'
+        },
+        paint: {
+          'line-color': 'red',
+          'line-width': 5,
+          'line-opacity': 0.75
+        }
+      });
+    }
+
+    // const instructions = document.getElementById('instructions');
+    // instructions.innerHTML = `<p><strong>Delivery route loaded.</strong></p>`;
+
+    return route;
+
+  } catch (error) {
+    console.error('Error fetching route:', error);
+  }
+}
+const stopPoint = [73.790741, 22.308920]; // Vadodara (stop point)
+
+async function getLocationName(coordinates) {
+  const response = await fetch(
+    `https://api.mapbox.com/geocoding/v5/mapbox.places/${coordinates[0]},${coordinates[1]}.json?access_token=${mapboxgl.accessToken}`
+  );
+  const data = await response.json();
+  return data.features[0] ? data.features[0].place_name : 'Unknown location';
+}
+function interpolate(start, end, t) {
+  return [
+    start[0] * (1 - t) + end[0] * t,
+    start[1] * (1 - t) + end[1] * t
+  ];
+}
+
+
+function getDistance(point1, point2) {
+  const lon1 = point1[0];
+  const lat1 = point1[1];
+  const lon2 = point2[0];
+  const lat2 = point2[1];
+
+  const R = 6371; // Radius of the earth in km
+  const dLat = deg2rad(lat2 - lat1);
+  const dLon = deg2rad(lon2 - lon1);
+
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(deg2rad(lat1)) * Math.cos(deg2rad(lat2)) *
+    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  const distance = R * c; // Distance in km
+
+  return distance;
+}
+
+function deg2rad(deg) {
+  return deg * (Math.PI / 180);
+}
+
+
+map.on('load', () => {
+  getRoute(deliveryPath[0], deliveryPath[deliveryPath.length - 1]).then((route) => {
+    const truckElement = document.createElement('div');
+    truckElement.className = 'truck-marker';
+
+    let truckMarker = new mapboxgl.Marker({ element: truckElement })
+      .setLngLat(route[0])
+      .addTo(map);
+
+    deliveryPath.forEach((coord, index) => {
+      if (index !== 0 && index !== deliveryPath.length - 1) {
+        const flagElement = document.createElement('div');
+        flagElement.className = 'flag-marker';
+
+        new mapboxgl.Marker({ element: flagElement })
+          .setLngLat(coord)
+          .addTo(map);
+      }
+    });
+
+    let stepIndex = 0;
+    let segmentIndex = 0;
+    const segmentLength = 100; // Number of steps between points for smooth animation
+
+    async function animateTruck() {
+      if (stepIndex < route.length - 1) {
+        const start = route[stepIndex];
+        const end = route[stepIndex + 1];
+
+        const t = segmentIndex / segmentLength;
+        const interpolatedLocation = interpolate(start, end, t);
+        truckMarker.setLngLat(interpolatedLocation);
+        const distanceToStop = getDistance(interpolatedLocation, stopPoint).toFixed(2);
+        // Display current location
+        const locationName = await getLocationName(interpolatedLocation);
+      const instructions = document.getElementById('currentlocation');
+      instructions.innerHTML = `<p>${locationName}</p>`;
+
+      const truckdistanceToStop = document.getElementById('distencekm');
+      truckdistanceToStop.innerHTML = `<p>${distanceToStop} km </p>`;
+
+        map.easeTo({ center: interpolatedLocation, zoom: 12 });
+
+        segmentIndex++;
+        if (segmentIndex > segmentLength) {
+          segmentIndex = 0;
+          stepIndex++;
+        }
+
+        requestAnimationFrame(animateTruck); 
+      } else {
+        console.log('Delivery completed.');
+      }
+    }
+
+
+    animateTruck();
+  });
+
+  // Resize map when window is resized
+  window.addEventListener('resize', () => {
+    map.resize();
+  });
+  
+});
+    }
+</script>
+
+</body>
+</html>
