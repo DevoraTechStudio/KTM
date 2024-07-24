@@ -163,9 +163,22 @@
                         <div class="card-body pb-1">
                             <div class="d-flex chart justify-content-between align-items-center mb-">
                                 <h5>Order Status</h5>
-                                <div class="filter-order ">
-                                    <i class="ri-sound-module-line"></i> Filter
+                        <div class=" position-relative ">
+                            <div class="filter-order chartfilter ">
+                                <i class="ri-sound-module-line"></i> Filter
+                            </div>
+                            <div class="action-btn filter-display display" id="chartfilter">
+                                   
+                                <div class="d-flex flex-column justify-content-center">
+                                   <a href="/tripdata?filter=lastweek" class="Delivered-btn   mt-1"  style="border-radius: 0px;" > Last Week</a>
+                                 
+                                   <a href="/tripdata?filter=lastmonth" class="Delivered-btn   mt-1 "  style="border-radius: 0px;"> Last Month</a>
+                                   <a href="/tripdata?filter=lastyear" class="Delivered-btn   mt-1 " style="border-radius: 0px;" > Last Year</a>
                                 </div>
+               
+                                           </div>
+                        </div>
+                             
 
                             </div>
                             <div id="chart" class="my-75"></div>
@@ -366,7 +379,7 @@
                                        <% } %>
                                     </td>
                                     <td class="position-relative"><i class="fa-solid fa-ellipsis-vertical actionellipsis fs-4 text-dark" actionid="<%= trip._id %>"></i>
-                                        <div class="action-btn display" id="<%= trip._id %>">
+                                        <div class="action-btn display p-3" id="<%= trip._id %>">
                                             <a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal<%= trip._id %>" type="button" ><i class="ri-eye-line me-3"></i>View</a><br/>
                                             <a href="/exporttriptabel/<%= trip.uniquetripid %>"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
                                             <% if (trip.tripstatus == 0) { %>

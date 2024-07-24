@@ -8,6 +8,12 @@ const { creattrailer ,delettrailer,archivetrailer,unarchivetrailer,edittrailer,u
 const { creatdriver,activedriver,blockdriver,deletdriver,updatdriverpassword,editdriver,updatedriver,exportdriver} = require('../controllers/driverController');
 
 
+
+// api 
+const {tripdata} = require('../api/tripdata');
+
+
+
 // Route for creating a new user
 router.post('/adduser', createUser);
 router.post('/sendemail', sendemail);
@@ -56,5 +62,7 @@ router.post('/updatedriver', updatedriver);
 router.get('/exportdriver/:id', exportdriver);
 
 
+// api 
+router.get('/tripdata/:filter?', tripdata);
 
 module.exports = router;

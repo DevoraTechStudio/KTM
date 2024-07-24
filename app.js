@@ -122,7 +122,6 @@ app.get("/dashboard",async (req, res) => {
                     { tripenddate: { $gte: tripstartdate, $lte: tripenddate } }
                 ]
             });
-            console.log(tripss);
         } else if(tripweek){
             const todayDate = new Date()
             const startDayOfPrevWeek = moment(todayDate).subtract(1, 'week').startOf('week').format('YYYY-MM-DD')
@@ -133,7 +132,6 @@ app.get("/dashboard",async (req, res) => {
                     { tripenddate: { $gte: startDayOfPrevWeek, $lte: lastDayOfPrevWeek } }
                 ]
             });
-            console.log(tripss);
 
         }
         else if(tripmonth){
@@ -146,8 +144,6 @@ app.get("/dashboard",async (req, res) => {
                     { tripenddate: { $gte: startDayOfPrevmonth, $lte: lastDayOfPrevmonth } }
                 ]
             });
-            console.log(tripss);
-
         }
         else if(tripyear){
             const todayDate = new Date()
@@ -159,7 +155,6 @@ app.get("/dashboard",async (req, res) => {
                     { tripenddate: { $gte: startDayOfPrevyear, $lte: lastDayOfPrevyear } }
                 ]
             });
-            console.log(tripss);
 
         }
         else {
@@ -512,6 +507,11 @@ app.get("/logout", (req, res) => {
     req.session.destroy();
     res.redirect("/");
 });
+
+
+
+// api 
+app.get('/tripdata/:filter?', route);
 const PORT = process.env.PORT || 3004;
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);

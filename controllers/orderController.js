@@ -204,7 +204,7 @@ const dynamicText = filteredTrips.map(trip => {
               }
   
               // Construct the final string for the trip with customized titles and status text
-              return `Trip ID: ${trip.uniquetripid},\nClient Name: ${trip.clientname},\nTruck Modal: ${trip.truckinfo},\nTrailer Name: ${trip.trailerinfo},\nDriver Name: ${trip.drivername},\nRate: ${trip.productrate},\n${trip.linerate ? `Line Rate: ${trip.linerate},\n` : ''}${trip.detention ? `Detention: ${trip.detention},\n` : ''}${trip.fule ? `Fule: ${trip.fule},\n` : ''}Tender Information: ${trip.tenderconfirmation},\nRoute: ${stopsText},\nTrip Status: ${tripStatusText},\nTrip Start Date: ${trip.tripstartdate},\nTrip End Date: ${trip.tripenddate}`;
+              return `Trip ID: ${trip.uniquetripid},\nClient Name: ${trip.clientname},\nTruck Modal: ${trip.truckinfo.truckmodel},\nTrailer Name: ${trip.trailerinfo.trailermodel},\nDriver Name: ${trip.drivername.firstname},\nRate: ${trip.productrate},\n${trip.linerate ? `Line Rate: ${trip.linerate},\n` : ''}${trip.detention ? `Detention: ${trip.detention},\n` : ''}${trip.fule ? `Fule: ${trip.fule},\n` : ''}Tender Information: ${trip.tenderconfirmation},\nRoute: ${stopsText},\nTrip Status: ${tripStatusText},\nTrip Start Date: ${trip.tripstartdate},\nTrip End Date: ${trip.tripenddate}`;
           }).join('\n\n\n\n\n');
   
  

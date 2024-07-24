@@ -18,7 +18,7 @@
 const body = document.querySelector("body"),
   sidebar = document.querySelector(".sidebar"),
   toggle = document.querySelector(".toggle"),
-  modeSwitch = document.querySelector(".toggle-switch"),
+  modeSwitch = document.querySelector(".toggle-switch"), 
   modeText = document.querySelector(".mode-text"),
   searchBtn = document.querySelector(".search-bar");
 
@@ -45,7 +45,11 @@ $(document).ready(function(){
     $("#filter1").toggleClass("display");
   });
 });
-
+$(document).ready(function(){
+  $(".chartfilter").click(function(){
+    $("#chartfilter").toggleClass("display");
+  });
+});
 $(document).ready(function(){
   $("#filtersearch").click(function(){
     $(".filter-display").toggleClass("display");
@@ -145,66 +149,139 @@ document.addEventListener("DOMContentLoaded", function() {
       nextButton.innerHTML = '>';
   
 });
-
-
 document.addEventListener('DOMContentLoaded', function() {
-  var options = {
-    series: [{
-      name: 'Ongoing Orders',
-      data: [44, 55, 41, 67, 22, 43, 21, 49 ,22, 43, 21, 49]
-    }, {
-      name: 'Pending Orders',
-      data: [13, 23, 20, 8, 13, 27, 33, 34 ,24, 73, 25, 39]
-    }, {
-      name: 'Complete Orders',
-      data: [11, 17, 15, 15, 21, 14, 15, 13,11, 17, 15, 15,]
-    }, {
-      name: 'Total Orders',
-      data: [11, 17, 15, 15, 21, 14, 15, 13,41, 67, 22, 43]
-    }
-  
-  ],
-    
-    chart: {
-      type: 'bar',
-      height: 360,
-      stacked: true,
-      stackType: '100%' 
-    },
-    plotOptions: {
-      bar: {
-        borderRadius: 5, // Set the border radius
-        columnWidth: '50%', // Set the bar width
-      }
-    },
-    colors: ['rgba(117, 162, 191, 1)', 'rgba(70, 118, 156, 1)', 'rgba(48, 95, 139, 1)','rgba(22, 73, 123, 1)'],
-    responsive: [{
-      breakpoint: 480,
-      options: {
-        legend: {
-          position: 'bottom',
-          offsetX: -10,
-          offsetY: 0
-        }
-      }
-    }],
-    xaxis: {
-      categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'July', 'Aug', 'Set', 'Oct ', 'Nov', 'Dec'],
-    },
-  
-    fill: {
-      opacity: 1
-    },
-    legend: {
-      position: 'right',
-      offsetX: 0,
-      offsetY: 40
-    },
-  };
+  fetch('/tripdata')
+    .then(response => response.json())
+    .then(data => {
+      const { formattedTrips, startDate, endDate,filter } = data;
+      let categories = [];
 
-  var chart = new ApexCharts(document.querySelector("#chart"), options);
-  chart.render();
+      if (filter === 'lastweek') {
+        const start = moment(startDate);
+        const end = moment(endDate);
+        while (start <= end) {
+          categories.push(start.format('YYYY-MM-DD'));
+          start.add(1, 'days');
+        }
+      } else if (filter === 'lastmonth' || filter === 'lastyear') {
+        const start = moment(startDate);
+        const end = moment(endDate);
+        while (start <= end) {
+          categories.push(start.format('YYYY-MM-DD'));
+          start.add(1, 'days');
+        }
+      } else {
+        categories = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      }
+      var options = {
+        series: [{
+          name: 'Ongoing Orders',
+          data: data.ongoingOrders
+        }, {
+          name: 'Pending Orders',
+          data: data.pendingOrders
+        }, {
+          name: 'Complete Orders',
+          data: data.completeOrders
+        }, {
+          name: 'Total Orders',
+          data: data.totalOrders
+        }],
+        chart: {
+          height: 350,
+          type: 'area'
+        },
+        colors: ['rgba(51, 129, 196, 1)', 'rgba(77, 152, 207, 1)', 'rgba(102, 169, 212, 1)', 'rgba(153, 197, 225, 1)'],
+        dataLabels: {
+          enabled: false
+        },
+        stroke: {
+          curve: 'smooth',
+          width: 3 // Adjust the thickness of the lines
+        },
+        xaxis: {
+          type: 'category',
+          categories: categories
+        },
+        tooltip: {
+          x: {
+            format: 'MMM' // Display month name in the tooltip
+          }
+        }
+      };
+
+      var chart = new ApexCharts(document.querySelector("#chart"), options);
+      chart.render();
+    })
+    .catch(error => console.error('Error fetching data:', error));
 });
+
+
+
+
+
+
+
+// document.addEventListener('DOMContentLoaded', function() {
+//   fetch('/tripdata')
+//     .then(response => response.json())
+//     .then(data => {
+//       var options = {
+//         series: [{
+//           name: 'Ongoing Orders',
+//           data: data.ongoingOrders
+//         }, {
+//           name: 'Pending Orders',
+//           data: data.pendingOrders
+//         }, {
+//           name: 'Complete Orders',
+//           data: data.completeOrders
+//         }, {
+//           name: 'Total Orders',
+//           data: data.totalOrders
+//         }],
+//         chart: {
+//           type: 'bar',
+//           height: 360,
+//           stacked: true,
+//           stackType: '100%'
+//         },
+//         plotOptions: {
+//           bar: {
+//             borderRadius: 5, // Set the border radius
+//             columnWidth: '50%' // Set the bar width
+//           }
+//         },
+//         colors: ['rgba(117, 162, 191, 1)', 'rgba(70, 118, 156, 1)', 'rgba(48, 95, 139, 1)', 'rgba(22, 73, 123, 1)'],
+//         responsive: [{
+//           breakpoint: 480,
+//           options: {
+//             legend: {
+//               position: 'bottom',
+//               offsetX: -10,
+//               offsetY: 0
+//             }
+//           }
+//         }],
+//         xaxis: {
+//           categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+//         },
+//         fill: {
+//           opacity: 1
+//         },
+//         legend: {
+//           position: 'right',
+//           offsetX: 0,
+//           offsetY: 40
+//         },
+//       };
+
+//       var chart = new ApexCharts(document.querySelector("#chart"), options);
+//       chart.render();
+//     })
+//     .catch(error => console.error('Error fetching data:', error));
+// });
+
 
 
 
