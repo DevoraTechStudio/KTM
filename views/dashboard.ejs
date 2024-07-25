@@ -163,6 +163,7 @@
                         <div class="card-body pb-1">
                             <div class="d-flex chart justify-content-between align-items-center mb-">
                                 <h5>Order Status</h5>
+                             
                         <div class=" position-relative ">
                             <div class="filter-order chartfilter ">
                                 <i class="ri-sound-module-line"></i> Filter
@@ -170,15 +171,14 @@
                             <div class="action-btn filter-display display" id="chartfilter">
                                    
                                 <div class="d-flex flex-column justify-content-center">
-                                   <a href="/tripdata?filter=lastweek" class="Delivered-btn   mt-1"  style="border-radius: 0px;" > Last Week</a>
+                                   <a href="#" class="Delivered-btn   mt-1"  id="filter-lastweek"  style="border-radius: 0px;" > Last Week</a>
                                  
-                                   <a href="/tripdata?filter=lastmonth" class="Delivered-btn   mt-1 "  style="border-radius: 0px;"> Last Month</a>
-                                   <a href="/tripdata?filter=lastyear" class="Delivered-btn   mt-1 " style="border-radius: 0px;" > Last Year</a>
+                                   <a href="#"  class="Delivered-btn   mt-1 " id="filter-lastmonth"  style="border-radius: 0px;"> Last Month</a>
+                                   <a href="#"  class="Delivered-btn   mt-1 " id="filter-lastyear" style="border-radius: 0px;" > Last Year</a>
                                 </div>
                
                                            </div>
                         </div>
-                             
 
                             </div>
                             <div id="chart" class="my-75"></div>
@@ -440,3 +440,139 @@
 
 </html>
 <%- include('footer') %>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const chartElement = document.querySelector("#chart");
+        let chart;
+    
+        // Function to fetch data and update chart
+        function updateChart(filter) {
+            fetch(`/tripdata?filter=${filter}`)
+                .then(response => response.json())
+                .then(data => {
+                    const { formattedTrips, startDate, endDate } = data;
+                    let categories = [];
+                    const start = moment(startDate);
+                    const end = moment(endDate);
+              console.log(start)
+                    if (filter == 'lastweek' || filter == 'lastmonth') {
+                while (start <= end) {
+                    categories.push(start.format('YYYY-MM-DD'));
+                    start.add(1, 'days');
+                }
+            } else {
+                categories.push('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec');
+            }
+    
+                    const dataMapping = {
+                ongoingOrders: new Array(categories.length).fill(0),
+                pendingOrders: new Array(categories.length).fill(0),
+                completeOrders: new Array(categories.length).fill(0),
+                totalOrders: new Array(categories.length).fill(0)
+            };
+
+            formattedTrips.ongoingOrders.forEach((value, index) => {
+                if (index < dataMapping.ongoingOrders.length) {
+                    dataMapping.ongoingOrders[index] = value;
+                }
+            });
+            formattedTrips.pendingOrders.forEach((value, index) => {
+                if (index < dataMapping.pendingOrders.length) {
+                    dataMapping.pendingOrders[index] = value;
+                }
+            });
+            formattedTrips.completeOrders.forEach((value, index) => {
+                if (index < dataMapping.completeOrders.length) {
+                    dataMapping.completeOrders[index] = value;
+                }
+            });
+            formattedTrips.totalOrders.forEach((value, index) => {
+                if (index < dataMapping.totalOrders.length) {
+                    dataMapping.totalOrders[index] = value;
+                }
+            });
+
+            var options = {
+                series: [{
+                    name: 'Ongoing Orders',
+                    data: dataMapping.ongoingOrders
+                }, {
+                    name: 'Pending Orders',
+                    data: dataMapping.pendingOrders
+                }, {
+                    name: 'Complete Orders',
+                    data: dataMapping.completeOrders
+                }, {
+                    name: 'Total Orders',
+                    data: dataMapping.totalOrders
+                }],
+                chart: {
+                    height: 350,
+                    type: 'area'
+                },
+                colors: ['rgba(51, 129, 196, 1)', 'rgba(77, 152, 207, 1)', 'rgba(102, 169, 212, 1)', 'rgba(153, 197, 225, 1)'],
+                dataLabels: {
+                    enabled: false
+                },
+                stroke: {
+                    curve: 'smooth',
+                    width: 3 // Adjust the thickness of the lines
+                },
+
+                xaxis: {
+                    type: 'category',
+                    categories: categories,
+                    labels: {
+                        format: filter == 'lastyear' ? 'MMM' : (filter == 'lastmonth' ? 'DD' : 'YYYY-MM-DD')
+                    }
+                },
+                tooltip: {
+                    x: {
+                        format: filter == 'lastyear' ? 'MMM' : (filter == 'lastmonth' ? 'DD' : 'YYYY-MM-DD')
+                    }
+                }
+            };
+
+            console.log('Series Data:', options.series);
+                    if (chart) {
+                        chart.updateOptions(options);
+                    } else {
+                        chart = new ApexCharts(chartElement, options);
+                        chart.render();
+                    }
+                })
+                .catch(error => console.error('Error fetching data:', error));
+        }
+    
+        // Attach event listeners to buttons
+        document.getElementById('filter-lastweek').addEventListener('click', () => updateChart('lastweek'));
+        document.getElementById('filter-lastmonth').addEventListener('click', () => updateChart('lastmonth'));
+        document.getElementById('filter-lastyear').addEventListener('click', () => updateChart('lastyear'));
+    
+        // Initial load with a default filter, e.g., 'lastmonth'
+        updateChart('');
+    });
+//     function generateDateRange(startDate, endDate, filter) {
+//     const start = moment(startDate);
+//     const end = moment(endDate);
+//     const range = [];
+
+//     if (filter == 'lastyear' ) {
+//         console.log("helllofddd");
+//         while (start <= end) {
+//             range.push(start.format('MMM'));
+//             start.add(1, 'month');
+//         }
+//     } else {
+//         while (start <= end) {
+//             range.push(start.format('YYYY-MM-DD'));
+//             start.add(1, 'days');
+//         }
+//     }
+
+//     return range;
+// }
+    </script>
+    

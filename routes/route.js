@@ -6,6 +6,7 @@ const { addorder,exporttriptabel,holdtrip,unholdtrip,canceltrip} = require('../c
 const { creattruck,delettruck,edittruck,updatetruck,archivetruck,unarchivetruck,exporttruck} = require('../controllers/truckController');
 const { creattrailer ,delettrailer,archivetrailer,unarchivetrailer,edittrailer,updatetrailer,exporttrailer} = require('../controllers/trailerController');
 const { creatdriver,activedriver,blockdriver,deletdriver,updatdriverpassword,editdriver,updatedriver,exportdriver} = require('../controllers/driverController');
+const { dashboard} = require('../controllers/dashboardController');
 
 
 
@@ -13,6 +14,8 @@ const { creatdriver,activedriver,blockdriver,deletdriver,updatdriverpassword,edi
 const {tripdata} = require('../api/tripdata');
 
 
+// dashboard 
+router.get('/dashboard/:id?', dashboard);
 
 // Route for creating a new user
 router.post('/adduser', createUser);

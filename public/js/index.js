@@ -149,72 +149,7 @@ document.addEventListener("DOMContentLoaded", function() {
       nextButton.innerHTML = '>';
   
 });
-document.addEventListener('DOMContentLoaded', function() {
-  fetch('/tripdata')
-    .then(response => response.json())
-    .then(data => {
-      const { formattedTrips, startDate, endDate,filter } = data;
-      let categories = [];
 
-      if (filter === 'lastweek') {
-        const start = moment(startDate);
-        const end = moment(endDate);
-        while (start <= end) {
-          categories.push(start.format('YYYY-MM-DD'));
-          start.add(1, 'days');
-        }
-      } else if (filter === 'lastmonth' || filter === 'lastyear') {
-        const start = moment(startDate);
-        const end = moment(endDate);
-        while (start <= end) {
-          categories.push(start.format('YYYY-MM-DD'));
-          start.add(1, 'days');
-        }
-      } else {
-        categories = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-      }
-      var options = {
-        series: [{
-          name: 'Ongoing Orders',
-          data: data.ongoingOrders
-        }, {
-          name: 'Pending Orders',
-          data: data.pendingOrders
-        }, {
-          name: 'Complete Orders',
-          data: data.completeOrders
-        }, {
-          name: 'Total Orders',
-          data: data.totalOrders
-        }],
-        chart: {
-          height: 350,
-          type: 'area'
-        },
-        colors: ['rgba(51, 129, 196, 1)', 'rgba(77, 152, 207, 1)', 'rgba(102, 169, 212, 1)', 'rgba(153, 197, 225, 1)'],
-        dataLabels: {
-          enabled: false
-        },
-        stroke: {
-          curve: 'smooth',
-          width: 3 // Adjust the thickness of the lines
-        },
-        xaxis: {
-          type: 'category',
-          categories: categories
-        },
-        tooltip: {
-          x: {
-            format: 'MMM' // Display month name in the tooltip
-          }
-        }
-      };
-
-      var chart = new ApexCharts(document.querySelector("#chart"), options);
-      chart.render();
-    })
-    .catch(error => console.error('Error fetching data:', error));
-});
 
 
 
