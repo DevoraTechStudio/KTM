@@ -66,6 +66,6 @@ router.get('/exportdriver/:id', exportdriver);
 
 
 // api 
-router.get('/tripdata/:filter?', tripdata);
+router.get('/tripdata/:filter', tripdata);
 
 module.exports = router;

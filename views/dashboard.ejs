@@ -449,7 +449,7 @@
     
         // Function to fetch data and update chart
         function updateChart(filter) {
-            fetch('/tripdata?filter='+filter)
+            fetch('/tripdata/filter='+filter)
                 .then(response => response.json())
                 .then(data => {
                     const { formattedTrips, startDate, endDate } = data;
