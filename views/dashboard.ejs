@@ -164,7 +164,7 @@
                             <div class="d-flex chart justify-content-between align-items-center mb-">
                                 <h5>Order Status</h5>
                              
-                        <div class=" position-relative ">
+                        <div class=" position-relative mb-2 ">
                             <div class="filter-order chartfilter ">
                                 <i class="ri-sound-module-line"></i> Filter
                             </div>
@@ -188,29 +188,32 @@
                 <div class="col-xxl-5 mt-3 mt-xxl-0">
                     <div class="ongoing-order  " style="height: 437px;">
                         <div class="order-head d-flex align-items-center justify-content-between">
-                            <h4 class="mt-3">Booked Trip  <span>(<%= plannedTripCount %>)</span></h4>
+                            <h4 class="my-1 fw-bold">Booked Trip  <span>(<%= plannedTripCount %>)</span></h4>
                          
                         </div>
-                    <div class="overflow-auto mt-3 " style="height: 80%;" >
+                    <div class="overflow-auto mt-3 " style="height: 93%;" >
                         <% trips.forEach(trip => { %>
                             <% if (trip.tripstatus == 0) { %>
-                                <div class="order-item mt-2 item "  style="padding: 0px;">
+                                <div class="order-item mt-2 item "  style="padding: 0px; background: rgba(250, 251, 254, 1);
+                                ">
                                   
-                                    <h5 class="mt-3 ps-4"  style="color: rgba(1, 98, 177, 1);">#<%= trip.uniquetripid %></h5>
-                                    <div class="d-flex mb-3 px-4 " 
+                                   <div  class=" mt-2">
+                                    <h5 class=" ps-4 mt-1 mb-0"  style="color: rgba(1, 98, 177, 1);">#<%= trip.uniquetripid %></h5>
+                                    <div class="d-flex mb-2 px-4 " 
 >
                                           <div class="me-5">
-                                                <p class="mb-2 ">Client</p>
+                                                <p class="mb-2 mt-2 ">Client</p>
                                                 <h6><%= trip.clientname %></h6>
                                           </div>
                                           <div class="ms-5">
-                                                <p class="mb-2">Trip Date</p>
+                                                <p class="mb-2 mt-2">Trip Date</p>
                                                 <h6><%= formatDate(trip.tripstartdate) %> to <%= formatDate(trip.tripenddate) %></h6>
                                           
                                           </div>
                                     </div>
-                                    <hr>
-                                    <div class="order-location mb-3  px-4" >
+                                   </div>
+                                    <hr class="m-0">
+                                    <div class="order-location   px-4 pt-3 pb-2" style="background-color: white !important;  border-radius: 0px 0px 10px 10px;" >
                                         <% trip.stops.forEach((stop, index) => { %>
                                             <% if (stop.stoptype === 'pickup') { %>
                                                 <div class="stop-item d-flex align-items-center">
@@ -449,7 +452,7 @@
     
         // Function to fetch data and update chart
         function updateChart(filter) {
-            fetch('/tripdata/filter='+filter)
+            fetch(`/tripdata?filter=${filter}`)
                 .then(response => response.json())
                 .then(data => {
                     const { formattedTrips, startDate, endDate } = data;
@@ -495,13 +498,14 @@
             });
 
             var options = {
-                series: [{
+                series: [
+                {
+                    name: 'Booked Orders',
+                    data: dataMapping.pendingOrders
+                },{
                     name: 'Ongoing Orders',
                     data: dataMapping.ongoingOrders
-                }, {
-                    name: 'Pending Orders',
-                    data: dataMapping.pendingOrders
-                }, {
+                },  {
                     name: 'Complete Orders',
                     data: dataMapping.completeOrders
                 }, {
@@ -509,16 +513,40 @@
                     data: dataMapping.totalOrders
                 }],
                 chart: {
-                    height: 350,
-                    type: 'area'
-                },
-                colors: ['rgba(51, 129, 196, 1)', 'rgba(77, 152, 207, 1)', 'rgba(102, 169, 212, 1)', 'rgba(153, 197, 225, 1)'],
+        type: 'bar',
+        height: 350,
+        zoom: {
+            enabled: true, // Enable zooming
+            type: 'x',    // 'x' for x-axis zooming
+        },
+        toolbar: {
+            show: true, // Show toolbar with zoom and pan buttons
+            tools: {
+                zoomin: true,
+                zoomout: true,
+                pan: true,
+                reset: true // Show reset button to reset zoom
+            }
+        },
+        animations: {
+            enabled: true
+        }
+    },
+                plotOptions: {
+          bar: {
+            horizontal: false,
+            columnWidth: '55%',
+            endingShape: 'rounded'
+          },
+        },
+                colors: ['rgba(242, 169, 1, 1)', 'rgba(231, 119, 44, 1)', 'rgba(42, 179, 0, 1)', 'rgba(1, 98, 177, 1)'],
                 dataLabels: {
                     enabled: false
                 },
                 stroke: {
-                    curve: 'smooth',
-                    width: 3 // Adjust the thickness of the lines
+                    show: true,
+          width: 2,
+          colors: ['transparent']
                 },
 
                 xaxis: {

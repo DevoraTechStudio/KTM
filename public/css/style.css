@@ -1371,6 +1371,9 @@ color: var(--dark-color) !important;
   text-align: start !important;
   margin: 0px 0px 30px 0px!important;
 }
+.order-item {
+  background-color: rgba(250, 251, 254, 1) !important;
+}
 .order-item h6{
   font-family: 'Lexend';
 font-size: 18px;
