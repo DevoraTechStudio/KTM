@@ -19,7 +19,7 @@
 
 
   .Delivered-btn {
-    padding: 9px 0px ;
+    padding: 9px  ;
 }
 
 }
@@ -56,6 +56,15 @@
   .widthdispay {
     margin-left: 5rem !important;
 }
+}
+
+@media (max-width:1199px) {
+
+  .arrow{
+    width: 1% !important; 
+margin-left: 5px;
+   }
+  
 }
 /* md */
 @media (max-width:991px) {

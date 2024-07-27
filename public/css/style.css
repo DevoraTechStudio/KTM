@@ -926,7 +926,7 @@ font-size: 15px;
 font-weight: 400;
 border: 1px solid rgba(223, 229, 234, 1);
 border-radius: 7px;
-padding:9px 11px;
+padding:9px 8px;
 }
 .ri-sound-module-line{
   margin-right: 13px;
@@ -1263,6 +1263,7 @@ color: var(--dark-color);
   text-align: justify;
   width: 158px;
   z-index: 1;
+  padding: 10px;
 }
 .action-doc-btn{
   border: 1px solid rgba(223, 229, 234, 1);
@@ -1376,7 +1377,7 @@ color: var(--dark-color) !important;
 }
 .order-item h6{
   font-family: 'Lexend';
-font-size: 18px;
+font-size: 16px;
 font-weight: 500;
 line-height: 18.75px;
 text-align: left;
@@ -1402,4 +1403,8 @@ font-weight: 500;
   background-color: transparent !important;
   color: var(--light-blue-color);
   border: 1px solid  rgba(1, 98, 177, 1);
+}
+.arrow{
+ width: 3% !important; 
+ height: 23px !important;
 }

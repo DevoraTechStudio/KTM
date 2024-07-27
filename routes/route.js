@@ -6,7 +6,7 @@ const { addorder,exporttriptabel,holdtrip,unholdtrip,canceltrip} = require('../c
 const { creattruck,delettruck,edittruck,updatetruck,archivetruck,unarchivetruck,exporttruck} = require('../controllers/truckController');
 const { creattrailer ,delettrailer,archivetrailer,unarchivetrailer,edittrailer,updatetrailer,exporttrailer} = require('../controllers/trailerController');
 const { creatdriver,activedriver,blockdriver,deletdriver,updatdriverpassword,editdriver,updatedriver,exportdriver} = require('../controllers/driverController');
-const { dashboard} = require('../controllers/dashboardController');
+const { dashboard,} = require('../controllers/dashboardController');
 
 
 

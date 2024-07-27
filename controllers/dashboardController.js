@@ -10,8 +10,12 @@ const path = require("path");
 const moment = require('moment');
 
 const formatDate = (date) => {
-    const options = { day: 'numeric', month: 'numeric', year: 'numeric' };
-    return new Intl.DateTimeFormat('en-GB', options).format(new Date(date));
+    const d = new Date(date);
+    const month = String(d.getMonth() + 1).padStart(2, '0'); // Months are zero-based
+    const day = String(d.getDate()).padStart(2, '0');
+    const year = d.getFullYear();
+    
+    return `${month}/${day}/${year}`;
 };
 
 const dashboard = async (req, res) => {
@@ -80,7 +84,8 @@ const dashboard = async (req, res) => {
             .populate('trailerinfo').exec();
         }
         // console.log(trips)
-
+        booktrips = await trip.find().populate('drivername').populate('truckinfo')
+        .populate('trailerinfo').exec();
     
 
         const plannedTripCount = tripss.filter(trip => trip.tripstatus == 0).length;
@@ -110,11 +115,13 @@ const dashboard = async (req, res) => {
    const totalProductRate  = PendingProductRate + ongoingProductRate + CompleteProductRate;
 //    const formattedTrips= req.session.formattedTrips ;
 // console .log(formattedTrips);
-        res.render("dashboard",{user,trips,tripstatus,formatDate,plannedTripCount,totalProductRate,PendingProductRate,ongoingProductRate,CompleteProductRate,totalTripCount,CompleteTripCount,ongoingTripCount,message,error });
+        res.render("dashboard",{booktrips,user,trips,tripstatus,formatDate,plannedTripCount,totalProductRate,PendingProductRate,ongoingProductRate,CompleteProductRate,totalTripCount,CompleteTripCount,ongoingTripCount,message,error });
     } else {
         res.redirect("/"); // Redirect to login if user is not authenticated
     }
 };
+
+
 
 module.exports = {
     dashboard

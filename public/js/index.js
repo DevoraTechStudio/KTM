@@ -40,20 +40,34 @@ $(document).ready(function(){
     $(".dashboard-width").toggleClass("widthdispay");
   });
 });
+
+
 $(document).ready(function(){
   $(".mainfilter").click(function(){
-    $("#filter1").toggleClass("display");
+    $("#filter1").removeClass("display");
+  });
+
+  $(".actionfilterbtn").click(function(){
+    $("#filter1").addClass("display");
   });
 });
 $(document).ready(function(){
   $(".chartfilter").click(function(){
-    $("#chartfilter").toggleClass("display");
+    $("#chartfilter").removeClass("display");
+  });
+
+  $(".actionfilterbtn").click(function(){
+    $("#chartfilter").addClass("display");
   });
 });
+
+
 $(document).ready(function(){
   $("#filtersearch").click(function(){
-    $(".filter-display").toggleClass("display");
-    $(".map-display").toggleClass("display");
+    $(".filter-display").removeClass("display");
+  });
+  $(".actionfilterbtn").click(function(){
+    $("#filtersearch").addClass("display");
   });
 });
 
@@ -153,69 +167,6 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
 
-
-
-
-
-// document.addEventListener('DOMContentLoaded', function() {
-//   fetch('/tripdata')
-//     .then(response => response.json())
-//     .then(data => {
-//       var options = {
-//         series: [{
-//           name: 'Ongoing Orders',
-//           data: data.ongoingOrders
-//         }, {
-//           name: 'Pending Orders',
-//           data: data.pendingOrders
-//         }, {
-//           name: 'Complete Orders',
-//           data: data.completeOrders
-//         }, {
-//           name: 'Total Orders',
-//           data: data.totalOrders
-//         }],
-//         chart: {
-//           type: 'bar',
-//           height: 360,
-//           stacked: true,
-//           stackType: '100%'
-//         },
-//         plotOptions: {
-//           bar: {
-//             borderRadius: 5, // Set the border radius
-//             columnWidth: '50%' // Set the bar width
-//           }
-//         },
-//         colors: ['rgba(117, 162, 191, 1)', 'rgba(70, 118, 156, 1)', 'rgba(48, 95, 139, 1)', 'rgba(22, 73, 123, 1)'],
-//         responsive: [{
-//           breakpoint: 480,
-//           options: {
-//             legend: {
-//               position: 'bottom',
-//               offsetX: -10,
-//               offsetY: 0
-//             }
-//           }
-//         }],
-//         xaxis: {
-//           categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-//         },
-//         fill: {
-//           opacity: 1
-//         },
-//         legend: {
-//           position: 'right',
-//           offsetX: 0,
-//           offsetY: 40
-//         },
-//       };
-
-//       var chart = new ApexCharts(document.querySelector("#chart"), options);
-//       chart.render();
-//     })
-//     .catch(error => console.error('Error fetching data:', error));
-// });
 
 
 
