@@ -37,6 +37,7 @@ const tripSchema = new mongoose.Schema({
     odometer:{ type: String, required: false },
 
     tripstarttemperature:{ type: String, required: false },
+    tripsettime:{ type: String, required: false },
 
     type:{ type: String, required: false },
 

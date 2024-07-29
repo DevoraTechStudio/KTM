@@ -6,6 +6,8 @@ const User = require("../model/User");
 const Truck = require("../model/Truck");
 const Trailer = require('../model/Trailer');
 const trip = require('../model/Order');
+const Driver = require('../model/Driver');
+const driverleave = require('../model/Driverleave');
 const path = require("path");
 const moment = require('moment');
 
@@ -113,9 +115,123 @@ const dashboard = async (req, res) => {
 
 
    const totalProductRate  = PendingProductRate + ongoingProductRate + CompleteProductRate;
-//    const formattedTrips= req.session.formattedTrips ;
-// console .log(formattedTrips);
-        res.render("dashboard",{booktrips,user,trips,tripstatus,formatDate,plannedTripCount,totalProductRate,PendingProductRate,ongoingProductRate,CompleteProductRate,totalTripCount,CompleteTripCount,ongoingTripCount,message,error });
+
+
+
+
+
+//    get cureemt week date 
+
+function getCurrentWeekDates() {
+    const startOfWeek = moment().startOf('week');
+    const endOfWeek = moment().endOf('week');
+
+    let currentWeekDates = [];
+    let day = startOfWeek;
+
+    while (day <= endOfWeek) {
+        currentWeekDates.push(day.format('MM/DD/YYYY'));
+        day = day.add(1, 'day');
+    }
+
+    return currentWeekDates;
+}
+const curruntweekdates = getCurrentWeekDates();
+
+driver = await Driver.find();
+
+const getDriversTripsAndLeaves = async () => {
+    try {
+        // Retrieve all drivers
+        const drivers = await Driver.find();
+
+        // Initialize arrays to hold trip and leave dates
+        const allTrips = [];
+        const allLeaves = [];
+
+        // Loop through each driver
+        for (const driver of drivers) {
+            // Find trips associated with the current driver and filter by status
+            const trips = await trip.find({
+                drivername: driver._id, // Replace `drivername` with your actual field name
+                tripstatus: { $in: ['0', '1'] } // Adjust according to your status field values
+            });
+
+            // Add trip dates to the allTrips array
+            trips.forEach(trip => {
+                allTrips.push({
+                    tripstartdate: trip.tripstartdate,
+                    tripenddate: trip.tripenddate,
+                });
+            });
+
+            // Find leaves associated with the current driver
+            const leaves = await driverleave.find({
+                driverid: driver._id // Replace `driverid` with your actual field name
+            });
+
+            // Add leave dates to the allLeaves array
+            leaves.forEach(leave => {
+                allLeaves.push({
+                    leaveStartDate: leave.startdate,
+                    leaveEndDate: leave.enddate,
+                });
+            });
+        }
+
+        // Calculate min and max dates
+        const { minStartDate, maxEndDate } = calculateMinMaxDates(allTrips, allLeaves);
+
+        // Return the result including min and max dates
+        return {
+            minStartDate,
+            maxEndDate,
+            trips: allTrips,
+            leaves: allLeaves
+        };
+    } catch (error) {
+        console.error('Error fetching drivers, trips, and leaves:', error);
+    }
+};
+
+// Function to calculate min and max dates
+function calculateMinMaxDates(trips, leaves) {
+    const allStartDates = trips.map(trip => new Date(trip.tripstartdate))
+        .concat(leaves.map(leave => new Date(leave.leaveStartDate)));
+    const allEndDates = trips.map(trip => new Date(trip.tripenddate))
+        .concat(leaves.map(leave => new Date(leave.leaveEndDate)));
+
+    const minStartDate = new Date(Math.min(...allStartDates));
+    const maxEndDate = new Date(Math.max(...allEndDates));
+
+    return {
+        minStartDate: minStartDate.toISOString().split('T')[0], // Format to YYYY-MM-DD
+        maxEndDate: maxEndDate.toISOString().split('T')[0] // Format to YYYY-MM-DD
+    };
+}
+
+// Call the function to execute
+getDriversTripsAndLeaves().then(result => {
+    console.log('Result:', result);
+});
+
+const result = await getDriversTripsAndLeaves();
+const { minStartDate, maxEndDate } = result;
+ const startDate = new Date(minStartDate );
+const endDate = new Date( maxEndDate );
+
+// Initialize an array to hold date strings
+let dateArray = [];
+
+// Loop from startDate to endDate
+for (let date = startDate; date <= endDate; date.setDate(date.getDate() + 1)) {
+    // Format the date as YYYY-MM-DD
+    dateArray.push(new Date(date).toISOString().split('T')[0]);
+}
+
+
+        res.render("dashboard",{  dateArray,
+           driver,curruntweekdates,booktrips,user,trips,tripstatus,formatDate,plannedTripCount,totalProductRate,PendingProductRate,ongoingProductRate,CompleteProductRate,totalTripCount,CompleteTripCount,ongoingTripCount,message,error });
     } else {
         res.redirect("/"); // Redirect to login if user is not authenticated
     }

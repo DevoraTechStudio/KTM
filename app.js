@@ -523,6 +523,7 @@ app.get("/logout", (req, res) => {
 app.get('/tripdata/:filter?', route);
 app.post('/driverlogin', route);
 app.post('/pretrip', route);
+app.post('/driverlocation', route);
 const PORT = process.env.PORT || 3004;
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);

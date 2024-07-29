@@ -12,7 +12,7 @@ const driverlogin = async (req, res) => {
         const driver = await Driver.findOne({ email: email });
 
         if (!driver) {
-            return res.status(401).json({ message: 'Driver Not Found' });
+            return res.status(200).json({ message: 'Driver Not Found' });
         }
 
         // Hash the input password
@@ -22,7 +22,7 @@ const driverlogin = async (req, res) => {
         if (hashedPassword === driver.password) {
             res.status(200).json({ message: 'Login successful', driver });
         } else {
-            res.status(401).json({ error: 'Incorrect password' });
+            res.status(200).json({ error: 'Incorrect password' });
         }
     } catch (err) {
         console.error(err);

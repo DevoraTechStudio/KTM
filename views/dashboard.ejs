@@ -156,6 +156,52 @@
                         </div>
                 
             <!-- order end -->
+
+            <!-- driver schedule -->
+             <div class="my-5 driver-tabel ">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class=" driver-text">
+                        <h5>Trip History</h5>
+                    </div>
+                    <form action="" class="col-md-3 text-end">
+                        <div class="form-group input-container ">
+                            <i class="ri-search-line input-icon" style="top:44%;"></i>
+                            <input type="email" class="col-12 form-input me-2" style="padding: 8px 50px;" id="customSearchBox"
+                                name="email" required="" placeholder="Driver Name">
+                        </div>
+                    </form> 
+                    </div>
+
+                    <div class="
+                    table-responsive mt-3">
+                        <table id="driversTable" class="table table-striped  table-bordered">
+                            <thead>
+                                <tr style="background: rgba(250, 250, 250, 1);
+">
+                                    <th scope="col" class="history-th">Driver Name</th>
+                                    <% 
+                                    // Output each date as a table header cell
+                                    dateArray.forEach(date => { %>
+                                        <th scope="col" class="history-th"><%= formatDate(date) %></th>
+                                <% }); %>
+                                </tr>
+                            </thead>
+                            <tbody class="history-td">
+                                <% driver.forEach(drivers => { %>
+                                <tr>
+                                    <td scope="row" class="history-td"><%= drivers.firstname %> &nbsp; <%= drivers.lastname %></td>
+                                   
+                                </tr>
+                        
+                                <% }) %>
+
+                             
+                            </tbody>
+                        </table>
+                        
+
+                    </div>
+                </div>
             <!-- progress start  -->
             <div class="row mt-5">
                 <div class="col-xxl-7">

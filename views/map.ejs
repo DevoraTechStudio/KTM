@@ -93,7 +93,8 @@
     </div>
     <div class="col-6 d-flex justify-content-end ">
         <p class="me-1">Driver Name:</p>
-        <p class="text-dark fw-bold"><%= trip.drivername.firstname %><%= trip.drivername.lastname%></p>
+        <p class="text-dark fw-bold">  <%= trip.drivername && trip.drivername.firstname ? trip.drivername.firstname : '' %>
+            <%= trip.drivername && trip.drivername.lastname ? trip.drivername.lastname : '' %></p>
 
     </div>
 </div>

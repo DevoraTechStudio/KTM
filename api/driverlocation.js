@@ -1,0 +1,79 @@
+
+const express = require('express');
+const driverlocation = require('../model/Driverlocation');
+const Driver = require('../model/Driver');
+const trip = require('../model/Order');
+
+
+const driverlocations = async (req, res) => {
+    try {
+    
+        const { token, tripid, driverid, latitude, longitude} = req.body;
+
+        const driver = await Driver.findOne({ verifytoken : token });
+        if (!driver) {
+            return res.status(200).json({ success: false, message: 'Unauthorized: Invalid token' });
+        }
+        if (!tripid || !driverid ) {
+            return res.status(200).json({ success: false, message: 'All Filed Are Required' });
+        }
+        const trip = await driverlocation.findOne({ tripid : tripid , driverid : driverid});
+        if (!trip) {
+            // If the trip does not exist, create a new driver location
+            const newDriverLocation = new driverlocation({
+                tripid,
+                driverid,
+                latitude,
+                longitude
+            });
+
+            // Save the new driver location to the database
+            const savedDriverLocation = await newDriverLocation.save();
+
+            if (savedDriverLocation) {
+                return res.status(201).json({
+                    success: true,
+                    message: 'Driver location created successfully',
+                    driverLocation: savedDriverLocation
+                });
+            }
+        } else {
+            // If t
+               console.log("hello");
+
+
+                // Define the update fields
+        const updatelatlong = {
+            latitude: latitude,
+            longitude: longitude
+        };
+          // Update the driver location based on tripid and driverid
+          const updatedDriverLocation = await driverlocation.findOneAndUpdate(
+            { tripid, driverid }, // Query object to find the document
+            updatelatlong, // Fields to update
+            { new: true, runValidators: true } // Option to return the updated document and validate
+        );
+console.log(updatedDriverLocation);
+        if (!updatedDriverLocation) {
+            return res.status(404).json({ success: false, message: 'Driver location not found' });
+        }
+          
+           
+        res.status(200).json({
+            success: true,
+            message: 'Driver location updated successfully',
+            // driverLocation: updatedDriverLocation
+        });
+     
+        }
+
+      } catch (error) {
+        res.status(400).json({ error });
+      }
+};
+
+
+module.exports = {
+    driverlocations
+  };
+  
