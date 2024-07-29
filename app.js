@@ -42,6 +42,7 @@ mongoose.connect(dbURI, {
 
 app.set("view engine", "ejs");
 app.use(bodyParser.urlencoded({ extended: true }));
+app.use(bodyParser.json());
 app.use(require("express-session")({
     secret: "Rusty is a dog",
     resave: false,
@@ -520,6 +521,8 @@ app.get("/logout", (req, res) => {
 
 // api 
 app.get('/tripdata/:filter?', route);
+app.post('/driverlogin', route);
+app.post('/pretrip', route);
 const PORT = process.env.PORT || 3004;
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);

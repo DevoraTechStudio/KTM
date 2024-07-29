@@ -31,7 +31,18 @@ const tripSchema = new mongoose.Schema({
     tripstartdate: { type: String, required: true },
     stops: [stopSchema],
     uniquetripid: { type: String, unique: true },
-    tripstatus:{ type: String, required: false }
+    tripstatus:{ type: String, required: false },
+
+
+    odometer:{ type: String, required: false },
+
+    tripstarttemperature:{ type: String, required: false },
+
+    type:{ type: String, required: false },
+
+    odometerimg:{ type: String, required: false }
+
+
 });
 
 const Trip = mongoose.model('Trip', tripSchema);

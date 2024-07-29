@@ -320,7 +320,10 @@
                                 <tr>
                                     <td scope="row" class="history-td">#<%= trip.uniquetripid %></td>
                                     <td><%= trip.clientname %></td>
-                                    <td><%= trip.drivername.firstname%><%= trip.drivername.lastname%></td>
+                                    <td>
+                                        <%= trip.drivername && trip.drivername.firstname ? trip.drivername.firstname : '' %>
+                                        <%= trip.drivername && trip.drivername.lastname ? trip.drivername.lastname : '' %>
+                                      </td>
                                     <td>$<%= trip.productrate %></td>
                                     <td >
                                         <% trip.stops.forEach((stop, index) => { %>
@@ -550,12 +553,14 @@
                 },
 
                 xaxis: {
-                    type: 'category',
-                    categories: categories,
-                    labels: {
-                        format: filter == 'lastyear' ? 'MMM' : (filter == 'lastmonth' ? 'DD' : 'YYYY-MM-DD')
-                    }
-                },
+        type: 'category',
+        categories: categories,
+        labels: {
+            format: filter == 'lastyear' ? 'MMM' : (filter == 'lastmonth' ? 'DD' : 'YYYY-MM-DD'),
+            rotate: -45 // Optional: Rotate labels if they overlap
+        },
+        tickPlacement: 'on'
+    },
                 yaxis: {
         tickAmount: 10, // Set a fixed number of ticks
         labels: {

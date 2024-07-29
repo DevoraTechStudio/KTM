@@ -88,6 +88,7 @@ const creatdriver = async (req, res) => {
                 substances: getFileName(substances),
                 active: 0,
                 leave: 0,
+                verifytoken:'ktmtest',
                 driverid: nextdriverId
                 // Add other fields as needed
             });

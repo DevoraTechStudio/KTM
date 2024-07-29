@@ -1,0 +1,38 @@
+
+const md5 = require('md5');
+const nodemailer = require('nodemailer');
+const Driver = require('../model/Driver'); // Adjust the path as needed
+
+const driverlogin = async (req, res) => {
+    try {
+        const email = req.body.email;
+        const password = req.body.password;
+
+        // Find driver by email
+        const driver = await Driver.findOne({ email: email });
+
+        if (!driver) {
+            return res.status(401).json({ message: 'Driver Not Found' });
+        }
+
+        // Hash the input password
+        const hashedPassword = md5(password);
+
+        // Compare the hashed password with the stored hashed password
+        if (hashedPassword === driver.password) {
+            res.status(200).json({ message: 'Login successful', driver });
+        } else {
+            res.status(401).json({ error: 'Incorrect password' });
+        }
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Internal server error' });
+    }
+};
+
+
+
+
+module.exports = {
+    driverlogin,
+};

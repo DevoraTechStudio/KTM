@@ -10,7 +10,7 @@ const checklogin = async (req, res) => {
         if (user) {
             const hashedPassword = md5(req.body.password);
           //check if password matches
-          const result = hashedPassword === user.password;
+          const result = hashedPassword == user.password;
           if (result) {
             req.session.user = user;
         res.redirect('/dashboard');

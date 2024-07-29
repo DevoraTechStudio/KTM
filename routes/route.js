@@ -12,6 +12,8 @@ const { dashboard,} = require('../controllers/dashboardController');
 
 // api 
 const {tripdata} = require('../api/tripdata');
+const {driverlogin} = require('../api/login');
+const {pretrip} = require('../api/pretrip');
 
 
 // dashboard 
@@ -67,5 +69,7 @@ router.get('/exportdriver/:id', exportdriver);
 
 // api 
 router.get('/tripdata/:filter?', tripdata);
+router.post('/driverlogin', driverlogin);
+router.post('/pretrip', pretrip);
 
 module.exports = router;
