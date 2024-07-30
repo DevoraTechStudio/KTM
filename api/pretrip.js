@@ -18,7 +18,7 @@ const pretrip = async (req, res) => {
    }
     // Check for missing required fields
     if (!token || !driverid || !tripid || !odometer || !tripstarttemperature || !type || !odometerimg) {
-        return res.status(200).json({ message: 'All fields are required' });
+        return res.status(200).json({  success: false, message: 'All fields are required' });
     }
 
 

@@ -173,12 +173,13 @@
                     </div>
 
                     <div class="
-                    table-responsive mt-3">
+                    table-responsive mt-3" style="scrollbar-color: rgba(1, 98, 177, 1) rgba(1, 98, 177, 0.1);
+  scrollbar-width: thin; ">
                         <table id="driversTable" class="table table-striped  table-bordered">
                             <thead>
                                 <tr style="background: rgba(250, 250, 250, 1);
 ">
-                                    <th scope="col" class="history-th">Driver Name</th>
+                                    <th scope="col" class="history-th ">Driver Name</th>
                                     <% 
                                     // Output each date as a table header cell
                                     dateArray.forEach(date => { %>
@@ -187,9 +188,11 @@
                                 </tr>
                             </thead>
                             <tbody class="history-td">
-                                <% driver.forEach(drivers => { %>
+                                <% drivertrips.forEach(drivers => { %>
                                 <tr>
-                                    <td scope="row" class="history-td"><%= drivers.firstname %> &nbsp; <%= drivers.lastname %></td>
+                                    <td scope="row" class="history-td"><%= drivers.driverid %> </td>
+                                    <td scope="row" class="history-td"><%= drivers.clientname %> </td>
+                                    <!-- <td scope="row" class="history-td"><%= drivers.firstname %> &nbsp; <%= drivers.lastname %></td> -->
                                    
                                 </tr>
                         

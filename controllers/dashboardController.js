@@ -120,23 +120,7 @@ const dashboard = async (req, res) => {
 
 
 
-//    get cureemt week date 
 
-function getCurrentWeekDates() {
-    const startOfWeek = moment().startOf('week');
-    const endOfWeek = moment().endOf('week');
-
-    let currentWeekDates = [];
-    let day = startOfWeek;
-
-    while (day <= endOfWeek) {
-        currentWeekDates.push(day.format('MM/DD/YYYY'));
-        day = day.add(1, 'day');
-    }
-
-    return currentWeekDates;
-}
-const curruntweekdates = getCurrentWeekDates();
 
 driver = await Driver.find();
 
@@ -162,6 +146,8 @@ const getDriversTripsAndLeaves = async () => {
                 allTrips.push({
                     tripstartdate: trip.tripstartdate,
                     tripenddate: trip.tripenddate,
+                    driverid: trip.drivername,
+                    clientname: trip.clientname,
                 });
             });
 
@@ -175,6 +161,8 @@ const getDriversTripsAndLeaves = async () => {
                 allLeaves.push({
                     leaveStartDate: leave.startdate,
                     leaveEndDate: leave.enddate,
+                    driverid: leave.driverid,
+
                 });
             });
         }
@@ -186,7 +174,7 @@ const getDriversTripsAndLeaves = async () => {
         return {
             minStartDate,
             maxEndDate,
-            trips: allTrips,
+            drivertrips: allTrips,
             leaves: allLeaves
         };
     } catch (error) {
@@ -195,10 +183,10 @@ const getDriversTripsAndLeaves = async () => {
 };
 
 // Function to calculate min and max dates
-function calculateMinMaxDates(trips, leaves) {
-    const allStartDates = trips.map(trip => new Date(trip.tripstartdate))
+function calculateMinMaxDates(drivertrips, leaves) {
+    const allStartDates = drivertrips.map(trip => new Date(trip.tripstartdate))
         .concat(leaves.map(leave => new Date(leave.leaveStartDate)));
-    const allEndDates = trips.map(trip => new Date(trip.tripenddate))
+    const allEndDates = drivertrips.map(trip => new Date(trip.tripenddate))
         .concat(leaves.map(leave => new Date(leave.leaveEndDate)));
 
     const minStartDate = new Date(Math.min(...allStartDates));
@@ -216,7 +204,7 @@ getDriversTripsAndLeaves().then(result => {
 });
 
 const result = await getDriversTripsAndLeaves();
-const { minStartDate, maxEndDate } = result;
+const { minStartDate, maxEndDate ,drivertrips} = result;
  const startDate = new Date(minStartDate );
 const endDate = new Date( maxEndDate );
 
@@ -230,8 +218,10 @@ for (let date = startDate; date <= endDate; date.setDate(date.getDate() + 1)) {
 }
 
 
-        res.render("dashboard",{  dateArray,
-           driver,curruntweekdates,booktrips,user,trips,tripstatus,formatDate,plannedTripCount,totalProductRate,PendingProductRate,ongoingProductRate,CompleteProductRate,totalTripCount,CompleteTripCount,ongoingTripCount,message,error });
+
+
+        res.render("dashboard",{  dateArray,drivertrips,
+           driver,booktrips,user,trips,tripstatus,formatDate,plannedTripCount,totalProductRate,PendingProductRate,ongoingProductRate,CompleteProductRate,totalTripCount,CompleteTripCount,ongoingTripCount,message,error });
     } else {
         res.redirect("/"); // Redirect to login if user is not authenticated
     }
