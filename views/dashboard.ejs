@@ -163,13 +163,7 @@
                     <div class=" driver-text">
                         <h5>Trip History</h5>
                     </div>
-                    <form action="" class="col-md-3 text-end">
-                        <div class="form-group input-container ">
-                            <i class="ri-search-line input-icon" style="top:44%;"></i>
-                            <input type="email" class="col-12 form-input me-2" style="padding: 8px 50px;" id="customSearchBox"
-                                name="email" required="" placeholder="Driver Name">
-                        </div>
-                    </form> 
+                   
                     </div>
 
                     <div class="
@@ -191,59 +185,74 @@
                                 <% 
                                 Object.keys(driverData).forEach(driverId => {
                                     const driver = driverData[driverId];
-                                %>
-                                    <tr>
-                                        <td class="highlighted"><%= driver.name %></td>
-                                        <% 
-                                        let currentColspan = 0;
-                                        for (let i = 0; i < dateArray.length; i++) {
-                                            const dateString = new Date(dateArray[i]).toISOString().split('T')[0];
-                                            const events = driver.events[dateString] || [];
-                                            const hasEvents = events.length > 0;
-                    
-                                            if (hasEvents) {
-                                                const eventText = events.map(event => {
-                                                    if (event.type === 'leave') {
-                                                        return 'Vacations';
-                                                    } else {
-                                                        return `${event.clientName}`;
-                                                    }
-                                                }).join(', ');
-                    
+                            %>
+                                <tr>
+                                    <td class="highlighted"><%= driver.name %></td>
+                                    <% 
+                                    let i = 0;
+                                    while (i < dateArray.length) {
+                                        const dateString = new Date(dateArray[i]).toISOString().split('T')[0];
+                                        const events = driver.events[dateString] || [];
+                                        const hasEvents = events.length > 0;
+                            
+                                        if (hasEvents) {
+                                            let eventText = '';
+                                            let cellStyle = '';
+                                            let currentColspan = 0;
+                            
+                                            events.forEach(event => {
+                                                if (event.type === 'Leave') {
+                                                    eventText = 'Vacations';
+                                                    
+                                                } else {
+                                                    eventText = `${event.clientName}`;
+                                                }
+                            
                                                 // Determine style based on clientName
-                                                let cellStyle = '';
-                                                events.forEach(event => {
-                                                    if (event.clientName === 'ruan') {
-                                                        cellStyle = 'background-color: red;';
-                                                    }
-                                                });
-                    
-                                                // Check the number of columns this event should span
-                                                // Calculate the number of days this event spans
-                                                const eventStartDate = new Date(events.startDate);
-                                                const eventEndDate = new Date(events.endDate);
+                                                if (event.clientName === 'ruan') {
+                                                    cellStyle = 'background-color: rgba(17, 85, 204, 1);  ';
+                                                }
+                                                if (event.type === 'Leave') {
+                                                    cellStyle = 'background-color: black !important;  ';
+                                                }
+                                                if (event.clientName === 'nepal') {
+                                                    cellStyle = 'background-color:  rgba(180, 95, 6, 1) !important;  ';
+                                                }
+                            
+                            
+                                                // Calculate days span for this event
+                                                const eventStartDate = new Date(event.startDate);
+                                                const eventEndDate = new Date(event.endDate);
                                                 const daysCount = Math.ceil((eventEndDate - eventStartDate) / (1000 * 60 * 60 * 24)) + 1;
+                                                
+                                                // Adjust colspan and iterate through dates
                                                 currentColspan = daysCount;
-                                        %>
-                                                <td 
-                                                    class ="centered" 
-                                                    style ="<%= cellStyle %>"
-                                                    colspan="<%= currentColspan %>"
-                                                >
-                                                    <%= eventText %>
-                                                </td>
-                                        <% 
-                                                // Skip the next columns as they are included in the current colspan
-                                                i += (currentColspan - 1);
-                                            } else {
-                                        %>
-                                                <td class="no-events"></td>
-                                        <% 
-                                            }
-                                        } 
-                                        %>
-                                    </tr>
-                                <% }); %>
+                                            });
+                            
+                                    %>
+                                        <td    colspan="<%= currentColspan %>">
+                               <p
+                                             class="centered mb-0 "  
+                                            style="<%= cellStyle %> border-radius: 5px;color:white; font-size:18px; padding: 9px;"
+                                          
+                                        >
+                                            <%= eventText %>
+                               </p>
+                                        </td>
+                                    <% 
+                                        // Skip columns based on colspan
+                                        i += currentColspan;
+                                    } else {
+                                    %>
+                                        <td class="no-events"></td>
+                                    <% 
+                                        i++;
+                                    }
+                                    } 
+                                    %>
+                                </tr>
+                            <% }); %>
+                                
                             </tbody>
                         </table>
                         

@@ -142,29 +142,56 @@ const getDriversTripsAndLeaves = async () => {
             });
 
             // Add trip dates to the allTrips array
-            trips.forEach(trip => {
+            // trips.forEach(trip => {
+            //     allTrips.push({
+            //         tripstartdate: trip.tripstartdate,
+            //         tripenddate: trip.tripenddate,
+            //         driverid: trip.drivername,
+            //         clientname: trip.clientname,
+            //     });
+            // });
+            for (const trip of trips) {
+                const driver = await Driver.findById(trip.drivername);
+                const driverName = driver ? `${driver.firstname} ${driver.lastname}` : 'Unknown';
+
                 allTrips.push({
                     tripstartdate: trip.tripstartdate,
                     tripenddate: trip.tripenddate,
                     driverid: trip.drivername,
+
+                    drivername: driverName, // Update to use driverName
                     clientname: trip.clientname,
                 });
-            });
+            }
+
 
             // Find leaves associated with the current driver
             const leaves = await driverleave.find({
                 driverid: driver._id // Replace `driverid` with your actual field name
             });
 
-            // Add leave dates to the allLeaves array
-            leaves.forEach(leave => {
+            // // Add leave dates to the allLeaves array
+            // leaves.forEach(leave => {
+            //     allLeaves.push({
+            //         leaveStartDate: leave.startdate,
+            //         leaveEndDate: leave.enddate,
+            //         driverid: leave.driverid,
+
+            //     });
+            // });
+
+            for (const leave of leaves) {
+                const driver = await Driver.findById(leave.driverid);
+                const driverName = driver ? `${driver.firstname} ${driver.lastname}` : 'Unknown';
+
                 allLeaves.push({
-                    leaveStartDate: leave.startdate,
+            
+                    drivername: driverName,
+              leaveStartDate: leave.startdate,
                     leaveEndDate: leave.enddate,
                     driverid: leave.driverid,
-
                 });
-            });
+            }
         }
 
         // Calculate min and max dates
@@ -225,10 +252,11 @@ const getDriverTripsAndLeavesByDate = async () => {
     const driverData = {};
 
     // Helper function to add events to driver data
-    const addEventToDriver = (driverId, startDate, endDate, clientName, type) => {
+    const addEventToDriver = (driverId, drivername, startDate, endDate, clientName, type) => {
         if (!driverData[driverId]) {
-            driverData[driverId] = { name: driverId, events: {} };
+            driverData[driverId] = { name: drivername, events: {} };
         }
+    
 
         let currentDate = new Date(startDate);
         while (currentDate <= new Date(endDate)) {
@@ -236,19 +264,19 @@ const getDriverTripsAndLeavesByDate = async () => {
             if (!driverData[driverId].events[dateString]) {
                 driverData[driverId].events[dateString] = [];
             }
-            driverData[driverId].events[dateString].push({ clientName, type });
+            driverData[driverId].events[dateString].push({ clientName,startDate,endDate, type,drivername });
             currentDate.setDate(currentDate.getDate() + 1);
         }
     };
 
     // Process trips
     for (const trip of drivertrips) {
-        addEventToDriver(trip.driverid, trip.tripstartdate, trip.tripenddate, trip.clientname, 'Trip');
+        addEventToDriver(trip.driverid, trip.drivername, trip.tripstartdate, trip.tripenddate, trip.clientname, 'Trip');
     }
 
     // Process leaves
     for (const leave of leaves) {
-        addEventToDriver(leave.driverid, leave.leaveStartDate, leave.leaveEndDate, '', 'Leave');
+        addEventToDriver(leave.driverid, leave.drivername, leave.leaveStartDate, leave.leaveEndDate, '', 'Leave');
     }
 
     return driverData;

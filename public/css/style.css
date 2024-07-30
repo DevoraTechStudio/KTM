@@ -1006,7 +1006,7 @@ text-align: center;
 
 .table-striped>tbody>tr:nth-of-type(even)>* {
 
-  --bs-table-accent-bg:  rgba(250, 250, 250, 1);
+ background-color:  rgba(250, 250, 250, 1);
   font-family: 'Lexend';
   font-size: 14px;
   text-align: center;
@@ -1015,9 +1015,9 @@ text-align: center;
   font-weight: 400;
   color: var(--gray-color);
 }
-.history-td>tr>td{
-  padding-bottom: 5px !important;
-  padding-top: 17px !important;
+.history-td>tr>td {
+  padding-bottom: 10px !important;
+  padding-top: 10px !important;
 }
 
 .driver-td>tr>td{
