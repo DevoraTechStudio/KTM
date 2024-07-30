@@ -30,9 +30,6 @@ const driverlogin = async (req, res) => {
     }
 };
 
-
-
-
 module.exports = {
     driverlogin,
 };

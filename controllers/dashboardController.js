@@ -204,7 +204,7 @@ getDriversTripsAndLeaves().then(result => {
 });
 
 const result = await getDriversTripsAndLeaves();
-const { minStartDate, maxEndDate ,drivertrips} = result;
+const { minStartDate, maxEndDate ,drivertrips,leaves} = result;
  const startDate = new Date(minStartDate );
 const endDate = new Date( maxEndDate );
 
@@ -217,10 +217,47 @@ for (let date = startDate; date <= endDate; date.setDate(date.getDate() + 1)) {
     dateArray.push(new Date(date).toISOString().split('T')[0]);
 }
 
+const getDriverTripsAndLeavesByDate = async () => {
+    const result = await getDriversTripsAndLeaves();
+    const { drivertrips, leaves } = result;
+
+    // Create a dictionary to store driver data
+    const driverData = {};
+
+    // Helper function to add events to driver data
+    const addEventToDriver = (driverId, startDate, endDate, clientName, type) => {
+        if (!driverData[driverId]) {
+            driverData[driverId] = { name: driverId, events: {} };
+        }
+
+        let currentDate = new Date(startDate);
+        while (currentDate <= new Date(endDate)) {
+            const dateString = currentDate.toISOString().split('T')[0];
+            if (!driverData[driverId].events[dateString]) {
+                driverData[driverId].events[dateString] = [];
+            }
+            driverData[driverId].events[dateString].push({ clientName, type });
+            currentDate.setDate(currentDate.getDate() + 1);
+        }
+    };
+
+    // Process trips
+    for (const trip of drivertrips) {
+        addEventToDriver(trip.driverid, trip.tripstartdate, trip.tripenddate, trip.clientname, 'Trip');
+    }
+
+    // Process leaves
+    for (const leave of leaves) {
+        addEventToDriver(leave.driverid, leave.leaveStartDate, leave.leaveEndDate, '', 'Leave');
+    }
+
+    return driverData;
+};
 
 
+const driverData = await getDriverTripsAndLeavesByDate();
 
-        res.render("dashboard",{  dateArray,drivertrips,
+        res.render("dashboard",{  dateArray,drivertrips,driverData,
            driver,booktrips,user,trips,tripstatus,formatDate,plannedTripCount,totalProductRate,PendingProductRate,ongoingProductRate,CompleteProductRate,totalTripCount,CompleteTripCount,ongoingTripCount,message,error });
     } else {
         res.redirect("/"); // Redirect to login if user is not authenticated

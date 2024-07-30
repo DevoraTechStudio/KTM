@@ -188,17 +188,59 @@
                                 </tr>
                             </thead>
                             <tbody class="history-td">
-                                <% drivertrips.forEach(drivers => { %>
-                                <tr>
-                                    <td scope="row" class="history-td"><%= drivers.driverid %> </td>
-                                    <td scope="row" class="history-td"><%= drivers.clientname %> </td>
-                                    <!-- <td scope="row" class="history-td"><%= drivers.firstname %> &nbsp; <%= drivers.lastname %></td> -->
-                                   
-                                </tr>
-                        
-                                <% }) %>
-
-                             
+                                <% 
+                                Object.keys(driverData).forEach(driverId => {
+                                    const driver = driverData[driverId];
+                                %>
+                                    <tr>
+                                        <td class="highlighted"><%= driver.name %></td>
+                                        <% 
+                                        let currentColspan = 0;
+                                        for (let i = 0; i < dateArray.length; i++) {
+                                            const dateString = new Date(dateArray[i]).toISOString().split('T')[0];
+                                            const events = driver.events[dateString] || [];
+                                            const hasEvents = events.length > 0;
+                    
+                                            if (hasEvents) {
+                                                const eventText = events.map(event => {
+                                                    if (event.type === 'leave') {
+                                                        return 'Vacations';
+                                                    } else {
+                                                        return `${event.clientName}`;
+                                                    }
+                                                }).join(', ');
+                    
+                                                // Determine style based on clientName
+                                                let cellStyle = '';
+                                                events.forEach(event => {
+                                                    if (event.clientName === 'ruan') {
+                                                        cellStyle = 'background-color: red;';
+                                                    }
+                                                });
+                    
+                                                // Check the number of columns this event should span
+                                                
+                                                currentColspan = events.length;
+                                        %>
+                                                <td 
+                                                    class="centered" 
+                                                    style="<%= cellStyle %>"
+                                                    colspan="<%= currentColspan %>"
+                                                >
+                                                    <%= eventText %>
+                                                </td>
+                                        <% 
+                                                // Skip the next columns as they are included in the current colspan
+                                                i += (currentColspan - 1);
+                                            } else {
+                                        %>
+                                                <td class="no-events"></td>
+                                        <% 
+                                            }
+                                        } 
+                                        %>
+                                    </tr>
+                                <% }); %>
                             </tbody>
                         </table>
                         
