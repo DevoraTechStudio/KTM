@@ -1408,3 +1408,13 @@ font-weight: 500;
  width: 3% !important; 
  height: 23px !important;
 }
+ .driver-tabel{
+  border: 1px solid  rgba(223, 229, 234, 1);
+  border-radius: 10px;
+  padding: 20px;
+ }
+ .driver-text{
+  font-family: 'Lexend';
+font-size: 18px;
+font-weight: 500;
+ }
