@@ -219,12 +219,15 @@
                                                 });
                     
                                                 // Check the number of columns this event should span
-                                                
-                                                currentColspan = events.length;
+                                                // Calculate the number of days this event spans
+                                                const eventStartDate = new Date(events.startDate);
+                                                const eventEndDate = new Date(events.endDate);
+                                                const daysCount = Math.ceil((eventEndDate - eventStartDate) / (1000 * 60 * 60 * 24)) + 1;
+                                                currentColspan = daysCount;
                                         %>
                                                 <td 
-                                                    class="centered" 
-                                                    style="<%= cellStyle %>"
+                                                    class ="centered" 
+                                                    style ="<%= cellStyle %>"
                                                     colspan="<%= currentColspan %>"
                                                 >
                                                     <%= eventText %>
