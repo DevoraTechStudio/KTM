@@ -12,7 +12,7 @@ const driverlogin = async (req, res) => {
         const driver = await Driver.findOne({ email: email });
 
         if (!driver) {
-            return res.status(200).json({ success: false, message: 'Driver not found' });
+            return res.status(200).json({success: true , message: 'Driver Not Found' });
         }
 
         // Hash the input password

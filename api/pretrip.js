@@ -32,7 +32,7 @@ const pretrip = async (req, res) => {
         // Extract only the current time
         const currentTime = new Date().toLocaleTimeString('en-GB', { hour12: false }); // 'en-GB' for 24-hour format
 
-    if (!matches) { 
+    if (!matches) {
         return res.status(200).json({ message: 'Invalid image   upload only Jpeg , Png , Jpg' });
     }
     base64Img.img(odometerimg, 'uploads', filename, async (err, filepath) => {
