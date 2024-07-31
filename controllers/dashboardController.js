@@ -122,9 +122,171 @@ const dashboard = async (req, res) => {
 
 
 
+driver = await Driver.find();
 
-        res.render("dashboard",{  
-           booktrips,user,trips,tripstatus,formatDate,plannedTripCount,totalProductRate,PendingProductRate,ongoingProductRate,CompleteProductRate,totalTripCount,CompleteTripCount,ongoingTripCount,message,error });
+const getDriversTripsAndLeaves = async () => {
+    try {
+        // Retrieve all drivers
+        const drivers = await Driver.find();
+
+        // Initialize arrays to hold trip and leave dates
+        const allTrips = [];
+        const allLeaves = [];
+
+        // Loop through each driver
+        for (const driver of drivers) {
+            // Find trips associated with the current driver and filter by status
+            const trips = await trip.find({
+                drivername: driver._id, // Replace `drivername` with your actual field name
+                tripstatus: { $in: ['0', '1'] } // Adjust according to your status field values
+            });
+
+            // Add trip dates to the allTrips array
+            // trips.forEach(trip => {
+            //     allTrips.push({
+            //         tripstartdate: trip.tripstartdate,
+            //         tripenddate: trip.tripenddate,
+            //         driverid: trip.drivername,
+            //         clientname: trip.clientname,
+            //     });
+            // });
+            for (const trip of trips) {
+                const driver = await Driver.findById(trip.drivername);
+                const driverName = driver ? `${driver.firstname} ${driver.lastname}` : 'Unknown';
+
+                allTrips.push({
+                    tripstartdate: trip.tripstartdate,
+                    tripenddate: trip.tripenddate,
+                    driverid: trip.drivername,
+
+                    drivername: driverName, // Update to use driverName
+                    clientname: trip.clientname,
+                });
+            }
+
+
+            // Find leaves associated with the current driver
+            const leaves = await driverleave.find({
+                driverid: driver._id // Replace `driverid` with your actual field name
+            });
+
+            // // Add leave dates to the allLeaves array
+            // leaves.forEach(leave => {
+            //     allLeaves.push({
+            //         leaveStartDate: leave.startdate,
+            //         leaveEndDate: leave.enddate,
+            //         driverid: leave.driverid,
+
+            //     });
+            // });
+
+            for (const leave of leaves) {
+                const driver = await Driver.findById(leave.driverid);
+                const driverName = driver ? `${driver.firstname} ${driver.lastname}` : 'Unknown';
+
+                allLeaves.push({
+            
+                    drivername: driverName,
+              leaveStartDate: leave.startdate,
+                    leaveEndDate: leave.enddate,
+                    driverid: leave.driverid,
+                });
+            }
+        }
+
+        // Calculate min and max dates
+        const { minStartDate, maxEndDate } = calculateMinMaxDates(allTrips, allLeaves);
+
+        // Return the result including min and max dates
+        return {
+            minStartDate,
+            maxEndDate,
+            drivertrips: allTrips,
+            leaves: allLeaves
+        };
+    } catch (error) {
+        console.error('Error fetching drivers, trips, and leaves:', error);
+    }
+};
+
+// Function to calculate min and max dates
+function calculateMinMaxDates(drivertrips, leaves) {
+    const allStartDates = drivertrips.map(trip => new Date(trip.tripstartdate))
+        .concat(leaves.map(leave => new Date(leave.leaveStartDate)));
+    const allEndDates = drivertrips.map(trip => new Date(trip.tripenddate))
+        .concat(leaves.map(leave => new Date(leave.leaveEndDate)));
+
+    const minStartDate = new Date(Math.min(...allStartDates));
+    const maxEndDate = new Date(Math.max(...allEndDates));
+
+    return {
+        minStartDate: minStartDate.toISOString().split('T')[0], // Format to YYYY-MM-DD
+        maxEndDate: maxEndDate.toISOString().split('T')[0] // Format to YYYY-MM-DD
+    };
+}
+
+// Call the function to execute
+getDriversTripsAndLeaves().then(result => {
+    console.log('Result:', result);
+});
+
+const result = await getDriversTripsAndLeaves();
+const { minStartDate, maxEndDate ,drivertrips,leaves} = result;
+ const startDate = new Date(minStartDate );
+const endDate = new Date( maxEndDate );
+
+// Initialize an array to hold date strings
+let dateArray = [];
+
+// Loop from startDate to endDate
+for (let date = startDate; date <= endDate; date.setDate(date.getDate() + 1)) {
+    // Format the date as YYYY-MM-DD
+    dateArray.push(new Date(date).toISOString().split('T')[0]);
+}
+
+const getDriverTripsAndLeavesByDate = async () => {
+    const result = await getDriversTripsAndLeaves();
+    const { drivertrips, leaves } = result;
+
+    // Create a dictionary to store driver data
+    const driverData = {};
+
+    // Helper function to add events to driver data
+    const addEventToDriver = (driverId, drivername, startDate, endDate, clientName, type) => {
+        if (!driverData[driverId]) {
+            driverData[driverId] = { name: drivername, events: {} };
+        }
+    
+
+        let currentDate = new Date(startDate);
+        while (currentDate <= new Date(endDate)) {
+            const dateString = currentDate.toISOString().split('T')[0];
+            if (!driverData[driverId].events[dateString]) {
+                driverData[driverId].events[dateString] = [];
+            }
+            driverData[driverId].events[dateString].push({ clientName,startDate,endDate, type,drivername });
+            currentDate.setDate(currentDate.getDate() + 1);
+        }
+    };
+
+    // Process trips
+    for (const trip of drivertrips) {
+        addEventToDriver(trip.driverid, trip.drivername, trip.tripstartdate, trip.tripenddate, trip.clientname, 'Trip');
+    }
+
+    // Process leaves
+    for (const leave of leaves) {
+        addEventToDriver(leave.driverid, leave.drivername, leave.leaveStartDate, leave.leaveEndDate, '', 'Leave');
+    }
+
+    return driverData;
+};
+
+
+const driverData = await getDriverTripsAndLeavesByDate();
+
+        res.render("dashboard",{  dateArray,drivertrips,driverData,
+           driver,booktrips,user,trips,tripstatus,formatDate,plannedTripCount,totalProductRate,PendingProductRate,ongoingProductRate,CompleteProductRate,totalTripCount,CompleteTripCount,ongoingTripCount,message,error });
     } else {
         res.redirect("/"); // Redirect to login if user is not authenticated
     }
