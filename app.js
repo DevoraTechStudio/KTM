@@ -42,6 +42,7 @@ mongoose.connect(dbURI, {
 
 app.set("view engine", "ejs");
 app.use(bodyParser.urlencoded({ extended: true }));
+app.use(express.urlencoded({ extended: true }));
 app.use(bodyParser.json());
 app.use(require("express-session")({
     secret: "Rusty is a dog",
@@ -521,7 +522,12 @@ app.get("/logout", (req, res) => {
 
 // api 
 app.get('/tripdata/:filter?', route);
+app.use((req, res, next) => {
+    req.formData = req.body;
+    next();
+  });
 app.post('/driverlogin', route);
+
 app.post('/pretrip', route);
 app.post('/driverlocation', route);
 const PORT = process.env.PORT || 3004;

@@ -1,5 +1,7 @@
 
 const md5 = require('md5');
+const express = require('express');
+
 const nodemailer = require('nodemailer');
 const Driver = require('../model/Driver'); // Adjust the path as needed
 
@@ -7,7 +9,7 @@ const driverlogin = async (req, res) => {
     try {
         const email = req.body.email;
         const password = req.body.password;
-
+ console.log(email);
         // Find driver by email
         const driver = await Driver.findOne({ email: email });
 
