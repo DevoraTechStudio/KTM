@@ -35,8 +35,9 @@ const formatDate = (date) => {
 
 
       const trips = await fetchTrips(startDate, endDate,filter); 
+      const incomeformattedTrips = incomeTrips(trips); 
       
-      const formattedTrips = formatTrips(trips, filter); 
+      const formattedTrips = formatTrips(trips, filter,incomeformattedTrips); 
 
       res.json({ formattedTrips, startDate, endDate });
   } 
@@ -52,13 +53,46 @@ const formatDate = (date) => {
         }).exec();
 
         return trips;
+        
     } catch (err) {
         console.error('Error fetching trips:', err);
         return [];
     }
 };
 console.log(fetchTrips);
-const formatTrips = (trips, filter) => {
+const incomeTrips = (trips, filter) => {
+    const plannedTripCount = trips.filter(trip => trip.tripstatus == 0).length;
+    const ongoingTripCount = trips.filter(trip => trip.tripstatus == 1).length;
+    const CompleteTripCount = trips.filter(trip => trip.tripstatus == 2).length;
+    const totalTripCount = plannedTripCount + ongoingTripCount + CompleteTripCount;
+    
+    // Calculate the total product rate for trips with tripstatus == 0
+    const PendingProductRate = trips
+    .filter(trip => trip.tripstatus == 0)
+    .reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
+    
+    
+    
+    // Calculate the total product rate for ongoing trip with tripstatus == 1
+    const ongoingProductRate = trips
+    .filter(trip => trip.tripstatus == 1)
+    .reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
+    
+    
+    // Calculate the total product rate for deleverd with tripstatus == 2
+    const CompleteProductRate = trips   
+    .filter(trip => trip.tripstatus == 2)
+    .reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
+    
+    
+    const totalProductRate  = PendingProductRate + ongoingProductRate + CompleteProductRate;
+    return {
+       
+        totalProductRate
+    };
+    }
+    
+const formatTrips = (trips, filter,incomeformattedTrips) => {
     let formattedTrips;
 
     if (filter == 'lastmonth') {
@@ -70,6 +104,8 @@ const formatTrips = (trips, filter) => {
             pendingOrders: new Array(31).fill(0),
             completeOrders: new Array(31).fill(0),
             totalOrders: new Array(31).fill(0),
+            totalincome: new Array(31).fill(0),
+
         };
     } else if (filter == 'lastweek'){
          formattedTrips = {
@@ -77,6 +113,8 @@ const formatTrips = (trips, filter) => {
             pendingOrders: new Array(7).fill(0),
             completeOrders: new Array(7).fill(0),
             totalOrders: new Array(7).fill(0),
+            totalincome: new Array(7).fill(0),
+
         };
     }else{
    
@@ -86,6 +124,7 @@ const formatTrips = (trips, filter) => {
             pendingOrders: new Array(12).fill(0),
             completeOrders: new Array(12).fill(0),
             totalOrders: new Array(12).fill(0),
+            totalincome: new Array(12).fill(0),
     
     }
     }
@@ -94,7 +133,8 @@ const formatTrips = (trips, filter) => {
      const start = moment(trip.tripstartdate);
         const end = moment(trip.tripenddate);
         const status = trip.tripstatus; 
-
+        const income = parseFloat(trip.productrate || 0); 
+console.log(income);
         if (filter == 'lastmonth') {
                 const dayIndex = start.date() - 1; // Get day index (0-based)
     
@@ -107,9 +147,9 @@ const formatTrips = (trips, filter) => {
                 }
     
                 formattedTrips.totalOrders[dayIndex]++;
+                formattedTrips.totalincome[dayIndex] += income;
                 start.add(1, 'day'); // Move to the next day
          
-             console.log(formattedTrips);
         } else if (filter == 'lastweek') {
             const today = moment();
             startOfWeek = moment(today).subtract(1, 'week').startOf('week').format('YYYY-MM-DD');
@@ -138,16 +178,17 @@ const formatTrips = (trips, filter) => {
                         }
     
                         formattedTrips.totalOrders[dayIndex]++;
+                        formattedTrips.totalincome[dayIndex] += income;
                     }
                     tripStart.add(1, 'day'); // Move to the next day
                 
             }
      
-         console.log(formattedTrips);
         } else {
             // Default or other filters
             const month = start.month(); // Get month index (0-based)
             formattedTrips.totalOrders[month]++;
+            formattedTrips.totalincome[month] += income;
             if (status == 0) {
                 formattedTrips.pendingOrders[month]++;
             } else if (status == 1) {
@@ -156,12 +197,16 @@ const formatTrips = (trips, filter) => {
                 formattedTrips.completeOrders[month]++;
             }
         }
+        console.log(formattedTrips);
         
     });
 
     return formattedTrips;
+    
      
 }
+
+
 module.exports = {
     tripdata
   };

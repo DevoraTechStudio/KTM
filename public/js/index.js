@@ -1,6 +1,30 @@
 
-// load more 
+// password eye hide and shoe 
 
+
+// $(".toggle-password").click(function() {
+//   $(this).toggleClass("ri-eye-off-line");
+//   input = $(this).parent().find("input");
+//   if (input.attr("type") == "password") {
+//       input.attr("type", "text");
+//   } else {
+//       input.attr("type", "password");
+//   }
+// });
+document.addEventListener('DOMContentLoaded', function() {
+  const togglePassword = document.querySelector('.toggle-password');
+  const passwordField = document.querySelector('#password');
+
+  togglePassword.addEventListener('click', function() {
+      // Toggle the type attribute using the type property
+      const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+      passwordField.setAttribute('type', type);
+
+      // Toggle the eye icon (optional, you can add/modify styles here)
+      this.classList.toggle('ri-eye-off-line'); // Example of icon toggling
+      this.classList.toggle('ri-eye-line');
+  });
+});
 
 // // sidebar
 // $(document).ready(function() {
@@ -115,18 +139,7 @@ document.addEventListener("DOMContentLoaded", function() {
   });
 });
 
-// password eye hide and shoe 
 
-
-$(".toggle-password").click(function() {
-  $(this).toggleClass("ri-eye-off-line");
-  input = $(this).parent().find("input");
-  if (input.attr("type") == "password") {
-      input.attr("type", "text");
-  } else {
-      input.attr("type", "password");
-  }
-});
 
 // owl careosel 
  $(function() {

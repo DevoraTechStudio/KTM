@@ -210,13 +210,13 @@
                             
                                                 // Determine style based on clientName
                                                 if (event.clientName === 'ruan') {
-                                                    cellStyle = 'background-color: rgba(17, 85, 204, 1);  '
+                                                    cellStyle = 'background-color: rgba(17, 85, 204, 1);  ';
                                                 }
                                                 if (event.type === 'Leave') {
-                                                    cellStyle = 'background-color: black !important;  '
+                                                    cellStyle = 'background-color: black !important;  ';
                                                 }
                                                 if (event.clientName === 'nepal') {
-                                                    cellStyle = 'background-color:  rgba(180, 95, 6, 1) !important;  '
+                                                    cellStyle = 'background-color:  rgba(180, 95, 6, 1) !important;  ';
                                                 }
                             
                             
@@ -232,7 +232,7 @@
                                     %>
                                         <td    colspan="<%= currentColspan %>">
                                <p
-                                             class="centered mb-0"  
+                                             class="centered mb-0 "  
                                             style="<%= cellStyle %> border-radius: 5px;color:white; font-size:18px; padding: 9px;"
                                           
                                         >
@@ -579,7 +579,8 @@
                 ongoingOrders: new Array(categories.length).fill(0),
                 pendingOrders: new Array(categories.length).fill(0),
                 completeOrders: new Array(categories.length).fill(0),
-                totalOrders: new Array(categories.length).fill(0)
+                totalOrders: new Array(categories.length).fill(0),
+                totalincome: new Array(categories.length).fill(0),
             };
 
             formattedTrips.ongoingOrders.forEach((value, index) => {
@@ -602,22 +603,39 @@
                     dataMapping.totalOrders[index] = value;
                 }
             });
+            formattedTrips.totalincome.forEach((value, index) => {
+                if (index < dataMapping.totalincome.length) {
+                    dataMapping.totalincome[index] = value;
+                }
+            });
 
             var options = {
                 series: [
                 {
                     name: 'Booked Orders',
-                    data: dataMapping.pendingOrders
+                    data: dataMapping.pendingOrders,
+                    yAxisIndex: 1
                 },{
                     name: 'Ongoing Orders',
-                    data: dataMapping.ongoingOrders
+                    data: dataMapping.ongoingOrders,
+                    yAxisIndex: 1
                 },  {
                     name: 'Complete Orders',
-                    data: dataMapping.completeOrders
+                    data: dataMapping.completeOrders,
+                    yAxisIndex: 1
                 }, {
                     name: 'Total Orders',
-                    data: dataMapping.totalOrders
-                }],
+                    data: dataMapping.totalOrders,
+                    yAxisIndex: 1
+                    
+                },
+                {
+                    name: 'Total Income',
+                    data: dataMapping.totalincome,
+                    yAxisIndex: 0 // Income y-axis
+                }
+                
+            ],
                 chart: {
         type: 'bar',
         height: 350,
@@ -645,7 +663,7 @@
             endingShape: 'rounded'
           },
         },
-                colors: ['rgba(242, 169, 1, 1)', 'rgba(231, 119, 44, 1)', 'rgba(42, 179, 0, 1)', 'rgba(1, 98, 177, 1)'],
+                colors: ['rgba(242, 169, 1, 1)', 'rgba(231, 119, 44, 1)', 'rgba(42, 179, 0, 1)', 'rgba(1, 98, 177, 1)','grey'],
                 dataLabels: {
                     enabled: false
                 },
@@ -664,20 +682,63 @@
         },
         tickPlacement: 'on'
     },
-                yaxis: {
-        tickAmount: 10, // Set a fixed number of ticks
+    yaxis: [
+    {
+        title: {
+            text: 'Orders'
+        },
+        tickAmount: 10,
+        min: 0,
+        seriesName: ['Booked Orders', 'Ongoing Orders','Complete Orders','Total Orders'],
+        opposite: false ,// Left Y-axis
+        max: Math.min(
+            ...dataMapping.pendingOrders,
+                ...dataMapping.ongoingOrders,
+                ...dataMapping.completeOrders,
+                ...dataMapping.totalOrders
+        ) ,
+       
         labels: {
             formatter: function (val) {
                 return Math.floor(val) === val ? val : '';
             }
         }
+       
     },
-                tooltip: {
-                    x: {
-                        format: filter == 'lastyear' ? 'MMM' : (filter == 'lastmonth' ? 'DD' : 'YYYY-MM-DD')
+    {
+        seriesName: ['Total Income'],
+
+        opposite: true,
+        tickAmount: 10,
+        min: 0,
+        max: Math.max(
+            ...dataMapping.totalincome, // Adding 10% buffer
+        ),
+        title: {
+            text: 'Income'
+        },
+        labels: {
+            formatter: function (val) {
+                return `$${val.toLocaleString()}`;
+            }
+        }
+       
+    }
+],
+    tooltip: {
+                        x: {
+                            format: filter == 'lastyear' ? 'MMM' : (filter == 'lastmonth' ? 'DD' : 'YYYY-MM-DD')
+                        },
+                        y: {
+                            formatter: function (val, { seriesIndex }) {
+                                if (seriesIndex === 4) { // Total Income series
+                                    return `$${val}`;
+                                }
+                                return val;
+                            }
+                        }
                     }
-                }
-            };
+                };
 
             console.log('Series Data:', options.series);
                     if (chart) {

@@ -2,12 +2,18 @@ const express = require("express"),
     mongoose = require("mongoose"),
     passport = require("passport"),
     bodyParser = require("body-parser"),
+    
     LocalStrategy = require("passport-local"),
     passportLocalMongoose = 
     require("passport-local-mongoose");
     const session = require("express-session");
     const cookieParser = require("cookie-parser");
     const md5 = require('md5');
+    const app = express();
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: true , limit: '1gb'}));
+app.use(express.urlencoded({ extended: true }));
+app.use(bodyParser.json({ limit: '1gb' }));
 const User = require("./model/User");
 const Truck = require("./model/Truck");
 const Trailer = require('./model/Trailer');
@@ -21,11 +27,8 @@ const socketIo = require('socket.io');
 const path = require('path');
 const Driver = require("./model/Driver");
 const moment = require('moment');
-const app = express();
 const server = http.createServer(app);
 const io = socketIo(server);
-
- 
 // const dbURI = 'mongoose.connect("mongodb+srv://nikulv:nikul123@cluster0.3sauc9h.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0")';
 const dbURI = 'mongodb+srv://nikulv:nikul123@cluster0.3sauc9h.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0';
  
@@ -41,9 +44,8 @@ mongoose.connect(dbURI, {
 });
 
 app.set("view engine", "ejs");
-app.use(bodyParser.urlencoded({ extended: true }));
-app.use(express.urlencoded({ extended: true }));
-app.use(bodyParser.json());
+
+
 app.use(require("express-session")({
     secret: "Rusty is a dog",
     resave: false,
@@ -522,14 +524,10 @@ app.get("/logout", (req, res) => {
 
 // api 
 app.get('/tripdata/:filter?', route);
-app.use((req, res, next) => {
-    req.formData = req.body;
-    next();
-  });
 app.post('/driverlogin', route);
-
 app.post('/pretrip', route);
 app.post('/driverlocation', route);
+app.post('/drivertrip', route);
 const PORT = process.env.PORT || 3004;
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);

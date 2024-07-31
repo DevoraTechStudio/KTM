@@ -141,15 +141,7 @@ const getDriversTripsAndLeaves = async () => {
                 tripstatus: { $in: ['0', '1'] } // Adjust according to your status field values
             });
 
-            // Add trip dates to the allTrips array
-            // trips.forEach(trip => {
-            //     allTrips.push({
-            //         tripstartdate: trip.tripstartdate,
-            //         tripenddate: trip.tripenddate,
-            //         driverid: trip.drivername,
-            //         clientname: trip.clientname,
-            //     });
-            // });
+       
             for (const trip of trips) {
                 const driver = await Driver.findById(trip.drivername);
                 const driverName = driver ? `${driver.firstname} ${driver.lastname}` : 'Unknown';
@@ -170,15 +162,7 @@ const getDriversTripsAndLeaves = async () => {
                 driverid: driver._id // Replace `driverid` with your actual field name
             });
 
-            // // Add leave dates to the allLeaves array
-            // leaves.forEach(leave => {
-            //     allLeaves.push({
-            //         leaveStartDate: leave.startdate,
-            //         leaveEndDate: leave.enddate,
-            //         driverid: leave.driverid,
-
-            //     });
-            // });
+          
 
             for (const leave of leaves) {
                 const driver = await Driver.findById(leave.driverid);
@@ -227,7 +211,7 @@ function calculateMinMaxDates(drivertrips, leaves) {
 
 // Call the function to execute
 getDriversTripsAndLeaves().then(result => {
-    console.log('Result:', result);
+    // console.log('Result:', result);
 });
 
 const result = await getDriversTripsAndLeaves();

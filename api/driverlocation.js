@@ -9,14 +9,18 @@ const driverlocations = async (req, res) => {
     try {
     
         const { token, tripid, driverid, latitude, longitude} = req.body;
-
-        const driver = await Driver.findOne({ verifytoken : token });
-        if (!driver) {
-            return res.status(200).json({ success: false, message: 'Unauthorized: Invalid token' });
-        }
         if (!tripid || !driverid ) {
             return res.status(200).json({ success: false, message: 'All Filed Are Required' });
         }
+        const driver = await Driver.findOne({ _id : driverid });
+        console.log(driver);
+        if (!driver) {
+            return res.status(200).json({ success: false, message: 'driver not found' });
+        }
+        if (token !== driver.verifytoken) {
+         return  res.status(200).json({success: false , message: 'Unauthorized: Invalid token'});
+     }
+    
         const trip = await driverlocation.findOne({ tripid : tripid , driverid : driverid});
         if (!trip) {
             // If the trip does not exist, create a new driver location

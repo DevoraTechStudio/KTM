@@ -12,14 +12,19 @@ const pretrip = async (req, res) => {
 
     const { token, driverid, tripid, odometer, tripstarttemperature, type, odometerimg } = req.body;
    // Verify the token
-   const driver = await Driver.findOne({ verifytoken : token });
+   if (!token || !driverid || !tripid || !odometer || !tripstarttemperature || !type || !odometerimg) {
+    return res.status(200).json({  success: false, message: 'All fields are required' });
+}
+
+   const driver = await Driver.findOne({ _id : driverid });
+   console.log(driver);
    if (!driver) {
-       return res.status(200).json({ success: false, message: 'Unauthorized: Invalid token' });
+       return res.status(200).json({ success: false, message: 'driver not found' });
    }
+   if (token !== driver.verifytoken) {
+    return  res.status(200).json({success: false , message: 'Unauthorized: Invalid token'});
+}
     // Check for missing required fields
-    if (!token || !driverid || !tripid || !odometer || !tripstarttemperature || !type || !odometerimg) {
-        return res.status(200).json({  success: false, message: 'All fields are required' });
-    }
 
 
     const currentDatetime = new Date().toISOString().replace(/[:.]/g, '-'); // Replace colons and dots to make it filesystem-friendly
