@@ -1,11 +1,13 @@
 const express = require('express');
 const router = express.Router();
 const multer = require('multer');
-const fs = require('fs').promises;
+const fs = require('fs');
 const trip = require('../model/Order');
+const Driver = require('../model/Driver');
 const uploadfile = require('./funcation/uploadfile'); 
 const { createZip } = require('./funcation/expportzip'); 
 const path = require("path");
+const xlsx = require('xlsx');
 const { exit } = require('process');
 
 const fields = [
@@ -117,48 +119,44 @@ console.log(newtrip);
     }
 };
 
-const exporttriptabel = async (req, res) => {
 
-    
+const exporttriptabel = async (req, res) => {
     try {
         const { id } = req.params; 
 
-
         // Find the trailer by ID
-        let exportrip = [];
+        let exportrip = await trip.find()
+        .populate({
+            path: 'drivername', // Assuming 'drivername' references the driver
+            select: 'firstname lastname' // Fetch both first and last names
+        })
+        .populate({
+            path: 'truckinfo', // Assuming 'truckinfo' references the truck
+            select: 'truckmodel' // Adjust the fields to include as needed
+        })
+        .populate({
+            path: 'trailerinfo', // Assuming 'trailerinfo' references the trailer
+            select: 'trailermodel' // Adjust the fields to include as needed
+        });
 
-            // Export all trips
-            exportrip = await trip.find();
-        
-
-//         const exportrip = await trip.find();
-// console.log(exportrip);
         if (!exportrip) {
             req.session.error = 'Trip not found';
             return res.redirect('/dashboard');
         }
 
-         // Initialize arrays for files to be included in the ZIP
-         const pdfFiles = [];
-         const docFiles = [];
-         const xlsFiles = [];
-         const imageFiles = [];
- 
-     // Function to check if a file path ends with a specific extension
- // Assuming 'uploads' is the folder where all files are stored
- const basePath = path.join(__dirname, '..', 'uploads');
- 
+        // Initialize arrays for files to be included in the ZIP
+        const pdfFiles = [];
+        const docFiles = [];
+        const xlsFiles = [];
+        const imageFiles = [];
 
- const specificTripId = id; // Replace this with the actual ID
-console.log(specificTripId);
-const filteredTrips = specificTripId ? trips.filter(trip => trip.uniquetripid === specificTripId) : trips;
+        // Filter trips if specific ID is provided
+        const specificTripId = id;
+        const filteredTrips = specificTripId ? exportrip.filter(trip => trip.uniquetripid === specificTripId) : exportrip;
 
-const dynamicText = filteredTrips.map(trip => {
-    let stopsText = ''; // Initialize stops text for the trip
 
-    // Ensure trip.stops is defined and is an array
-
-            // Loop through stops array
+        const dynamicText = filteredTrips.map(trip => {
+            let stopsText = '';
             trip.stops.forEach(stop => {
                 if (stop.stoptype === 'pickup') {
                     stopsText += `pickup point: ${stop.stopadress}, `;
@@ -166,62 +164,61 @@ const dynamicText = filteredTrips.map(trip => {
                     stopsText += `delivery point: ${stop.stopadress}, `;
                 }
             });
+            stopsText = stopsText.trim().replace(/,\s*$/, '');
 
-            stopsText = stopsText.trim().replace(/,\s*$/, ''); // Remove trailing comma and space
-        //   booked,panding =0 
-        //     en-route=1
-        //     belivered=2
-        //     Invoiced =3
-        //     paid=4
-        //     onhold=5
-        //     Cancelled =6 
-              // Map trip status to readable text
-              let tripStatusText = '';
-              switch (trip.tripstatus) {
-                  case '0':
-                      tripStatusText = 'Pending';
-                      break;
-                  case '1':
-                      tripStatusText = 'En-Route';
-                      break;
-                  case '2':
-                      tripStatusText = 'Delivered';
-                      break;
-                  case '3':
-                        tripStatusText = 'Invoiced';
-                        break;
-                  case '4':
-                        tripStatusText = 'Paid';
-                        break;
-                  case '5':
-                        tripStatusText = 'On Hold';
-                                break;
-                                case '6':
-                                    tripStatusText = 'Cancelled';
-                                    break;
-                  default:
-                      tripStatusText = 'Unknown';
-              }
-  
-              // Construct the final string for the trip with customized titles and status text
-              return `Trip ID: ${trip.uniquetripid},\nClient Name: ${trip.clientname},\nTruck Modal: ${trip.truckinfo.truckmodel},\nTrailer Name: ${trip.trailerinfo.trailermodel},\nDriver Name: ${trip.drivername.firstname},\nRate: ${trip.productrate},\n${trip.linerate ? `Line Rate: ${trip.linerate},\n` : ''}${trip.detention ? `Detention: ${trip.detention},\n` : ''}${trip.fule ? `Fule: ${trip.fule},\n` : ''}Tender Information: ${trip.tenderconfirmation},\nRoute: ${stopsText},\nTrip Status: ${tripStatusText},\nTrip Start Date: ${trip.tripstartdate},\nTrip End Date: ${trip.tripenddate}`;
-          }).join('\n\n\n\n\n');
-  
- 
-        //   console.log(dynamicText);
+            let tripStatusText = '';
+            switch (trip.tripstatus) {
+                case '0':
+                    tripStatusText = 'Pending';
+                    break;
+                case '1':
+                    tripStatusText = 'En-Route';
+                    break;
+                case '2':
+                    tripStatusText = 'Delivered';
+                    break;
+                case '3':
+                    tripStatusText = 'Invoiced';
+                    break;
+                case '4':
+                    tripStatusText = 'Paid';
+                    break;
+                case '5':
+                    tripStatusText = 'On Hold';
+                    break;
+                case '6':
+                    tripStatusText = 'Cancelled';
+                    break;
+                default:
+                    tripStatusText = 'Unknown';
+            }
 
+            return {
+                TripID: trip.uniquetripid,
+                ClientName: trip.clientname,
+                TruckModel: trip.truckinfo.truckmodel,
+                TrailerName: trip.trailerinfo.trailermodel,
+                DriverName: trip.drivername ? `${trip.drivername.firstname} ${trip.drivername.lastname}` : 'N/A', // Concatenate first and last names
+                Rate: trip.productrate,
+                LineRate: trip.linerate || '',
+                Detention: trip.detention || '',
+                Fule: trip.fule || '',
+                TenderInformation: trip.tenderconfirmation,
+                Route: stopsText,
+                TripStatus: tripStatusText,
+                TripStartDate: trip.tripstartdate,
+                TripEndDate: trip.tripenddate
+            };
+        });
 
+        const outputZipPath = path.join(__dirname, '../Zip', 'sample.zip');
 
-        
-         const outputZipPath = path.join(__dirname, '../Zip', 'sample.zip');
- 
-         // Call the createZip function to generate the ZIP file
-         await new Promise((resolve, reject) => {
-             createZip(pdfFiles, docFiles, xlsFiles, imageFiles, dynamicText, outputZipPath);
-             // Ensure the zip is created before proceeding
-             setTimeout(resolve, 1000);
-         });
-   
+        // Call the createZip function to generate the ZIP file
+        await new Promise((resolve, reject) => {
+            createZip(pdfFiles, docFiles, xlsFiles, imageFiles, dynamicText, outputZipPath);
+            setTimeout(resolve, 1000);
+        });
+
         res.download(outputZipPath, 'trip.zip', async (err) => {
             if (err) {
                 console.error('Error sending ZIP file:', err);
@@ -231,14 +228,12 @@ const dynamicText = filteredTrips.map(trip => {
                 try {
                     await fs.unlink(outputZipPath);
                     console.log(`Deleted ZIP file: ${outputZipPath}`);
-            return res.redirect('/dashboard');
-
+                    return res.redirect('/dashboard');
                 } catch (unlinkErr) {
                     console.error('Error deleting ZIP file:', unlinkErr);
                 }
 
                 req.session.message = 'Trip Zip Download successful';
-
             }
         });
 

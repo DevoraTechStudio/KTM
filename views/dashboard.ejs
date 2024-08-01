@@ -233,7 +233,8 @@
                                         <td    colspan="<%= currentColspan %>">
                                <p
                                              class="centered mb-0 "  
-                                            style="<%= cellStyle %> border-radius: 5px;color:white; font-size:18px; padding: 9px;"
+                                            style="<%= cellStyle %> border-radius: 5px;color:white; font-size:18px; padding: 6px;
+    height: 37px;"
                                           
                                         >
                                             <%= eventText %>
@@ -434,7 +435,7 @@
                                             <% if (stop.stoptype === 'pickup') { %>
                                                 <div class=" d-flex ">
                                                     <img src="imges/pickuppoint.png" alt="" class="img-fluid round-icone"  style="    width: 20px; height: 20px;">
-                                                    <h6 class="ms-1 mt-0"><%= stop.stopadress %></h6>
+                                                    <p class="ms-1 mt-0 mb-0"><%= stop.stopadress %></p>
                                                 </div>
 
                                             <% } %>
@@ -443,13 +444,13 @@
                                                 <div class="  d-flex ">
                                         <img src="imges//Group 1000005614.png" alt="" class=""  style="    width: 20px; height: 20px;">
 
-                                        <h6 class="ms-1 mt-0"><%= stop.stopadress %></h6>
+                                        <p class="ms-1 mt-0 mb-0"><%= stop.stopadress %></p>
 
                                                 </div>
 
                                             <% } %>
                                             <% if (index < trip.stops.length - 1) { %>
-                                                <img src="imges/Arrow 47.png" alt="" style="width: 3%; height: 20px;" class=" mb-2">
+                                                <img src="imges/Arrow 47.png" alt="" style="width: 2%; height: 20px;" class="mb-2 mt-1 ms-1 ">
                                             <% } %>
                                         <% }) %>
                                     </td>
@@ -463,29 +464,61 @@
                                     
                                     -->
                                     <td>
+                                        <div class="dropdown">
                                         <% if (trip.tripstatus == 0) { %>
-                                        <a href="" class="Delivered-btn " style="background: rgba(0, 0, 255, 0.1);
+                                            <a class="Delivered-btn <% if ( user.roll == 'superadmin') { %> dropdown-toggle<% } %>" 
+                                                <% if ( user.roll == 'superadmin') { %> type="button" data-bs-toggle="dropdown" aria-expanded="false"<% } %> style="background: rgba(0, 0, 255, 0.1);
+                                            color: rgba(0, 0, 255, 1);
+                                             " >
+                                                Booked
+                                        </a>
+
+                                        <!-- <a href="#" class="Delivered-btn  dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"style="background: rgba(0, 0, 255, 0.1);
                                         color: rgba(0, 0, 255, 1);
-                                         " > Booked</a>
+                                         " > Booked</a> -->
                                         <% } %>
                                         <% if (trip.tripstatus == 1) { %>
-                                        <a href="" class="Delivered-btn ongoing-btn" > EnRoute</a>
+                                            <a href="" class="Delivered-btn ongoing-btn<% if ( user.roll == 'superadmin') { %> dropdown-toggle<% } %>" 
+                                                <% if ( user.roll == 'superadmin') { %> type="button" data-bs-toggle="dropdown" aria-expanded="false"<% } %> >
+                                                EnRoute
+                                             </a>
                                        <% } %>
                                        <% if (trip.tripstatus == 2) { %>
-                                        <a href="" class="Delivered-btn Delivere-btn" > Delivered</a>
+                                        <a href="" class="Delivered-btn Delivere-btn <% if ( user.roll == 'superadmin') { %> dropdown-toggle<% } %>" 
+                                                <% if ( user.roll == 'superadmin') { %> type="button" data-bs-toggle="dropdown" aria-expanded="false"<% } %> > Delivered</a>
                                        <% } %>
                                        <% if (trip.tripstatus == 3) { %>
-                                       <a href="" class="Delivered-btn " style="background: rgba(219, 185, 0, 0.1); color: rgba(219, 185, 0, 1);"> Invoiced</a>
+                                       <a href="" class="Delivered-btn  <% if ( user.roll == 'superadmin') { %> dropdown-toggle<% } %>" 
+                                                <% if ( user.roll == 'superadmin') { %> type="button" data-bs-toggle="dropdown" aria-expanded="false"<% } %>  style="background: rgba(219, 185, 0, 0.1); color: rgba(219, 185, 0, 1);"> Invoiced</a>
                                        <% } %>
                                        <% if (trip.tripstatus == 4) { %>
-                                       <a href="" class="Delivered-btn " style="background: rgba(0, 206, 209, 0.1); color: rgba(0, 206, 209, 1); "  > Paid</a>
+                                       <a href="" class="Delivered-btn <% if ( user.roll == 'superadmin') { %> dropdown-toggle<% } %>" 
+                                                <% if ( user.roll == 'superadmin') { %> type="button" data-bs-toggle="dropdown" aria-expanded="false"<% } %> style="background: rgba(0, 206, 209, 0.1); color: rgba(0, 206, 209, 1); "  > Paid</a>
                                        <% } %>
                                        <% if (trip.tripstatus == 5) { %>
-                                       <a href="" class="Delivered-btn " style="background: rgba(255, 69, 0, 0.1);color: rgba(255, 69, 0, 1); " > On Hold</a>
+                                       <a href="" class="Delivered-btn <% if ( user.roll == 'superadmin') { %> dropdown-toggle<% } %>" 
+                                                <% if ( user.roll == 'superadmin') { %> type="button" data-bs-toggle="dropdown" aria-expanded="false"<% } %> style="background: rgba(255, 69, 0, 0.1);color: rgba(255, 69, 0, 1); " > On Hold</a>
                                        <% } %>
                                        <% if (trip.tripstatus == 6) { %>
-                                       <a href="" class="Delivered-btn " style="background: rgba(255, 0, 0, 0.1); color: rgba(255, 0, 0, 1); " > Canceled</a>
+                                       <a href="" class="Delivered-btn <% if ( user.roll == 'superadmin') { %> dropdown-toggle<% } %>" 
+                                                <% if ( user.roll == 'superadmin') { %> type="button" data-bs-toggle="dropdown" aria-expanded="false"<% } %> style="background: rgba(255, 0, 0, 0.1); color: rgba(255, 0, 0, 1); " > Canceled</a>
                                        <% } %>
+
+                                
+                                    
+                                        <ul class="dropdown-menu  ">
+                                            <div class="d-flex flex-column justify-content-center">
+                                                <a href="/tripupdatesatus/updatetripsatus=0/<%= trip._id %>" class="Delivered-btn text-dark booked  mt-1"  style="border-radius: 0px;" > Booked</a>
+                                              
+                                                <a href="/tripupdatesatus/updatetripsatus=1/<%= trip._id %>" class="Delivered-btn text-dark  en-route mt-1 "  style="border-radius: 0px;"> En Route</a>
+                                                <a href="/tripupdatesatus/updatetripsatus=2/<%= trip._id %>" class="Delivered-btn  text-dark delivered-btn mt-1 " style="border-radius: 0px;" > Delivered</a>
+                                                <a href="/tripupdatesatus/updatetripsatus=3/<%= trip._id %>" class="Delivered-btn text-dark  invoiced  mt-1 " style="border-radius: 0px;" >Invoiced</a>
+                                                <a href="/tripupdatesatus/updatetripsatus=4/<%= trip._id %>" class="Delivered-btn text-dark paid mt-1 " style="border-radius: 0px;">Paid</a>
+                                                <a href="/tripupdatesatus/updatetripsatus=5/<%= trip._id %>" class="Delivered-btn text-dark onhold mt-1 "style="border-radius: 0px;" > On Hold</a>
+                                                <a href="/tripupdatesatus/updatetripsatus=6/<%= trip._id %>" class="Delivered-btn text-dark cancelled  mt-1 " style="border-radius: 0px;" > Cancelled</a>
+                                             </div>
+                                        </ul>
+                                      </div>
                                     </td>
                                     <td class="position-relative"><i class="fa-solid fa-ellipsis-vertical actionellipsis fs-4 text-dark" actionid="<%= trip._id %>"></i>
                                         <div class="action-btn display p-3" id="<%= trip._id %>">
@@ -576,28 +609,11 @@
             }
     
                     const dataMapping = {
-                ongoingOrders: new Array(categories.length).fill(0),
-                pendingOrders: new Array(categories.length).fill(0),
-                completeOrders: new Array(categories.length).fill(0),
                 totalOrders: new Array(categories.length).fill(0),
                 totalincome: new Array(categories.length).fill(0),
             };
 
-            formattedTrips.ongoingOrders.forEach((value, index) => {
-                if (index < dataMapping.ongoingOrders.length) {
-                    dataMapping.ongoingOrders[index] = value;
-                }
-            });
-            formattedTrips.pendingOrders.forEach((value, index) => {
-                if (index < dataMapping.pendingOrders.length) {
-                    dataMapping.pendingOrders[index] = value;
-                }
-            });
-            formattedTrips.completeOrders.forEach((value, index) => {
-                if (index < dataMapping.completeOrders.length) {
-                    dataMapping.completeOrders[index] = value;
-                }
-            });
+      
             formattedTrips.totalOrders.forEach((value, index) => {
                 if (index < dataMapping.totalOrders.length) {
                     dataMapping.totalOrders[index] = value;
@@ -610,70 +626,31 @@
             });
 
             var options = {
-                series: [
-                {
-                    name: 'Booked Orders',
-                    data: dataMapping.pendingOrders,
-                    yAxisIndex: 1
-                },{
-                    name: 'Ongoing Orders',
-                    data: dataMapping.ongoingOrders,
-                    yAxisIndex: 1
-                },  {
-                    name: 'Complete Orders',
-                    data: dataMapping.completeOrders,
-                    yAxisIndex: 1
-                }, {
-                    name: 'Total Orders',
-                    data: dataMapping.totalOrders,
-                    yAxisIndex: 1
-                    
-                },
-                {
-                    name: 'Total Income',
-                    data: dataMapping.totalincome,
-                    yAxisIndex: 0 // Income y-axis
-                }
-                
-            ],
-                chart: {
-        type: 'bar',
+    series: [{
+        name: 'Total Orders',
+        type: 'column',
+        data: dataMapping.totalOrders
+    }, {
+        name: 'Total Income',
+        type: 'line',
+        data: dataMapping.totalincome
+    }],
+    chart: {
         height: 350,
-        zoom: {
-            enabled: true, // Enable zooming
-            type: 'x',    // 'x' for x-axis zooming
-        },
-        toolbar: {
-            show: true, // Show toolbar with zoom and pan buttons
-            tools: {
-                zoomin: true,
-                zoomout: true,
-                pan: true,
-                reset: true // Show reset button to reset zoom
-            }
-        },
-        animations: {
-            enabled: true
+        type: 'line',
+    },
+    colors: [ 'rgba(1, 98, 177, 1)', 'rgba(153, 197, 225, 1)'],
+    stroke: {
+        width: [0, 3]
+    },
+    dataLabels: {
+        enabled: false,
+        enabledOnSeries: [0], // Only show data labels on the 'Total Orders' series
+        formatter: function (val, opts) {
+            return opts.seriesIndex === 0 ? val : ''; // Only show values for 'Total Orders'
         }
     },
-                plotOptions: {
-          bar: {
-            horizontal: false,
-            columnWidth: '55%',
-            endingShape: 'rounded'
-          },
-        },
-                colors: ['rgba(242, 169, 1, 1)', 'rgba(231, 119, 44, 1)', 'rgba(42, 179, 0, 1)', 'rgba(1, 98, 177, 1)','grey'],
-                dataLabels: {
-                    enabled: false
-                },
-                stroke: {
-                    show: true,
-          width: 2,
-          colors: ['transparent']
-                },
-
-                xaxis: {
+    xaxis: {
         type: 'category',
         categories: categories,
         labels: {
@@ -683,65 +660,36 @@
         tickPlacement: 'on'
     },
     yaxis: [
-    {
-        title: {
-            text: 'Orders'
+        {
+            title: {
+                text: 'Orders'
+            },
+            seriesName: ['Total Orders'],
+            opposite: false, // Left Y-axis
+            max: Math.max(...dataMapping.totalOrders) + 5, // Use max for y-axis scale
+            labels: {
+                formatter: function (val) {
+                    return Math.floor(val) === val ? val : '';
+                }
+            }
         },
-        tickAmount: 10,
-        min: 0,
-        seriesName: ['Booked Orders', 'Ongoing Orders','Complete Orders','Total Orders'],
-        opposite: false ,// Left Y-axis
-        max: Math.min(
-            ...dataMapping.pendingOrders,
-                ...dataMapping.ongoingOrders,
-                ...dataMapping.completeOrders,
-                ...dataMapping.totalOrders
-        ) ,
-       
-        labels: {
-            formatter: function (val) {
-                return Math.floor(val) === val ? val : '';
+        {
+            seriesName: ['Total Income'],
+            opposite: true,
+            min: 0,
+            max: Math.max(...dataMapping.totalincome)   , // Adding 10% buffer
+            title: {
+                text: 'Income'
+            },
+            labels: {
+                formatter: function (val) {
+                    return `$${val.toLocaleString()}`;
+                }
             }
         }
-       
-    },
-    {
-        seriesName: ['Total Income'],
-
-        opposite: true,
-        tickAmount: 10,
-        min: 0,
-        max: Math.max(
-            ...dataMapping.totalincome, // Adding 10% buffer
-        ),
-        title: {
-            text: 'Income'
-        },
-        labels: {
-            formatter: function (val) {
-                return `$${val.toLocaleString()}`;
-            }
-        }
-       
-    }
-],
-    tooltip: {
-                        x: {
-                            format: filter == 'lastyear' ? 'MMM' : (filter == 'lastmonth' ? 'DD' : 'YYYY-MM-DD')
-                        },
-                        y: {
-                            formatter: function (val, { seriesIndex }) {
-                                if (seriesIndex === 4) { // Total Income series
-                                    return `$${val}`;
-                                }
-                                return val;
-                            }
-                        }
-                    }
-                };
-
-            console.log('Series Data:', options.series);
-                    if (chart) {
+    ],
+};
+if (chart) {
                         chart.updateOptions(options);
                     } else {
                         chart = new ApexCharts(chartElement, options);
@@ -759,25 +707,5 @@
         // Initial load with a default filter, e.g., 'lastmonth'
         updateChart('');
     });
-//     function generateDateRange(startDate, endDate, filter) {
-//     const start = moment(startDate);
-//     const end = moment(endDate);
-//     const range = [];
-
-//     if (filter == 'lastyear' ) {
-//         console.log("helllofddd");
-//         while (start <= end) {
-//             range.push(start.format('MMM'));
-//             start.add(1, 'month');
-//         }
-//     } else {
-//         while (start <= end) {
-//             range.push(start.format('YYYY-MM-DD'));
-//             start.add(1, 'days');
-//         }
-//     }
-
-//     return range;
-// }
-    </script>
+</script>
     

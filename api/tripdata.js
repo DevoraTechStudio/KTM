@@ -134,7 +134,6 @@ const formatTrips = (trips, filter,incomeformattedTrips) => {
         const end = moment(trip.tripenddate);
         const status = trip.tripstatus; 
         const income = parseFloat(trip.productrate || 0); 
-console.log(income);
         if (filter == 'lastmonth') {
                 const dayIndex = start.date() - 1; // Get day index (0-based)
     
@@ -197,7 +196,6 @@ console.log(income);
                 formattedTrips.completeOrders[month]++;
             }
         }
-        console.log(formattedTrips);
         
     });
 

@@ -1,7 +1,8 @@
 const express = require('express');
 const router = express.Router();
 const multer = require('multer');
-const fs = require('fs').promises;
+const fs = require('fs');
+const xlsx = require('xlsx');
 const Driver = require('../model/Driver');
 const uploadfile = require('./funcation/uploadfile'); 
 const { createZip } = require('./funcation/expportzip'); 
@@ -299,14 +300,10 @@ const exportdriver = async (req, res) => {
 const basePath = path.join(__dirname, '..', 'uploads');
 
 // Function to check if a file path ends with a specific extension or any in a list
+// Function to check if a file path ends with a specific extension
 function isFileType(filePath, extensions) {
     const lowerCasePath = filePath.toLowerCase();
-    for (const extension of extensions) {
-        if (lowerCasePath.endsWith(`.${extension}`)) {
-            return true;
-        }
-    }
-    return false;
+    return extensions.some(ext => lowerCasePath.endsWith(`.${ext}`));
 }
 
 // Iterate through keys of exporttrailer object to find document paths
@@ -330,10 +327,21 @@ Object.keys(exportdriver._doc).forEach(key => {
 });
 
         // Dynamic text example (can be customized based on your needs)
-        const dynamicText = `Driver ID: ${exportdriver.driverid}\nFirst Name: ${exportdriver.firstname} \nLast Name: ${exportdriver.lastname}\nemail: ${exportdriver.email}\nPhone Number: ${exportdriver.phonenumber}\nDriver Address: ${exportdriver.driveraddress}\nBirth Date: ${exportdriver.driverbirthdate}\nHire Date: ${exportdriver.driverhiredate}`;
-
+        const dynamicText = [
+            {
+                DriverID: exportdriver.driverid,
+                FirstName: exportdriver.firstname,
+                LastName: exportdriver.lastname,
+                Email: exportdriver.email,
+                PhoneNumber: exportdriver.phonenumber,
+                DriverAddress: exportdriver.driveraddress,
+                BirthDate: exportdriver.driverbirthdate,
+                HireDate: exportdriver.driverhiredate
+            }
+        ];
+        
         const outputZipPath = path.join(__dirname, '../Zip', 'sample.zip');
-
+console.log(imageFiles);
         // Call the createZip function to generate the ZIP file
         await new Promise((resolve, reject) => {
             createZip(pdfFiles, docFiles, xlsFiles, imageFiles, dynamicText, outputZipPath);

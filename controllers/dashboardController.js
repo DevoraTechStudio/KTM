@@ -276,8 +276,33 @@ const driverData = await getDriverTripsAndLeavesByDate();
     }
 };
 
+const tripupdatesatus = async (req, res) => {
 
+   
+    const {  status, id } = req.params;
+    console.log(req.params);
+    const updatetripsatus = {
+        tripstatus: status // Trip start status
+    };
+
+    try {
+        const updatedTrip = await trip.findByIdAndUpdate(id, updatetripsatus, { new: true });
+        if (!updatedTrip) {
+            return res.status(200).json({ success: false, message: 'Trip not found' });
+        }
+
+        req.session.message = ` Update Trip Status successfully`;
+  
+    res.redirect(`/dashboard`);
+    } catch (error) {
+        console.error(error);
+        req.session.error = `Failed to Update Trip Status `;
+        res.redirect(`/dashboard`);
+    }
+  
+  }
 
 module.exports = {
-    dashboard
+    dashboard,
+    tripupdatesatus
 };

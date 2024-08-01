@@ -265,7 +265,16 @@ Object.keys(exporttrailer._doc).forEach(key => {
 });
 
         // Dynamic text example (can be customized based on your needs)
-        const dynamicText = `Trailer ID: ${exporttrailer._id}\nMake: ${exporttrailer.trailermake} \nModel: ${exporttrailer.trailermodel}\nYear: ${exporttrailer.traileryear}\nPlate Number: ${exporttrailer.trailerplatenumber}\nVin: ${exporttrailer.trailervin}`;
+        const dynamicText = [
+            {
+                TrailerID: exporttrailer.TrailerId,
+                Make: exporttrailer.trailermake,
+                Model: exporttrailer.trailermodel,
+                Year: exporttrailer.traileryear,
+                PlateNumber: exporttrailer.trailerplatenumber,
+                Vin: exporttrailer.trailervin
+            }
+        ];
 
         const outputZipPath = path.join(__dirname, '../Zip', 'sample.zip');
 

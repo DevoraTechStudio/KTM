@@ -214,6 +214,7 @@ const formatDate = (date) => {
 // });
 
 app.get('/dashboard/:id?', route);
+app.get('/tripupdatesatus/:updatetripsatus=:status/:id', route);
 
 app.get('/exporttriptabel/:id?', route);
 app.get('/holdtrip/:id?', route);
@@ -531,4 +532,4 @@ app.post('/drivertrip', route);
 const PORT = process.env.PORT || 3004;
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
-});
+}); 
