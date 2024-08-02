@@ -30,9 +30,61 @@ const dashboard = async (req, res) => {
         req.session.message = null; 
         req.session.error = null; 
         const tripstatus = req.query.tripstatus; 
+        const todayDate = new Date()
+
         
         const { tripstartdate, tripenddate ,tripweek,tripmonth,tripyear} = req.query;
+        let twoDaysAgo = '' ;
+        let pastweek = tripweek ;
+        let pastmonth = tripmonth;
+        let pastyear = tripyear;
+        // currunt month 
+        const startOfMonth = moment(todayDate).startOf('month').format('YYYY-MM-DD');
+        const endOfMonth = moment(todayDate).endOf('month').format('YYYY-MM-DD');
+// last week 
+        const startDayOfPrevWeek = moment(todayDate).subtract(1, 'week').startOf('week').format('YYYY-MM-DD')
+        const lastDayOfPrevWeek = moment(todayDate).subtract(1, 'week').endOf('week').format('YYYY-MM-DD')
+// last month
+        const startDayOfPrevmonth = moment(todayDate).subtract(1, 'month').startOf('month').format('YYYY-MM-DD')
+        const lastDayOfPrevmonth = moment(todayDate).subtract(1, 'month').endOf('month').format('YYYY-MM-DD')
+// last year 
+        const startDayOfPrevyear = moment(todayDate).subtract(1, 'year').startOf('year').format('YYYY-MM-DD')
+        const lastDayOfPrevyear = moment(todayDate).subtract(1, 'year').endOf('year').format('YYYY-MM-DD') 
+
         if (tripstartdate && tripenddate) {
+
+         
+            
+            const startDate = new Date(tripstartdate);
+            const endDate = new Date(tripenddate);
+            
+            // Calculate the difference in milliseconds
+            const differenceInMilliseconds = endDate - startDate;
+            
+            // Convert milliseconds to days
+            const differenceInDays = Math.ceil(differenceInMilliseconds / (1000 * 60 * 60 * 24));
+            
+            // Calculate the date 2 days before the start date
+            let twoDaysAgo = new Date(startDate.getTime() - (differenceInDays * 24 * 60 * 60 * 1000));
+
+            const formatDate = (date) => {
+                const d = new Date(date);
+                const month = String(d.getMonth() + 1).padStart(2, '0'); // Months are zero-based
+                const day = String(d.getDate()).padStart(2, '0');
+                const year = d.getFullYear();
+                
+                return `${year}-${month}-${day}`;
+            };
+            const passtdatestart = formatDate(twoDaysAgo);
+
+            ratioprevdata= await trip.find({
+                $or: [
+                    { tripstartdate: { $gte: passtdatestart, $lte: tripstartdate } },
+                    { tripenddate: { $gte: passtdatestart, $lte: tripstartdate } }
+                ]
+            });
+
+         
             tripss = await trip.find({
                 $or: [
                     { tripstartdate: { $gte: tripstartdate, $lte: tripenddate } },
@@ -40,32 +92,43 @@ const dashboard = async (req, res) => {
                 ]
             });
         } else if(tripweek){
-            const todayDate = new Date()
-            const startDayOfPrevWeek = moment(todayDate).subtract(1, 'week').startOf('week').format('YYYY-MM-DD')
-            const lastDayOfPrevWeek = moment(todayDate).subtract(1, 'week').endOf('week').format('YYYY-MM-DD')
             tripss = await trip.find({
                 $or: [
                     { tripstartdate: { $gte: startDayOfPrevWeek, $lte: lastDayOfPrevWeek } },
                     { tripenddate: { $gte: startDayOfPrevWeek, $lte: lastDayOfPrevWeek } }
                 ]
             });
+            const prevweekstartday = moment(startDayOfPrevWeek).subtract(1, 'week').startOf('week').format('YYYY-MM-DD')
+            const preweekendday = moment(lastDayOfPrevWeek).subtract(1, 'week').endOf('week').format('YYYY-MM-DD')
+  
+            ratioprevdata= await trip.find({
+                $or: [
+                    { tripstartdate: { $gte: prevweekstartday, $lte: preweekendday } },
+                    { tripenddate: { $gte: prevweekstartday, $lte: preweekendday } }
+                ]
+            });
 
         }
         else if(tripmonth){
-            const todayDate = new Date()
-            const startDayOfPrevmonth = moment(todayDate).subtract(1, 'month').startOf('month').format('YYYY-MM-DD')
-            const lastDayOfPrevmonth = moment(todayDate).subtract(1, 'month').endOf('month').format('YYYY-MM-DD')
+    
             tripss = await trip.find({
                 $or: [
                     { tripstartdate: { $gte: startDayOfPrevmonth, $lte: lastDayOfPrevmonth } },
                     { tripenddate: { $gte: startDayOfPrevmonth, $lte: lastDayOfPrevmonth } }
                 ]
             });
+
+            const prevweekstartday = moment(startDayOfPrevmonth).subtract(1, 'month').startOf('month').format('YYYY-MM-DD')
+            const preweekendday = moment(startDayOfPrevmonth).subtract(1, 'month').endOf('month').format('YYYY-MM-DD')
+            ratioprevdata= await trip.find({
+                $or: [
+                    { tripstartdate: { $gte: prevweekstartday, $lte: preweekendday } },
+                    { tripenddate: { $gte: prevweekstartday, $lte: preweekendday } }
+                ]
+            });
         }
         else if(tripyear){
-            const todayDate = new Date()
-            const startDayOfPrevyear = moment(todayDate).subtract(1, 'year').startOf('year').format('YYYY-MM-DD')
-            const lastDayOfPrevyear = moment(todayDate).subtract(1, 'year').endOf('year').format('YYYY-MM-DD')
+
             tripss = await trip.find({
                 $or: [
                     { tripstartdate: { $gte: startDayOfPrevyear, $lte: lastDayOfPrevyear } },
@@ -73,6 +136,17 @@ const dashboard = async (req, res) => {
                 ]
             });
 
+            const prevweekstartday = moment(startDayOfPrevyear).subtract(1, 'year').startOf('year').format('YYYY-MM-DD')
+            const preweekendday = moment(startDayOfPrevyear).subtract(1, 'year').endOf('year').format('YYYY-MM-DD')
+
+      
+            ratioprevdata= await trip.find({
+                $or: [
+                    { tripstartdate: { $gte: prevweekstartday, $lte: preweekendday } },
+                    { tripenddate: { $gte: prevweekstartday, $lte: preweekendday } }
+                ]
+            });
+      
         }
         else {
             tripss = await trip.find();
@@ -95,6 +169,10 @@ const dashboard = async (req, res) => {
         const CompleteTripCount = tripss.filter(trip => trip.tripstatus == 2).length;
         const totalTripCount = plannedTripCount + ongoingTripCount + CompleteTripCount;
 
+
+
+
+
    // Calculate the total product rate for trips with tripstatus == 0
    const PendingProductRate = tripss
    .filter(trip => trip.tripstatus == 0)
@@ -115,13 +193,110 @@ const dashboard = async (req, res) => {
 
 
    const totalProductRate  = PendingProductRate + ongoingProductRate + CompleteProductRate;
+   
 
 
 
+// ratio 
+    
+      
 
-
-
-
+//   filter ratio count
+let tripData = [];
+if (tripweek || tripmonth || tripyear || tripstartdate || tripenddate ) {
+    // Calculate ratios for filtered data
+    const filtergetTripRatios = (trips) => {
+      const plannedTrips = trips.filter(trip => trip.tripstatus == 0).reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
+      const ongoingTrips = trips.filter(trip => trip.tripstatus == 1).reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
+      const completeTrips = trips.filter(trip => trip.tripstatus == 2).reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
+      const totalTrips = plannedTrips + ongoingTrips + completeTrips;
+      
+      return { plannedTrips, ongoingTrips, completeTrips, totalTrips };
+    };
+  
+    const filtercalculateRatio = (current, previous) => {
+      return previous === 0 ? 0 : (current / previous) * 100;
+    };
+  
+    const filtercompareRatios = (currentRatios, prevRatios) => {
+      const ratios = {};
+      ['plannedTrips', 'ongoingTrips', 'completeTrips', 'totalTrips'].forEach(type => {
+        ratios[type] = filtercalculateRatio(currentRatios[type], prevRatios[type]);
+      });
+      return ratios;
+    };
+  
+    const filtercurrentRatios = filtergetTripRatios(tripss);
+    const filterprevRatios = filtergetTripRatios(ratioprevdata);
+    const filtertripRatios = filtercompareRatios(filtercurrentRatios, filterprevRatios);
+  
+     tripData = Object.keys(filtertripRatios).map(type => {
+      const ratio = filtertripRatios[type].toFixed(2); // Format to 2 decimal places
+      const formattedRatio = `${ratio}%`; // Format the ratio with percentage sign
+      const ratiovalue = filtercurrentRatios[type] < filterprevRatios[type] ? 'Decrease' : 'Increase'; // Determine if it's a decrease or increase
+    
+      return {
+        type: type,
+        ratio: formattedRatio,
+        value: ratiovalue
+      };
+    });
+  
+  } else {
+    // Calculate ratios for monthly data
+    const currentMonthtripsratio = await trip.find({
+      $or: [
+        { tripstartdate: { $gte: startOfMonth, $lte: endOfMonth } },
+        { tripenddate: { $gte: startOfMonth, $lte: endOfMonth } }
+      ]
+    });
+  
+    const PrevtripmonthCountratio = await trip.find({
+      $or: [
+        { tripstartdate: { $gte: startDayOfPrevmonth, $lte: lastDayOfPrevmonth } },
+        { tripenddate: { $gte: startDayOfPrevmonth, $lte: lastDayOfPrevmonth } }
+      ]
+    });
+  
+    const getTripRatios = (trips) => {
+      const plannedTrips = trips.filter(trip => trip.tripstatus == 0).reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
+      const ongoingTrips = trips.filter(trip => trip.tripstatus == 1).reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
+      const completeTrips = trips.filter(trip => trip.tripstatus == 2).reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
+      const totalTrips = plannedTrips + ongoingTrips + completeTrips;
+      
+      return { plannedTrips, ongoingTrips, completeTrips, totalTrips };
+    };
+  
+    const calculateRatio = (current, previous) => {
+      return previous === 0 ? 0 : (current / previous) * 100;
+    };
+  
+    const compareRatios = (currentRatios, prevRatios) => {
+      const ratios = {};
+      ['plannedTrips', 'ongoingTrips', 'completeTrips', 'totalTrips'].forEach(type => {
+        ratios[type] = calculateRatio(currentRatios[type], prevRatios[type]);
+      });
+      return ratios;
+    };
+  
+    const currentMonthRatios = getTripRatios(currentMonthtripsratio);
+    const prevMonthRatios = getTripRatios(PrevtripmonthCountratio);
+    const tripRatios = compareRatios(currentMonthRatios, prevMonthRatios);
+  
+     tripData = Object.keys(tripRatios).map(type => {
+      const ratio = tripRatios[type].toFixed(2); // Format to 2 decimal places
+      const formattedRatio = `${ratio}%`; // Format the ratio with percentage sign
+      const ratiovalue = currentMonthRatios[type] < prevMonthRatios[type] ? 'Decrease' : 'Increase'; // Determine if it's a decrease or increase
+    
+      return {
+        type: type,
+        ratio: formattedRatio,
+        value: ratiovalue
+      };
+    });
+  
+  }
+  
 driver = await Driver.find();
 
 const getDriversTripsAndLeaves = async () => {
@@ -268,8 +443,8 @@ const getDriverTripsAndLeavesByDate = async () => {
 
 
 const driverData = await getDriverTripsAndLeavesByDate();
-
-        res.render("dashboard",{  dateArray,drivertrips,driverData,
+console.log(twoDaysAgo);
+        res.render("dashboard",{  dateArray,drivertrips,driverData,tripData,twoDaysAgo,pastyear,pastmonth,pastweek,
            driver,booktrips,user,trips,tripstatus,formatDate,plannedTripCount,totalProductRate,PendingProductRate,ongoingProductRate,CompleteProductRate,totalTripCount,CompleteTripCount,ongoingTripCount,message,error });
     } else {
         res.redirect("/"); // Redirect to login if user is not authenticated

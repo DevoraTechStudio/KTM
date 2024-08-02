@@ -85,7 +85,20 @@
                    </div>
 
             <!-- Order start -->
- 
+            <% 
+            let displayText;
+            if (twoDaysAgo) {
+                displayText = `Compared to ${twoDaysAgo} Days`;
+            } else if (pastyear) {
+                displayText = 'Compared to Past Year';
+            } else if (pastmonth) {
+                displayText = 'Compared to Past Month';
+            } else if (pastweek) {
+                displayText = 'Compared to Past Week';
+            } else {
+                displayText = 'Compared to Last Month';
+            }
+        %>
 
             <div class="row mt-5">
                             <div class="  col-xxl-3 col-md-6  mt-0 ">
@@ -96,10 +109,23 @@
                                    </div>
                                     <h4><%= ongoingTripCount %></h4>
                                     <div class="d-flex align-items-center ">
-                                        <h5 class=" px-1 d-flex align-items-center"> <i class="fa-solid fa-arrow-up me-2"></i>
-                                            <span>12.56%</span>
-                                        </h5>
-                                        <p class="mt-2 ms-2">Compared to last month</p>
+                                        <h5 class="d-flex align-items-center px-1" style="
+                                        <% if (tripData[1].value == 'Increase') { %>
+                                          background-color: rgba(42, 179, 0, 0.1);
+                                          color: rgba(42, 179, 0, 1);
+                                        <% } else { %>
+                                          background-color: rgba(255, 0, 0, 0.1); /* Example for 'Decrease' */
+                                          color: rgba(255, 0, 0, 1); /* Example for 'Decrease' */
+                                        <% } %>
+                                      ">
+                                        <i class="fa-solid <% if (tripData[1].value == 'Increase') { %> fa-arrow-up <% } else { %> fa-arrow-down <% } %> me-2"></i>
+                                        <%= tripData[1].ratio %>
+                                      </h5>
+                                        <p class="mt-2 ms-2"><%= displayText %>
+
+
+
+                                        </p>
                                     </div>
                                 </div>
             
@@ -113,9 +139,19 @@
 
                                     <h4><%= plannedTripCount %></h4>
                                     <div class="d-flex align-items-center ">
-                                        <h5 class="d-flex align-items-center px-1"> <i class="fa-solid fa-arrow-up me-2"></i> 60.02%
-                                        </h5>
-                                        <p class="mt-2 ms-2">Compared to last month</p>
+                                        <h5 class="d-flex align-items-center px-1" style="
+                                        <% if (tripData[0].value == 'Increase') { %>
+                                          background-color: rgba(42, 179, 0, 0.1);
+                                          color: rgba(42, 179, 0, 1);
+                                        <% } else { %>
+                                          background-color: rgba(255, 0, 0, 0.1); /* Example for 'Decrease' */
+                                          color: rgba(255, 0, 0, 1); /* Example for 'Decrease' */
+                                        <% } %>
+                                      ">
+                                        <i class="fa-solid <% if (tripData[0].value == 'Increase') { %> fa-arrow-up <% } else { %> fa-arrow-down <% } %> me-2"></i>
+                                        <%= tripData[0].ratio %>
+                                      </h5>
+                                        <p class="mt-2 ms-2"><%= displayText %></p>
                                     </div>
                                 </div>
             
@@ -129,11 +165,19 @@
 
                                     <h4><%= CompleteTripCount %></h4>
                                     <div class="d-flex  align-items-center ">
-                                        <h5 class="d-flex align-items-center px-1" style="background: rgba(255, 0, 0, 0.1);
-            color: rgba(255, 0, 0, 1)
-            ;"> <i class="fa-solid fa-arrow-down me-2"></i> 10.10%
-                                        </h5>
-                                        <p class="mt-2 ms-2">Compared to last month</p>
+                                        <h5 class="d-flex align-items-center px-1" style="
+                                        <% if (tripData[2].value == 'Increase') { %>
+                                          background-color: rgba(42, 179, 0, 0.1);
+                                          color: rgba(42, 179, 0, 1);
+                                        <% } else { %>
+                                          background-color: rgba(255, 0, 0, 0.1); /* Example for 'Decrease' */
+                                          color: rgba(255, 0, 0, 1); /* Example for 'Decrease' */
+                                        <% } %>
+                                      ">
+                                        <i class="fa-solid <% if (tripData[2].value == 'Increase') { %> fa-arrow-up <% } else { %> fa-arrow-down <% } %> me-2"></i>
+                                        <%= tripData[2].ratio %>
+                                      </h5>
+                                        <p class="mt-2 ms-2"><%= displayText %></p>
                                     </div>
                                 </div> 
             
@@ -146,9 +190,19 @@
                                        </div>
                                     <h4><%= totalTripCount %></h4>
                                     <div class="d-flex align-items-center ">
-                                        <h5 class="d-flex align-items-center px-1"> <i class="fa-solid fa-arrow-up me-2"></i> 70.45%
-                                        </h5>
-                                        <p class="mt-2 ms-2">Compared to last month</p>
+                                        <h5 class="d-flex align-items-center px-1" style="
+                                        <% if (tripData[3].value == 'Increase') { %>
+                                          background-color: rgba(42, 179, 0, 0.1);
+                                          color: rgba(42, 179, 0, 1);
+                                        <% } else { %>
+                                          background-color: rgba(255, 0, 0, 0.1); /* Example for 'Decrease' */
+                                          color: rgba(255, 0, 0, 1); /* Example for 'Decrease' */
+                                        <% } %>
+                                      ">
+                                        <i class="fa-solid <% if (tripData[3].value == 'Increase') { %> fa-arrow-up <% } else { %> fa-arrow-down <% } %> me-2"></i>
+                                        <%= tripData[3].ratio %>
+                                      </h5>
+                                        <p class="mt-2 ms-2"><%= displayText %></p>
                                     </div>
                                 </div>
             
