@@ -19,9 +19,14 @@ try{
 // find login driver trip 
 
 const drivertrips = await trip.find({
-    drivername: driverid, // Replace `drivername` with your actual field name
-    tripstatus: { $in: ['0', '1'] } // Adjust according to your status field values
-});
+    drivername: driverid, // Find trips by driver ID
+    tripstatus: { $in: ['0', '1'] } // Filter by trip status
+})
+.populate('drivername') // Populate the drivername field
+.populate('truckinfo') // Populate the truckinfo field
+.populate('trailerinfo') // Populate the trailerinfo field
+.exec();
+
 
 if (!drivertrips.length) {
     return res.status(404).json({

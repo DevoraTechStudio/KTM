@@ -1,64 +1,59 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mapbox Truck Animation</title>
-    <link href="https://api.mapbox.com/mapbox-gl-js/v2.5.1/mapbox-gl.css" rel="stylesheet">
-    <style>
-        #map {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            width: 100%;
-        }
-        .truck-marker {
-            background-image: url('imges/truck.png'); /* Replace with your truck image path */
-            background-size: cover;
-            width: 50px; /* Adjust size as needed */
-            height: 50px; /* Adjust size as needed */
-            border-radius: 50%;
-        }
-        .flag-marker { background: url('imges/image 439 (1).png') no-repeat center;   background-size: cover;
-            width:34px; /* Adjust size as needed */
-            height:34px; /* Adjust size as needed */
-            border-radius: 50%; }
-        .start-marker {
-          background-image: url('imges/Group 1000005614.png'); /* Replace with your truck image path */
-            background-size: cover;
-            width:34px; /* Adjust size as needed */
-            height:34px; /* Adjust size as needed */
-            border-radius: 50%;
-        }
-        .end-marker {
-            /* background: url('imges/truck.png');
-            width: 15px;
-            height: 15px;
-            border-radius: 50%; */
 
-            background-image: url('imges/Group 1000005726.png'); /* Replace with your truck image path */
-            background-size: cover;
-            width:38px; /* Adjust size as needed */
-            height:50px; /* Adjust size as needed */
-            border-radius: 50%;
-        }
-        #instructions {
+    <link href="https://api.mapbox.com/mapbox-gl-js/v2.5.1/mapbox-gl.css" rel="stylesheet">
+ 
+<style>
+    #map {
   position: absolute;
-  margin: 20px;
-  width: 25%;
   top: 0;
-  bottom: 20%;
-  padding: 20px;
-  background-color: #fff;
-  overflow-y: scroll;
-  font-family: sans-serif;
-  display: none;
+  bottom: 0;
+  width: 100%;
 }
-    </style>
-</head>
+.truck-marker {
+  background-image: url('imges/truck.png'); /* Replace with your truck image path */
+  background-size: cover;
+  width: 50px; /* Adjust size as needed */
+  height: 50px; /* Adjust size as needed */
+  border-radius: 50%;
+}
+.flag-marker { background: url('imges/image 439 (1).png') no-repeat center;   background-size: cover;
+  width:34px; /* Adjust size as needed */
+  height:34px; /* Adjust size as needed */
+  border-radius: 50%; }
+.start-marker {
+background-image: url('imges/Group 1000005614.png'); /* Replace with your truck image path */
+  background-size: cover;
+  width:34px; /* Adjust size as needed */
+  height:34px; /* Adjust size as needed */
+  border-radius: 50%;
+}
+.end-marker {
+  /* background: url('imges/truck.png');
+  width: 15px;
+  height: 15px;
+  border-radius: 50%; */
+
+  background-image: url('imges/Group 1000005726.png'); /* Replace with your truck image path */
+  background-size: cover;
+  width:38px; /* Adjust size as needed */
+  height:50px; /* Adjust size as needed */
+  border-radius: 50%;
+}
+#instructions {
+position: absolute;
+margin: 20px;
+width: 25%;
+top: 0;
+bottom: 20%;
+padding: 20px;
+background-color: #fff;
+overflow-y: scroll;
+font-family: sans-serif;
+display: none;
+}
+</style>
 <body>
 <div id="map"></div>
-<div id="instructions"></div>
+<!-- <div id="instructions"></div> -->
 
 <script src="https://api.mapbox.com/mapbox-gl-js/v2.5.1/mapbox-gl.js"></script>
 <script>
@@ -78,7 +73,14 @@
 
             // Retrieve the trip data from the data attribute
             const tripData = JSON.parse(this.getAttribute('data-trip'));
+            const driverName = tripData.drivername.firstname;
+            const driverid = tripData.drivername.driverid;
+            const driverlastnameName = tripData.drivername.lastname;
+        const driverNameElement = document.getElementById('driver-name');
+        const drivernameid = document.getElementById('driver-id');
 
+        driverNameElement.innerHTML = `<p> ${driverName} ${driverlastnameName}</p>`;
+        drivernameid.innerHTML = `<p> #${driverid} </p>`;
             // Display the trip route on the map
             updateTripWithCoordinates(tripData);
         });
@@ -92,12 +94,14 @@
     try {
         const response = await fetch(url);
         const data = await response.json();
+     
         if (data.features && data.features.length > 0) {
             const coordinates = data.features[0].geometry.coordinates;
             return {
                 longitude: coordinates[0],
                 latitude: coordinates[1]
             };
+
         } else {
             console.error('No coordinates found for address:', address);
             return null;

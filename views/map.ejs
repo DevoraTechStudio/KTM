@@ -29,11 +29,12 @@
                     </form>
 
                 </div>
-                <div class="overflow-auto" style="height: 90vh;">
+                <div class="overflow-auto" style="height: 90vh; scrollbar-color: rgba(1, 98, 177, 1) rgba(1, 98, 177, 0.1);
+  scrollbar-width: thin; ">
                     <% trips.forEach(trip => { %>
                     <div class="order-item mt-4" data-trip-id="<%= trip._id %>" data-trip='<%= JSON.stringify(trip) %>' style=" background-color: rgba(250, 251, 254, 1)
 ;">
-                        <div class="d-flex justify-content-between align-items-center mb-2  p-3 ">
+                        <div class="d-flex justify-content-between align-items-center   p-3 ">
                             <h5 style="color: rgba(1, 98, 177, 1);">#<%= trip.uniquetripid %></h5>
 
                             <div class="d-flex align-items-center">
@@ -57,7 +58,7 @@
 
 
 
-             <div class="ps-3 mt-4">
+             <div class="ps-3 ">
                 <% trip.stops.forEach((stop, index) => { %>
                     <% if (stop.stoptype === 'pickup') { %>
                 <div class=" d-flex  ">

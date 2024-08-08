@@ -1,27 +1,287 @@
 <%- include('header') %>
 
-<style>
-    #Deliveries{
-  background-color: var(--light-blue-color);
-  border-radius: 10px;
-  color: var(--white-color) !important;
-  padding-top: 4px;
+    <style>
+        #Deliveries {
+            background-color: var(--light-blue-color);
+            border-radius: 10px;
+            color: var(--white-color) !important;
+            padding-top: 4px;
+
+        }
+
+        #Deliveries span,
+        #Deliveries i {
+            color: var(--white-color) !important;
+        }
+      .map-details{
+        background-color: transparent !important;
+        box-shadow: none;
+      }
+      .mapbotoom{
+        position: absolute;
+        right: 0px;
+      }
+      .map-display {
+    position: absolute;
+    right: 2px;
+    top: 61px;
+}
+.end-marker {
+
+  background-image: url('imges/truck.png') !important; 
+  width: 50px !important;
+}
+.truck-marker {
+  background-image: url('imges/Group 1000005614.png') !important; /* Replace with your truck image path */
 
 }
-#Deliveries span,
-#Deliveries i{
-  color: var(--white-color) !important;
-}
-</style>
+    </style>
 
-<%- include('sidebar') %>
+    <%- include('sidebar') %>
+        <div class="row ">
+            <div class="col-lg-5   ">
+                <div class="order-head d-flex align-items-center justify-content-between mt-0 mb-4  mt-xl-4">
+                    <form action="" class="d-flex col-12">
+                        <div class="form-group input-container  ">
+                            <i class="ri-search-line input-icon" style="top:44%;"></i>
+                            <input type="email" class="col-12 form-input me-2"
+                                style="padding: 8px 50px;    " id="customSearchBox"
+                                name="search" required="" placeholder="Search...">
+                        </div>
+                    </form>
 
-  
-        
-        </div>
+                </div>
+                <div class="overflow-auto" style="height: 90vh; height: 90vh; scrollbar-color: rgba(1, 98, 177, 1) rgba(1, 98, 177, 0.1);
+                scrollbar-width: thin; "  >
+                    <% trips.forEach(trip => { %>
+                    <div class="order-item mt-4" data-trip-id="<%= trip._id %>" data-trip='<%= JSON.stringify(trip) %>' style=" background-color: rgba(250, 251, 254, 1)
+;">
+                        <div class="d-flex justify-content-between align-items-center  p-3 ">
+                           <div>
+                            <p style="color: black;" class="mt-0"><%= trip.clientname %></p>
+                            <h5 style="color: rgba(1, 98, 177, 1);">#<%= trip.uniquetripid %></h5>
+                           </div>
+
+
+                            <div class="d-flex align-items-center">
+                                <% if (trip.temperature && trip.temperature.trim() !== '') { %>
+                                    <h6>Temperature</h6>
+                                    <a href="#" class="Delivered-btn ongoing-btn mx-3" style="background: rgba(0, 0, 255, 0.1); color: rgba(0, 0, 255, 1) !important;">
+                                        <%= trip.temperature %>
+                                        <% if (trip.temptype === 'celsius') { %>
+                                            <sup>&deg;</sup>C
+                                        <% } if (trip.temptype === 'fahrenheit') { %>
+                                            <sup>&deg;</sup>F
+                                        <% } %>
+                                    </a>
+                                <% } %>
+                                <a href="" class="Delivered-btn Delivere-btn "> Delivered</a>
+
+                            </div>
+                        </div>
+                        
+
+
+
+
+             <div class="ps-3 ">
+                <% trip.stops.forEach((stop, index) => { %>
+                    <% if (stop.stoptype === 'pickup') { %>
+                <div class=" d-flex  ">
+                    <img src="imges/pickuppoint.png" alt="" class="img-fluid round-icone"
+                        style="    width: 20px; height: 20px;">
+                    <h6 class="ms-1 mt-0" style="font-size: 14px;"><%= stop.stopadress %></h6>
+                </div>
+                <% } %>
+
+                <%  if (stop.stoptype === 'delivery') { %>
+                <div class="  d-flex ">
+                    <img src="imges//Group 1000005614.png" alt="" class=""
+                        style="    width: 20px; height: 20px;">
+
+                    <h6 class="ms-1 mt-0" style="font-size: 14px;"><%= stop.stopadress %></h6>
+
+                </div>
+                <% } %>
+
+
+                <% if (index < trip.stops.length - 1) { %>
+                    <img src="imges/Arrow 40 (2).png" alt="" style="width: 3%; height: 32px;" class=" mb-1">
+                <% } %>
+            <% }) %>
+             </div>
+
+
+                        <div class="mt-2"  style="background-color: white; border-radius: 0px 0px 10px 10px; border-top:  1px solid rgba(223, 229, 234, 1)" >
+<div class="row px-3 ">
+    <div class="col-6 d-flex justify-content-between ">
+        <p class="me-1">Invoice No.</p>
+        <p class="text-dark fw-bold">#0711-24</p>
     </div>
-</body>
+    <div class="col-6 d-flex justify-content-between ">
+        <p class="me-1">Invoice Submitted:</p>
+        <p class=" fw-bold" style="color: rgba(42, 179, 0, 1);
+">  Yes</p>
 
-</html>
+    </div>
+</div>
 
-<%- include('footer') %>
+<div class="doted-line  mx-3 "></div>
+
+<div class="row px-3 ">
+    <div class="col-6 d-flex justify-content-between  align-items-center">
+        <p class="me-1">Tender Confirmation.</p>
+        <!-- <p class="text-dark fw-bold">#0711-24</p> -->
+<div class="d-flex">
+    <a href="uploads/<%= trip.tenderimg %>" target="_blank"> <img src="imges/Group 1000006219 .png" alt="" style="width: 30px ; height: 30px;" class="me-2" ></a>
+    <a href="uploads/<%= trip.tenderimg %>"  download="tenderconfirmation"><img src="imges/Download Button.png" alt="" style="width: 30px ; height: 30px;"></a>
+</div>
+    </div>
+    <div class="col-6 d-flex justify-content-between align-items-center ">
+        <p class="me-1">Proof of Delivery:</p>
+        <div class="d-flex">
+            <a href="#" target="_blank"> <img src="imges/Group 1000006219 .png" alt="" style="width: 30px ; height: 30px;" class="me-2" ></a>
+            <a href="#"  download="tenderconfirmation"><img src="imges/Download Button.png" alt="" style="width: 30px ; height: 30px;"></a>
+        </div>
+
+    </div>
+</div>
+
+<div class="doted-line  mx-3 "></div>
+
+<div class="row px-3 ">
+    <div class="col-6 d-flex justify-content-between  align-items-center">
+        <p class="me-1">Lumper Fees</p>
+        <!-- <p class="text-dark fw-bold">#0711-24</p> -->
+        <p class="Delivered-btn Delivere-btn "> Approve</p>
+    </div>
+    <div class="col-6 d-flex justify-content-between align-items-center ">
+        <p class="me-1">Lumper Fees Proof</p>
+        <div class="d-flex">
+            <a href="#" target="_blank"> <img src="imges/Group 1000006219 .png" alt="" style="width: 30px ; height: 30px;" class="me-2" ></a>
+            <a href="#"  download="tenderconfirmation"><img src="imges/Download Button.png" alt="" style="width: 30px ; height: 30px;"></a>
+        </div>
+
+    </div>
+</div>
+                        </div>
+                    </div>
+                    <% }) %>
+
+                </div>
+            </div>
+            <div class="col-lg-7 mt-0 mb-4  mt-xl-4 ">
+
+                <div class="row justify-content-between pe-5 mb-5">
+                    <div class="col-md-6 "  id="driver-id">
+                        #
+                    </div>
+                    <div class="col-md-6 text-end ">
+                   <a href="" class="chat-btn">Chat With Driver <i class="fa-regular fa-message"></i></a>
+                    </div>
+                </div>
+
+
+                <ul class="nav nav-tabs" id="myTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                      <button class="nav-link active" id="DeliveryInfo-tab" data-bs-toggle="tab" data-bs-target="#DeliveryInfo-tab-pane" type="button" role="tab" aria-controls="DeliveryInfo-tab-pane" aria-selected="true">Delivery Info</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button class="nav-link" id="Documents-tab" data-bs-toggle="tab" data-bs-target="#Documents-tab-pane" type="button" role="tab" aria-controls="Documents-tab-pane" aria-selected="false">Documents</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button class="nav-link" id="Comments-tab" data-bs-toggle="tab" data-bs-target="#Comments-tab-pane" type="button" role="tab" aria-controls="Comments-tab-pane" aria-selected="false">Comments</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="Invoice-tab" data-bs-toggle="tab" data-bs-target="#Invoice-tab-pane" type="button" role="tab" aria-controls="Invoice-tab-pane" aria-selected="false">Invoice</button>
+                      </li>
+                      <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="Stop-tab" data-bs-toggle="tab" data-bs-target="#Stop-tab-pane" type="button" role="tab" aria-controls="Stop-tab-pane" aria-selected="false">Stop</button>
+                      </li>
+                  
+                  </ul>
+                  <div class="tab-content mt-3" id="myTabContent">
+                    <div class="tab-pane fade show active " id="DeliveryInfo-tab-pane" role="tabpanel" aria-labelledby="DeliveryInfo-tab" tabindex="0">
+                     <div class="position-relative" style="height: 80vh;"> 
+                        <%- include('mapbox') %>
+                        <img src="imges/Basemap image.png" alt="" class="img-fluid" style="height:80vh;" class="road-map">
+                        <div class="map-details position-absolute  top-0 start-0 ">
+                            <div class="d-flex justify-content-between align-items-center ">
+                                <div class=" col-4 px-3 py-2 "style="  background-color: white;
+  box-shadow: 0px 0px 12px 0px rgba(0, 0, 0, 0.25); border-radius: 7px;">
+                                    <div class="d-flex align-items-center ">
+                                       <img src="imges/image 429.png" alt="" style="width: 42px;
+                                       height: 42px;
+                                       border-radius: 50px 
+                                       ">
+                                        <div class=" ms-2" >
+                                            <div id="driver-name"></div>
+    
+                                            <p class="mb-0">Driver</p>
+                                            <div id="travel-time" class="d-none"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mapbotoom d-flex ">
+    
+                                    <div class="col-2 botoom-box d-flex align-items-center  me-3 " id="filtersearch" style="  width: 50px !important;
+                                         
+                                             ">
+                                                                     <img src="imges/Mask group (8).png" alt="">
+                                                                     </div>
+                                        <div class="map-display display">
+                     
+                     
+                                         <div class="col-2 botoom-box d-flex align-items-center  me-3" id="normal-btn" >
+                                                                     <div  class="mb-2">
+                                                                         <img src="imges/image 481.png" alt="" style="    width: 30px;
+                         height: 35px;">
+                                                                     </div>
+                                                                 </div>
+                                                                 <div  id="satellite-btn" class="col-2 botoom-box d-flex align-items-center"
+                                                                 >
+                                                                 <div  class="mb-2">
+                                                                     <img src="imges/image 482.png" alt="" style="    width: 30px;
+                     height: 35px;">
+                                                                 </div>
+                                                                 </div>
+                                        </div>
+                                         </div> 
+                            </div>
+                        </div> 
+                     </div>
+             
+                    </div>
+                    <div class="tab-pane fade" id="Documents-tab-pane" role="tabpanel" aria-labelledby="Documents-tab" tabindex="0">
+
+                        <ul class="nav nav-pills mb-3 mt-5" id="pills-tab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                              <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">Trip Documents</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                              <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">Expenses</button>
+                            </li>
+                          
+                           
+                          </ul>
+                          <div class="tab-content" id="pills-tabContent">
+                            <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">...</div>
+                            <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab" tabindex="0">...</div>
+                          </div>
+                    </div>
+                    <div class="tab-pane fade" id="Comments-tab-pane" role="tabpanel" aria-labelledby="Comments-tab" tabindex="0">.Comments..</div>
+                    <div class="tab-pane fade" id="Invoice-tab-pane" role="tabpanel" aria-labelledby="Invoice-tab" tabindex="0">.Invoice..</div>
+                    <div class="tab-pane fade" id="Stop-tab-pane" role="tabpanel" aria-labelledby="Stop-tab" tabindex="0">Stop</div>
+                  </div>
+           
+            </div>
+        </div>
+
+
+        </div>
+        </div>
+        </body>
+
+        </html>
+
+        <%- include('footer') %>

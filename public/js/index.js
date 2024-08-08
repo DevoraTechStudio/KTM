@@ -89,6 +89,7 @@ $(document).ready(function(){
 $(document).ready(function(){
   $("#filtersearch").click(function(){
     $(".filter-display").removeClass("display");
+    $(".map-display").toggleClass("display");
   });
   $(".actionfilterbtn").click(function(){
     $("#filtersearch").addClass("display");

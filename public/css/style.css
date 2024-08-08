@@ -1415,3 +1415,64 @@ font-weight: 500;
 font-size: 18px;
 font-weight: 500;
  }
+ .doted-line{
+  border-top: 2px dashed var(--Stroke, rgba(223, 229, 234, 1))
+
+ }
+ #driver-id{
+  font-family: 'Lexend';
+font-size: 20px;
+font-weight: 600;
+
+ }
+.chat-btn{
+  width: 209px;
+height: 45px;
+padding: 12px 0px 12px 12px;
+border-radius: 5px ;
+background: var(--Primary, rgba(1, 98, 177, 1));
+font-family: 'Lexend';
+font-size: 15px;
+font-weight: 500;
+color: var(--white-color);
+ }
+ .fa-message{
+  padding: 12px ;
+border-radius:0px  5px 5px 0px;
+
+  background: rgba(0, 86, 156, 1);
+
+ }
+ .nav-tabs .nav-item.show .nav-link, .nav-tabs .nav-link.active {
+  color:  rgba(1, 98, 177, 1) !important;
+
+  background-color: var(--bs-nav-tabs-link-active-bg);
+  border-bottom: 1px solid  rgba(1, 98, 177, 1) !important;
+  border-top: transparent !important;
+  border-left: transparent !important;
+  border-right: transparent !important;
+}
+.nav-tabs {
+  border-bottom:none !important;
+}
+.nav-link{
+  font-family: 'Lexend';
+font-size: 15px;
+font-weight: 500;
+color: rgba(104, 119, 138, 1);
+padding: 0px !important; 
+margin-right: 30px !important;
+margin-bottom: 3px;
+}
+
+
+/* map css  */
+#driver-name p{
+  margin-bottom: 0px;
+  font-family: 'Lexend';
+font-size: 15px;
+font-weight: 500;
+line-height: 18.75px;
+text-align: left;
+color: var(--dark-color);
+}

@@ -302,10 +302,20 @@ app.get("/client", (req, res) => {
     }
 });
 
-app.get("/deliveries", (req, res) => {
+app.get("/deliveries", async (req, res) => {
     if (req.session.user) {
         const user = req.session.user; 
-        res.render("deliveries", { user });
+        const message = req.session.message;
+        const error = req.session.error; 
+        req.session.message = null; 
+        req.session.error = null; 
+const trips = await trip.find({ tripstatus: 2 })
+    .populate('drivername')
+    .sort({ tripenddate: -1 })  // Sort by tripenddate in descending order
+    .exec();
+
+
+        res.render("deliveries", { user ,trips,message,error});
     } else {
         res.redirect("/"); 
     }
