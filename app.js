@@ -311,7 +311,7 @@ app.get("/deliveries", async (req, res) => {
         req.session.error = null; 
 const trips = await trip.find({ tripstatus: 2 })
     .populate('drivername')
-    .sort({ tripenddate: -1 })  // Sort by tripenddate in descending order
+    .sort({ uniquetripid: -1 })  // Sort by tripenddate in descending order
     .exec();
 
 
@@ -322,8 +322,21 @@ const trips = await trip.find({ tripstatus: 2 })
 });
 
 // deleveries
-app.get('/delettenderimg/:id', route);
+app.get('/delettenderimg/:tripid/:tenderimgid', route);
 app.post('/uploadtenderimg', route);
+app.post('/uploadproof', route);
+app.get('/deletdeliveryproof/:tripid/:deliveryproofid', route);
+
+app.post('/uploadlumper', route);
+app.get('/deletlumper/:tripid/:lumperid', route);
+
+app.post('/uploadextradoc', route);
+app.get('/deletextradoc/:tripid/:extradocid', route);
+
+app.post('/uploadtripexpenses', route);
+app.get('/delettripexpenses/:tripid/:tripexpensesid', route);
+app.get('/downloadtenderimg/:id/:type', route);
+
 
 
 

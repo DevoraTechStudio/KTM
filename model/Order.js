@@ -5,6 +5,8 @@ const Schema = mongoose.Schema;
 const stopSchema = new Schema({
     stoptype: { type: String, required: true },
     stopadress: { type: String, required: true },
+    latitude: { type: String, required: true },
+    longitude: { type: String, required: true },
     appointmenttime: { type: String, required: true },
     customername: { type: String, required: true },
     notes: { type: String, required: true },
@@ -13,6 +15,22 @@ const stopSchema = new Schema({
 
 const tenderimgSchema = new Schema({
     tenderimg: { type: String, required: false }
+});
+
+const deliveryproofSchema = new Schema({
+    deliveryproof: { type: String, required: false }
+});
+
+const lumperfeeSchema = new Schema({
+    lumperfee: { type: String, required: false }
+});
+
+
+const extradocSchema = new Schema({
+    extradoc: { type: String, required: false }
+});
+const tripexpensesSchema = new Schema({
+    tripexpenses: { type: String, required: false }
 });
 const tripSchema = new mongoose.Schema({
     clientname: { type: String, required: true },
@@ -25,6 +43,10 @@ const tripSchema = new mongoose.Schema({
     temperaturetime: { type: String, required: false },
     tenderconfirmation: { type: String, required: true },
     tenderimg: [tenderimgSchema],
+    deliveryproof: [deliveryproofSchema],
+    lumperfee: [lumperfeeSchema],
+    extradoc: [extradocSchema],
+    tripexpenses: [tripexpensesSchema],
 
     truckinfo: { type: String, required: true,ref: 'Truck' },
     trailerinfo: { type: String, required: true,ref: 'Trailer' },

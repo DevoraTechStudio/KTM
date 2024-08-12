@@ -46,13 +46,17 @@
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <div class="form-group input-container mb-4">
-                                    <img src="imges/Mask group (4).png" alt="" class="input-icon pointclass">
+                                <div class="form-group input-container search-container mb-4">
+                                    <img src="imges/Mask group (4).png" alt="" class="input-icon pointclass" style="top:62px;">
                                     <label for="tripid" class="input-label point-label " id="${j}"> Point<span class="text-danger"> *</span></label><br />
                                     <input type="text" class="col-12 form-input searchTextField" id="placeholder${j}" name="stopadress[]" required
                                         placeholder="Enter  Point"  onkeypress="initialize(event)">
-                                        <input type="hidden" id="Address_Lat">
-                                        <input type="hidden" id="Address_Lng">
+                                    <div class="row mt-2">
+                                            <div class="col-md-6"><label for="Location">latitude ${j} :</label>
+                                        <input type="text" class="form-control input latitude_txt" id="" name="latitude[]"></div>
+                                            <div class="col-md-6"> <label for="Location">longitude ${j} :</label>
+                                        <input type="text" class="form-control input longitude_txt" id="" name="longitude[]"></div>
+                                        </div>
                                 </div>
                             </div>
                         </div>
@@ -279,7 +283,7 @@
                         <div class="col-lg-1  p-0" style="margin-top: 33px;">
                             <div class="form-group input-container mb-4">
                                 <img src="imges/upload-cloud (1) 2.png" alt="" class="input-icon" style="left: 23px; top:50%;">
-                                <input type="file" class="col-12 form-input form-file-input" id="firstname" name="tenderimg"
+                                <input type="file" class="col-12 form-input form-file-input" id="firstname" name="tenderimg" multiple
                                     placeholder="Enter First Name" required>
                             </div>
                         </div>
@@ -332,16 +336,31 @@
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <div class="form-group input-container mb-4">
-                                    <img src="imges/Mask group (4).png" alt="" class="input-icon">
+                                <div class="form-group input-container search-container mb-4">
+                                    <img src="imges/Mask group (4).png" alt="" class="input-icon" style="top:62px;">
                                     <label for="tripid" class="input-label">Pick Up Point<span class="text-danger"> *</span></label><br />
                                     <input type="text" class="col-12 form-input searchTextField" name="stopadress[]" required
                                         placeholder="Enter Pick Point" onkeypress="initialize(event)">
-                                        <input type="hidden" id="Address_Lat">
-                                        <input type="hidden" id="Address_Lng">
+                                        <div class="row mt-2">
+                                            <div class="col-md-6"><label for="Location">latitude 1 :</label>
+                                        <input type="text" class="form-control input latitude_txt" id="" name="latitude[]"></div>
+                                            <div class="col-md-6"> <label for="Location">longitude 1 :</label>
+                                        <input type="text" class="form-control input longitude_txt" id="" name="longitude[]"></div>
+                                        </div>
                                 </div>
 
                             </div>
+                            <!-- <div class="form-group mt-2">
+                                <label for="Location">Location 1 :</label>
+                                <input type="text" class="form-control input" id="searchTextField1" name="stopadress[]">
+                                <div class="row mt-2">
+                                    <div class="col-md-6"><label for="Location">latitude 1 :</label>
+                                <input type="text" class="form-control input latitude_txt" id="" name=""></div>
+                                    <div class="col-md-6"> <label for="Location">longitude 1 :</label>
+                                <input type="text" class="form-control input longitude_txt" id="" name=""></div>
+                                </div>
+                    
+                            </div> -->
 
                         </div>
                         <div class="row">
@@ -398,7 +417,6 @@ src="https://maps.googleapis.com/maps/api/js?v=3.exp&key=AIzaSyBVCjdibPBQN8s0Iy0
 <script>
 
 
-
 function initialize() {
     // Select all elements with the class 'search-text-field'
     var searchFields = document.querySelectorAll('.searchTextField');
@@ -410,26 +428,38 @@ function initialize() {
 
         google.maps.event.addListener(autocomplete, 'place_changed', function() {
             var place = autocomplete.getPlace();
-
-            // Check if the place has a geometry
+            
             if (place.geometry) {
-                var marker = new google.maps.Marker({
-                    position: place.geometry.location,
-                    map: map // Ensure you have a Google Maps instance available
-                });
+                var latitude = place.geometry.location.lat();
+                var longitude = place.geometry.location.lng();
+
+                // Find the parent or a related container of the search field
+                var parent = searchField.closest('.search-container'); // Adjust if your HTML structure is different
+
+                // Get related latitude and longitude input fields
+                var latitudeInput = parent.querySelector('.latitude_txt');
+                var longitudeInput = parent.querySelector('.longitude_txt');
+
+                // Optionally, create a marker on the map
+                if (typeof map !== 'undefined') { // Ensure you have a Google Maps instance available
+                    var marker = new google.maps.Marker({
+                        position: place.geometry.location,
+                        map: map // Ensure you have a Google Maps instance available
+                    });
+                }
 
                 // Call your function to handle latitude and longitude
-                get_lat_long(place.geometry.location);
+                if (latitudeInput && longitudeInput) {
+                    latitudeInput.value = latitude;
+                    longitudeInput.value = longitude;
+                }
             }
         });
     });
 }
 
-// Dummy function for illustration
-function get_lat_long(location) {
-    console.log('Latitude:', location.lat());
-    console.log('Longitude:', location.lng());
-}
+
+
 
 // Call initialize function on window load or as needed
 document.querySelectorAll('.searchTextField').forEach(function(field) {

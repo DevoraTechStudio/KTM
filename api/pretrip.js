@@ -17,7 +17,7 @@ const pretrip = async (req, res) => {
 }
 
    const driver = await Driver.findOne({ _id : driverid });
-   console.log(driver);
+//    console.log(driver);
    if (!driver) {
        return res.status(200).json({ success: false, message: 'driver not found' });
    }

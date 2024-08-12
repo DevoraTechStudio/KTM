@@ -11,7 +11,7 @@ const xlsx = require('xlsx');
 const { exit } = require('process');
 
 const fields = [
-  { name: 'tenderimg', maxCount: 1 },
+  { name: 'tenderimg', maxCount: 1000000},
   // Add more fields as needed
 ];
 const destinationpath = path.join(__dirname, '../uploads');
@@ -41,14 +41,24 @@ const addorder = async (req, res) => {
 
             const stopTypes = req.body.stoptype;
             const stopAddresses = req.body.stopadress;
+            const latitude = req.body.latitude;
+            const longitude = req.body.longitude;
             const appointmentTimes = req.body.appointmenttime;
             const stopDatetimes = req.body.stopdatetime;
             const customername = req.body.customername;
             const notes = req.body.notes;
+            const tenderimgs = req.files['tenderimg']; // Array of uploaded files
+            
+            // Create an array of file paths or data
+            const tenderimgData = tenderimgs.map(file => ({
+                tenderimg: `uploads/${file.filename}` // Correctly set the file path
+            }));
     
             const stopsData = stopTypes.map((stopType, index) => ({
                 stoptype: stopType,
                 stopadress: stopAddresses[index],
+                latitude: latitude[index],
+                longitude: longitude[index],
                 appointmenttime: appointmentTimes[index],
                 stopdatetime: stopDatetimes[index],
                 customername: customername[index],
@@ -75,7 +85,6 @@ const addorder = async (req, res) => {
             tripstartdate, 
         
         } = req.body;
-            const { tenderimg} = req.files;
 
             const getFileName = (file) => file ? path.basename(file[0].path) : null;
             const nexttripId = await getNexttripId();
@@ -98,8 +107,8 @@ const addorder = async (req, res) => {
             drivername,
             tripenddate, 
             tripstartdate, 
-            tenderimg: getFileName(tenderimg),
             stops: stopsData,
+            tenderimg: tenderimgData,
 tripstatus:0,
             uniquetripid:nexttripId
             // Add other fields as needed

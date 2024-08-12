@@ -160,7 +160,6 @@ const dashboard = async (req, res) => {
             trips = await trip.find().populate('drivername').populate('truckinfo')
             .populate('trailerinfo').exec();
         }
-        console.log(trips)
         booktrips = await trip.find().populate('drivername').populate('truckinfo')
         .populate('trailerinfo').exec();
     

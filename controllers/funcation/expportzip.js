@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const xlsx = require('xlsx');
 
-function createZip(pdfFiles = [], docFiles = [], xlsFiles = [], imageFiles = [], dynamicText = '', outputZipPath) {
+function createZip(pdfFiles = [], docFiles = [], xlsFiles = [], imageFiles = [], dynamicText = [], outputZipPath) {
     const zip = new JSZip();
     console.log
     // Ensure all input parameters are arrays
@@ -11,6 +11,7 @@ function createZip(pdfFiles = [], docFiles = [], xlsFiles = [], imageFiles = [],
     if (!Array.isArray(docFiles)) docFiles = [];
     if (!Array.isArray(xlsFiles)) xlsFiles = [];
     if (!Array.isArray(imageFiles)) imageFiles = [];
+    if (!Array.isArray(dynamicText)) dynamicText = [];
     
     try {
         // Add PDFs to zip
@@ -44,6 +45,7 @@ function createZip(pdfFiles = [], docFiles = [], xlsFiles = [], imageFiles = [],
         }
 
         // Create and add dynamic Excel file
+        if (dynamicText.length > 0) {
          const dynamicExcelPath = 'details.xlsx';
 
         const workbook = xlsx.utils.book_new();
@@ -57,7 +59,7 @@ function createZip(pdfFiles = [], docFiles = [], xlsFiles = [], imageFiles = [],
 
 
         zip.file('details.xlsx', dynamicExcelData); // Add dynamic Excel directly to the root of the ZIP
-
+        }
         // Add images to a folder inside the zip
         if (imageFiles.length) {
             const img = zip.folder('images');
