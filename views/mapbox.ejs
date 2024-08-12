@@ -73,14 +73,14 @@ display: none;
 
             // Retrieve the trip data from the data attribute
             const tripData = JSON.parse(this.getAttribute('data-trip'));
-            const driverName = tripData.drivername.firstname;
-            const driverid = tripData.drivername.driverid;
-            const driverlastnameName = tripData.drivername.lastname;
-        const driverNameElement = document.getElementById('driver-name');
-        const drivernameid = document.getElementById('driver-id');
+        //     const driverName = tripData.drivername.firstname;
+        //     const driverid = tripData.drivername.driverid;
+        //     const driverlastnameName = tripData.drivername.lastname;
+        // const driverNameElement = document.getElementById('driver-name');
+        // const drivernameid = document.getElementById('driver-id');
 
-        driverNameElement.innerHTML = `<p> ${driverName} ${driverlastnameName}</p>`;
-        drivernameid.innerHTML = `<p> #${driverid} </p>`;
+        // driverNameElement.innerHTML = `<p> ${driverName} ${driverlastnameName}</p>`;
+        // drivernameid.innerHTML = `<p> #${driverid} </p>`;
             // Display the trip route on the map
             updateTripWithCoordinates(tripData);
         });

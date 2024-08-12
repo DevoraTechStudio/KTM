@@ -1476,3 +1476,48 @@ line-height: 18.75px;
 text-align: left;
 color: var(--dark-color);
 }
+.documents-tab{
+  background: rgba(240, 240, 240, 1);
+border-radius: 8px;
+padding: 5px;
+display: inline-flex;
+}
+.doc-btn .active{
+  background: rgba(1, 98, 177, 1) !important;
+border-radius: 5px !important;
+padding: 10px !important;
+margin: 0px 5px !important;
+}
+.dox-text{
+  border-radius: 5px !important;
+padding: 10px !important;
+margin: 0px 5px !important;
+}
+.nav-link:hover {
+  isolation: isolate;
+  border-color: transparent !important;
+}
+.tenderimg{
+  border: 1px solid rgba(223, 229, 234, 1);
+  border-radius: 8px;
+  width: 120px;
+    height: 120px;
+  background-color: rgba(250, 251, 254, 1);
+  color: var(--gray-color);
+  font-family: 'Lexend';
+  font-size: 15px;
+  font-weight: 400;
+  display: flex;
+}
+.dropdown-item:hover {
+  color: var(--dark-color);
+  background-color: transparent;
+}
+.show-parent {
+  display: block; /* or any other styles you want */
+}
+
+/* CSS for hiding the parent div */
+.hide-parent {
+  display: none;
+}

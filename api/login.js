@@ -7,8 +7,8 @@ const Driver = require('../model/Driver'); // Adjust the path as needed
 
 const driverlogin = async (req, res) => {
     try {
-        const email = req.body.email;
-        const password = req.body.password;
+        console.log("hello")
+        const { email , password} = req.body;
  console.log(email);
         // Find driver by email
         const driver = await Driver.findOne({ email: email });

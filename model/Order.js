@@ -8,10 +8,12 @@ const stopSchema = new Schema({
     appointmenttime: { type: String, required: true },
     customername: { type: String, required: true },
     notes: { type: String, required: true },
-    stopdatetime: { type: String, required: true }
+    stopdatetime: { type: String, required: true } 
 });
 
-
+const tenderimgSchema = new Schema({
+    tenderimg: { type: String, required: false }
+});
 const tripSchema = new mongoose.Schema({
     clientname: { type: String, required: true },
     productrate: { type: String, required: true },
@@ -22,7 +24,8 @@ const tripSchema = new mongoose.Schema({
     temptype: { type: String, required: false },
     temperaturetime: { type: String, required: false },
     tenderconfirmation: { type: String, required: true },
-    tenderimg: { type: String, required: true },
+    tenderimg: [tenderimgSchema],
+
     truckinfo: { type: String, required: true,ref: 'Truck' },
     trailerinfo: { type: String, required: true,ref: 'Trailer' },
     drivername: { type: String, required: true, ref: 'Driver' },

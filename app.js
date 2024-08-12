@@ -320,6 +320,14 @@ const trips = await trip.find({ tripstatus: 2 })
         res.redirect("/"); 
     }
 });
+
+// deleveries
+app.get('/delettenderimg/:id', route);
+app.post('/uploadtenderimg', route);
+
+
+
+
 app.get("/driver",async (req, res) => {
     if (req.session.user) {
         const user = req.session.user; 
@@ -530,6 +538,7 @@ app.get("/logout", (req, res) => {
     req.session.destroy();
     res.redirect("/");
 });
+
 
 
 

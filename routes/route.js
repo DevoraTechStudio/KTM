@@ -7,6 +7,7 @@ const { creattruck,delettruck,edittruck,updatetruck,archivetruck,unarchivetruck,
 const { creattrailer ,delettrailer,archivetrailer,unarchivetrailer,edittrailer,updatetrailer,exporttrailer} = require('../controllers/trailerController');
 const { creatdriver,activedriver,blockdriver,deletdriver,updatdriverpassword,editdriver,updatedriver,exportdriver} = require('../controllers/driverController');
 const { dashboard,tripupdatesatus} = require('../controllers/dashboardController');
+const { delettenderimg,uploadtenderimg} = require('../controllers/deliveriesController');
 
 
 
@@ -70,6 +71,9 @@ router.get('/editdriver/:id', editdriver);
 router.post('/updatedriver', updatedriver);
 router.get('/exportdriver/:id', exportdriver);
 
+// deleveries
+router.get('/delettenderimg/:id', delettenderimg);
+router.post('/uploadtenderimg', uploadtenderimg);
 
 // api 
 router.get('/tripdata/:filter?', tripdata);
