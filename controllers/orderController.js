@@ -32,7 +32,7 @@ const addorder = async (req, res) => {
             const getNexttripId = async () => {
                 const lastorder = await trip.findOne().sort({ uniquetripid: -1 }).exec();
                 if (!lastorder || !lastorder.uniquetripid) {
-                    return 'ktm1';
+                    return '1';
                 }
                 const lastId = parseInt(lastorder.uniquetripid, 10);
                 const nextId = (lastId + 1).toString();
@@ -51,7 +51,7 @@ const addorder = async (req, res) => {
             
             // Create an array of file paths or data
             const tenderimgData = tenderimgs.map(file => ({
-                tenderimg: `uploads/${file.filename}` // Correctly set the file path
+                tenderimg: `${file.filename}` // Correctly set the file path
             }));
     
             const stopsData = stopTypes.map((stopType, index) => ({

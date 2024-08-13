@@ -28,7 +28,8 @@ const driverlocations = async (req, res) => {
                 tripid,
                 driverid,
                 latitude,
-                longitude
+                longitude,
+                updatedAt: new Date()
             });
 
             // Save the new driver location to the database

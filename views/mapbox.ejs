@@ -1,5 +1,5 @@
 
-    <link href="https://api.mapbox.com/mapbox-gl-js/v2.5.1/mapbox-gl.css" rel="stylesheet">
+<link href="https://api.mapbox.com/mapbox-gl-js/v2.5.1/mapbox-gl.css" rel="stylesheet">
  
 <style>
     #map {
@@ -65,45 +65,66 @@ display: none;
 
     orderItems.forEach(item => {
         item.addEventListener('click', function () {
-            // Remove the border from all items
             orderItems.forEach(el => el.classList.remove('selected-order-item'));
-
-            // Add border to the clicked item
             this.classList.add('selected-order-item');
-
-            // Retrieve the trip data from the data attribute
             const tripData = JSON.parse(this.getAttribute('data-trip'));
-        //     const driverName = tripData.drivername.firstname;
-        //     const driverid = tripData.drivername.driverid;
-        //     const driverlastnameName = tripData.drivername.lastname;
-        // const driverNameElement = document.getElementById('driver-name');
-        // const drivernameid = document.getElementById('driver-id');
-
-        // driverNameElement.innerHTML = `<p> ${driverName} ${driverlastnameName}</p>`;
-        // drivernameid.innerHTML = `<p> #${driverid} </p>`;
-            // Display the trip route on the map
             updateTripWithCoordinates(tripData);
         });
     });
 });
 
-    async function getCoordinates(address) {
+async function getLiveCoordinates(tripid, driverid) {
+    try {
+        const response = await fetch(`/getliveletlong?tripid=${tripid}&driverid=${driverid}`);
+
+        // Check if the response is OK
+        if (!response.ok) {
+            throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+
+        // Parse the response data as JSON
+        const data = await response.json();
+
+        // Log the entire response for debugging
+        console.log('Live Coordinates Data:', data);
+
+        // Check if the response has the expected structure
+        if (data.success && Array.isArray(data.driverLocation) && data.driverLocation.length > 0) {
+            const location = data.driverLocation[0]; // Assuming the array has at least one element
+            if (location.latitude !== undefined && location.longitude !== undefined) {
+                // Return the coordinates
+                return [parseFloat(location.longitude), parseFloat(location.latitude)];
+            } else {
+                console.error('Invalid driverLocation format:', location);
+                return null;
+            }
+        } else {
+            console.error('Invalid data format received:', data);
+            return null;
+        }
+    } catch (error) {
+        // Handle errors and log them
+        console.error('Error fetching live coordinates:', error);
+        return null;
+    }
+}
+
+async function getCoordinates(latitude, longitude) {
     const accessToken = 'pk.eyJ1IjoiYWtpYmx1ZTEyMyIsImEiOiJjbHhiemk0NGkwMTc0MmlwdXEzOGE3d2p2In0.h73V6sBZX27GhzZKct8UJQ'; // Replace with your Mapbox access token
-    const url = `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(address)}.json?access_token=${accessToken}`;
+    const url = `https://api.mapbox.com/directions/v5/mapbox/driving/${longitude.join(",")};${latitude.join(",")}?geometries=geojson&access_token=${accessToken}`;
 
     try {
         const response = await fetch(url);
         const data = await response.json();
-     
-        if (data.features && data.features.length > 0) {
-            const coordinates = data.features[0].geometry.coordinates;
-            return {
-                longitude: coordinates[0],
-                latitude: coordinates[1]
-            };
 
+        if (data.routes && data.routes.length > 0) {
+            const coordinates = data.routes[0].geometry.coordinates;
+            return {
+                longitude: coordinates[0][0],
+                latitude: coordinates[0][1]
+            };
         } else {
-            console.error('No coordinates found for address:', address);
+            console.error('No route found for the provided coordinates.');
             return null;
         }
     } catch (error) {
@@ -114,12 +135,13 @@ display: none;
 
 async function updateTripWithCoordinates(trip) {
     for (const stop of trip.stops) {
-        const address = stop.stopadress;
-        const coordinates = await getCoordinates(address);
+        const latitude = stop.latitude;
+        const longitude = stop.longitude;
+        const coordinates = await getCoordinates([latitude], [longitude]);
         if (coordinates) {
             stop.latitude = coordinates.latitude;
             stop.longitude = coordinates.longitude;
-            
+
             // Assuming 'stoptype' is defined in your database schema for each stop
             if (stop.stoptype === 'pickup') {
                 trip.pickup_latitude = coordinates.latitude;
@@ -130,7 +152,7 @@ async function updateTripWithCoordinates(trip) {
             }
         }
     }
-    showTripRouteOnMap(trip) ;
+    showTripRouteOnMap(trip);
 }
 
 
@@ -316,12 +338,12 @@ async function getLocationName(coordinates) {
                     .setLngLat(deliveryPath[deliveryPath.length - 1])
                     .addTo(map);
 
-                const truckElement = document.createElement('div');
-                truckElement.className = 'truck-marker';
+                // const truckElement = document.createElement('div');
+                // truckElement.className = 'truck-marker';
 
-                let truckMarker = new mapboxgl.Marker({ element: truckElement })
-                    .setLngLat(route[0])
-                    .addTo(map);
+                // let truckMarker = new mapboxgl.Marker({ element: truckElement })
+                //     .setLngLat(route[0])
+                //     .addTo(map);
 
 
                 trip.stops.forEach(async (stop, index) => {
@@ -355,17 +377,45 @@ async function getLocationName(coordinates) {
                 let segmentIndex = 0;
                 const segmentLength = 100; // Number of steps between points for smooth animation
                 let currentStopIndex = 0;
+                let truckMarker;
+
+// Function to initialize the truck marker
+function initializeTruckMarker(liveCoords) {
+    const truckElement = document.createElement('div');
+    truckElement.className = 'truck-marker';
+    truckMarker = new mapboxgl.Marker({ element: truckElement })
+        .setLngLat(liveCoords)
+        .addTo(map);
+}
+
                 async function animateTruck() {
-                    if (stepIndex < route.length - 1) {
-                        const start = route[stepIndex];
-                        const end = route[stepIndex + 1];
+    if (stepIndex < route.length - 1) {
+        // console.log(trip.drivername);
 
-                        const t = segmentIndex / segmentLength;
-                        const interpolatedLocation = interpolate(start, end, t);
-                        truckMarker.setLngLat(interpolatedLocation);
+// Fetch live coordinates from the API
+const liveCoords = await getLiveCoordinates(trip._id, trip.drivername._id);
+console.log(liveCoords);
+if (!liveCoords) {
+    console.error('No live coordinates available.');
+    return;
+}
+const start = route[stepIndex];
+console.log(start);
+const end = liveCoords; // Use live coordinates as the current end point
+console.log(end);
+if (!truckMarker) {
+            // Initialize the truck marker if it doesn't exist
+            initializeTruckMarker(liveCoords);
+        } else {
+            // Update the position of the existing marker
+            truckMarker.setLngLat(liveCoords);
+        }
+const t = segmentIndex / segmentLength;
+const interpolatedLocation = interpolate(start, end, t);
+// truckMarker.setLngLat(interpolatedLocation);
 
-                  // Check if truck is close to the next stop
-                  if (isCloseToStop(interpolatedLocation, trip.stops[currentStopIndex + 1])) {
+    // Check if truck is close to the next stop
+    if (isCloseToStop(interpolatedLocation, trip.stops[currentStopIndex + 1])) {
                             currentStopIndex++;
                             if (currentStopIndex + 1 < trip.stops.length) {
                                 const nextStopName = await getLocationName([trip.stops[currentStopIndex + 1].longitude, trip.stops[currentStopIndex + 1].latitude]);
@@ -375,32 +425,32 @@ async function getLocationName(coordinates) {
                         }
                         // Get coordinates of the last stop
                         const lastStopCoords = [trip.stops[trip.stops.length - 1].longitude, trip.stops[trip.stops.length - 1].latitude];
-                        const distanceToLastStop = getDistance(interpolatedLocation, lastStopCoords).toFixed(2);
+                        const distanceToLastStop = getDistance(liveCoords, lastStopCoords).toFixed(2);
 
-                        const locationName = await getLocationName(interpolatedLocation);
+                        const locationName = await getLocationName(liveCoords);
                         const instructions = document.getElementById('currentlocation');
                         instructions.innerHTML = `<p> ${locationName}</p>`;
 
                         const truckdistanceToStop = document.getElementById('distencekm');
                         truckdistanceToStop.innerHTML = `<p> ${distanceToLastStop} km </p>`;
 
-                        // Remove the map zoom during truck animation
-                        // map.easeTo({ center: interpolatedLocation, zoom: 12 });
+            // Advance to the next segment
+            segmentIndex++;
+            if (segmentIndex > segmentLength) {
+                segmentIndex = 0;
+                stepIndex++;
+            }
 
-                        segmentIndex++;
-                        if (segmentIndex > segmentLength) {
-                            segmentIndex = 0;
-                            stepIndex++;
-                        }
-
-                        requestAnimationFrame(animateTruck); 
-                    } else {
-                        console.log('Delivery completed.');
-                    }
-                }
-
+            requestAnimationFrame(animateTruck);
+      
+    } else {
+        console.log('Delivery completed.');
+    }
+}
                 animateTruck();
-
+                setInterval(async () => {
+    await animateTruck();
+}, 5000);
                 // Fit the map to the bounds of all stops
                 const bounds = new mapboxgl.LngLatBounds();
                 deliveryPath.forEach(coord => bounds.extend(coord));

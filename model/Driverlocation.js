@@ -8,7 +8,7 @@ const driverlocationSchema = new mongoose.Schema({
     driverid: { type: String, required: true },
     latitude: { type: String, required: false },
     longitude : { type: String, required: false },
-
+    updatedAt: { type: Date, default: Date.now },
 });
 
 const driverlocation = mongoose.model('driverlocation', driverlocationSchema);

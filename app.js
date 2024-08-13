@@ -11,9 +11,9 @@ const express = require("express"),
     const md5 = require('md5');
     const app = express();
 app.use(bodyParser.json());
-app.use(bodyParser.urlencoded({ extended: true , limit: '1gb'}));
+app.use(bodyParser.urlencoded({ extended: true , limit: '10gb'}));
 app.use(express.urlencoded({ extended: true }));
-app.use(bodyParser.json({ limit: '1gb' }));
+app.use(bodyParser.json({ limit: '10gb' }));
 const User = require("./model/User");
 const Truck = require("./model/Truck");
 const Trailer = require('./model/Trailer');
@@ -561,6 +561,7 @@ app.post('/driverlogin', route);
 app.post('/pretrip', route);
 app.post('/driverlocation', route);
 app.post('/drivertrip', route);
+app.get('/getliveletlong', route);
 const PORT = process.env.PORT || 3004;
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
