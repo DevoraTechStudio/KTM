@@ -18,6 +18,7 @@ const {pretrip} = require('../api/pretrip');
 const {driverlocations} = require('../api/driverlocation');
 const {drivertrip} = require('../api/drivertrip');
 const {getliveletlong} = require('../api/getliveletlong');
+const {driverpretrip} = require('../api/driverpretrip');
 
 
 // dashboard 
@@ -94,6 +95,8 @@ router.post('/pretrip', pretrip);
 router.post('/driverlocation', driverlocations);
 router.post('/drivertrip', drivertrip);
 router.get('/getliveletlong', getliveletlong);
+router.post('/driverpretrip', driverpretrip);
+
 
 module.exports = router;
  

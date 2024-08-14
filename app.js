@@ -562,6 +562,7 @@ app.post('/pretrip', route);
 app.post('/driverlocation', route);
 app.post('/drivertrip', route);
 app.get('/getliveletlong', route);
+app.post('/driverpretrip', route);
 const PORT = process.env.PORT || 3004;
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
