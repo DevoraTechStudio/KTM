@@ -44,6 +44,11 @@
     transform: translate(0px, 0px);
     margin: auto;
 }
+.truckimg {
+            display: grid;
+            place-items: center; /* Centering both horizontally and vertically */
+            height: 100vh; /* Full viewport height */
+        }
     </style>
 <% if (message) { %>
     <div class="alert alert-success custom-alert auto-hide">
@@ -57,12 +62,13 @@
     </div>
 <% } %>
     <%- include('sidebar') %>
+    <% if (trips.length > 0) { %>
         <div class="row ">
             <div class="col-lg-5   ">
                 <div class="order-head d-flex align-items-center justify-content-between mt-0 mb-4  mt-xl-4">
                     <form action="" class="d-flex col-12">
                         <div class="form-group input-container  ">
-                            <i class="ri-search-line input-icon" style="top:44%;"></i>
+                            <i class="ri-search-line input-icon" style="top:17%;"></i>
                             <input type="email" class="col-12 form-input me-2"
                                 style="padding: 8px 50px;    " id="customSearchBox"
                                 name="search" required="" placeholder="Search...">
@@ -161,16 +167,19 @@
           <h1 class="modal-title fs-5" id="staticBackdropLabel">Tender Confirmation</h1>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
+      
         <div class="modal-body">
-            <% trip.tenderimg.forEach((tenderimg, index) => { %>
-            <div class=" d-flex  ">
-                <img src="uploads/<%= tenderimg.tenderimg %>" alt="" class="img-fluid round-icone"
-                    style="    width: 120px; height: 120px;">
-            </div>
-      
-
-      
-        <% }) %>
+            <% if (trip.tenderimg.length > 0) { %>
+                <% trip.tenderimg.forEach((tenderimg, index) => { %>
+                    <h6 class="mt-2">Tender Confirmation <%= index + 1 %></h6>
+                    <div class="d-flex">
+                        <img src="uploads/<%= tenderimg.tenderimg %>" alt="" class="img-fluid round-icone"
+                            style="width: 120px; height: 120px;">
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <p>No Tender Confirmation documents available.</p>
+            <% } %>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -195,16 +204,19 @@
                   <h1 class="modal-title fs-5" id="staticBackdropLabel">Proof of Delivery</h1>
                   <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
+            
                 <div class="modal-body">
-                    <% trip.deliveryproof.forEach((deliveryproof, index) => { %>
-                    <div class=" d-flex  ">
-                        <img src="uploads/<%= deliveryproof.deliveryproof %>" alt="" class="img-fluid round-icone"
-                            style="    width: 120px; height: 120px;">
-                    </div>
-              
-        
-              
-                <% }) %>
+                    <% if (trip.deliveryproof.length > 0) { %>
+                        <% trip.deliveryproof.forEach((deliveryproof, index) => { %>
+                            <h6 class="mt-2">Proof of Delivery <%= index + 1 %></h6>
+                            <div class="d-flex">
+                                <img src="uploads/<%= deliveryproof.deliveryproof %>" alt="" class="img-fluid round-icone"
+                                    style="width: 120px; height: 120px;">
+                            </div>
+                        <% }) %>
+                    <% } else { %>
+                        <p>No Proof of Delivery documents available.</p>
+                    <% } %>
                 </div>
                 <div class="modal-footer">
                   <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -241,15 +253,17 @@
                   <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <% trip.lumperfee.forEach((lumperfee, index) => { %>
-                    <div class=" d-flex  ">
-                        <img src="uploads/<%= lumperfee.lumperfee %>" alt="" class="img-fluid round-icone"
-                            style="    width: 120px; height: 120px;">
-                    </div>
-              
-        
-              
-                <% }) %>
+                    <% if (trip.lumperfee.length > 0) { %>
+                        <% trip.lumperfee.forEach((lumperfee, index) => { %>
+                            <h6 class="mt-2">Lumper Fees Proof <%= index + 1 %></h6>
+                            <div class="d-flex">
+                                <img src="uploads/<%= lumperfee.lumperfee %>" alt="" class="img-fluid round-icone"
+                                    style="width: 120px; height: 120px;">
+                            </div>
+                        <% }) %>
+                    <% } else { %>
+                        <p>No Lumper Fees Proof documents available.</p>
+                    <% } %>
                 </div>
                 <div class="modal-footer">
                   <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -478,7 +492,11 @@
            
             </div>
         </div>
-
+<%}else{%>
+<div class=" truckimg" >
+    <img src="imges/Image (3).png" alt=""  style="width: 700px;" >
+</div>
+<%}%>
 
         </div>
         </div>
@@ -544,6 +562,7 @@ for (let i = 0; i < tripidinputs.length; i++) {
                 <div class="col-sm-3 position-relative " style="width: 100px; height: 120px; margin-right: 27px;">
                     <div id="tenderimg-${index}" class="row tenderimg">
                         <img src="uploads/${tenderimg.tenderimg}" alt="Tender Image" style="width: 110px; height: 62px; margin: auto;">
+                        
                     </div>
                     <div class="dropdown position-absolute top-0 end-0 mt-2">
                         <img src="imges/3dot.png" alt="" style="width: 20px; height: 20px;" class="dropdown-toggle" type="button" id="dropdownMenuButton${index}" data-bs-toggle="dropdown" aria-expanded="false">
@@ -566,6 +585,7 @@ for (let i = 0; i < tripidinputs.length; i++) {
                 <div class="col-sm-3 position-relative " style="width: 100px; height: 120px; margin-right: 27px;">
                     <div id="deliveryproof-${index}" class="row tenderimg">
                         <img src="uploads/${deliveryproof.deliveryproof}" alt="Tender Image" style="width: 110px; height: 62px; margin: auto;">
+                        
                     </div>
                     <div class="dropdown position-absolute top-0 end-0 mt-2">
                         <img src="imges/3dot.png" alt="" style="width: 20px; height: 20px;" class="dropdown-toggle" type="button" id="dropdownMenuButton${index}" data-bs-toggle="dropdown" aria-expanded="false">

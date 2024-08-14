@@ -7,6 +7,8 @@ const stopSchema = new Schema({
     stopadress: { type: String, required: true },
     latitude: { type: String, required: true },
     longitude: { type: String, required: true },
+    city: { type: String, required: true },
+    state: { type: String, required: true },
     appointmenttime: { type: String, required: true },
     customername: { type: String, required: true },
     notes: { type: String, required: true },

@@ -73,9 +73,9 @@ display: none;
     });
 });
 
-async function getLiveCoordinates(tripid, driverid) {
+async function getLiveCoordinates(tripid    ) {
     try {
-        const response = await fetch(`/getliveletlong?tripid=${tripid}&driverid=${driverid}`);
+        const response = await fetch(`/getliveletlong?tripid=${tripid}`);
 
         // Check if the response is OK
         if (!response.ok) {
@@ -157,7 +157,7 @@ async function updateTripWithCoordinates(trip) {
 
 
     function showTripRouteOnMap(trip) {
-
+        
 mapboxgl.accessToken = 'pk.eyJ1IjoiYWtpYmx1ZTEyMyIsImEiOiJjbHhiemk0NGkwMTc0MmlwdXEzOGE3d2p2In0.h73V6sBZX27GhzZKct8UJQ'; // Replace with your Mapbox access 
 
 const map = new mapboxgl.Map({
@@ -390,10 +390,10 @@ function initializeTruckMarker(liveCoords) {
 
                 async function animateTruck() {
     if (stepIndex < route.length - 1) {
-        // console.log(trip.drivername);
 
+        const tripid=trip._id;
 // Fetch live coordinates from the API
-const liveCoords = await getLiveCoordinates(trip._id, trip.drivername._id);
+const liveCoords = await getLiveCoordinates(tripid);
 console.log(liveCoords);
 if (!liveCoords) {
     console.error('No live coordinates available.');

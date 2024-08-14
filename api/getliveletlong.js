@@ -6,9 +6,8 @@ const trip = require('../model/Order');
 
 const getliveletlong = async (req, res) => {
 
-    const { tripid, driverid } = req.query;
+    const { tripid } = req.query;
 console.log(tripid);
-console.log(driverid);
     try {
         // Find the trip document using tripId and driverId
         const trip = await driverlocation.find({ tripid: tripid });

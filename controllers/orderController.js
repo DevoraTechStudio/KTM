@@ -43,6 +43,8 @@ const addorder = async (req, res) => {
             const stopAddresses = req.body.stopadress;
             const latitude = req.body.latitude;
             const longitude = req.body.longitude;
+            const city = req.body.city;
+            const state = req.body.state;
             const appointmentTimes = req.body.appointmenttime;
             const stopDatetimes = req.body.stopdatetime;
             const customername = req.body.customername;
@@ -59,6 +61,8 @@ const addorder = async (req, res) => {
                 stopadress: stopAddresses[index],
                 latitude: latitude[index],
                 longitude: longitude[index],
+                city: city[index],
+                state: state[index],
                 appointmenttime: appointmentTimes[index],
                 stopdatetime: stopDatetimes[index],
                 customername: customername[index],

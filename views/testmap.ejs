@@ -3,67 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Address Search with Latitude and Longitude</title>
-    <link href="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v4.7.0/mapbox-gl-geocoder.css" rel="stylesheet" />
+    <title>Address Search</title>
+    <link href='https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v4.7.0/mapbox-gl-geocoder.css' rel='stylesheet' />
     <style>
         body {
-            font-family: Arial, sans-serif;
             margin: 0;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            font-family: Arial, sans-serif;
         }
         .search-container {
-            width: 300px;
+            padding: 20px;
+            max-width: 400px;
+            margin: 0 auto;
         }
-        .search-container input {
+        .searchTextField {
             width: 100%;
             padding: 10px;
             margin-bottom: 10px;
-            box-sizing: border-box;
+        }
+        .latitude_txt, .longitude_txt {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
         }
     </style>
 </head>
 <body>
-
-<div class="search-container">
-    <input type="text" id="address-search" class="searchTextField" placeholder="Search for an address">
-    <input type="text" id="latitude" class="latitude_txt" placeholder="Latitude" readonly>
-    <input type="text" id="longitude" class="longitude_txt" placeholder="Longitude" readonly>
-</div>
-
-<script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
-<script src="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v4.7.0/mapbox-gl-geocoder.min.js"></script>
-<script>
-    mapboxgl.accessToken = 'pk.eyJ1IjoiYWtpYmx1ZTEyMyIsImEiOiJjbHhiemk0NGkwMTc0MmlwdXEzOGE3d2p2In0.h73V6sBZX27GhzZKct8UJQ';
-
-    // Initialize the geocoder with options to improve local address search
-    var geocoder = new MapboxGeocoder({
-        accessToken: mapboxgl.accessToken,
-        types: 'country,region,place,postcode,locality,neighborhood,address',
-        placeholder: 'Search for an address',
-        countries: 'IN', // e.g., 'IN' for India, 'US' for the United States
-      
-        mapboxgl: mapboxgl
-    });
-    // Append the geocoder to the search field
-    document.getElementById('address-search').parentNode.insertBefore(geocoder.onAdd(), document.getElementById('address-search').nextSibling);
-
-    // Listen for the result event when an address is selected
-    geocoder.on('result', function(e) {
-        var place = e.result;
-
-        if (place && place.geometry) {
-            var latitude = place.geometry.coordinates[1];
-            var longitude = place.geometry.coordinates[0];
-
-            // Update the latitude and longitude input fields
-            document.getElementById('latitude').value = latitude;
-            document.getElementById('longitude').value = longitude;
-        }
-    });
-</script>
-
+    <div class="search-container">
+        <input type="text" id="address-search" class="searchTextField" placeholder="Search for an address">
+        <input type="text" id="latitude" class="latitude_txt" placeholder="Latitude" readonly>
+        <input type="text" id="longitude" class="longitude_txt" placeholder="Longitude" readonly>
+    </div>
+    
+    <!-- Include Mapbox GL JS and Mapbox Geocoder JS -->
+    <script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
+    <script src="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v4.7.0/mapbox-gl-geocoder.min.js"></script>
+    
+    <script>
+        mapboxgl.accessToken = 'pk.eyJ1IjoiYWtpYmx1ZTEyMyIsImEiOiJjbHhiemk0NGkwMTc0MmlwdXEzOGE3d2p2In0.h73V6sBZX27GhzZKct8UJQ';
+    
+        // Initialize the geocoder
+        var geocoder = new MapboxGeocoder({
+            accessToken: mapboxgl.accessToken,
+            types: 'country,region,place,postcode,locality,neighborhood,address',
+            placeholder: 'Search for an address',
+            countries: 'IN,US', // Include both India and the United States
+            mapboxgl: mapboxgl
+        });
+    
+        document.getElementById('address-search').parentNode.insertBefore(geocoder.onAdd(), document.getElementById('address-search').nextSibling);
+        // Replace geocoder's default input field with your custom one
+        geocoder.onAdd = () => {
+            geocoder._inputElement = addressSearch;
+            return geocoder._container;
+        };
+    
+        // Listen for the result event when an address is selected
+        geocoder.on('result', function(e) {
+            var place = e.result;
+    
+            if (place && place.geometry) {
+                var latitude = place.geometry.coordinates[1];
+                var longitude = place.geometry.coordinates[0];
+    
+                // Update the latitude and longitude input fields
+                document.getElementById('latitude').value = latitude;
+                document.getElementById('longitude').value = longitude;
+            }
+        });
+    </script>
+    
 </body>
 </html>

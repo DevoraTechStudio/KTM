@@ -2,6 +2,8 @@
 
 <link href="https://fonts.googleapis.com/css?family=Rubik:300,400,500,600%7CIBM+Plex+Sans:300,400,500,600,700" rel="stylesheet">
    <!-- Include Google Maps API script -->
+   <script type="text/javascript" async=""
+	src="https://maps.googleapis.com/maps/api/js?v=3.exp&key=AIzaSyB9uXDL7cIWZE6WW-Kf0qN9h9mvMA03rxI&amp;libraries=places&amp;callback=initialize"></script>
 <script>
     function Createtrip() {
 
@@ -54,6 +56,8 @@
                                         <input type="text" class="form-control input latitude_txt" id="" name="latitude[]"></div>
                                             <div class="col-md-6"> <label for="Location">longitude ${j} :</label>
                                         <input type="text" class="form-control input longitude_txt" id="" name="longitude[]"></div>
+                                         <input type="hidden" class="form-control input city_txt" id="" name="city[]">
+                                        <input type="hidden" class="form-control input state_txt" id="" name="state[]">
                                         </div>
                                 </div>
                             </div>
@@ -344,6 +348,8 @@
                                         <input type="text" class="form-control input latitude_txt" id="" name="latitude[]"></div>
                                             <div class="col-md-6"> <label for="Location">longitude 1 :</label>
                                         <input type="text" class="form-control input longitude_txt" id="" name="longitude[]"></div>
+                                        <input type="hidden" class="form-control input city_txt" id="" name="city[]">
+                                        <input type="hidden" class="form-control input state_txt" id="" name="state[]">
                                         </div>
                                 </div>
 
@@ -411,7 +417,7 @@
 
 <script src="https://code.jquery.com/jquery-3.7.1.slim.min.js" integrity="sha256-kmHvs0B+OpCW5GVHUNjv9rOmY0IvSIRcf7zGUDTDQM8=" crossorigin="anonymous"></script>
 <script type="text/javascript" async=""
-src="https://maps.googleapis.com/maps/api/js?v=3.exp&key=AIzaSyAaYNC71mSfAMIQzqlVfH52688R6CY_soU&amp;libraries=places&amp;callback=initialize"></script>
+src="https://maps.googleapis.com/maps/api/js?v=3.exp&key=AIzaSyCHs0PwFYTtz4BGZvTk2TFinZT5LXvaOrQ&amp;libraries=places&amp;callback=initialize"></script>
 <script>
 
 
@@ -430,6 +436,20 @@ function initialize() {
             if (place.geometry) {
                 var latitude = place.geometry.location.lat();
                 var longitude = place.geometry.location.lng();
+                var address = place.formatted_address;
+
+// Extract city and state from address components
+var city = '';
+var state = '';
+
+place.address_components.forEach(function(component) {
+    if (component.types.includes('locality')) {
+        city = component.long_name;
+    }
+    if (component.types.includes('administrative_area_level_1')) {
+        state = component.short_name;
+    }
+});
 
                 // Find the parent or a related container of the search field
                 var parent = searchField.closest('.search-container'); // Adjust if your HTML structure is different
@@ -437,7 +457,8 @@ function initialize() {
                 // Get related latitude and longitude input fields
                 var latitudeInput = parent.querySelector('.latitude_txt');
                 var longitudeInput = parent.querySelector('.longitude_txt');
-
+                var cityInput = parent.querySelector('.city_txt');
+                var stateInput = parent.querySelector('.state_txt');
                 // Optionally, create a marker on the map
                 if (typeof map !== 'undefined') { // Ensure you have a Google Maps instance available
                     var marker = new google.maps.Marker({
@@ -450,6 +471,8 @@ function initialize() {
                 if (latitudeInput && longitudeInput) {
                     latitudeInput.value = latitude;
                     longitudeInput.value = longitude;
+                    cityInput.value = city;
+                    stateInput.value = state;
                 }
             }
         });

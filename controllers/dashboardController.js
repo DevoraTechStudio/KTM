@@ -320,6 +320,8 @@ const getDriversTripsAndLeaves = async () => {
                 const driver = await Driver.findById(trip.drivername);
                 const driverName = driver ? `${driver.firstname} ${driver.lastname}` : 'Unknown';
 
+               
+
                 allTrips.push({
                     tripstartdate: trip.tripstartdate,
                     tripenddate: trip.tripenddate,
@@ -327,6 +329,7 @@ const getDriversTripsAndLeaves = async () => {
 
                     drivername: driverName, // Update to use driverName
                     clientname: trip.clientname,
+                    stops: trip.stops
                 });
             }
 
@@ -345,7 +348,7 @@ const getDriversTripsAndLeaves = async () => {
                 allLeaves.push({
             
                     drivername: driverName,
-              leaveStartDate: leave.startdate,
+                    leaveStartDate: leave.startdate,
                     leaveEndDate: leave.enddate,
                     driverid: leave.driverid,
                 });
@@ -410,11 +413,19 @@ const getDriverTripsAndLeavesByDate = async () => {
     const driverData = {};
 
     // Helper function to add events to driver data
-    const addEventToDriver = (driverId, drivername, startDate, endDate, clientName, type) => {
+    const addEventToDriver = (driverId, drivername, startDate, endDate, clientName, type,stops) => {
+// console.log(stops);
+
         if (!driverData[driverId]) {
             driverData[driverId] = { name: drivername, events: {} };
         }
     
+   // Safely check if stops is defined and is an array
+   let startcity = Array.isArray(stops) && stops.length > 0 ? stops[0].city : null;
+   let startstate = Array.isArray(stops) && stops.length > 0 ? stops[0].state : null;
+   let laststate = Array.isArray(stops) && stops.length > 0 ? stops[stops.length - 1].state : null;
+   let lastcity = Array.isArray(stops) && stops.length > 0 ? stops[stops.length - 1].city : null;
+
 
         let currentDate = new Date(startDate);
         while (currentDate <= new Date(endDate)) {
@@ -422,14 +433,23 @@ const getDriverTripsAndLeavesByDate = async () => {
             if (!driverData[driverId].events[dateString]) {
                 driverData[driverId].events[dateString] = [];
             }
-            driverData[driverId].events[dateString].push({ clientName,startDate,endDate, type,drivername });
+            driverData[driverId].events[dateString].push({ clientName,startDate,endDate, type,drivername ,   startcity,
+                startstate,laststate,lastcity
+            });
             currentDate.setDate(currentDate.getDate() + 1);
         }
     };
 
+
+
+
+
+
+
     // Process trips
     for (const trip of drivertrips) {
-        addEventToDriver(trip.driverid, trip.drivername, trip.tripstartdate, trip.tripenddate, trip.clientname, 'Trip');
+
+        addEventToDriver(trip.driverid, trip.drivername, trip.tripstartdate, trip.tripenddate, trip.clientname, 'Trip',  trip.stops);
     }
 
     // Process leaves
@@ -442,7 +462,6 @@ const getDriverTripsAndLeavesByDate = async () => {
 
 
 const driverData = await getDriverTripsAndLeavesByDate();
-console.log(twoDaysAgo);
         res.render("dashboard",{  dateArray,drivertrips,driverData,tripData,twoDaysAgo,pastyear,pastmonth,pastweek,
            driver,booktrips,user,trips,tripstatus,formatDate,plannedTripCount,totalProductRate,PendingProductRate,ongoingProductRate,CompleteProductRate,totalTripCount,CompleteTripCount,ongoingTripCount,message,error });
     } else {

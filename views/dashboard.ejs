@@ -251,29 +251,14 @@
                             
                                         if (hasEvents) {
                                             let eventText = '';
+                                            let startcity = '';
+                                            let startstate = '';
+                                            let lastcity = '';
+                                            let laststate = '';
                                             let cellStyle = '';
                                             let currentColspan = 0;
                             
                                             events.forEach(event => {
-                                                if (event.type === 'Leave') {
-                                                    eventText = 'Vacations';
-                                                    
-                                                } else {
-                                                    eventText = `${event.clientName}`;
-                                                }
-                            
-                                                // Determine style based on clientName
-                                                if (event.clientName === 'ruan') {
-                                                    cellStyle = 'background-color: rgba(17, 85, 204, 1);  ';
-                                                }
-                                                if (event.type === 'Leave') {
-                                                    cellStyle = 'background-color: black !important;  ';
-                                                }
-                                                if (event.clientName === 'nepal') {
-                                                    cellStyle = 'background-color:  rgba(180, 95, 6, 1) !important;  ';
-                                                }
-                            
-                            
                                                 // Calculate days span for this event
                                                 const eventStartDate = new Date(event.startDate);
                                                 const eventEndDate = new Date(event.endDate);
@@ -281,17 +266,57 @@
                                                 
                                                 // Adjust colspan and iterate through dates
                                                 currentColspan = daysCount;
+                                                if (event.type === 'Leave') {
+                                                    eventText = 'Vacations';
+                                                    
+                                                } else {
+                                                    eventText = `${event.clientName}`;
+                                                    startcity = `${event.startcity}`;
+                                                    startstate = `${event.startstate}`;
+                                                    lastcity = `${event.lastcity}`;
+                                                    laststate = `${event.laststate}`;
+                                                }
+                            
+                                                // Determine style based on clientName
+                                                if (event.clientName === 'ruan') {
+                                                    cellStyle = 'background-color: rgba(17, 85, 204, 1);  ';
+                                                }
+                                                if (event.type === 'Leave') {
+                                                    const currentDate = new Date();
+    if (currentDate > eventEndDate) {
+        // If the current date is after the leave end date
+        cellStyle = 'background-color: gray;';
+    } else {
+        // If the leave has not finished yet, set the background color to black
+        cellStyle = 'background-color: black !important;';
+    }
+                                                }
+                                                if (event.clientName === 'nepal') {
+                                                    cellStyle = 'background-color:  rgba(180, 95, 6, 1) !important;  ';
+                                                }
+                            
+                            
+                                        
                                             });
                             
                                     %>
                                         <td    colspan="<%= currentColspan %>">
                                <p
-                                             class="centered mb-0 "  
+                                             class="centered mb-0  d-flex justify-content-between"  
                                             style="<%= cellStyle %> border-radius: 5px;color:white; font-size:18px; padding: 6px;
     height: 37px;"
                                           
                                         >
+                                           <span>
+                                            <%= startcity %>  <%= startstate %>
+                                           </span>
+                                          <span>
                                             <%= eventText %>
+                                          </span>
+
+                                           <span>
+                                            <%= lastcity %>  <%= laststate %>
+                                           </span>
                                </p>
                                         </td>
                                     <% 
