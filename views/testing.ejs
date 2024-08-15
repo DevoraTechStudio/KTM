@@ -1,67 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Address Search with Latitude and Longitude</title>
-    <link href="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v4.7.0/mapbox-gl-geocoder.css" rel="stylesheet" />
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .search-container {
-            width: 300px;
-        }
-        .search-container input {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 10px;
-            box-sizing: border-box;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Socket.IO Client</title>
 </head>
 <body>
+  <h1>Socket.IO Client</h1>
+  
+  <!-- Include the Socket.IO client-side script -->
+  <script src="../socket.io/socket.io.js"></script>
+  
+  <!-- Your custom JavaScript code -->
+  <script>
+    // Ensure the 'io' object is available
+    const socket = io('http://localhost:3004');
 
-<div class="search-container">
-    <input type="text" id="address-search" class="searchTextField" placeholder="Search for an address">
-    <input type="text" id="latitude" class="latitude_txt" placeholder="Latitude" readonly>
-    <input type="text" id="longitude" class="longitude_txt" placeholder="Longitude" readonly>
-</div>
+    // Example: Emit a message to the server
+    socket.emit('message', 'Hello from client!');
 
-<script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
-<script src="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v4.7.0/mapbox-gl-geocoder.min.js"></script>
-<script>
-    mapboxgl.accessToken = 'YOUR_MAPBOX_ACCESS_TOKEN';
-
-    // Initialize the geocoder
-    var geocoder = new MapboxGeocoder({
-        accessToken: mapboxgl.accessToken,
-        types: 'country,region,place,postcode,locality,neighborhood',
-        placeholder: 'Search for an address'
+    // Example: Listen for messages from the server
+    socket.on('message', (data) => {
+      console.log('Message from server:', data);
     });
-
-    // Append the geocoder to the search field
-    document.getElementById('address-search').parentNode.insertBefore(geocoder.onAdd(), document.getElementById('address-search').nextSibling);
-
-    // Listen for the result event when an address is selected
-    geocoder.on('result', function(e) {
-        var place = e.result;
-
-        if (place && place.geometry) {
-            var latitude = place.geometry.coordinates[1];
-            var longitude = place.geometry.coordinates[0];
-
-            // Update the latitude and longitude input fields
-            document.getElementById('latitude').value = latitude;
-            document.getElementById('longitude').value = longitude;
-        }
-    });
-</script>
-
+  </script>
 </body>
 </html>

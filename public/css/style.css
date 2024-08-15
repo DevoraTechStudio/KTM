@@ -744,15 +744,19 @@ body.dark .menu-bar .mode i.moon {
 .sidebar.close .text {
   opacity: 0;
 }
+.dashboard-width{
+  width: 80%;
+}
 
-
-
+/* .dashboard-width{
+  padding-left: 35px ;
+} */
 .sidebar.close .toggle {
   transform: translateY(-50%);
 }
 .widthdispay{
-  width: 94% !important;
-  margin-left: 7rem ;
+  width: 88% !important;
+  margin-left: 6rem;
 }
 .accordion-button:focus {
   border-color: transparent !important;
@@ -1460,8 +1464,8 @@ border-radius:0px  5px 5px 0px;
 font-size: 15px;
 font-weight: 500;
 color: rgba(104, 119, 138, 1);
-padding: 0px !important; 
-margin-right: 30px !important;
+padding-top: 8px !important;
+/* margin-right: 30px !important; */
 margin-bottom: 3px;
 }
 
@@ -1520,4 +1524,10 @@ margin: 0px 5px !important;
 /* CSS for hiding the parent div */
 .hide-parent {
   display: none;
+}
+
+.truckimg {
+  display: grid;
+  place-items: center; /* Centering both horizontally and vertically */
+  height: 100vh; /* Full viewport height */
 }

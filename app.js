@@ -1,35 +1,23 @@
-const express = require("express"),
-    mongoose = require("mongoose"),
-    passport = require("passport"),
-    bodyParser = require("body-parser"),
-    
-    LocalStrategy = require("passport-local"),
-    passportLocalMongoose = 
-    require("passport-local-mongoose");
-    const session = require("express-session");
-    const cookieParser = require("cookie-parser");
-    const md5 = require('md5');
-    const app = express();
-app.use(bodyParser.json());
-app.use(bodyParser.urlencoded({ extended: true , limit: '10gb'}));
-app.use(express.urlencoded({ extended: true }));
-app.use(bodyParser.json({ limit: '10gb' }));
-const User = require("./model/User");
-const Truck = require("./model/Truck");
-const Trailer = require('./model/Trailer');
-const trip = require('./model/Order');
-
-
-const route = require('./routes/route');
-const multer = require('multer');
+const express = require('express');
 const http = require('http');
-const socketIo = require('socket.io');
+const { Server } = require('socket.io');
 const path = require('path');
-const Driver = require("./model/Driver");
-const moment = require('moment');
+const app = express();
 const server = http.createServer(app);
-const io = socketIo(server);
-// const dbURI = 'mongoose.connect("mongodb+srv://nikulv:nikul123@cluster0.3sauc9h.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0")';
+const io = new Server(server);
+
+
+
+const mongoose = require("mongoose");
+const passport = require("passport");
+const bodyParser = require("body-parser");
+
+const LocalStrategy = require("passport-local"),
+passportLocalMongoose = 
+require("passport-local-mongoose");
+const session = require("express-session");
+const cookieParser = require("cookie-parser");
+const md5 = require('md5');
 const dbURI = 'mongodb+srv://nikulv:nikul123@cluster0.3sauc9h.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0';
  
 mongoose.connect(dbURI, {
@@ -43,7 +31,20 @@ mongoose.connect(dbURI, {
     console.error('Error connecting to MongoDB:', err);
 });
 
-app.set("view engine", "ejs");
+
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: true , limit: '10gb'}));
+app.use(express.urlencoded({ extended: true }));
+app.use(bodyParser.json({ limit: '10gb' }));
+
+const route = require('./routes/route');
+const multer = require('multer');
+const Driver = require("./model/Driver");
+const moment = require('moment');
+const User = require("./model/User");
+const Truck = require("./model/Truck");
+const Trailer = require('./model/Trailer');
+const trip = require('./model/Order');
 
 
 app.use(require("express-session")({
@@ -63,15 +64,13 @@ app.use(session({
     resave: true
 }));
  
-
-// Set up static file serving
+// Serve static files
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
-// Set view engine to ejs
-app.set("view engine", "ejs");
-// app.set("views", path.join(__dirname, "views"));
-app.set("views", __dirname + "/views");
 
+// Set view engine to EJS
+app.set("view engine", "ejs");
+app.set("views", path.join(__dirname, "views"));
 const requireLogin = (req, res, next) => {
     if (req.session.user) {
       next(); // User is logged in, proceed to the next middleware/route handler
@@ -79,9 +78,25 @@ const requireLogin = (req, res, next) => {
       res.redirect('/'); // Redirect to login page if not logged in
     }
   };
-// // Define a route to serve files
 
- 
+// Socket.IO event handlers
+io.on('connection', (socket) => {
+    console.log('A user connected');
+
+    socket.on('send name', (username) => {
+        io.emit('send name', username);
+    });
+
+    socket.on('send message', (chat) => {
+        io.emit('send message', chat);
+    });
+
+    socket.on('disconnect', () => {
+        console.log('User disconnected');
+    });
+});
+
+
 // Route to render register.ejs
 app.get("/", (req, res) => {
     const message = req.session.message; 
@@ -107,111 +122,7 @@ const formatDate = (date) => {
     const options = { day: 'numeric', month: 'numeric', year: 'numeric' };
     return new Intl.DateTimeFormat('en-GB', options).format(new Date(date));
 };
-// Route to serve dashboard
-// app.get("/dashboard",async (req, res) => {
-//     if (req.session.user) { 
 
-//         const user = req.session.user; 
-//         const message = req.session.message;
-//         const error = req.session.error; 
- 
-//         req.session.message = null; 
-//         req.session.error = null; 
-//         const tripstatus = req.query.tripstatus; 
-        
-//         const { tripstartdate, tripenddate ,tripweek,tripmonth,tripyear} = req.query;
-//         if (tripstartdate && tripenddate) {
-//             tripss = await trip.find({
-//                 $or: [
-//                     { tripstartdate: { $gte: tripstartdate, $lte: tripenddate } },
-//                     { tripenddate: { $gte: tripstartdate, $lte: tripenddate } }
-//                 ]
-//             });
-//         } else if(tripweek){
-//             const todayDate = new Date()
-//             const startDayOfPrevWeek = moment(todayDate).subtract(1, 'week').startOf('week').format('YYYY-MM-DD')
-//             const lastDayOfPrevWeek = moment(todayDate).subtract(1, 'week').endOf('week').format('YYYY-MM-DD')
-//             tripss = await trip.find({
-//                 $or: [
-//                     { tripstartdate: { $gte: startDayOfPrevWeek, $lte: lastDayOfPrevWeek } },
-//                     { tripenddate: { $gte: startDayOfPrevWeek, $lte: lastDayOfPrevWeek } }
-//                 ]
-//             });
-
-//         }
-//         else if(tripmonth){
-//             const todayDate = new Date()
-//             const startDayOfPrevmonth = moment(todayDate).subtract(1, 'month').startOf('month').format('YYYY-MM-DD')
-//             const lastDayOfPrevmonth = moment(todayDate).subtract(1, 'month').endOf('month').format('YYYY-MM-DD')
-//             tripss = await trip.find({
-//                 $or: [
-//                     { tripstartdate: { $gte: startDayOfPrevmonth, $lte: lastDayOfPrevmonth } },
-//                     { tripenddate: { $gte: startDayOfPrevmonth, $lte: lastDayOfPrevmonth } }
-//                 ]
-//             });
-//         }
-//         else if(tripyear){
-//             const todayDate = new Date()
-//             const startDayOfPrevyear = moment(todayDate).subtract(1, 'year').startOf('year').format('YYYY-MM-DD')
-//             const lastDayOfPrevyear = moment(todayDate).subtract(1, 'year').endOf('year').format('YYYY-MM-DD')
-//             tripss = await trip.find({
-//                 $or: [
-//                     { tripstartdate: { $gte: startDayOfPrevyear, $lte: lastDayOfPrevyear } },
-//                     { tripenddate: { $gte: startDayOfPrevyear, $lte: lastDayOfPrevyear } }
-//                 ]
-//             });
-
-//         }
-//         else {
-//             tripss = await trip.find();
-//         }
-
-//         if (tripstatus) {
-//             trips = await trip.find({ tripstatus: tripstatus }).populate('drivername').populate('truckinfo')
-//             .populate('trailerinfo').exec();
-//         }else {
-//             trips = await trip.find().populate('drivername').populate('truckinfo')
-//             .populate('trailerinfo').exec();
-//         }
-//         // console.log(trips)
-
-    
-
-//         const plannedTripCount = tripss.filter(trip => trip.tripstatus == 0).length;
-//         const ongoingTripCount = tripss.filter(trip => trip.tripstatus == 1).length;
-//         const CompleteTripCount = tripss.filter(trip => trip.tripstatus == 2).length;
-//         const totalTripCount = plannedTripCount + ongoingTripCount + CompleteTripCount;
-
-//    // Calculate the total product rate for trips with tripstatus == 0
-//    const PendingProductRate = tripss
-//    .filter(trip => trip.tripstatus == 0)
-//    .reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
-   
-
-   
-//    // Calculate the total product rate for ongoing trip with tripstatus == 1
-//    const ongoingProductRate = tripss
-//    .filter(trip => trip.tripstatus == 1)
-//    .reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
-
-    
-//    // Calculate the total product rate for deleverd with tripstatus == 2
-//    const CompleteProductRate = tripss   
-//    .filter(trip => trip.tripstatus == 2)
-//    .reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
-
-
-//    const totalProductRate  = PendingProductRate + ongoingProductRate + CompleteProductRate;
-//   const { formattedTrips, filter } = req.session;
-// console.lo
-//   if (!formattedTrips) {
-//     return res.redirect('/tripdata'); // Redirect if no data available
-//   }
-//         res.render("dashboard",{formattedTrips,filter,user,trips,tripstatus,formatDate,plannedTripCount,totalProductRate,PendingProductRate,ongoingProductRate,CompleteProductRate,totalTripCount,CompleteTripCount,ongoingTripCount,message,error });
-//     } else {
-//         res.redirect("/"); // Redirect to login if user is not authenticated
-//     }
-// });
 
 app.get('/dashboard/:id?', route);
 app.get('/tripupdatesatus/:updatetripsatus=:status/:id', route);
@@ -271,7 +182,15 @@ app.get("/testmap", (req, res) => {
     }
 });
 
-
+app.get("/testing", (req, res) => {
+    if (req.session.user) {
+        const user = req.session.user; 
+        
+        res.render("testing", { user });
+    } else {
+        res.redirect("/"); 
+    }
+});
 
 app.get("/mapbox", (req, res) => {
     if (req.session.user) {
@@ -309,11 +228,11 @@ app.get("/deliveries", async (req, res) => {
         const error = req.session.error; 
         req.session.message = null; 
         req.session.error = null; 
-const trips = await trip.find({ tripstatus: 2 })
-    .populate('drivername')
-    .sort({ uniquetripid: -1 })  // Sort by tripenddate in descending order
-    .exec();
-
+        const trips = await trip.find({ tripstatus: { $in: [1, 2] } })
+        .populate('drivername')
+        .sort({ uniquetripid: -1 })  // Sorting by `uniquetripid` in descending order
+        .exec();
+ 
 
         res.render("deliveries", { user ,trips,message,error});
     } else {
@@ -563,7 +482,12 @@ app.post('/driverlocation', route);
 app.post('/drivertrip', route);
 app.get('/getliveletlong', route);
 app.post('/driverpretrip', route);
+
+
+
+
+// Start the server
 const PORT = process.env.PORT || 3004;
-app.listen(PORT, () => {
+server.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
-}); 
+});

@@ -16,6 +16,7 @@
     </style>
 
     <%- include('sidebar') %>
+    <% if (trips.length > 0) { %>
         <div class="row ">
             <div class="col-lg-5   ">
                 <div class="order-head d-flex align-items-center justify-content-between mt-0 mb-4  mt-xl-4">
@@ -68,7 +69,7 @@
                 </div>
                 <% } %>
 
-                <%  if (stop.stoptype === 'delivery') { %>
+                <%  if (stop.stoptype === 'delivery') { %> 
                 <div class="  d-flex ">
                     <img src="imges//Group 1000005614.png" alt="" class=""
                         style="    width: 20px; height: 20px;">
@@ -182,7 +183,11 @@ height: 35px;">
             </div>
         </div>
 
-
+        <%}else{%>
+            <div class=" truckimg" >
+                <img src="imges/Image (3).png" alt=""  style="width: 700px;" >
+            </div>
+            <%}%>
         </div>
         </div>
         </body>

@@ -16,6 +16,7 @@
       .map-details{
         background-color: transparent !important;
         box-shadow: none;
+            padding: 20px 11px;
       }
       .mapbotoom{
         position: absolute;
@@ -26,15 +27,7 @@
     right: 2px;
     top: 61px;
 }
-.end-marker {
 
-  background-image: url('imges/truck.png') !important; 
-  width: 50px !important;
-}
-.truck-marker {
-  background-image: url('imges/Group 1000005614.png') !important; /* Replace with your truck image path */
-
-}
 .form-file-input {
     width: 120px;
     height: 120px;
@@ -63,6 +56,7 @@
 <% } %>
     <%- include('sidebar') %>
     <% if (trips.length > 0) { %>
+      
         <div class="row ">
             <div class="col-lg-5   ">
                 <div class="order-head d-flex align-items-center justify-content-between mt-0 mb-4  mt-xl-4">
@@ -79,6 +73,9 @@
                 <div class="overflow-auto" style="height: 90vh; height: 90vh; scrollbar-color: rgba(1, 98, 177, 1) rgba(1, 98, 177, 0.1);
                 scrollbar-width: thin; "  >
                     <% trips.forEach(trip => { %>
+
+                    
+
                     <div class="order-item mt-4" data-trip-id="<%= trip._id %>" data-trip='<%= JSON.stringify(trip) %>' style=" background-color: rgba(250, 251, 254, 1)
 ;">
                         <div class="d-flex justify-content-between align-items-center  p-3 ">
@@ -100,7 +97,13 @@
                                         <% } %>
                                     </a>
                                 <% } %>
-                                <a href="" class="Delivered-btn Delivere-btn "> Delivered</a>
+                                <% if (trip.tripstatus == 1) { %>
+                                    <a href="" class="Delivered-btn ongoing-btn "> En Route</a>
+    
+                                        <% } %>
+                                        <% if (trip.tripstatus == 2) { %>
+                                    <a href="" class="Delivered-btn Delivere-btn "> Delivered</a>
+                                    <% } %>
 
                             </div>
                         </div>
@@ -158,7 +161,19 @@
         <p class="me-1">Tender Confirmation.</p>
         <!-- <p class="text-dark fw-bold">#0711-24</p> -->
 <div class="d-flex">
-    <a href="#"  data-bs-toggle="modal" data-bs-target="#viewtender<%= trip.uniquetripid %>"> <img src="imges/Group 1000006219 .png" alt="" style="width: 30px ; height: 30px;" class="me-2" ></a>
+
+
+    <!-- <a href="#"  data-bs-toggle="modal" data-bs-target="#viewtender<%= trip.uniquetripid %>"> <img src="imges/Group 1000006219 .png" alt="" style="width: 30px ; height: 30px;" class="me-2" ></a> -->
+    
+    <a href="#"
+    <% if (trip.tenderimg.length > 0) { %>
+       data-bs-toggle="modal" data-bs-target="#viewtender<%= trip.uniquetripid %>"
+    <% } %> >
+     <img src="imges/<%= trip.tenderimg.length > 0 ? 'Group 1000006219 .png' : 'noeye.png' %>" 
+          alt="" 
+          style="width: 30px; height: 30px;" 
+          class="me-2">
+ </a>
     <!-- Modal -->
 <div class="modal fade   " id="viewtender<%= trip.uniquetripid %>" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
@@ -187,15 +202,27 @@
       </div>
     </div>
   </div>
-
+  <a href="<%= trip.tenderimg.length > 0 ? 'downloadtenderimg/' + trip._id + '/tender' : '#' %>">
+    <img src="imges/<%= trip.tenderimg.length > 0 ? 'Download Button.png' : 'notdownload.png' %>" 
+         alt="" style="width: 30px; height: 30px;">
+</a>
   
-    <a href="downloadtenderimg/<%= trip._id %>/tender"  ><img src="imges/Download Button.png" alt="" style="width: 30px ; height: 30px;"></a>
+    <!-- <a href="downloadtenderimg/<%= trip._id %>/tender"  ><img src="imges/Download Button.png" alt="" style="width: 30px ; height: 30px;"></a> -->
 </div>
     </div>
     <div class="col-6 d-flex justify-content-between align-items-center ">
         <p class="me-1">Proof of Delivery:</p>
         <div class="d-flex">
-            <a href="#"  data-bs-toggle="modal" data-bs-target="#viewproof<%= trip.uniquetripid %>"> <img src="imges/Group 1000006219 .png" alt="" style="width: 30px ; height: 30px;" class="me-2" ></a>
+            
+            <a href="#"
+            <% if (trip.deliveryproof.length > 0) { %>
+               data-bs-toggle="modal" data-bs-target="#viewtender<%= trip.uniquetripid %>"
+            <% } %> >
+             <img src="imges/<%= trip.deliveryproof.length > 0 ? 'Group 1000006219 .png' : 'noteye.png' %>" 
+                  alt="" 
+                  style="width: 30px; height: 30px;" 
+                  class="me-2">
+         </a>
             <!-- Modal -->
         <div class="modal fade   " id="viewproof<%= trip.uniquetripid %>" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
@@ -225,8 +252,10 @@
             </div>
           </div>
         
-          
-            <a href="downloadtenderimg/<%= trip._id %>/proof"  ><img src="imges/Download Button.png" alt="" style="width: 30px ; height: 30px;"></a>
+          <a href="<%= trip.deliveryproof.length > 0 ? 'downloadtenderimg/' + trip._id + '/proof' : '#' %>">
+            <img src="imges/<%= trip.deliveryproof.length > 0 ? 'Download Button.png' : 'notdownload.png' %>" 
+                 alt="" style="width: 30px; height: 30px;">
+        </a>
         </div>
 
     </div>
@@ -243,7 +272,16 @@
     <div class="col-6 d-flex justify-content-between align-items-center ">
         <p class="me-1">Lumper Fees Proof</p>
         <div class="d-flex">
-            <a href="#"  data-bs-toggle="modal" data-bs-target="#viewlumperfee<%= trip.uniquetripid %>"> <img src="imges/Group 1000006219 .png" alt="" style="width: 30px ; height: 30px;" class="me-2" ></a>
+           
+            <a href="#"
+            <% if (trip.lumperfee.length > 0) { %>
+               data-bs-toggle="modal" data-bs-target="#viewtender<%= trip.uniquetripid %>"
+            <% } %> >
+             <img src="imges/<%= trip.lumperfee.length > 0 ? 'Group 1000006219 .png' : 'noteye.png' %>" 
+                  alt="" 
+                  style="width: 30px; height: 30px;" 
+                  class="me-2">
+         </a>
             <!-- Modal -->
         <div class="modal fade   " id="viewlumperfee<%= trip.uniquetripid %>" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
@@ -273,7 +311,10 @@
           </div>
         
           
-            <a href="downloadtenderimg/<%= trip._id %>/lumper"  ><img src="imges/Download Button.png" alt="" style="width: 30px ; height: 30px;"></a>
+            <a href="<%= trip.lumperfee.length > 0 ? 'downloadtenderimg/' + trip._id + '/lumper' : '#' %>">
+                <img src="imges/<%= trip.lumperfee.length > 0 ? 'Download Button.png' : 'notdownload.png' %>" 
+                     alt="" style="width: 30px; height: 30px;">
+            </a>
         </div>
 
     </div>
@@ -288,7 +329,7 @@
 
                 <div class="row justify-content-between pe-5 mb-5">
                     <div class="col-md-6 "  id="driver-id">
-                        #
+                        
                     </div>
                     <div class="col-md-6 text-end ">
                    <a href="" class="chat-btn">Chat With Driver <i class="fa-regular fa-message"></i></a>
@@ -321,9 +362,8 @@
                         <img src="imges/Basemap image.png" alt="" class="img-fluid" style="height:80vh;" class="road-map">
                         <div class="map-details position-absolute  top-0 start-0 ">
                             <div class="d-flex justify-content-between align-items-center ">
-                                <div class=" col-4 px-3 py-2 "style="  background-color: white;
-  box-shadow: 0px 0px 12px 0px rgba(0, 0, 0, 0.25); border-radius: 7px;">
-                                    <div class="d-flex align-items-center ">
+                                <div class=" col-4 px-3 py-2 " id="driver-name">
+                                    <!-- <div class="d-flex align-items-center ">
                                        <img src="imges/image 429.png" alt="" style="width: 42px;
                                        height: 42px;
                                        border-radius: 50px 
@@ -334,7 +374,7 @@
                                             <p class="mb-0">Driver</p>
                                             <div id="travel-time" class="d-none"></div>
                                         </div>
-                                    </div>
+                                    </div> -->
                                 </div>
                                 <div class="mapbotoom d-flex ">
     
@@ -485,7 +525,29 @@
                             </div></div>
                           </div>
                     </div>
-                    <div class="tab-pane fade" id="Comments-tab-pane" role="tabpanel" aria-labelledby="Comments-tab" tabindex="0">.Comments..</div>
+                    <div class="tab-pane fade" id="Comments-tab-pane" role="tabpanel" aria-labelledby="Comments-tab" tabindex="0">   
+             <form class="flex flex-col justify-center 
+                          items-center mt-5" 
+                   id="form">
+                 <input class="border border-gray-400 
+                               rounded-md mt-5 p-1" 
+                        type="text" 
+                        placeholder="Name" 
+                        id="myname">
+                 <input class="border border-gray-400 
+                               rounded-md mt-5 p-1" 
+                        type="text" 
+                        placeholder="Message" 
+                        id="message">
+                 <button class="bg-blue-500 rounded-md p-2 
+                                text-white mt-5">
+                       Send
+                   </button>
+             </form>
+             <div class="flex flex-col justify-center 
+                         items-center mt-5" 
+                  id="messageArea">
+             </div></div>
                     <div class="tab-pane fade" id="Invoice-tab-pane" role="tabpanel" aria-labelledby="Invoice-tab" tabindex="0">.Invoice..</div>
                     <div class="tab-pane fade" id="Stop-tab-pane" role="tabpanel" aria-labelledby="Stop-tab" tabindex="0">Stop</div>
                   </div>
@@ -505,6 +567,41 @@
         </html>
 
         <%- include('footer') %>
+        <script src="/socket.io/socket.io.js"></script>
+        <script>
+               let socket = io();
+
+let form = document.getElementById('form');
+let myname = document.getElementById('myname');
+let message = document.getElementById('message');
+let messageArea = document.getElementById("messageArea");
+
+form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    if (message.value) {
+        socket.emit('send name', myname.value);
+        socket.emit('send message', message.value);
+        message.value = "";
+    }
+});
+
+socket.on("send name", (username) => {
+    let name = document.createElement("p");
+    name.style.backgroundColor = "grey";
+    name.style.width = "100%";
+    name.style.textAlign = "center";
+    name.style.color = "white";
+    name.textContent = username + ":";
+    messageArea.appendChild(name);
+});
+
+socket.on("send message", (chat) => {
+    let chatContent = document.createElement("p");
+    chatContent.textContent = chat;
+    messageArea.appendChild(chatContent);
+});
+        </script>
         <script>
  function uploadImage(formId) {
     const form = document.querySelector(`form[data-form-id="${formId}"]`);
@@ -543,7 +640,20 @@ for (let i = 0; i < tripidinputs.length; i++) {
         const driverNameElement = document.getElementById('driver-name');
         const drivernameid = document.getElementById('driver-id');
 
-        driverNameElement.innerHTML = `<p>${driverName} ${driverlastnameName}</p>`;
+       
+        driverNameElement.innerHTML = `<p> <div class="d-flex align-items-center " style="  background-color: white;
+  box-shadow: 0px 0px 12px 0px rgba(0, 0, 0, 0.25); border-radius: 7px;     padding: 10px;">
+                                       <img src="imges/image 429.png" alt="" style="width: 42px;
+                                       height: 42px;
+                                       border-radius: 50px 
+                                       ">
+                                        <div class=" ms-2" >
+                                            <div ></div>
+    <p>${driverName} ${driverlastnameName}</p>
+                                            <p class="mb-0">Driver</p>
+                                            <div id="travel-time" class="d-none"></div>
+                                        </div>
+                                    </div></p>`;
         drivernameid.innerHTML = `<p>#${driverid}</p>`;
 
         // tripidinputs.innerHTML = `<input type="hidden" name="tripid" value="${tripid}">`;
