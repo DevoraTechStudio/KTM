@@ -7,6 +7,7 @@ const { creattruck,delettruck,edittruck,updatetruck,archivetruck,unarchivetruck,
 const { creattrailer ,delettrailer,archivetrailer,unarchivetrailer,edittrailer,updatetrailer,exporttrailer} = require('../controllers/trailerController');
 const { creatdriver,activedriver,blockdriver,deletdriver,updatdriverpassword,editdriver,updatedriver,exportdriver} = require('../controllers/driverController');
 const { dashboard,tripupdatesatus} = require('../controllers/dashboardController');
+const { chat} = require('../controllers/chatController');
 const { delettenderimg,uploadtenderimg,uploadproof,deletdeliveryproof,deletextradoc,uploadextradoc,deletlumper,uploadlumper,delettripexpenses,uploadtripexpenses,downloadtenderimg} = require('../controllers/deliveriesController');
 
 
@@ -87,6 +88,8 @@ router.get('/deletextradoc/:tripid/:extradocid', deletextradoc);
 router.post('/uploadtripexpenses', uploadtripexpenses);
 router.get('/delettripexpenses/:tripid/:tripexpensesid', delettripexpenses);
 router.get('/downloadtenderimg/:id/:type', downloadtenderimg);
+router.post('/chat', chat);
+
 
 // api 
 router.get('/tripdata/:filter?', tripdata);

@@ -45,8 +45,8 @@ const User = require("./model/User");
 const Truck = require("./model/Truck");
 const Trailer = require('./model/Trailer');
 const trip = require('./model/Order');
-
-
+const Chat = require('./model/Chat');
+const { chat } = require('./controllers/chatController');
 app.use(require("express-session")({
     secret: "Rusty is a dog",
     resave: false,
@@ -80,22 +80,73 @@ const requireLogin = (req, res, next) => {
   };
 
 // Socket.IO event handlers
+// io.on('connection', (socket) => {
+//     console.log('A user connected');
+
+//     socket.on('send name', (username) => {
+//         io.emit('send name', username);
+//     });
+
+//     socket.on('send message', (chat) => {
+//         io.emit('send message', chat);
+//     });
+
+//     socket.on('disconnect', () => {
+//         console.log('User disconnected');
+//     });
+// });
+
 io.on('connection', (socket) => {
     console.log('A user connected');
 
-    socket.on('send name', (username) => {
-        io.emit('send name', username);
-    });
+    // Listen for 'private message' events from clients
+    socket.on('private message', async (data) => {
+        console.log("Private message received:", data);
 
-    socket.on('send message', (chat) => {
-        io.emit('send message', chat);
+        try {
+            // Create mock req and res objects
+            const mockReq = { body: data };
+            const mockRes = {
+                status: (code) => ({
+                    send: (msg) => console.log(`Response: ${code} - ${msg}`)
+                }),
+                send: (msg) => console.log(`Response: ${msg}`)
+            };
+
+            // Call the chat controller function
+            await chat(mockReq, mockRes);
+
+            socket.emit('private message', data); // Send back to the sender
+            socket.to(data.receiverId).emit('private message', data); 
+        } catch (error) {
+            console.error("Error in saving message:", error);
+        }
     });
+     // Fetch chat history
+//      socket.on('fetch history', async (data) => {
+//         const { senderId, receiverId  } = data;
+//         const conversationId1 = `${senderId}-${receiverId}`;
+//         const conversationId2 = `${receiverId}-${senderId}`;
+// console.log(conversationId1);
+// console.log(conversationId2);
+//         // Fetch chat history where either of the conversation IDs match
+//         const chatHistory = await Chat.find({
+//             $or: [
+//                 { conversationId: conversationId1 },
+//                 { conversationId: conversationId2 }
+//             ]
+//         }).sort({ timestamp: 1 });
+
+//         // Emit the chat history back to the client
+//         socket.emit('chat history', chatHistory);
+//     });
 
     socket.on('disconnect', () => {
-        console.log('User disconnected');
+        console.log('A user disconnected');
     });
 });
 
+// app.post('/chat', route);
 
 // Route to render register.ejs
 app.get("/", (req, res) => {

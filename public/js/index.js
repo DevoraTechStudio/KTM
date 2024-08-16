@@ -11,6 +11,36 @@
 //       input.attr("type", "password");
 //   }
 // });
+
+// script.js
+// document.addEventListener("DOMContentLoaded", function() {
+//   // Simulate data loading with a timeout
+//   setTimeout(function() {
+//       // // Hide loader and show content
+//       document.getElementById('loader').style.display = 'none';
+//       // document.getElementById('content').style.display = 'block';
+//   }, 5000); // Adjust this timeout according to your data loading time
+// });
+
+
+window.onload = function() {
+  // Function to hide the loader and show the content
+  function hideLoaderAndShowContent() {
+      const loader = document.getElementById('loader');
+      const content = document.getElementById('content');
+      
+      if (loader) {
+          loader.style.display = 'none'; // Hide loader
+      }
+      if (content) {
+          content.style.display = 'block'; // Show content
+      }
+  }
+
+  hideLoaderAndShowContent(); // Call the function to hide loader
+};
+
+
 document.addEventListener('DOMContentLoaded', function() {
   const togglePassword = document.querySelector('.toggle-password');
   const passwordField = document.querySelector('#password');

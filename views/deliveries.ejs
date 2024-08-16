@@ -13,357 +13,463 @@
         #Deliveries i {
             color: var(--white-color) !important;
         }
-      .map-details{
-        background-color: transparent !important;
-        box-shadow: none;
-            padding: 20px 11px;
-      }
-      .mapbotoom{
-        position: absolute;
-        right: 0px;
-      }
-      .map-display {
-    position: absolute;
-    right: 2px;
-    top: 61px;
-}
 
-.form-file-input {
-    width: 120px;
-    height: 120px;
-    padding: 12px !important;
-}
-.input-icon {
-    transform: translate(0px, 0px);
-    margin: auto;
-}
-.truckimg {
+        .map-details {
+            background-color: transparent !important;
+            box-shadow: none;
+            padding: 20px 11px;
+        }
+
+        .mapbotoom {
+            position: absolute;
+            right: 0px;
+        }
+
+        .map-display {
+            position: absolute;
+            right: 2px;
+            top: 61px;
+        }
+
+        .form-file-input {
+            width: 120px;
+            height: 120px;
+            padding: 12px !important;
+        }
+
+        .input-icon {
+            transform: translate(0px, 0px);
+            margin: auto;
+        }
+
+        .truckimg {
             display: grid;
-            place-items: center; /* Centering both horizontally and vertically */
-            height: 100vh; /* Full viewport height */
+            place-items: center;
+            /* Centering both horizontally and vertically */
+            height: 100vh;
+            /* Full viewport height */
         }
     </style>
-<% if (message) { %>
-    <div class="alert alert-success custom-alert auto-hide">
-        <%= message %>
-    </div>
-<% } %>
+    <% if (message) { %>
+        <div class="alert alert-success custom-alert auto-hide">
+            <%= message %>
+        </div>
+        <% } %>
 
-<% if (error) { %>
-    <div class="alert alert-danger custom-alert auto-hide">
-        <%= error %>
-    </div>
-<% } %>
-    <%- include('sidebar') %>
-    <% if (trips.length > 0) { %>
-      
-        <div class="row ">
-            <div class="col-lg-5   ">
-                <div class="order-head d-flex align-items-center justify-content-between mt-0 mb-4  mt-xl-4">
-                    <form action="" class="d-flex col-12">
-                        <div class="form-group input-container  ">
-                            <i class="ri-search-line input-icon" style="top:17%;"></i>
-                            <input type="email" class="col-12 form-input me-2"
-                                style="padding: 8px 50px;    " id="customSearchBox"
-                                name="search" required="" placeholder="Search...">
-                        </div>
-                    </form>
-
+            <% if (error) { %>
+                <div class="alert alert-danger custom-alert auto-hide">
+                    <%= error %>
                 </div>
-                <div class="overflow-auto" style="height: 90vh; height: 90vh; scrollbar-color: rgba(1, 98, 177, 1) rgba(1, 98, 177, 0.1);
-                scrollbar-width: thin; "  >
-                    <% trips.forEach(trip => { %>
+                <% } %>
+                    <%- include('sidebar') %>
+                        <% if (trips.length> 0) { %>
 
-                    
+                            <div class="row ">
+                                <div class="col-lg-5   ">
+                                    <div
+                                        class="order-head d-flex align-items-center justify-content-between mt-0 mb-4  mt-xl-4">
+                                        <form action="" class="d-flex col-12">
+                                            <div class="form-group input-container  ">
+                                                <i class="ri-search-line input-icon" style="top:17%;"></i>
+                                                <input type="email" class="col-12 form-input me-2"
+                                                    style="padding: 8px 50px;    " id="customSearchBox" name="search"
+                                                    required="" placeholder="Search...">
+                                            </div>
+                                        </form>
 
-                    <div class="order-item mt-4" data-trip-id="<%= trip._id %>" data-trip='<%= JSON.stringify(trip) %>' style=" background-color: rgba(250, 251, 254, 1)
+                                    </div>
+                                    <div class="overflow-auto" style="height: 90vh; height:100vh; scrollbar-color: rgba(1, 98, 177, 1) rgba(1, 98, 177, 0.1);
+                scrollbar-width: thin; ">
+                                        <% trips.forEach(trip=> { %>
+
+
+
+                                            <div class="order-item mt-4 ktm-trip" data-trip-id="<%= trip._id %>"
+                                                data-trip='<%= JSON.stringify(trip) %>' style=" background-color: rgba(250, 251, 254, 1)
 ;">
-                        <div class="d-flex justify-content-between align-items-center  p-3 ">
-                           <div>
-                            <p style="color: black;" class="mt-0"><%= trip.clientname %></p>
-                            <h5 style="color: rgba(1, 98, 177, 1);">#KTM<%= trip.uniquetripid %></h5>
-                           </div>
+                                                <div class="d-flex justify-content-between align-items-center  p-3 ">
+                                                    <div>
+                                                        <p style="color: black;" class="mt-0">
+                                                            <%= trip.clientname %>
+                                                        </p>
+                                                        <h5 style="color: rgba(1, 98, 177, 1);">#KTM<%=
+                                                                trip.uniquetripid %>
+                                                        </h5>
+                                                    </div>
 
 
-                            <div class="d-flex align-items-center">
-                                <% if (trip.temperature && trip.temperature.trim() !== '') { %>
-                                    <h6>Temperature</h6>
-                                    <a href="#" class="Delivered-btn ongoing-btn mx-3" style="background: rgba(0, 0, 255, 0.1); color: rgba(0, 0, 255, 1) !important;">
-                                        <%= trip.temperature %>
-                                        <% if (trip.temptype === 'celsius') { %>
-                                            <sup>&deg;</sup>C
-                                        <% } if (trip.temptype === 'fahrenheit') { %>
-                                            <sup>&deg;</sup>F
-                                        <% } %>
-                                    </a>
-                                <% } %>
-                                <% if (trip.tripstatus == 1) { %>
-                                    <a href="" class="Delivered-btn ongoing-btn "> En Route</a>
-    
-                                        <% } %>
-                                        <% if (trip.tripstatus == 2) { %>
-                                    <a href="" class="Delivered-btn Delivere-btn "> Delivered</a>
-                                    <% } %>
+                                                    <div class="d-flex align-items-center">
+                                                        <% if (trip.temperature && trip.temperature.trim() !=='' ) { %>
+                                                            <h6>Temperature</h6>
+                                                            <a href="#" class="Delivered-btn ongoing-btn mx-3"
+                                                                style="background: rgba(0, 0, 255, 0.1); color: rgba(0, 0, 255, 1) !important;">
+                                                                <%= trip.temperature %>
+                                                                    <% if (trip.temptype==='celsius' ) { %>
+                                                                        <sup>&deg;</sup>C
+                                                                        <% } if (trip.temptype==='fahrenheit' ) { %>
+                                                                            <sup>&deg;</sup>F
+                                                                            <% } %>
+                                                            </a>
+                                                            <% } %>
+                                                                <% if (trip.tripstatus==1) { %>
+                                                                    <a href="" class="Delivered-btn ongoing-btn "> En
+                                                                        Route</a>
 
-                            </div>
-                        </div>
-                        
+                                                                    <% } %>
+                                                                        <% if (trip.tripstatus==2) { %>
+                                                                            <a href=""
+                                                                                class="Delivered-btn Delivere-btn ">
+                                                                                Delivered</a>
+                                                                            <% } %>
 
-
-
-
-             <div class="ps-3 ">
-                <% trip.stops.forEach((stop, index) => { %>
-                    <% if (stop.stoptype === 'pickup') { %>
-                <div class=" d-flex  ">
-                    <img src="imges/pickuppoint.png" alt="" class="img-fluid round-icone"
-                        style="    width: 20px; height: 20px;">
-                    <h6 class="ms-1 mt-0" style="font-size: 14px;"><%= stop.stopadress %></h6>
-                </div>
-                <% } %>
-
-                <%  if (stop.stoptype === 'delivery') { %>
-                <div class="  d-flex ">
-                    <img src="imges//Group 1000005614.png" alt="" class=""
-                        style="    width: 20px; height: 20px;">
-
-                    <h6 class="ms-1 mt-0" style="font-size: 14px;"><%= stop.stopadress %></h6>
-
-                </div>
-                <% } %>
+                                                    </div>
+                                                </div>
 
 
-                <% if (index < trip.stops.length - 1) { %>
-                    <img src="imges/Arrow 40 (2).png" alt="" style="width: 3%; height: 32px;" class=" mb-1">
-                <% } %>
-            <% }) %>
-             </div>
 
 
-                        <div class="mt-2"  style="background-color: white; border-radius: 0px 0px 10px 10px; border-top:  1px solid rgba(223, 229, 234, 1)" >
-<div class="row px-3 ">
-    <div class="col-6 d-flex justify-content-between ">
-        <p class="me-1">Invoice No.</p>
-        <p class="text-dark fw-bold">#0711-24</p>
-    </div>
-    <div class="col-6 d-flex justify-content-between ">
-        <p class="me-1">Invoice Submitted:</p>
-        <p class=" fw-bold" style="color: rgba(42, 179, 0, 1);
-">  Yes</p>
 
-    </div>
-</div>
+                                                <div class="ps-3 ">
+                                                    <% trip.stops.forEach((stop, index)=> { %>
+                                                        <% if (stop.stoptype==='pickup' ) { %>
+                                                            <div class=" d-flex  ">
+                                                                <img src="imges/pickuppoint.png" alt=""
+                                                                    class="img-fluid round-icone"
+                                                                    style="    width: 20px; height: 20px;">
+                                                                <h6 class="ms-1 mt-0" style="font-size: 14px;">
+                                                                    <%= stop.stopadress %>
+                                                                </h6>
+                                                            </div>
+                                                            <% } %>
 
-<div class="doted-line  mx-3 "></div>
+                                                                <% if (stop.stoptype==='delivery' ) { %>
+                                                                    <div class="  d-flex ">
+                                                                        <img src="imges//Group 1000005614.png" alt=""
+                                                                            class=""
+                                                                            style="    width: 20px; height: 20px;">
 
-<div class="row px-3 ">
-    <div class="col-6 d-flex justify-content-between  align-items-center">
-        <p class="me-1">Tender Confirmation.</p>
-        <!-- <p class="text-dark fw-bold">#0711-24</p> -->
-<div class="d-flex">
+                                                                        <h6 class="ms-1 mt-0" style="font-size: 14px;">
+                                                                            <%= stop.stopadress %>
+                                                                        </h6>
 
-
-    <!-- <a href="#"  data-bs-toggle="modal" data-bs-target="#viewtender<%= trip.uniquetripid %>"> <img src="imges/Group 1000006219 .png" alt="" style="width: 30px ; height: 30px;" class="me-2" ></a> -->
-    
-    <a href="#"
-    <% if (trip.tenderimg.length > 0) { %>
-       data-bs-toggle="modal" data-bs-target="#viewtender<%= trip.uniquetripid %>"
-    <% } %> >
-     <img src="imges/<%= trip.tenderimg.length > 0 ? 'Group 1000006219 .png' : 'noeye.png' %>" 
-          alt="" 
-          style="width: 30px; height: 30px;" 
-          class="me-2">
- </a>
-    <!-- Modal -->
-<div class="modal fade   " id="viewtender<%= trip.uniquetripid %>" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h1 class="modal-title fs-5" id="staticBackdropLabel">Tender Confirmation</h1>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-      
-        <div class="modal-body">
-            <% if (trip.tenderimg.length > 0) { %>
-                <% trip.tenderimg.forEach((tenderimg, index) => { %>
-                    <h6 class="mt-2">Tender Confirmation <%= index + 1 %></h6>
-                    <div class="d-flex">
-                        <img src="uploads/<%= tenderimg.tenderimg %>" alt="" class="img-fluid round-icone"
-                            style="width: 120px; height: 120px;">
-                    </div>
-                <% }) %>
-            <% } else { %>
-                <p>No Tender Confirmation documents available.</p>
-            <% } %>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        </div>
-      </div>
-    </div>
-  </div>
-  <a href="<%= trip.tenderimg.length > 0 ? 'downloadtenderimg/' + trip._id + '/tender' : '#' %>">
-    <img src="imges/<%= trip.tenderimg.length > 0 ? 'Download Button.png' : 'notdownload.png' %>" 
-         alt="" style="width: 30px; height: 30px;">
-</a>
-  
-    <!-- <a href="downloadtenderimg/<%= trip._id %>/tender"  ><img src="imges/Download Button.png" alt="" style="width: 30px ; height: 30px;"></a> -->
-</div>
-    </div>
-    <div class="col-6 d-flex justify-content-between align-items-center ">
-        <p class="me-1">Proof of Delivery:</p>
-        <div class="d-flex">
-            
-            <a href="#"
-            <% if (trip.deliveryproof.length > 0) { %>
-               data-bs-toggle="modal" data-bs-target="#viewtender<%= trip.uniquetripid %>"
-            <% } %> >
-             <img src="imges/<%= trip.deliveryproof.length > 0 ? 'Group 1000006219 .png' : 'noteye.png' %>" 
-                  alt="" 
-                  style="width: 30px; height: 30px;" 
-                  class="me-2">
-         </a>
-            <!-- Modal -->
-        <div class="modal fade   " id="viewproof<%= trip.uniquetripid %>" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-              <div class="modal-content">
-                <div class="modal-header">
-                  <h1 class="modal-title fs-5" id="staticBackdropLabel">Proof of Delivery</h1>
-                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-            
-                <div class="modal-body">
-                    <% if (trip.deliveryproof.length > 0) { %>
-                        <% trip.deliveryproof.forEach((deliveryproof, index) => { %>
-                            <h6 class="mt-2">Proof of Delivery <%= index + 1 %></h6>
-                            <div class="d-flex">
-                                <img src="uploads/<%= deliveryproof.deliveryproof %>" alt="" class="img-fluid round-icone"
-                                    style="width: 120px; height: 120px;">
-                            </div>
-                        <% }) %>
-                    <% } else { %>
-                        <p>No Proof of Delivery documents available.</p>
-                    <% } %>
-                </div>
-                <div class="modal-footer">
-                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        
-          <a href="<%= trip.deliveryproof.length > 0 ? 'downloadtenderimg/' + trip._id + '/proof' : '#' %>">
-            <img src="imges/<%= trip.deliveryproof.length > 0 ? 'Download Button.png' : 'notdownload.png' %>" 
-                 alt="" style="width: 30px; height: 30px;">
-        </a>
-        </div>
-
-    </div>
-</div>
-
-<div class="doted-line  mx-3 "></div>
-
-<div class="row px-3 ">
-    <div class="col-6 d-flex justify-content-between  align-items-center">
-        <p class="me-1">Lumper Fees</p>
-        <!-- <p class="text-dark fw-bold">#0711-24</p> -->
-        <p class="Delivered-btn Delivere-btn "> Approve</p>
-    </div>
-    <div class="col-6 d-flex justify-content-between align-items-center ">
-        <p class="me-1">Lumper Fees Proof</p>
-        <div class="d-flex">
-           
-            <a href="#"
-            <% if (trip.lumperfee.length > 0) { %>
-               data-bs-toggle="modal" data-bs-target="#viewtender<%= trip.uniquetripid %>"
-            <% } %> >
-             <img src="imges/<%= trip.lumperfee.length > 0 ? 'Group 1000006219 .png' : 'noteye.png' %>" 
-                  alt="" 
-                  style="width: 30px; height: 30px;" 
-                  class="me-2">
-         </a>
-            <!-- Modal -->
-        <div class="modal fade   " id="viewlumperfee<%= trip.uniquetripid %>" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-              <div class="modal-content">
-                <div class="modal-header">
-                  <h1 class="modal-title fs-5" id="staticBackdropLabel">Lumper Fees</h1>
-                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <% if (trip.lumperfee.length > 0) { %>
-                        <% trip.lumperfee.forEach((lumperfee, index) => { %>
-                            <h6 class="mt-2">Lumper Fees Proof <%= index + 1 %></h6>
-                            <div class="d-flex">
-                                <img src="uploads/<%= lumperfee.lumperfee %>" alt="" class="img-fluid round-icone"
-                                    style="width: 120px; height: 120px;">
-                            </div>
-                        <% }) %>
-                    <% } else { %>
-                        <p>No Lumper Fees Proof documents available.</p>
-                    <% } %>
-                </div>
-                <div class="modal-footer">
-                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        
-          
-            <a href="<%= trip.lumperfee.length > 0 ? 'downloadtenderimg/' + trip._id + '/lumper' : '#' %>">
-                <img src="imges/<%= trip.lumperfee.length > 0 ? 'Download Button.png' : 'notdownload.png' %>" 
-                     alt="" style="width: 30px; height: 30px;">
-            </a>
-        </div>
-
-    </div>
-</div>
-                        </div>
-                    </div>
-                    <% }) %>
-
-                </div>
-            </div>
-            <div class="col-lg-7 mt-0 mb-4  mt-xl-4 ">
-
-                <div class="row justify-content-between pe-5 mb-5">
-                    <div class="col-md-6 "  id="driver-id">
-                        
-                    </div>
-                    <div class="col-md-6 text-end ">
-                   <a href="" class="chat-btn">Chat With Driver <i class="fa-regular fa-message"></i></a>
-                    </div>
-                </div>
+                                                                    </div>
+                                                                    <% } %>
 
 
-                <ul class="nav nav-tabs" id="myTab" role="tablist">
-                    <li class="nav-item" role="presentation">
-                      <button class="nav-link active" id="DeliveryInfo-tab" data-bs-toggle="tab" data-bs-target="#DeliveryInfo-tab-pane" type="button" role="tab" aria-controls="DeliveryInfo-tab-pane" aria-selected="true">Delivery Info</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                      <button class="nav-link" id="Documents-tab" data-bs-toggle="tab" data-bs-target="#Documents-tab-pane" type="button" role="tab" aria-controls="Documents-tab-pane" aria-selected="false">Documents</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                      <button class="nav-link" id="Comments-tab" data-bs-toggle="tab" data-bs-target="#Comments-tab-pane" type="button" role="tab" aria-controls="Comments-tab-pane" aria-selected="false">Comments</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="Invoice-tab" data-bs-toggle="tab" data-bs-target="#Invoice-tab-pane" type="button" role="tab" aria-controls="Invoice-tab-pane" aria-selected="false">Invoice</button>
-                      </li>
-                      <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="Stop-tab" data-bs-toggle="tab" data-bs-target="#Stop-tab-pane" type="button" role="tab" aria-controls="Stop-tab-pane" aria-selected="false">Stop</button>
-                      </li>
-                  
-                  </ul>
-                  <div class="tab-content mt-3" id="myTabContent">
-                    <div class="tab-pane fade show active " id="DeliveryInfo-tab-pane" role="tabpanel" aria-labelledby="DeliveryInfo-tab" tabindex="0">
-                     <div class="position-relative" style="height: 80vh;"> 
-                        <%- include('mapbox') %>
-                        <img src="imges/Basemap image.png" alt="" class="img-fluid" style="height:80vh;" class="road-map">
-                        <div class="map-details position-absolute  top-0 start-0 ">
-                            <div class="d-flex justify-content-between align-items-center ">
-                                <div class=" col-4 px-3 py-2 " id="driver-name">
-                                    <!-- <div class="d-flex align-items-center ">
+                                                                        <% if (index < trip.stops.length - 1) { %>
+                                                                            <img src="imges/Arrow 40 (2).png" alt=""
+                                                                                style="width: 3%; height: 32px;"
+                                                                                class=" mb-1">
+                                                                            <% } %>
+                                                                                <% }) %>
+                                                </div>
+
+
+                                                <div class="mt-2"
+                                                    style="background-color: white; border-radius: 0px 0px 10px 10px; border-top:  1px solid rgba(223, 229, 234, 1)">
+                                                    <div class="row px-3 ">
+                                                        <div class="col-6 d-flex justify-content-between ">
+                                                            <p class="me-1">Invoice No.</p>
+                                                            <p class="text-dark fw-bold">#0711-24</p>
+                                                        </div>
+                                                        <div class="col-6 d-flex justify-content-between ">
+                                                            <p class="me-1">Invoice Submitted:</p>
+                                                            <p class=" fw-bold" style="color: rgba(42, 179, 0, 1);
+"> Yes</p>
+
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="doted-line  mx-3 "></div>
+
+                                                    <div class="row px-3 ">
+                                                        <div
+                                                            class="col-6 d-flex justify-content-between  align-items-center">
+                                                            <p class="me-1">Tender Confirmation.</p>
+                                                            <!-- <p class="text-dark fw-bold">#0711-24</p> -->
+                                                            <div class="d-flex">
+
+
+                                                                <!-- <a href="#"  data-bs-toggle="modal" data-bs-target="#viewtender<%= trip.uniquetripid %>"> <img src="imges/Group 1000006219 .png" alt="" style="width: 30px ; height: 30px;" class="me-2" ></a> -->
+
+                                                                <a href="#" <% if (trip.tenderimg.length> 0) { %>
+                                                                    data-bs-toggle="modal" data-bs-target="#viewtender
+                                                                    <%= trip.uniquetripid %>"
+                                                                        <% } %> >
+                                                                            <img src="imges/<%= trip.tenderimg.length > 0 ? 'Group 1000006219 .png' : 'noeye.png' %>"
+                                                                                alt=""
+                                                                                style="width: 30px; height: 30px;"
+                                                                                class="me-2">
+                                                                </a>
+                                                                <!-- Modal -->
+                                                                <div class="modal fade   "
+                                                                    id="viewtender<%= trip.uniquetripid %>"
+                                                                    data-bs-backdrop="static" data-bs-keyboard="false"
+                                                                    tabindex="-1" aria-labelledby="staticBackdropLabel"
+                                                                    aria-hidden="true">
+                                                                    <div
+                                                                        class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+                                                                        <div class="modal-content">
+                                                                            <div class="modal-header">
+                                                                                <h1 class="modal-title fs-5"
+                                                                                    id="staticBackdropLabel">Tender
+                                                                                    Confirmation</h1>
+                                                                                <button type="button" class="btn-close"
+                                                                                    data-bs-dismiss="modal"
+                                                                                    aria-label="Close"></button>
+                                                                            </div>
+
+                                                                            <div class="modal-body">
+                                                                                <% if (trip.tenderimg.length> 0) { %>
+                                                                                    <% trip.tenderimg.forEach((tenderimg,
+                                                                                        index)=> { %>
+                                                                                        <h6 class="mt-2">Tender
+                                                                                            Confirmation <%= index + 1
+                                                                                                %>
+                                                                                        </h6>
+                                                                                        <div class="d-flex">
+                                                                                            <img src="uploads/<%= tenderimg.tenderimg %>"
+                                                                                                alt=""
+                                                                                                class="img-fluid round-icone"
+                                                                                                style="width: 350px;height: 120px;">
+                                                                                        </div>
+                                                                                        <% }) %>
+                                                                                            <% } else { %>
+                                                                                                <p>No Tender
+                                                                                                    Confirmation
+                                                                                                    documents available.
+                                                                                                </p>
+                                                                                                <% } %>
+                                                                            </div>
+                                                                            <div class="modal-footer">
+                                                                                <button type="button"
+                                                                                    class="btn btn-secondary"
+                                                                                    data-bs-dismiss="modal">Close</button>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <a
+                                                                    href="<%= trip.tenderimg.length > 0 ? 'downloadtenderimg/' + trip._id + '/tender' : '#' %>">
+                                                                    <img src="imges/<%= trip.tenderimg.length > 0 ? 'Download Button.png' : 'notdownload.png' %>"
+                                                                        alt="" style="width: 30px; height: 30px;">
+                                                                </a>
+
+                                                                <!-- <a href="downloadtenderimg/<%= trip._id %>/tender"  ><img src="imges/Download Button.png" alt="" style="width: 30px ; height: 30px;"></a> -->
+                                                            </div>
+                                                        </div>
+                                                        <div
+                                                            class="col-6 d-flex justify-content-between align-items-center ">
+                                                            <p class="me-1">Proof of Delivery:</p>
+                                                            <div class="d-flex">
+
+                                                                <a href="#" <% if (trip.deliveryproof.length> 0) { %>
+                                                                    data-bs-toggle="modal" data-bs-target="#viewtender
+                                                                    <%= trip.uniquetripid %>"
+                                                                        <% } %> >
+                                                                            <img src="imges/<%= trip.deliveryproof.length > 0 ? 'Group 1000006219 .png' : 'noteye.png' %>"
+                                                                                alt=""
+                                                                                style="width: 30px; height: 30px;"
+                                                                                class="me-2">
+                                                                </a>
+                                                                <!-- Modal -->
+                                                                <div class="modal fade   "
+                                                                    id="viewproof<%= trip.uniquetripid %>"
+                                                                    data-bs-backdrop="static" data-bs-keyboard="false"
+                                                                    tabindex="-1" aria-labelledby="staticBackdropLabel"
+                                                                    aria-hidden="true">
+                                                                    <div
+                                                                        class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+                                                                        <div class="modal-content">
+                                                                            <div class="modal-header">
+                                                                                <h1 class="modal-title fs-5"
+                                                                                    id="staticBackdropLabel">Proof of
+                                                                                    Delivery</h1>
+                                                                                <button type="button" class="btn-close"
+                                                                                    data-bs-dismiss="modal"
+                                                                                    aria-label="Close"></button>
+                                                                            </div>
+
+                                                                            <div class="modal-body">
+                                                                                <% if (trip.deliveryproof.length> 0) {
+                                                                                    %>
+                                                                                    <% trip.deliveryproof.forEach((deliveryproof,
+                                                                                        index)=> { %>
+                                                                                        <h6 class="mt-2">Proof of
+                                                                                            Delivery <%= index + 1 %>
+                                                                                        </h6>
+                                                                                        <div class="d-flex">
+                                                                                            <img src="uploads/<%= deliveryproof.deliveryproof %>"
+                                                                                                alt=""
+                                                                                                class="img-fluid round-icone"
+                                                                                                style="width: 350px;height: 120px;">
+                                                                                        </div>
+                                                                                        <% }) %>
+                                                                                            <% } else { %>
+                                                                                                <p>No Proof of Delivery
+                                                                                                    documents available.
+                                                                                                </p>
+                                                                                                <% } %>
+                                                                            </div>
+                                                                            <div class="modal-footer">
+                                                                                <button type="button"
+                                                                                    class="btn btn-secondary"
+                                                                                    data-bs-dismiss="modal">Close</button>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                                <a
+                                                                    href="<%= trip.deliveryproof.length > 0 ? 'downloadtenderimg/' + trip._id + '/proof' : '#' %>">
+                                                                    <img src="imges/<%= trip.deliveryproof.length > 0 ? 'Download Button.png' : 'notdownload.png' %>"
+                                                                        alt="" style="width: 30px; height: 30px;">
+                                                                </a>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="doted-line  mx-3 "></div>
+
+                                                    <div class="row px-3 ">
+                                                        <div
+                                                            class="col-6 d-flex justify-content-between  align-items-center">
+                                                            <p class="me-1">Lumper Fees</p>
+                                                            <!-- <p class="text-dark fw-bold">#0711-24</p> -->
+                                                            <p class="Delivered-btn Delivere-btn "> Approve</p>
+                                                        </div>
+                                                        <div
+                                                            class="col-6 d-flex justify-content-between align-items-center ">
+                                                            <p class="me-1">Lumper Fees Proof</p>
+                                                            <div class="d-flex">
+
+                                                                <a href="#" <% if (trip.lumperfee.length> 0) { %>
+                                                                    data-bs-toggle="modal" data-bs-target="#viewtender
+                                                                    <%= trip.uniquetripid %>"
+                                                                        <% } %> >
+                                                                            <img src="imges/<%= trip.lumperfee.length > 0 ? 'Group 1000006219 .png' : 'noteye.png' %>"
+                                                                                alt=""
+                                                                                style="width: 30px; height: 30px;"
+                                                                                class="me-2">
+                                                                </a>
+                                                                <!-- Modal -->
+                                                                <div class="modal fade   "
+                                                                    id="viewlumperfee<%= trip.uniquetripid %>"
+                                                                    data-bs-backdrop="static" data-bs-keyboard="false"
+                                                                    tabindex="-1" aria-labelledby="staticBackdropLabel"
+                                                                    aria-hidden="true">
+                                                                    <div
+                                                                        class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+                                                                        <div class="modal-content">
+                                                                            <div class="modal-header">
+                                                                                <h1 class="modal-title fs-5"
+                                                                                    id="staticBackdropLabel">Lumper Fees
+                                                                                </h1>
+                                                                                <button type="button" class="btn-close"
+                                                                                    data-bs-dismiss="modal"
+                                                                                    aria-label="Close"></button>
+                                                                            </div>
+                                                                            <div class="modal-body">
+                                                                                <% if (trip.lumperfee.length> 0) { %>
+                                                                                    <% trip.lumperfee.forEach((lumperfee,
+                                                                                        index)=> { %>
+                                                                                        <h6 class="mt-2">Lumper Fees
+                                                                                            Proof <%= index + 1 %>
+                                                                                        </h6>
+                                                                                        <div class="d-flex">
+                                                                                            <img src="uploads/<%= lumperfee.lumperfee %>"
+                                                                                                alt=""
+                                                                                                class="img-fluid round-icone"
+                                                                                                style="width: 350px;height: 120px;">
+                                                                                        </div>
+                                                                                        <% }) %>
+                                                                                            <% } else { %>
+                                                                                                <p>No Lumper Fees Proof
+                                                                                                    documents available.
+                                                                                                </p>
+                                                                                                <% } %>
+                                                                            </div>
+                                                                            <div class="modal-footer">
+                                                                                <button type="button"
+                                                                                    class="btn btn-secondary"
+                                                                                    data-bs-dismiss="modal">Close</button>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+
+                                                                <a
+                                                                    href="<%= trip.lumperfee.length > 0 ? 'downloadtenderimg/' + trip._id + '/lumper' : '#' %>">
+                                                                    <img src="imges/<%= trip.lumperfee.length > 0 ? 'Download Button.png' : 'notdownload.png' %>"
+                                                                        alt="" style="width: 30px; height: 30px;">
+                                                                </a>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <% }) %>
+
+                                    </div>
+                                </div>
+                                <div class="col-lg-7 mt-0 mb-4  mt-xl-4 ">
+
+                                    <div class="row justify-content-between pe-5 mb-5">
+                                        <div class="col-md-6 " id="driver-id">
+
+                                        </div>
+                                        <div class="col-md-6 text-end ">
+                                            <a href="" class="chat-btn">Chat With Driver <i
+                                                    class="fa-regular fa-message"></i></a>
+                                        </div>
+                                    </div>
+
+
+                                    <ul class="nav nav-tabs" id="myTab" role="tablist">
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link active" id="DeliveryInfo-tab" data-bs-toggle="tab"
+                                                data-bs-target="#DeliveryInfo-tab-pane" type="button" role="tab"
+                                                aria-controls="DeliveryInfo-tab-pane" aria-selected="true">Delivery
+                                                Info</button>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link" id="Documents-tab" data-bs-toggle="tab"
+                                                data-bs-target="#Documents-tab-pane" type="button" role="tab"
+                                                aria-controls="Documents-tab-pane"
+                                                aria-selected="false">Documents</button>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link" id="Comments-tab" data-bs-toggle="tab"
+                                                data-bs-target="#Comments-tab-pane" type="button" role="tab"
+                                                aria-controls="Comments-tab-pane"
+                                                aria-selected="false">Comments</button>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link" id="Invoice-tab" data-bs-toggle="tab"
+                                                data-bs-target="#Invoice-tab-pane" type="button" role="tab"
+                                                aria-controls="Invoice-tab-pane" aria-selected="false">Invoice</button>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link" id="Stop-tab" data-bs-toggle="tab"
+                                                data-bs-target="#Stop-tab-pane" type="button" role="tab"
+                                                aria-controls="Stop-tab-pane" aria-selected="false">Stop</button>
+                                        </li>
+
+                                    </ul>
+                                    <div class="tab-content mt-3" id="myTabContent">
+                                        <div class="tab-pane fade show active " id="DeliveryInfo-tab-pane"
+                                            role="tabpanel" aria-labelledby="DeliveryInfo-tab" tabindex="0">
+                                            <div class="position-relative" style="height: 80vh;">
+                                                <%- include('mapbox') %>
+                                                    <img src="imges/Basemap image.png" alt="" class="img-fluid"
+                                                        style="height:80vh;" class="road-map">
+                                                    <div class="map-details position-absolute  top-0 start-0 ">
+                                                        <div class="d-flex justify-content-between align-items-center ">
+                                                            <div class=" col-4 px-3 py-2 " id="driver-name">
+                                                                <!-- <div class="d-flex align-items-center ">
                                        <img src="imges/image 429.png" alt="" style="width: 42px;
                                        height: 42px;
                                        border-radius: 50px 
@@ -375,273 +481,290 @@
                                             <div id="travel-time" class="d-none"></div>
                                         </div>
                                     </div> -->
-                                </div>
-                                <div class="mapbotoom d-flex ">
-    
-                                    <div class="col-2 botoom-box d-flex align-items-center  me-3 " id="filtersearch" style="  width: 50px !important;
+                                                            </div>
+                                                            <div class="mapbotoom d-flex ">
+
+                                                                <div class="col-2 botoom-box d-flex align-items-center  me-3 "
+                                                                    id="filtersearch" style="  width: 50px !important;
                                          
                                              ">
-                                                                     <img src="imges/Mask group (8).png" alt="">
-                                                                     </div>
-                                        <div class="map-display display">
-                     
-                     
-                                         <div class="col-2 botoom-box d-flex align-items-center  me-3" id="normal-btn" >
-                                                                     <div  class="mb-2">
-                                                                         <img src="imges/image 481.png" alt="" style="    width: 30px;
-                         height: 35px;">
-                                                                     </div>
-                                                                 </div>
-                                                                 <div  id="satellite-btn" class="col-2 botoom-box d-flex align-items-center"
-                                                                 >
-                                                                 <div  class="mb-2">
-                                                                     <img src="imges/image 482.png" alt="" style="    width: 30px;
-                     height: 35px;">
-                                                                 </div>
-                                                                 </div>
+                                                                    <img src="imges/Mask group (8).png" alt="">
+                                                                </div>
+                                                                <div class="map-display display">
+
+
+                                                                    <div class="col-2 botoom-box d-flex align-items-center  me-3"
+                                                                        id="normal-btn">
+                                                                        <div class="mb-2">
+                                                                            <img src="imges/image 481.png" alt="" style="    width: 30px; height: 35px;">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div id="satellite-btn"
+                                                                        class="col-2 botoom-box d-flex align-items-center">
+                                                                        <div class="mb-2">
+                                                                            <img src="imges/image 482.png" alt="" style="    width: 30px; height: 35px;">
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                            </div>
+
                                         </div>
-                                         </div> 
-                            </div>
-                        </div> 
-                     </div>
-             
-                    </div>
-                    <div class="tab-pane fade" id="Documents-tab-pane" role="tabpanel" aria-labelledby="Documents-tab" tabindex="0">
+                                        <div class="tab-pane fade" id="Documents-tab-pane" role="tabpanel"
+                                            aria-labelledby="Documents-tab" tabindex="0">
 
-                        <ul class="nav nav-pills mb-3 mt-3 documents-tab" id="pills-tab" role="tablist">
-                            <li class="nav-item doc-btn" role="presentation">
-                              <button class="nav-link active  dox-text" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">Trip Documents</button>
-                            </li>
-                            <li class="nav-item doc-btn" role="presentation">
-                              <button class="nav-link dox-text" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">Expenses</button>
-                            </li>
-                          
-                           
-                          </ul>
-                          <div class="tab-content" id="pills-tabContent">
-                            <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+                                            <ul class="nav nav-pills mb-3 mt-3 documents-tab" id="pills-tab"
+                                                role="tablist">
+                                                <li class="nav-item doc-btn" role="presentation">
+                                                    <button class="nav-link active  dox-text" id="pills-home-tab"
+                                                        data-bs-toggle="pill" data-bs-target="#pills-home" type="button"
+                                                        role="tab" aria-controls="pills-home" aria-selected="true">Trip
+                                                        Documents</button>
+                                                </li>
+                                                <li class="nav-item doc-btn" role="presentation">
+                                                    <button class="nav-link dox-text" id="pills-profile-tab"
+                                                        data-bs-toggle="pill" data-bs-target="#pills-profile"
+                                                        type="button" role="tab" aria-controls="pills-profile"
+                                                        aria-selected="false">Expenses</button>
+                                                </li>
 
-                                <div class="mt-3"> 
-                                    <h6 class="fw-bold">Tender Confirmation</h6>
-                                <div class="row align-items-center " >
-                                   <div class="col-sm-2">
-                                    <form class="uploadForm" data-form-id="form1" action="/uploadtenderimg" method="post" enctype="multipart/form-data" >
-                                            <div class="form-group input-container mb-4  form-file-input ">
-                                                <img src="imges/upload-cloud (1) 2.png" alt="" class="input-icon position-absolute top-50 start-50" >
-                                                <input type="file" class="col-12 form-input form-file-input" id="firstname" name="tenderimg" multiple placeholder="Enter First Name" required="" onchange="uploadImage('form1')">
+
+                                            </ul>
+                                            <div class="tab-content" id="pills-tabContent">
+                                                <div class="tab-pane fade show active" id="pills-home" role="tabpanel"
+                                                    aria-labelledby="pills-home-tab" tabindex="0">
+
+                                                    <div class="mt-3">
+                                                        <h6 class="fw-bold">Tender Confirmation</h6>
+                                                        <div class="row align-items-center ">
+                                                            <div class="col-sm-2">
+                                                                <form class="uploadForm" data-form-id="form1"
+                                                                    action="/uploadtenderimg" method="post"
+                                                                    enctype="multipart/form-data">
+                                                                    <div
+                                                                        class="form-group input-container mb-4  form-file-input ">
+                                                                        <img src="imges/upload-cloud (1) 2.png" alt=""
+                                                                            class="input-icon position-absolute top-50 start-50">
+                                                                        <input type="file"
+                                                                            class="col-12 form-input form-file-input"
+                                                                            id="firstname" name="tenderimg" multiple
+                                                                            placeholder="Enter First Name" required=""
+                                                                            onchange="uploadImage('form1')">
+                                                                    </div>
+
+                                                                    <div class="tripidinput"></div>
+                                                                </form>
+                                                            </div>
+                                                            <div class="col-md-10 row" id="parentDiv">
+
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="mt-3">
+                                                        <h6 class="fw-bold">Proof of Delivery</h6>
+                                                        <div class="row align-items-center ">
+                                                            <div class="col-sm-2">
+                                                                <form class="uploadForm" data-form-id="form2"
+                                                                    action="/uploadproof" method="post"
+                                                                    enctype="multipart/form-data">
+                                                                    <div
+                                                                        class="form-group input-container mb-4  form-file-input ">
+                                                                        <img src="imges/upload-cloud (1) 2.png" alt=""
+                                                                            class="input-icon position-absolute top-50 start-50">
+                                                                        <input type="file"
+                                                                            class="col-12 form-input form-file-input"
+                                                                            id="firstname" name="deliveryproof" multiple
+                                                                            placeholder="Enter First Name" required=""
+                                                                            onchange="uploadImage('form2')">
+                                                                    </div>
+
+                                                                    <div class="tripidinput"></div>
+                                                                </form>
+                                                            </div>
+                                                            <div class="col-md-10 row" id="proofparentDiv">
+
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="mt-3">
+                                                        <h6 class="fw-bold">Lumper Fee</h6>
+                                                        <div class="row align-items-center ">
+                                                            <div class="col-sm-2">
+                                                                <form class="uploadForm" data-form-id="form3"
+                                                                    action="/uploadlumper" method="post"
+                                                                    enctype="multipart/form-data">
+                                                                    <div
+                                                                        class="form-group input-container mb-4  form-file-input ">
+                                                                        <img src="imges/upload-cloud (1) 2.png" alt=""
+                                                                            class="input-icon position-absolute top-50 start-50">
+                                                                        <input type="file"
+                                                                            class="col-12 form-input form-file-input"
+                                                                            id="firstname" name="lumperfee" multiple
+                                                                            placeholder="Enter First Name" required=""
+                                                                            onchange="uploadImage('form3')">
+                                                                    </div>
+
+                                                                    <div class="tripidinput"></div>
+                                                                </form>
+                                                            </div>
+                                                            <div class="col-md-10 row" id="lumperparentDiv">
+
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+
+
+
+                                                    <div class="mt-3">
+                                                        <h6 class="fw-bold">Extra Documents</h6>
+                                                        <div class="row align-items-center ">
+                                                            <div class="col-sm-2">
+                                                                <form class="uploadForm" data-form-id="form4"
+                                                                    action="/uploadextradoc" method="post"
+                                                                    enctype="multipart/form-data">
+                                                                    <div
+                                                                        class="form-group input-container mb-4  form-file-input ">
+                                                                        <img src="imges/upload-cloud (1) 2.png" alt=""
+                                                                            class="input-icon position-absolute top-50 start-50">
+                                                                        <input type="file"
+                                                                            class="col-12 form-input form-file-input"
+                                                                            id="firstname" name="extradoc" multiple
+                                                                            placeholder="Enter First Name" required=""
+                                                                            onchange="uploadImage('form4')">
+                                                                    </div>
+
+                                                                    <div class="tripidinput"></div>
+                                                                </form>
+                                                            </div>
+                                                            <div class="col-md-10 row" id="extradocparentDiv">
+
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="tab-pane fade" id="pills-profile" role="tabpanel"
+                                                    aria-labelledby="pills-profile-tab" tabindex="0">
+                                                    <div class="mt-3">
+
+                                                        <div class="row align-items-center ">
+                                                            <div class="col-sm-2">
+                                                                <form class="uploadForm" data-form-id="form5"
+                                                                    action="/uploadtripexpenses" method="post"
+                                                                    enctype="multipart/form-data">
+                                                                    <div
+                                                                        class="form-group input-container mb-4  form-file-input ">
+                                                                        <img src="imges/upload-cloud (1) 2.png" alt=""
+                                                                            class="input-icon position-absolute top-50 start-50">
+                                                                        <input type="file"
+                                                                            class="col-12 form-input form-file-input"
+                                                                            id="firstname" name="tripexpenses" multiple
+                                                                            placeholder="Enter First Name" required=""
+                                                                            onchange="uploadImage('form5')">
+                                                                    </div>
+
+                                                                    <div class="tripidinput"></div>
+                                                                </form>
+                                                            </div>
+                                                            <div class="col-md-10 row" id="tripexpensesparentDiv">
+
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
                                             </div>
-                                        
-                                            <div class="tripidinput"></div>
-                                    </form>
-                                   </div>
-                                   <div class="col-md-10 row" id="parentDiv">
-                          
-                                   </div>
-                                 
-                                </div>
-                                </div>
-
-
-                                <div class="mt-3"> 
-                                    <h6 class="fw-bold">Proof of Delivery</h6>
-                                <div class="row align-items-center " >
-                                   <div class="col-sm-2">
-                                    <form class="uploadForm" data-form-id="form2" action="/uploadproof" method="post" enctype="multipart/form-data">
-                                            <div class="form-group input-container mb-4  form-file-input ">
-                                                <img src="imges/upload-cloud (1) 2.png" alt="" class="input-icon position-absolute top-50 start-50" >
-                                                <input type="file" class="col-12 form-input form-file-input" id="firstname" name="deliveryproof" multiple placeholder="Enter First Name" required="" onchange="uploadImage('form2')">
-                                            </div>
-                                        
-                                            <div class="tripidinput"></div>
-                                    </form>
-                                   </div>
-                                   <div class="col-md-10 row" id="proofparentDiv">
-                          
-                                   </div>
-                                 
-                                </div>
-                                </div>
-
-                                <div class="mt-3"> 
-                                    <h6 class="fw-bold">Lumper Fee</h6>
-                                <div class="row align-items-center " >
-                                   <div class="col-sm-2">
-                                    <form class="uploadForm" data-form-id="form3" action="/uploadlumper" method="post" enctype="multipart/form-data">
-                                            <div class="form-group input-container mb-4  form-file-input ">
-                                                <img src="imges/upload-cloud (1) 2.png" alt="" class="input-icon position-absolute top-50 start-50" >
-                                                <input type="file" class="col-12 form-input form-file-input" id="firstname" name="lumperfee" multiple placeholder="Enter First Name" required="" onchange="uploadImage('form3')">
-                                            </div>
-                                        
-                                            <div class="tripidinput"></div>
-                                    </form>
-                                   </div>
-                                   <div class="col-md-10 row" id="lumperparentDiv">
-                          
-                                   </div>
-                                 
-                                </div>
-                                </div>
-
-
-
-                                <div class="mt-3"> 
-                                    <h6 class="fw-bold">Extra Documents</h6>
-                                <div class="row align-items-center " >
-                                   <div class="col-sm-2">
-                                    <form class="uploadForm" data-form-id="form4" action="/uploadextradoc" method="post" enctype="multipart/form-data">
-                                            <div class="form-group input-container mb-4  form-file-input ">
-                                                <img src="imges/upload-cloud (1) 2.png" alt="" class="input-icon position-absolute top-50 start-50" >
-                                                <input type="file" class="col-12 form-input form-file-input" id="firstname" name="extradoc" multiple placeholder="Enter First Name" required="" onchange="uploadImage('form4')">
-                                            </div>
-                                        
-                                            <div class="tripidinput"></div>
-                                    </form>
-                                   </div>
-                                   <div class="col-md-10 row" id="extradocparentDiv">
-                          
-                                   </div>
-                                 
-                                </div>
-                                </div>
-                            </div>
-                            <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab" tabindex="0">      <div class="mt-3"> 
-                   
-                            <div class="row align-items-center " >
-                               <div class="col-sm-2">
-                                <form class="uploadForm" data-form-id="form5" action="/uploadtripexpenses" method="post" enctype="multipart/form-data" >
-                                        <div class="form-group input-container mb-4  form-file-input ">
-                                            <img src="imges/upload-cloud (1) 2.png" alt="" class="input-icon position-absolute top-50 start-50" >
-                                            <input type="file" class="col-12 form-input form-file-input" id="firstname" name="tripexpenses" multiple placeholder="Enter First Name" required="" onchange="uploadImage('form5')">
                                         </div>
-                                    
-                                        <div class="tripidinput"></div>
-                                </form>
-                               </div>
-                               <div class="col-md-10 row" id="tripexpensesparentDiv">
-                      
-                               </div>
-                             
+                                        <div class="tab-pane fade" id="Comments-tab-pane" role="tabpanel"
+                                            aria-labelledby="Comments-tab" tabindex="0">
+                                            <form class="flex flex-col justify-center 
+                          items-center mt-5" id="form">
+                                                <input type="hidden" id="myname" value="<%= user._id %>">
+                                                <input type="hidden" id="driverchatId" value="">
+                                                <input type="hidden" id="trip-Id" value="">
+                                                <input class="border border-gray-400 
+                               rounded-md mt-5 p-1" type="text" placeholder="Message" id="message">
+                                                <button type="submit">Send</button>
+                                            </form>
+                                            <div id="messageArea"></div>
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="Invoice-tab-pane" role="tabpanel"
+                                        aria-labelledby="Invoice-tab" tabindex="0">.Invoice..</div>
+                                    <div class="tab-pane fade" id="Stop-tab-pane" role="tabpanel"
+                                        aria-labelledby="Stop-tab" tabindex="0">Stop</div>
+                                </div>
+
                             </div>
-                            </div></div>
-                          </div>
-                    </div>
-                    <div class="tab-pane fade" id="Comments-tab-pane" role="tabpanel" aria-labelledby="Comments-tab" tabindex="0">   
-             <form class="flex flex-col justify-center 
-                          items-center mt-5" 
-                   id="form">
-                 <input class="border border-gray-400 
-                               rounded-md mt-5 p-1" 
-                        type="text" 
-                        placeholder="Name" 
-                        id="myname">
-                 <input class="border border-gray-400 
-                               rounded-md mt-5 p-1" 
-                        type="text" 
-                        placeholder="Message" 
-                        id="message">
-                 <button class="bg-blue-500 rounded-md p-2 
-                                text-white mt-5">
-                       Send
-                   </button>
-             </form>
-             <div class="flex flex-col justify-center 
-                         items-center mt-5" 
-                  id="messageArea">
-             </div></div>
-                    <div class="tab-pane fade" id="Invoice-tab-pane" role="tabpanel" aria-labelledby="Invoice-tab" tabindex="0">.Invoice..</div>
-                    <div class="tab-pane fade" id="Stop-tab-pane" role="tabpanel" aria-labelledby="Stop-tab" tabindex="0">Stop</div>
-                  </div>
-           
-            </div>
-        </div>
-<%}else{%>
-<div class=" truckimg" >
-    <img src="imges/Image (3).png" alt=""  style="width: 700px;" >
-</div>
-<%}%>
+                            </div>
+                            <%}else{%>
+                                <div class=" truckimg">
+                                    <img src="imges/Image (3).png" alt="" style="width: 700px;">
+                                </div>
+                                <%}%>
 
-        </div>
-        </div>
-        </body>
+                                    </div>
+                                    </div>
+                                    </body>
 
-        </html>
+                                    </html>
 
-        <%- include('footer') %>
-        <script src="/socket.io/socket.io.js"></script>
-        <script>
-               let socket = io();
+                                    <%- include('footer') %>
 
-let form = document.getElementById('form');
-let myname = document.getElementById('myname');
-let message = document.getElementById('message');
-let messageArea = document.getElementById("messageArea");
+                                        <script>
+                                            function uploadImage(formId) {
+                                                const form = document.querySelector(`form[data-form-id="${formId}"]`);
+                                                if (form) {
+                                                    form.submit();
+                                                } else {
+                                                    console.error('Form with data-form-id not found:', formId);
+                                                }
+                                            }
+                                            document.addEventListener('DOMContentLoaded', function () {
+                                                const tripItems = document.querySelectorAll('.order-item');
+                                                const tripDetailsContainer = document.querySelector('.trip-details');
 
-form.addEventListener("submit", (e) => {
-    e.preventDefault();
+                                                tripItems.forEach(item => {
+                                                    item.addEventListener('click', function () {
+                                                        const tripData = JSON.parse(this.getAttribute('data-trip'));
 
-    if (message.value) {
-        socket.emit('send name', myname.value);
-        socket.emit('send message', message.value);
-        message.value = "";
-    }
-});
+                                                        const tenderimgarry = tripData.tenderimg;
+                                                        const deliveryproofarry = tripData.deliveryproof;
+                                                        const lumperfeearry = tripData.lumperfee;
+                                                        const extradocarry = tripData.extradoc;
+                                                        const tripexpensesarry = tripData.tripexpenses;
+                                                        console.log(tenderimgarry); // Corrected from `tenderimg` to `tenderimgarry`
+                                                        const tripid = tripData._id;
+                                                        const tenderimgElement = document.getElementById('tenderimg');
+                                                        const tripidinputs = document.getElementsByClassName('tripidinput');
 
-socket.on("send name", (username) => {
-    let name = document.createElement("p");
-    name.style.backgroundColor = "grey";
-    name.style.width = "100%";
-    name.style.textAlign = "center";
-    name.style.color = "white";
-    name.textContent = username + ":";
-    messageArea.appendChild(name);
-});
+                                                        for (let i = 0; i < tripidinputs.length; i++) {
+                                                            tripidinputs[i].innerHTML = `<input type="hidden" name="tripid" value="${tripid}">`;
+                                                        }
+                                                        const tenderimglinkElement = document.getElementById('tenderimglink');
+                                                        const tenderimgdeletElement = document.getElementById('tenderimgdelet');
+                                                        const driverName = tripData.drivername.firstname;
+                                                        const chatdriverid = tripData.drivername._id;
+                                                        const driverid = tripData.uniquetripid;
+                                                        const driverlastnameName = tripData.drivername.lastname;
+                                                        const driverNameElement = document.getElementById('driver-name');
+                                                        const drivernameid = document.getElementById('driver-id');
+                                                        const tripchatdriverid = document.getElementById('driverchatId');
+                                                        const chattripid = document.getElementById('trip-Id');
+                                                        tripchatdriverid.value = chatdriverid;
+                                                        chattripid.value = tripid;
 
-socket.on("send message", (chat) => {
-    let chatContent = document.createElement("p");
-    chatContent.textContent = chat;
-    messageArea.appendChild(chatContent);
-});
-        </script>
-        <script>
- function uploadImage(formId) {
-    const form = document.querySelector(`form[data-form-id="${formId}"]`);
-    if (form) {
-        form.submit();
-    } else {
-        console.error('Form with data-form-id not found:', formId);
-    }
-}
-            document.addEventListener('DOMContentLoaded', function() {
-    const tripItems = document.querySelectorAll('.order-item');
-    const tripDetailsContainer = document.querySelector('.trip-details');
 
-    tripItems.forEach(item => {
-    item.addEventListener('click', function() {
-        const tripData = JSON.parse(this.getAttribute('data-trip'));
 
-        const tenderimgarry = tripData.tenderimg;
-        const deliveryproofarry = tripData.deliveryproof;
-        const lumperfeearry = tripData.lumperfee;
-        const extradocarry = tripData.extradoc;
-        const tripexpensesarry = tripData.tripexpenses;
-        console.log(tenderimgarry); // Corrected from `tenderimg` to `tenderimgarry`
-        const tripid = tripData._id;
-        const tenderimgElement = document.getElementById('tenderimg');
-        const tripidinputs = document.getElementsByClassName('tripidinput');
-
-for (let i = 0; i < tripidinputs.length; i++) {
-    tripidinputs[i].innerHTML = `<input type="hidden" name="tripid" value="${tripid}">`;
-}
-        const tenderimglinkElement = document.getElementById('tenderimglink');
-        const tenderimgdeletElement = document.getElementById('tenderimgdelet');
-        const driverName = tripData.drivername.firstname;
-        const driverid = tripData.uniquetripid;
-        const driverlastnameName = tripData.drivername.lastname;
-        const driverNameElement = document.getElementById('driver-name');
-        const drivernameid = document.getElementById('driver-id');
-
-       
-        driverNameElement.innerHTML = `<p> <div class="d-flex align-items-center " style="  background-color: white;
+                                                        driverNameElement.innerHTML = `<p> <div class="d-flex align-items-center " style="  background-color: white;
   box-shadow: 0px 0px 12px 0px rgba(0, 0, 0, 0.25); border-radius: 7px;     padding: 10px;">
                                        <img src="imges/image 429.png" alt="" style="width: 42px;
                                        height: 42px;
@@ -654,24 +777,24 @@ for (let i = 0; i < tripidinputs.length; i++) {
                                             <div id="travel-time" class="d-none"></div>
                                         </div>
                                     </div></p>`;
-        drivernameid.innerHTML = `<p>#${driverid}</p>`;
+                                                        drivernameid.innerHTML = `<p>#${driverid}</p>`;
 
-        // tripidinputs.innerHTML = `<input type="hidden" name="tripid" value="${tripid}">`;
+                                                        // tripidinputs.innerHTML = `<input type="hidden" name="tripid" value="${tripid}">`;
 
-        const parentDiv = document.getElementById('parentDiv');
-        const proofparentDiv = document.getElementById('proofparentDiv');
-        const lumperparentDiv = document.getElementById('lumperparentDiv');
-        const extradocparentDiv = document.getElementById('extradocparentDiv');
-        const tripexpensesparentDiv = document.getElementById('tripexpensesparentDiv');
+                                                        const parentDiv = document.getElementById('parentDiv');
+                                                        const proofparentDiv = document.getElementById('proofparentDiv');
+                                                        const lumperparentDiv = document.getElementById('lumperparentDiv');
+                                                        const extradocparentDiv = document.getElementById('extradocparentDiv');
+                                                        const tripexpensesparentDiv = document.getElementById('tripexpensesparentDiv');
 
-        // Clear existing content
-        parentDiv.innerHTML = '';
+                                                        // Clear existing content
+                                                        parentDiv.innerHTML = '';
 
-        tenderimgarry.forEach((tenderimg, index) => {
-            const dropdownHtml = `
-                <div class="col-sm-3 position-relative " style="width: 100px; height: 120px; margin-right: 27px;">
+                                                        tenderimgarry.forEach((tenderimg, index) => {
+                                                            const dropdownHtml = `
+                <div class="col-sm-3 position-relative " style="width: 110px; height: 120px; margin-right: 27px;">
                     <div id="tenderimg-${index}" class="row tenderimg">
-                        <img src="uploads/${tenderimg.tenderimg}" alt="Tender Image" style="width: 110px; height: 62px; margin: auto;">
+                        <img src="uploads/${tenderimg.tenderimg}" alt="Tender Image" style="width: 110px; height: 43px; margin: auto;">
                         
                     </div>
                     <div class="dropdown position-absolute top-0 end-0 mt-2">
@@ -679,22 +802,23 @@ for (let i = 0; i < tripidinputs.length; i++) {
                         <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton${index}">
                             <li><a class="dropdown-item" href="uploads/${tenderimg.tenderimg}" id="tenderimglink-${index}">View</a></li>
                             <li><a class="dropdown-item" href="/delettenderimg/${tripid}/${tenderimg._id}" id="tenderimgdelet-${index}">Delete</a></li>
+                            <li><a class="dropdown-item" href="uploads/${tenderimg.tenderimg}" download="">Download</a></li>
                         </ul>
                     </div>
                 </div>
             `;
 
-            parentDiv.innerHTML += dropdownHtml;
-        });
+                                                            parentDiv.innerHTML += dropdownHtml;
+                                                        });
 
 
-    proofparentDiv.innerHTML = '';
+                                                        proofparentDiv.innerHTML = '';
 
-    deliveryproofarry.forEach((deliveryproof, index) => {
-            const proofdropdownHtml = `
-                <div class="col-sm-3 position-relative " style="width: 100px; height: 120px; margin-right: 27px;">
+                                                        deliveryproofarry.forEach((deliveryproof, index) => {
+                                                            const proofdropdownHtml = `
+                <div class="col-sm-3 position-relative " style="width: 110px; height: 120px; margin-right: 27px;">
                     <div id="deliveryproof-${index}" class="row tenderimg">
-                        <img src="uploads/${deliveryproof.deliveryproof}" alt="Tender Image" style="width: 110px; height: 62px; margin: auto;">
+                        <img src="uploads/${deliveryproof.deliveryproof}" alt="Tender Image" style="width: 110px; height: 43px; margin: auto;">
                         
                     </div>
                     <div class="dropdown position-absolute top-0 end-0 mt-2">
@@ -702,86 +826,178 @@ for (let i = 0; i < tripidinputs.length; i++) {
                         <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton${index}">
                             <li><a class="dropdown-item" href="uploads/${deliveryproof.deliveryproof}" id="deliveryprooflink-${index}">View</a></li>
                             <li><a class="dropdown-item" href="/deletdeliveryproof/${tripid}/${deliveryproof._id}" id="deliveryproofdelet-${index}">Delete</a></li>
+                            <li><a class="dropdown-item" href="uploads/${deliveryproof.deliveryproof}" download="">Download</a></li>
+
                         </ul>
                     </div>
                 </div>
             `;
 
-            proofparentDiv.innerHTML += proofdropdownHtml;
-        });
+                                                            proofparentDiv.innerHTML += proofdropdownHtml;
+                                                        });
 
 
-        lumperparentDiv.innerHTML = '';
+                                                        lumperparentDiv.innerHTML = '';
 
-        lumperfeearry.forEach((lumperfee, index) => {
-        const lumperfeedropdownHtml = `
-            <div class="col-sm-3 position-relative " style="width: 100px; height: 120px; margin-right: 27px;">
+                                                        lumperfeearry.forEach((lumperfee, index) => {
+                                                            const lumperfeedropdownHtml = `
+            <div class="col-sm-3 position-relative " style="width: 110px; height: 120px; margin-right: 27px;">
                 <div id="lumperfee-${index}" class="row tenderimg">
-                    <img src="uploads/${lumperfee.lumperfee}" alt="Tender Image" style="width: 110px; height: 62px; margin: auto;">
+                    <img src="uploads/${lumperfee.lumperfee}" alt="Tender Image" style="width: 110px; height: 43px; margin: auto;">
                 </div>
                 <div class="dropdown position-absolute top-0 end-0 mt-2">
                     <img src="imges/3dot.png" alt="" style="width: 20px; height: 20px;" class="dropdown-toggle" type="button" id="dropdownMenuButton${index}" data-bs-toggle="dropdown" aria-expanded="false">
                     <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton${index}">
                         <li><a class="dropdown-item" href="uploads/${lumperfee.lumperfee}" id="lumperfeelink-${index}">View</a></li>
                         <li><a class="dropdown-item" href="/deletlumper/${tripid}/${lumperfee._id}" id="lumperfeedelet-${index}">Delete</a></li>
+                            <li><a class="dropdown-item" href="uploads/${lumperfee.lumperfee}" download="">Download</a></li>
+
                     </ul>
                 </div>
             </div>
         `;
 
-        lumperparentDiv.innerHTML += lumperfeedropdownHtml;
-    });
+                                                            lumperparentDiv.innerHTML += lumperfeedropdownHtml;
+                                                        });
 
 
 
-    extradocparentDiv.innerHTML = '';
+                                                        extradocparentDiv.innerHTML = '';
 
-extradocarry.forEach((extradoc, index) => {
-        const extradocdropdownHtml = `
-            <div class="col-sm-3 position-relative " style="width: 100px; height: 120px; margin-right: 27px;">
+                                                        extradocarry.forEach((extradoc, index) => {
+                                                            const extradocdropdownHtml = `
+            <div class="col-sm-3 position-relative " style="width: 110px; height: 120px; margin-right: 27px;">
                 <div id="extradoc-${index}" class="row tenderimg">
-                    <img src="uploads/${extradoc.extradoc}" alt="Tender Image" style="width: 110px; height: 62px; margin: auto;">
+                    <img src="uploads/${extradoc.extradoc}" alt="Tender Image" style="width: 110px; height: 43px; margin: auto;">
                 </div>
                 <div class="dropdown position-absolute top-0 end-0 mt-2">
                     <img src="imges/3dot.png" alt="" style="width: 20px; height: 20px;" class="dropdown-toggle" type="button" id="dropdownMenuButton${index}" data-bs-toggle="dropdown" aria-expanded="false">
                     <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton${index}">
                         <li><a class="dropdown-item" href="uploads/${extradoc.extradoc}" id="extradoclink-${index}">View</a></li>
                         <li><a class="dropdown-item" href="/deletextradoc/${tripid}/${extradoc._id}" id="extradocdelet-${index}">Delete</a></li>
+                            <li><a class="dropdown-item" href="uploads/${extradoc.extradoc}" download="">Download</a></li>
+
                     </ul>
                 </div>
             </div>
         `;
 
-        extradocparentDiv.innerHTML += extradocdropdownHtml;
-    });
+                                                            extradocparentDiv.innerHTML += extradocdropdownHtml;
+                                                        });
 
 
 
-    tripexpensesparentDiv.innerHTML = '';
+                                                        tripexpensesparentDiv.innerHTML = '';
 
-tripexpensesarry.forEach((tripexpenses, index) => {
-        const tripexpensesdropdownHtml = `
+                                                        tripexpensesarry.forEach((tripexpenses, index) => {
+                                                            const tripexpensesdropdownHtml = `
             <div class="col-sm-3 position-relative " style="width: 100px; height: 120px; margin-right: 27px;">
                 <div id="tripexpenses-${index}" class="row tenderimg">
-                    <img src="uploads/${tripexpenses.tripexpenses}" alt="Tender Image" style="width: 110px; height: 62px; margin: auto;">
+                    <img src="uploads/${tripexpenses.tripexpenses}" alt="Tender Image" style="width: 110px; height: 43px; margin: auto;">
                 </div>
                 <div class="dropdown position-absolute top-0 end-0 mt-2">
                     <img src="imges/3dot.png" alt="" style="width: 20px; height: 20px;" class="dropdown-toggle" type="button" id="dropdownMenuButton${index}" data-bs-toggle="dropdown" aria-expanded="false">
                     <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton${index}">
                         <li><a class="dropdown-item" href="uploads/${tripexpenses.tripexpenses}" id="tripexpenseslink-${index}">View</a></li>
                         <li><a class="dropdown-item" href="/delettripexpenses/${tripid}/${tripexpenses._id}" id="tripexpensesdelet-${index}">Delete</a></li>
+                            <li><a class="dropdown-item" href="uploads/${tripexpenses.tripexpenses}" download="">Download</a></li>
+
                     </ul>
                 </div>
             </div>
         `;
 
-        tripexpensesparentDiv.innerHTML += tripexpensesdropdownHtml;
-    });
+                                                            tripexpensesparentDiv.innerHTML += tripexpensesdropdownHtml;
+                                                        });
 
-    
 
-    });
-});
-});
 
-        </script>
+                                                    });
+                                                });
+                                            });
+
+                                        </script>
+                                        <script src="/socket.io/socket.io.js"></script>
+
+                                        <script>
+
+
+                                            let tripButtons = document.querySelectorAll('.ktm-trip');
+
+                                            tripButtons.forEach(button => {
+                                                button.addEventListener('click', () => {
+                                                    let tripId = button.getAttribute('data-trip-id'); // Get trip ID from the clicked button
+                                                    setTimeout(() => logElementValues(tripId), 5000); // Call after 5 seconds
+                                                });
+                                            });
+                                            function logElementValues(tripId) {
+                                                let socket = io();
+
+                                                let form = document.getElementById('form');
+                                                let message = document.getElementById('message');
+                                                let messageArea = document.getElementById("messageArea");
+
+                                                let myname = document.getElementById('myname').value; // The logged-in user ID
+                                                let driverId = document.getElementById('driverchatId').value; // The ID of the driver for this specific trip
+                                                let tripid = document.getElementById('trip-Id').value; // The ID of the driver for this specific trip
+
+                                                console.log('My ID:', myname);
+                                                console.log('Driver ID:', driverId);
+                                                console.log('Trip ID:', tripid);
+
+
+
+                                                socket.emit('fetch history', { senderId: myname, receiverId: driverId });
+
+                                                socket.on('chat history', (chatHistory) => {
+                                                    chatHistory.forEach((chat) => {
+                                                        displayMessage(chat);
+                                                    });
+                                                });
+
+                                                // Handle form submission without refreshing the page
+                                                form.addEventListener("submit", (e) => {
+                                                    e.preventDefault(); // Prevent the default form submission which causes page refresh
+
+
+                                                    if (message.value) {
+                                                        // Emit the message along with senderId, driverId, and type to identify the conversation
+                                                        socket.emit('private message', {
+                                                            senderId: myname,
+                                                            receiverId: driverId,
+                                                            tripid: tripid,
+                                                            message: message.value,
+                                                            type: 'commentchat' // Set the type of the message
+                                                        });
+
+                                                        // Clear the message input after sending
+                                                        message.value = "";
+                                                    }
+                                                });
+
+                                                // Handle incoming messages and display them based on their type
+                                                socket.on("private message", (data) => {
+                                                    if ((data.senderId === myname && data.receiverId === driverId) ||
+                                                        (data.senderId === driverId && data.receiverId === myname)) {
+                                                        displayMessage(data);
+                                                    }
+                                                });
+
+                                                // Function to display messages based on type
+                                                function displayMessage(chat) {
+                                                    let chatContent = document.createElement("p");
+
+                                                    if (chat.type === 'commentchat') {
+                                                        chatContent.textContent = chat.senderId + ": " + chat.message;
+                                                        chatContent.style.backgroundColor = "lightgrey"; // Example styling for commentchat type
+                                                    } else {
+                                                        // Handle other message types if necessary
+                                                        chatContent.textContent = chat.senderId + ": " + chat.message;
+                                                    }
+
+                                                    messageArea.appendChild(chatContent);
+                                                }
+                                            }
+
+
+                                        </script>
