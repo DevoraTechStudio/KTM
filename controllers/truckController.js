@@ -5,7 +5,6 @@ const fs = require('fs').promises;
 const Truck = require('../model/Truck');
 const uploadfile = require('./funcation/uploadfile'); 
 const { createZip } = require('./funcation/expportzip'); 
-
 const path = require("path");
 
  

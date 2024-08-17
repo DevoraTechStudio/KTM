@@ -47,6 +47,7 @@ const Trailer = require('./model/Trailer');
 const trip = require('./model/Order');
 const Chat = require('./model/Chat');
 const { chat } = require('./controllers/chatController');
+const { fetchchat } = require('./controllers/chatController');
 app.use(require("express-session")({
     secret: "Rusty is a dog",
     resave: false,
@@ -122,24 +123,33 @@ io.on('connection', (socket) => {
             console.error("Error in saving message:", error);
         }
     });
-     // Fetch chat history
-//      socket.on('fetch history', async (data) => {
-//         const { senderId, receiverId  } = data;
-//         const conversationId1 = `${senderId}-${receiverId}`;
-//         const conversationId2 = `${receiverId}-${senderId}`;
-// console.log(conversationId1);
-// console.log(conversationId2);
-//         // Fetch chat history where either of the conversation IDs match
-//         const chatHistory = await Chat.find({
-//             $or: [
-//                 { conversationId: conversationId1 },
-//                 { conversationId: conversationId2 }
-//             ]
-//         }).sort({ timestamp: 1 });
-
-//         // Emit the chat history back to the client
-//         socket.emit('chat history', chatHistory);
-//     });
+    socket.on('fetch history', async (data) => {
+        try {
+            // Create mock req and res objects for the fetchchat function
+            const mockReq = { body: data };
+            const mockRes = {
+                status: (code) => ({
+                    send: (msg) => {
+                        if (code === 200) {
+                            socket.emit('chat history', msg); // Send the fetched chat history back to the client
+                        } else {
+                            socket.emit('chat history error', { message: msg });
+                        }
+                    }
+                }),
+                send: (msg) => {
+                    socket.emit('chat history error', { message: msg });
+                }
+            };
+    
+            // Call the fetchchat function with mock req and res
+            await fetchchat(mockReq, mockRes);
+    
+        } catch (error) {
+            console.error("Error in fetching chat history:", error);
+            socket.emit('chat history error', { message: 'Failed to fetch chat history' });
+        }
+    });
 
     socket.on('disconnect', () => {
         console.log('A user disconnected');
@@ -533,6 +543,7 @@ app.post('/driverlocation', route);
 app.post('/drivertrip', route);
 app.get('/getliveletlong', route);
 app.post('/driverpretrip', route);
+app.post('/chat', route);
 
 
 

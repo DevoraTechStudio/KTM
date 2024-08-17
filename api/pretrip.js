@@ -44,14 +44,14 @@ const pretrip = async (req, res) => {
         if (err) {
             return res.status(500).json({ success: false, message: 'Error saving image', error: err });
         }
-
+        const extractedFilename = filepath.split('/').pop();
         // Update trip fields
         const updatetripfiled = {
             odometer,
             tripstarttemperature, 
             tripsettime:currentTime, 
             type,
-            odometerimg: filename,
+            odometerimg: extractedFilename,
             tripstatus: 1 // Trip start status
         };
 
