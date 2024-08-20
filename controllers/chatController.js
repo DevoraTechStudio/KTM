@@ -9,64 +9,54 @@ const base64Img = require('base64-img');
 
 const chat = async (req, res) => {
     const messageData = req.body;
-    let extractedFilename = null;
 
-    if (messageData.attachment) {
-        // Verify that the attachment is a base64 string
-        console.log("djsv");
-        const mimeRegex = /^data:(image\/(jpeg|jpg|png));base64,/;
-        const matches = messageData.attachment.match(mimeRegex);
+    // Verify that the attachment is a base64 string
+    const mimeRegex = /^data:(image\/(jpeg|jpg|png));base64,/;
+    const matches = messageData.attachment.match(mimeRegex);
 
-        if (!matches) {
-            return res.status(400).json({ message: 'Invalid image format. Upload only JPEG, PNG, or JPG images.' });
+    if (!matches) {
+        // return res.status(400).json({ message: 'Invalid image format. Upload only JPEG, PNG, or JPG images.' });
+    }
+
+    const mimeType = matches[1];
+    const extension = mimeType.split('/')[1]; // Extract extension from MIME type
+    const currentDatetime = new Date().toISOString().replace(/[:.]/g, '-'); // Replace colons and dots to make it filesystem-friendly
+    const filename = `${messageData.senderId}_${currentDatetime}`; // Filename without extension
+    const filePath = `${filename}.${extension}`; // Full path including extension
+
+    base64Img.img(messageData.attachment, 'uploads', filename.split('.')[0], async (err, filepath) => {
+        if (err) {
+            // return res.status(500).json({ success: false, message: 'Error saving image', error: err });
         }
 
-        const mimeType = matches[1];
-        const extension = mimeType.split('/')[1]; // Extract extension from MIME type
-        const currentDatetime = new Date().toISOString().replace(/[:.]/g, '-'); // Replace colons and dots to make it filesystem-friendly
-        const filename = `${messageData.senderId}_${currentDatetime}`; // Filename without extension
+        // Extract the filename from the filepath
+        const extractedFilename = filepath.split('/').pop();
 
         try {
-            // Save the image and get the extracted filename
-            const filepath = await new Promise((resolve, reject) => {
-                base64Img.img(messageData.attachment, 'uploads', filename, (err, filepath) => {
-                    if (err) {
-                        return reject(err);
-                    }
-                    resolve(filepath);
-                });
+            console.log("Saving message:", filePath);
+            // Save the message to the database, including the type
+            const newChat = new Chat({
+                conversationId: `${messageData.senderId}-${messageData.receiverId}-${messageData.tripid}`, // Unique ID for the conversation
+                senderId: messageData.senderId,
+                sendername: messageData.sendername,
+                receivername: messageData.receivername,
+                receiverId: messageData.receiverId,
+                tripid: messageData.tripid,
+                message: messageData.message,
+                attachment: extractedFilename, // Use the filename here
+                type: messageData.type,
+                timestamp: new Date()
             });
 
-            // Extract the filename from the filepath
-            extractedFilename = filepath.split('/').pop();
+            await newChat.save();
+
+            // Send a response after saving
+            // res.status(200).json({ success: true, message: 'Message saved successfully' });
         } catch (error) {
-            // return res.status(500).json({ success: false, message: 'Error saving image', error });
+            console.error("Error saving message:", error);
+            // res.status(500).json({ success: false, message: 'Failed to save message' });
         }
-    }
-
-    try {
-        // Save the message to the database, including the type
-        const newChat = new Chat({
-            conversationId: `${messageData.senderId}-${messageData.receiverId}-${messageData.tripid}`, // Unique ID for the conversation
-            senderId: messageData.senderId,
-            sendername: messageData.sendername,
-            receivername: messageData.receivername,
-            receiverId: messageData.receiverId,
-            tripid: messageData.tripid,
-            message: messageData.message,
-            attachment: extractedFilename, // Use the filename here
-            type: messageData.type,
-            timestamp: new Date()
-        });
-
-        await newChat.save();
-
-        // Send a response after saving
-        // res.status(200).json({ success: true, message: 'Message saved successfully' });
-    } catch (error) {
-        console.error("Error saving message:", error);
-        // res.status(500).json({ success: false, message: 'Failed to save message' });
-    }
+    });
 };
 
 

@@ -35,7 +35,6 @@ mongoose.connect(dbURI, {
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true , limit: '100gb'}));
 app.use(express.urlencoded({ extended: true }));
-app.use(express.json());
 app.use(bodyParser.json({ limit: '100gb' }));
 
 const route = require('./routes/route');

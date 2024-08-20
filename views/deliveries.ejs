@@ -684,7 +684,7 @@
                                                 <input type="hidden" id="receivername" value="">
                                                 <input type="hidden" id="trip-Id" value="">
                                                 <div class="form-group col-12 m-auto" style="display: none;">
-                                                    <input type="file" id="attachment" value="" name="attachment"  accept=".jpg,.jpeg,.png">
+                                                    <input type="file" id="attachment" value=""   accept=".jpg,.jpeg,.png">
                                                 </div>
                                                 <div class="form-group  position-relative col-11 m-auto  ">
                                                     <img src="imges/paperclip 1.png" alt="" id="attachment-icon" class="input-icon" style="top: 30%;">
@@ -981,13 +981,15 @@ attachmentIcon.addEventListener('click', function() {
          logElementValues(tripId, driverId); // Call after 5 seconds
         });
     });
+
+
                                             function logElementValues(tripId,driverId) {
                                                 let socket = io();
 
                                                 let form = document.getElementById('form');
                                                 let message = document.getElementById('message');
-                                                let attachment = document.getElementById('attachment');
                                                 let messageArea = document.getElementById("messageArea");
+    let attachment = document.getElementById('attachment');
 
                                                 let senderId = document.getElementById('myname').value; 
                                                 let sendername = document.getElementById('sendername').value; 
@@ -995,16 +997,16 @@ attachmentIcon.addEventListener('click', function() {
 
 
                                                    // Handle image conversion to base64 when a file is selected
-    attachment.addEventListener('change', function() {
-        const file = this.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onloadend = function() {
-                base64Image = reader.result; // Store the base64 string
-            };
-            reader.readAsDataURL(file); // Convert the image file to base64
-        }
-    });
+        attachment.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function() {
+                    base64Image = reader.result; // Store the base64 string
+                };
+                reader.readAsDataURL(file); // Convert the image file to base64
+            }
+        });
 
     
 
@@ -1027,7 +1029,7 @@ attachmentIcon.addEventListener('click', function() {
                                                     tripId = document.getElementById('trip-Id').value;
                                                     receivername = document.getElementById('receivername').value;
                                                     driverId = document.getElementById('driverchatId').value;
-
+                                                    console.log("ghgh",base64Image);
                                                     if (message.value || base64Image) {
                                                         // Emit the message along with senderId, driverId, and type to identify the conversation
                                                         socket.emit('private message', {
