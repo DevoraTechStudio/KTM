@@ -684,7 +684,7 @@
                                                 <input type="hidden" id="receivername" value="">
                                                 <input type="hidden" id="trip-Id" value="">
                                                 <div class="form-group col-12 m-auto" style="display: none;">
-                                                    <input type="file" id="attachment" value="" name="attachment"  accept=".jpg,.jpeg,.png,.gif,.pdf,.doc,.docx,.xls,.xlsx">
+                                                    <input type="file" id="attachment" value="" name="attachment"  accept=".jpg,.jpeg,.png">
                                                 </div>
                                                 <div class="form-group  position-relative col-11 m-auto  ">
                                                     <img src="imges/paperclip 1.png" alt="" id="attachment-icon" class="input-icon" style="top: 30%;">
@@ -986,11 +986,27 @@ attachmentIcon.addEventListener('click', function() {
 
                                                 let form = document.getElementById('form');
                                                 let message = document.getElementById('message');
+                                                let attachment = document.getElementById('attachment');
                                                 let messageArea = document.getElementById("messageArea");
 
                                                 let senderId = document.getElementById('myname').value; 
                                                 let sendername = document.getElementById('sendername').value; 
+                                                let base64Image = ''; 
 
+
+                                                   // Handle image conversion to base64 when a file is selected
+    attachment.addEventListener('change', function() {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onloadend = function() {
+                base64Image = reader.result; // Store the base64 string
+            };
+            reader.readAsDataURL(file); // Convert the image file to base64
+        }
+    });
+
+    
 
                                                 socket.emit('fetch history', { senderId: senderId, receiverId: driverId ,tripid:tripId});
 
@@ -1012,7 +1028,7 @@ attachmentIcon.addEventListener('click', function() {
                                                     receivername = document.getElementById('receivername').value;
                                                     driverId = document.getElementById('driverchatId').value;
 
-                                                    if (message.value) {
+                                                    if (message.value || base64Image) {
                                                         // Emit the message along with senderId, driverId, and type to identify the conversation
                                                         socket.emit('private message', {
                                                             senderId: senderId,
@@ -1020,6 +1036,7 @@ attachmentIcon.addEventListener('click', function() {
                                                             receiverId: driverId,
                                                             receivername: receivername,
                                                             tripid: tripId,
+                                                            attachment: base64Image,
                                                             message: message.value,
                                                             type: 'commentchat',
                                                             timestamp: new Date()
@@ -1027,6 +1044,8 @@ attachmentIcon.addEventListener('click', function() {
 
                                                         // Clear the message input after sending
                                                         message.value = "";
+            attachment.value = ""; // Reset the file input
+            base64Image = ''; // Clear the base64 image
                                                     }
                                                 });
 
@@ -1084,7 +1103,12 @@ attachmentIcon.addEventListener('click', function() {
 
     // Append the message content below the user's details
     chatContainer.appendChild(chatContent);
-
+    if (chat.attachment) {
+            let imgElement = document.createElement("img");
+            imgElement.src = chat.attachment;
+            imgElement.classList.add("chat-attachment");
+            chatContainer.appendChild(imgElement);
+        }
   
     // Append the chat container to the message area
     messageArea.appendChild(chatContainer);
