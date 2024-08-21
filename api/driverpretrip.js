@@ -11,9 +11,13 @@ const formatDate = (date) => {
     
     return `${month}/${day}/${year}`;
 };
+
+
+// check token
 const driverpretrip = async (req, res) => {
 try{
     const { token, driverid, } = req.body;
+    console.log(req.body);
    // Verify the token
    const driver = await Driver.findOne({ _id : driverid });
    if (!driver) {

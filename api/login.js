@@ -10,9 +10,10 @@ const driverlogin = async (req, res) => {
         console.log("hello")
         const { email , password} = req.body;
  console.log(email);
+ const emailRegex = new RegExp(`^${email}$`, 'i');
         // Find driver by email
-        const driver = await Driver.findOne({ email: email });
-
+        const driver = await Driver.findOne({ email: emailRegex });
+console.log(driver);
         if (!driver) {
             return   res.status(200).json({success: false , message: 'Driver Not Found' });
         }

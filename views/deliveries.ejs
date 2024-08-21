@@ -49,8 +49,10 @@
             height: 100vh;
             /* Full viewport height */
         }
+
         .inputeye-icon {
-    top: 50%;}
+            top: 50%;
+        }
     </style>
     <% if (message) { %>
         <div class="alert alert-success custom-alert auto-hide">
@@ -66,7 +68,7 @@
                     <%- include('sidebar') %>
                         <% if (trips.length> 0) { %>
 
-                            <div class="row " >
+                            <div class="row ">
                                 <div class="col-lg-5   ">
                                     <div
                                         class="order-head d-flex align-items-center justify-content-between mt-0 mb-4  mt-xl-4">
@@ -86,7 +88,8 @@
 
 
 
-                                            <div class="order-item mt-4 ktm-trip" data-trip-id="<%= trip._id %>" data-driver-id="<%= trip.drivername._id %>"
+                                            <div class="order-item mt-4 ktm-trip" data-trip-id="<%= trip._id %>"
+                                                data-driver-id="<%= trip.drivername._id %>"
                                                 data-trip='<%= JSON.stringify(trip) %>' style=" background-color: rgba(250, 251, 254, 1)
 ;">
                                                 <div class="d-flex justify-content-between align-items-center  p-3 ">
@@ -265,7 +268,7 @@
                                                             <div class="d-flex">
 
                                                                 <a href="#" <% if (trip.deliveryproof.length> 0) { %>
-                                                                    data-bs-toggle="modal" data-bs-target="#viewproof<%= trip.uniquetripid %>"
+                                                                    data-bs-toggle="modal" data-bs-target="#viewproof<%=trip.uniquetripid %>"
                                                                         <% } %> >
                                                                             <img src="imges/<%= trip.deliveryproof.length > 0 ? 'Group 1000006219 .png' : 'noteye.png' %>"
                                                                                 alt=""
@@ -344,7 +347,9 @@
                                                             <p class="me-1">Lumper Fees Proof</p>
                                                             <div class="d-flex">
 
-                                                                <a href="#" <% if (trip.lumperfee.length> 0) { %> data-bs-toggle="modal" data-bs-target="#viewlumperfee<%= trip.uniquetripid %>"
+                                                                <a href="#" <% if (trip.lumperfee.length> 0) { %>
+                                                                    data-bs-toggle="modal"
+                                                                    data-bs-target="#viewlumperfee<%= trip.uniquetripid%>"
                                                                         <% } %> >
                                                                             <img src="imges/<%= trip.lumperfee.length > 0 ? 'Group 1000006219 .png' : 'noteye.png' %>"
                                                                                 alt=""
@@ -467,7 +472,7 @@
                                                     <div class="map-details position-absolute  top-0 start-0 ">
                                                         <div class="d-flex justify-content-between align-items-center ">
                                                             <div class=" col-4 px-3 py-2 " id="driver-name">
-                                               
+
                                                             </div>
                                                             <div class="mapbotoom d-flex ">
 
@@ -523,8 +528,7 @@
                                             </ul>
                                             <div class="tab-content" id="pills-tabContent">
                                                 <div class="tab-pane fade show active overflow-auto" style="height: 78vh; scrollbar-color: rgba(1, 98, 177, 1) rgba(1, 98, 177, 0.1);
-                scrollbar-width: thin;" id="pills-home" role="tabpanel"
-                                                    aria-labelledby="pills-home-tab" tabindex="0">
+                scrollbar-width: thin;" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
 
                                                     <div class="mt-3">
                                                         <h6 class="fw-bold">Tender Confirmation</h6>
@@ -675,28 +679,32 @@
                                         </div>
                                         <div class="tab-pane fade" id="Comments-tab-pane" role="tabpanel"
                                             aria-labelledby="Comments-tab" tabindex="0">
-                                            <div id="messageArea"  style=""></div>
+                                            <div id="messageArea" style=""></div>
 
-                                            <form class=" d-flex  align-items-end" id="form" enctype="multipart/form-data">
+                                            <form class=" d-flex  align-items-end" id="form"
+                                                enctype="multipart/form-data">
                                                 <input type="hidden" id="myname" value="<%= user._id %>">
                                                 <input type="hidden" id="sendername" value="<%= user.firstname %>">
                                                 <input type="hidden" id="driverchatId" value="">
                                                 <input type="hidden" id="receivername" value="">
                                                 <input type="hidden" id="trip-Id" value="">
                                                 <div class="form-group col-12 m-auto" style="display: none;">
-                                                    <input type="file" id="attachment" value=""   accept=".jpg,.jpeg,.png">
+                                                    <input type="file" id="attachment" value="">
                                                 </div>
                                                 <div class="form-group  position-relative col-11 m-auto  ">
-                                                    <img src="imges/paperclip 1.png" alt="" id="attachment-icon" class="input-icon" style="top: 30%;">
+                                                    <img src="imges/paperclip 1.png" alt="" id="attachment-icon"
+                                                        class="input-icon" style="top: 30%;">
                                                     <!-- <input type="file" id="attachment" name="attachment" multiple> -->
-                                                     <input class="col-12 form-input
-                               " type="text" placeholder="Add A Comment...." id="message" >
-                                                     <button type="submit" class="inputeye-icon" style="border:none; height: 31px; width: 31px;"><img src="imges/Group 1000005468.png" alt=""></button>
+                                                    <input class="col-12 form-input
+                               " type="text" placeholder="Add A Comment...." id="message">
+                                                    <button type="submit" class="inputeye-icon"
+                                                        style="border:none; height: 31px; width: 31px;"><img
+                                                            src="imges/Group 1000005468.png" alt=""></button>
                                                     <!-- <img src="imges/eye 1.png" alt="" class="inputeye-icon  toggle-password"> -->
-                        
-                                                 </div>
-                                               
-                                               
+
+                                                </div>
+
+
                                             </form>
                                         </div>
                                     </div>
@@ -839,7 +847,7 @@
                         </ul>
                     </div>
                 </div>
-            `;    
+            `;
 
                                                             proofparentDiv.innerHTML += proofdropdownHtml;
                                                         });
@@ -931,37 +939,37 @@
 
                                         <script>
                                             function formatChatTime(timestamp) {
-    const messageDate = new Date(timestamp);
-    const now = new Date();
+                                                const messageDate = new Date(timestamp);
+                                                const now = new Date();
 
-    const diffInTime = now.getTime() - messageDate.getTime();
-    const diffInDays = Math.floor(diffInTime / (1000 * 3600 * 24));
+                                                const diffInTime = now.getTime() - messageDate.getTime();
+                                                const diffInDays = Math.floor(diffInTime / (1000 * 3600 * 24));
 
-    if (diffInDays === 0) {
-        // Message was sent today
-        return ` ${messageDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
-    } else if (diffInDays === 1) {
-        // Message was sent yesterday
-        return `Yesterday at ${messageDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
-    } else if (diffInDays < 7) {
-        // Message was sent within the last week
-        return `${messageDate.toLocaleDateString([], { weekday: 'long' })} at ${messageDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
-    } else {
-        // Message was sent more than a week ago
-        return messageDate.toLocaleDateString([], { day: '2-digit', month: 'short', year: 'numeric' });
-    }
-}
+                                                if (diffInDays === 0) {
+                                                    // Message was sent today
+                                                    return ` ${messageDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+                                                } else if (diffInDays === 1) {
+                                                    // Message was sent yesterday
+                                                    return `Yesterday at ${messageDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+                                                } else if (diffInDays < 7) {
+                                                    // Message was sent within the last week
+                                                    return `${messageDate.toLocaleDateString([], { weekday: 'long' })} at ${messageDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+                                                } else {
+                                                    // Message was sent more than a week ago
+                                                    return messageDate.toLocaleDateString([], { day: '2-digit', month: 'short', year: 'numeric' });
+                                                }
+                                            }
 
 
 
-const attachmentIcon = document.getElementById('attachment-icon');
-const fileInput = document.getElementById('attachment');
+                                            const attachmentIcon = document.getElementById('attachment-icon');
+                                            const fileInput = document.getElementById('attachment');
 
-// Add an event listener to the attachment icon
-attachmentIcon.addEventListener('click', function() {
-    // Trigger a click on the file input element
-    fileInput.click();
-});
+                                            // Add an event listener to the attachment icon
+                                            attachmentIcon.addEventListener('click', function () {
+                                                // Trigger a click on the file input element
+                                                fileInput.click();
+                                            });
 
                                         </script>
                                         <script>
@@ -970,58 +978,60 @@ attachmentIcon.addEventListener('click', function() {
                                             let tripButtons = document.querySelectorAll('.ktm-trip');
 
                                             tripButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            let tripId = button.getAttribute('data-trip-id'); // Get trip ID from the clicked button
-            let driverId = button.getAttribute('data-driver-id'); // Get driver ID from the clicked button
+                                                button.addEventListener('click', () => {
+                                                    let tripId = button.getAttribute('data-trip-id'); // Get trip ID from the clicked button
+                                                    let driverId = button.getAttribute('data-driver-id'); // Get driver ID from the clicked button
 
 
-            document.getElementById('trip-Id').value = tripId;
-            document.getElementById('driverchatId').value = driverId;
+                                                    document.getElementById('trip-Id').value = tripId;
+                                                    document.getElementById('driverchatId').value = driverId;
 
-         logElementValues(tripId, driverId); // Call after 5 seconds
-        });
-    });
+                                                    logElementValues(tripId, driverId);
+                                                });
+                                            });
 
 
-                                            function logElementValues(tripId,driverId) {
+                                            function logElementValues(tripId, driverId) {
                                                 let socket = io();
 
                                                 let form = document.getElementById('form');
                                                 let message = document.getElementById('message');
                                                 let messageArea = document.getElementById("messageArea");
-    let attachment = document.getElementById('attachment');
 
-                                                let senderId = document.getElementById('myname').value; 
-                                                let sendername = document.getElementById('sendername').value; 
-                                                let base64Image = ''; 
+                                                let senderId = document.getElementById('myname').value;
+                                                let sendername = document.getElementById('sendername').value;
 
 
-                                                   // Handle image conversion to base64 when a file is selected
-        attachment.addEventListener('change', function() {
-            const file = this.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function() {
-                    base64Image = reader.result; // Store the base64 string
-                };
-                reader.readAsDataURL(file); // Convert the image file to base64
-            }
-        });
 
-    
+                                                document.getElementById('attachment').addEventListener('change', (event) => {
+                                                    const selectedFile = event.target.files[0];
+                                                    if (selectedFile) {
+                                                        const fileReader = new FileReader();
+                                                        console.log('fileReader:', fileReader);
 
-                                                socket.emit('fetch history', { senderId: senderId, receiverId: driverId ,tripid:tripId});
+                                                        fileReader.onload = () => {
+                                                            base64Image = fileReader.result;
+                                                            console.log('base64:', base64Image);
+                                                        };
+                                                        fileReader.readAsDataURL(selectedFile);
+                                                    }
+                                                });
+
+
+
+
+                                                socket.emit('fetch history', { senderId: senderId, receiverId: driverId, tripid: tripId });
 
                                                 socket.on('chat history', (chatHistory) => {
-            // Clear the previous messages to avoid mixing messages from different trips
-            messageArea.innerHTML = '';
+                                                    // Clear the previous messages to avoid mixing messages from different trips
+                                                    messageArea.innerHTML = '';
 
-            chatHistory.forEach((chat) => {
-                if (chat.tripid === tripId && chat.type === 'commentchat') {  // Ensure only messages with the same tripId are displayed
-                    displayMessage(chat);
-                }
-            });
-        });
+                                                    chatHistory.forEach((chat) => {
+                                                        if (chat.tripid === tripId && chat.type === 'commentchat') {  // Ensure only messages with the same tripId are displayed
+                                                            displayMessage(chat);
+                                                        }
+                                                    });
+                                                });
                                                 // Handle form submission without refreshing the page
                                                 form.addEventListener("submit", (e) => {
                                                     e.preventDefault(); // Prevent the default form submission which causes page refresh
@@ -1029,7 +1039,7 @@ attachmentIcon.addEventListener('click', function() {
                                                     tripId = document.getElementById('trip-Id').value;
                                                     receivername = document.getElementById('receivername').value;
                                                     driverId = document.getElementById('driverchatId').value;
-                                                    console.log("ghgh",base64Image);
+                                                    // console.log("ghgh",base64Image);
                                                     if (message.value || base64Image) {
                                                         // Emit the message along with senderId, driverId, and type to identify the conversation
                                                         socket.emit('private message', {
@@ -1045,76 +1055,76 @@ attachmentIcon.addEventListener('click', function() {
                                                         });
 
                                                         // Clear the message input after sending
-                                                        message.value = "";
-            attachment.value = ""; // Reset the file input
-            base64Image = ''; // Clear the base64 image
+                                                        document.getElementById('message').value = "";
+                                                        document.getElementById('attachment').value = "";
+                                                        base64Image = ""; // Clear the base64 image
                                                     }
                                                 });
 
                                                 // Handle incoming messages and display them based on their type
                                                 socket.on("private message", (data) => {
-                                                    if ((data.senderId === senderId && data.receiverId === driverId ) ||
-                                                        (data.senderId === driverId && data.receiverId === senderId )) {
+                                                    if ((data.senderId === senderId && data.receiverId === driverId) ||
+                                                        (data.senderId === driverId && data.receiverId === senderId)) {
                                                         displayMessage(data);
                                                     }
                                                 });
 
                                                 // Function to display messages based on type
                                                 function displayMessage(chat) {
-    // Create a container for the chat message
-    let chatContainer = document.createElement("div");
-    chatContainer.classList.add("chat-message-container");
+                                                    // Create a container for the chat message
+                                                    let chatContainer = document.createElement("div");
+                                                    chatContainer.classList.add("chat-message-container");
 
-    // Create an element for the sender's image
-    let senderImage = document.createElement("img");
-    senderImage.src = chat.senderImage; // Assuming chat.senderImage contains the sender's image URL
-    senderImage.alt = chat.senderId + "'s avatar"; // Assuming chat.senderName contains the sender's name
-    senderImage.classList.add("chat-user-image");
+                                                    // Create an element for the sender's image
+                                                    let senderImage = document.createElement("img");
+                                                    senderImage.src = chat.senderImage; // Assuming chat.senderImage contains the sender's image URL
+                                                    senderImage.alt = chat.senderId + "'s avatar"; // Assuming chat.senderName contains the sender's name
+                                                    senderImage.classList.add("chat-user-image");
 
-    // Create an element for the sender's name
-    let senderName = document.createElement("span");
-    senderName.textContent = chat.sendername; // Assuming chat.senderName contains the sender's name
-    senderName.classList.add("chat-user-name");
+                                                    // Create an element for the sender's name
+                                                    let senderName = document.createElement("span");
+                                                    senderName.textContent = chat.sendername; // Assuming chat.senderName contains the sender's name
+                                                    senderName.classList.add("chat-user-name");
 
 
-    let messageTime = document.createElement("span");
-    messageTime.textContent = formatChatTime(chat.timestamp); // Assuming chat.timestamp is the timestamp
-    messageTime.classList.add("chat-message-time");
+                                                    let messageTime = document.createElement("span");
+                                                    messageTime.textContent = formatChatTime(chat.timestamp); // Assuming chat.timestamp is the timestamp
+                                                    messageTime.classList.add("chat-message-time");
 
-    let attachment = document.createElement("img");
-    attachment.src = chat.attachment; // Assuming chat.timestamp is the timestamp
-    attachment.classList.add("chat-attachment");
+                                                    let attachment = document.createElement("img");
+                                                    attachment.src = chat.attachment; // Assuming chat.timestamp is the timestamp
+                                                    attachment.classList.add("chat-attachment");
 
-    // Create an element for the message content
-    let chatContent = document.createElement("p");
-    chatContent.textContent = chat.message;
+                                                    // Create an element for the message content
+                                                    let chatContent = document.createElement("p");
+                                                    chatContent.textContent = chat.message;
 
-    chatContent.classList.add("chat-message-content");
-    if (chat.senderId === senderId) {
-        chatContainer.classList.add("chat-message-right");
-    } else {
-        chatContainer.classList.add("chat-message-left");
-    }
+                                                    chatContent.classList.add("chat-message-content");
+                                                    if (chat.senderId === senderId) {
+                                                        chatContainer.classList.add("chat-message-right");
+                                                    } else {
+                                                        chatContainer.classList.add("chat-message-left");
+                                                    }
 
-    // Append the sender image, sender name, receiver name, and time to the container
-    // chatContainer.appendChild(senderImage);
-    chatContainer.appendChild(senderName);
-    // chatContainer.appendChild(receiverName);
-    chatContainer.appendChild(messageTime);
-    // chatContainer.appendChild(attachment);
+                                                    // Append the sender image, sender name, receiver name, and time to the container
+                                                    // chatContainer.appendChild(senderImage);
+                                                    chatContainer.appendChild(senderName);
+                                                    // chatContainer.appendChild(receiverName);
+                                                    chatContainer.appendChild(messageTime);
+                                                    // chatContainer.appendChild(attachment);
 
-    // Append the message content below the user's details
-    chatContainer.appendChild(chatContent);
-    if (chat.attachment) {
-            let imgElement = document.createElement("img");
-            imgElement.src = chat.attachment;
-            imgElement.classList.add("chat-attachment");
-            chatContainer.appendChild(imgElement);
-        }
-  
-    // Append the chat container to the message area
-    messageArea.appendChild(chatContainer);
-}
+                                                    // Append the message content below the user's details
+                                                    chatContainer.appendChild(chatContent);
+                                                    if (chat.attachment) {
+                                                        let imgElement = document.createElement("img");
+                                                        imgElement.src = chat.attachment;
+                                                        imgElement.classList.add("chat-attachment");
+                                                        chatContainer.appendChild(imgElement);
+                                                    }
+
+                                                    // Append the chat container to the message area
+                                                    messageArea.appendChild(chatContainer);
+                                                }
 
                                             }
 
