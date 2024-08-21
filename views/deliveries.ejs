@@ -1002,19 +1002,22 @@
                                                 let sendername = document.getElementById('sendername').value;
 
 
-
+                                                let base64Image = null;
+                                             
+                                                
                                                 document.getElementById('attachment').addEventListener('change', (event) => {
                                                     const selectedFile = event.target.files[0];
-                                                    if (selectedFile) {
+                                                    
                                                         const fileReader = new FileReader();
                                                         console.log('fileReader:', fileReader);
-
+                                                     if(base64Image == ''){
                                                         fileReader.onload = () => {
                                                             base64Image = fileReader.result;
                                                             console.log('base64:', base64Image);
                                                         };
-                                                        fileReader.readAsDataURL(selectedFile);
                                                     }
+                                                        fileReader.readAsDataURL(selectedFile);
+                                                   
                                                 });
 
 
@@ -1032,6 +1035,8 @@
                                                         }
                                                     });
                                                 });
+
+
                                                 // Handle form submission without refreshing the page
                                                 form.addEventListener("submit", (e) => {
                                                     e.preventDefault(); // Prevent the default form submission which causes page refresh
@@ -1039,7 +1044,9 @@
                                                     tripId = document.getElementById('trip-Id').value;
                                                     receivername = document.getElementById('receivername').value;
                                                     driverId = document.getElementById('driverchatId').value;
-                                                    // console.log("ghgh",base64Image);
+                                                   let attachment = document.getElementById('attachment').value;
+
+                                       // console.log("ghgh",base64Image);
                                                     if (message.value || base64Image) {
                                                         // Emit the message along with senderId, driverId, and type to identify the conversation
                                                         socket.emit('private message', {
