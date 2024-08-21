@@ -9,7 +9,7 @@ const base64Img = require('base64-img');
 
 const chat = async (req, res) => {
     const messageData = req.body;
-    let extractedFilename = null;
+    let filepath = null;
 
     if (messageData.attachment) {
         // Verify that the attachment is a base64 string
@@ -22,6 +22,7 @@ const chat = async (req, res) => {
         }
 
         const mimeType = matches[1];
+        console.log(mimeType);
         const extension = mimeType.split('/')[1]; // Extract extension from MIME type
         const currentDatetime = new Date().toISOString().replace(/[:.]/g, '-'); // Replace colons and dots to make it filesystem-friendly
         const filename = `${messageData.senderId}_${currentDatetime}`; // Filename without extension
@@ -36,9 +37,13 @@ const chat = async (req, res) => {
                     resolve(filepath);
                 });
             });
+            // console.log(filepath);
 
-            // Extract the filename from the filepath
-            extractedFilename = filepath.split('/').pop();
+            // // Extract the filename from the filepath
+            // extractedFilename = filepath.split('/uploads').pop();
+
+            // console.log(extractedFilename);
+
         } catch (error) {
             // return res.status(500).json({ success: false, message: 'Error saving image', error });
         }
@@ -54,7 +59,7 @@ const chat = async (req, res) => {
             receiverId: messageData.receiverId,
             tripid: messageData.tripid,
             message: messageData.message,
-            attachment: extractedFilename, // Use the filename here
+            attachment: filepath, // Use the filename here
             type: messageData.type,
             timestamp: new Date()
         });
