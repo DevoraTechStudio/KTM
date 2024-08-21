@@ -9,7 +9,7 @@ const base64Img = require('base64-img');
 
 const chat = async (req, res) => {
     const messageData = req.body;
-    let filepath = null;
+    let extractedFilename = null;
 
     if (messageData.attachment) {
         // Verify that the attachment is a base64 string
@@ -37,12 +37,12 @@ const chat = async (req, res) => {
                     resolve(filepath);
                 });
             });
-            // console.log(filepath);
+            console.log(filepath);
 
-            // // Extract the filename from the filepath
-            // extractedFilename = filepath.split('/uploads').pop();
+            // Extract the filename from the filepath
+            extractedFilename = filepath.split(/[/\\]/).pop();
 
-            // console.log(extractedFilename);
+            console.log(extractedFilename);
 
         } catch (error) {
             // return res.status(500).json({ success: false, message: 'Error saving image', error });
@@ -59,7 +59,7 @@ const chat = async (req, res) => {
             receiverId: messageData.receiverId,
             tripid: messageData.tripid,
             message: messageData.message,
-            attachment: filepath, // Use the filename here
+            attachment: extractedFilename, // Use the filename here
             type: messageData.type,
             timestamp: new Date()
         });

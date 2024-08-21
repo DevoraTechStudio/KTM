@@ -1124,7 +1124,7 @@
                                                     chatContainer.appendChild(chatContent);
                                                     if (chat.attachment) {
                                                         let imgElement = document.createElement("img");
-                                                        imgElement.src = chat.attachment;
+                                                        imgElement.src = `uploads/${chat.attachment}`;
                                                         imgElement.classList.add("chat-attachment");
                                                         chatContainer.appendChild(imgElement);
                                                     }
