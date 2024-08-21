@@ -10,7 +10,7 @@ const base64Img = require('base64-img');
 const chat = async (req, res) => {
     const messageData = req.body;
     let extractedFilename = null;
-
+    const timestampUTC = new Date().toISOString();
     if (messageData.attachment) {
         // Verify that the attachment is a base64 string
         console.log("djsv");
@@ -61,7 +61,7 @@ const chat = async (req, res) => {
             message: messageData.message,
             attachment: extractedFilename, // Use the filename here
             type: messageData.type,
-            timestamp: new Date()
+            timestamp: timestampUTC
         });
 
         await newChat.save();
