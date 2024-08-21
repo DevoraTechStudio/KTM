@@ -1098,9 +1098,7 @@
                                                     messageTime.textContent = formatChatTime(chat.timestamp); // Assuming chat.timestamp is the timestamp
                                                     messageTime.classList.add("chat-message-time");
 
-                                                    let attachment = document.createElement("img");
-                                                    attachment.src = chat.attachment; // Assuming chat.timestamp is the timestamp
-                                                    attachment.classList.add("chat-attachment");
+                                           
 
                                                     // Create an element for the message content
                                                     let chatContent = document.createElement("p");
@@ -1124,7 +1122,12 @@
                                                     chatContainer.appendChild(chatContent);
                                                     if (chat.attachment) {
                                                         let imgElement = document.createElement("img");
-                                                        imgElement.src = `uploads/${chat.attachment}`;
+                                                        if (chat.attachment.startsWith("data:image")) {
+        imgElement.src = chat.attachment;
+    } else {
+        // If it's a file path, construct the URL
+        imgElement.src = `uploads/${chat.attachment}`;
+    }
                                                         imgElement.classList.add("chat-attachment");
                                                         chatContainer.appendChild(imgElement);
                                                     }
