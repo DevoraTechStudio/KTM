@@ -58,7 +58,7 @@ const driverlocations = async (req, res) => {
             updatelatlong, // Fields to update
             { new: true, runValidators: true } // Option to return the updated document and validate
         );
-console.log(updatedDriverLocation);
+// console.log(updatedDriverLocation);
         if (!updatedDriverLocation) {
             return res.status(404).json({ success: false, message: 'Driver location not found' });
         }

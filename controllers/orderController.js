@@ -17,7 +17,7 @@ const fields = [
 const destinationpath = path.join(__dirname, '../uploads');
 
 const upload = uploadfile(fields,destinationpath);
-
+//  creat trip
 const addorder = async (req, res) => {
 
 
@@ -40,6 +40,7 @@ const addorder = async (req, res) => {
             };
 
             const stopTypes = req.body.stoptype;
+            console.log('sdsadasd',stopTypes);
             const stopAddresses = req.body.stopadress;
             const latitude = req.body.latitude;
             const longitude = req.body.longitude;
@@ -132,7 +133,7 @@ console.log(newtrip);
     }
 };
 
-
+// exprttriptabrl
 const exporttriptabel = async (req, res) => {
     try {
         const { id } = req.params; 
@@ -257,6 +258,7 @@ const exporttriptabel = async (req, res) => {
     }
 };
 
+// holdtrip
 const holdtrip = async (req, res) => {
 
     try {
@@ -277,6 +279,7 @@ const holdtrip = async (req, res) => {
     }
 }
 
+// unholdtrip
 const unholdtrip = async (req, res) => {
 
     try {
@@ -297,6 +300,7 @@ const unholdtrip = async (req, res) => {
     }
 }
 
+// cancel trip
 const canceltrip = async (req, res) => {
 
     try {
@@ -316,8 +320,122 @@ const canceltrip = async (req, res) => {
         res.redirect('/dashboard');
     }
 }
+
+
+// edit trip 
+
+const edittrip = async (req, res) => {
+
+    try {
+        const { id } = req.params; 
+        const edittrip = await trip.findById(id);
+        req.session.edittrip = edittrip
+        res.redirect("/edittrips");
+    } catch (error) {
+        req.session.error = 'Failed to Find Truck Data';
+        res.redirect('/edittrips');
+    }
+}
+
+
+// updatetrip
+const updatetrip = async (req, res) => {
+    try {
+        upload(req, res, async function (err) {
+            if (err) {
+                req.session.error = 'Error uploading files: ' + err.message;
+                return res.redirect('/vehicles');
+            }
+
+            const stopTypes = req.body.stoptype || [];
+            const stopAddresses = req.body.stopadress || [];
+            const latitude = req.body.latitude || [];
+            const longitude = req.body.longitude || [];
+            const city = req.body.city || [];
+            const state = req.body.state || [];
+            const appointmentTimes = req.body.appointmenttime || [];
+            const stopDatetimes = req.body.stopdatetime || [];
+            const customername = req.body.customername || [];
+            const notes = req.body.notes || [];
+
+            const stopsData = stopTypes.map((stopType, index) => ({
+                stoptype: stopType,
+                stopadress: stopAddresses[index],
+                latitude: latitude[index],
+                longitude: longitude[index],
+                city: city[index],
+                state: state[index],
+                appointmenttime: appointmentTimes[index],
+                stopdatetime: stopDatetimes[index],
+                customername: customername[index],
+                notes: notes[index]
+            }));
+
+            console.log('Stops Data:', stopsData);
+
+            const {
+                clientname,
+                tripid,
+                productrate,
+                linerate,
+                detention,
+                fule,
+                temperature,
+                temperaturetime,
+                temptype,
+                tenderconfirmation,
+                truckinfo,
+                trailerinfo,
+                drivername,
+                tripenddate,
+                tripstartdate
+            } = req.body;
+
+
+
+            // If updating an existing trip, find it by ID
+            const tripId = req.body.id; // Assuming tripId is passed in the request
+            const updatedTrip = await trip.findByIdAndUpdate(tripId, {
+                clientname,
+                tripid,
+                productrate,
+                linerate,
+                detention,
+                fule,
+                temperature,
+                temptype,
+                temperaturetime,
+                tenderconfirmation,
+                truckinfo,
+                trailerinfo,
+                drivername,
+                tripenddate,
+                tripstartdate,
+                stops: stopsData,
+                tripstatus: 0,
+            }, { new: true });
+
+            if (!updatedTrip) {
+                req.session.error = 'Trip not found';
+                return res.redirect('/creatorder');
+            }
+
+            console.log('Updated Trip:', updatedTrip);
+
+            // Respond with success message
+            req.session.message = 'Trip updated successfully';
+            res.redirect('/creatorder');
+        });
+    } catch (error) {
+        console.error('Error updating trip:', error);
+        req.session.error = 'Failed to update trip';
+        res.redirect('/creatorder');
+    }
+};
+
 module.exports = {
     addorder,
     exporttriptabel,
-    holdtrip,unholdtrip,canceltrip
+    holdtrip,unholdtrip,canceltrip,
+    edittrip,updatetrip
 };

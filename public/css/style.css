@@ -935,6 +935,7 @@ padding:9px 8px;
 .order-item{
   border: 1px solid  rgba(223, 229, 234, 1);
   border-radius: 10px;
+  width: 98%;
 }
 .order-item p{
   font-family: 'Lexend';
@@ -1458,6 +1459,8 @@ border-radius:0px  5px 5px 0px;
 }
 .nav-tabs {
   border-bottom:none !important;
+  box-shadow: 7px 3px 13px -5px rgba(0, 0, 0, 0.1);;
+
 }
 .nav-link{
   font-family: 'Lexend';
@@ -1624,4 +1627,57 @@ text-align: end;
 
 .chat-message-left .chat-attachment {
   align-self: flex-start; /* Align image to the left */
+}
+.edit-stop{
+  background: var(--Primary, rgba(1, 98, 177, 1));
+color: var(--white-color);
+font-family: 'Lexend';
+font-size: 15px;
+font-weight: 500;
+padding:10px;
+border-radius: 50% ;
+
+}
+.stopbox{
+  border: 1px solid var(--Stroke, rgba(223, 229, 234, 1));
+  background: rgba(253, 253, 253, 1);
+border-radius: 5px;
+padding: 20px;
+width: 98%;
+}
+.stopbox h6{
+  font-family: 'Lexend';
+font-size: 17px;
+font-weight: 500; 
+color: var(--dark-color);
+}
+.stopdetails{
+border-bottom: 2px dashed  rgba(223, 229, 234, 1);
+
+}
+.stopdetails p{
+  font-family: 'Lexend';
+font-size: 14px;
+font-weight: 400;
+line-height: 17.5px;
+text-align: left;
+color: rgba(104, 119, 138, 1);
+margin-bottom: 5px;
+
+}
+.stopdetails h6{
+  font-family: 'Lexend';
+font-size: 15px;
+font-weight: 500;
+color: var(--dark-color);
+padding-bottom:20px;
+
+}
+.fixed-bottom {
+  position: fixed;
+  right: 90px;
+  bottom: 25px;
+  left: 0;
+  z-index: 1030;
+  margin-bottom: 10px;
 }

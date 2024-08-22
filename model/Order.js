@@ -4,15 +4,21 @@ const Schema = mongoose.Schema;
 // Define a sub-schema for stops
 const stopSchema = new Schema({
     stoptype: { type: String, required: true },
-    stopadress: { type: String, required: true },
+    stopadress: { type: String, required: false },
     latitude: { type: String, required: true },
     longitude: { type: String, required: true },
-    city: { type: String, required: true },
-    state: { type: String, required: true },
+    city: { type: String, required: false },
+    state: { type: String, required: false },
     appointmenttime: { type: String, required: true },
     customername: { type: String, required: true },
     notes: { type: String, required: true },
-    stopdatetime: { type: String, required: true } 
+    stopdatetime: { type: String, required: false } ,
+    contactname: { type: String, required: false },
+    conatctphone: { type: String, required: false },
+    contactemail: { type: String, required: false },
+    checkin: { type: String, required: false },
+    checkout: { type: String, required: false },
+
 });
 
 const tenderimgSchema = new Schema({
@@ -35,7 +41,7 @@ const tripexpensesSchema = new Schema({
     tripexpenses: { type: String, required: false }
 });
 const tripSchema = new mongoose.Schema({
-    clientname: { type: String, required: true },
+    clientname: { type: String, required: false },
     productrate: { type: String, required: true },
     linerate: { type: String, required: false },
     detention: { type: String, required: false },
@@ -50,9 +56,9 @@ const tripSchema = new mongoose.Schema({
     extradoc: [extradocSchema],
     tripexpenses: [tripexpensesSchema],
 
-    truckinfo: { type: String, required: true,ref: 'Truck' },
-    trailerinfo: { type: String, required: true,ref: 'Trailer' },
-    drivername: { type: String, required: true, ref: 'Driver' },
+    truckinfo: { type: String, required: false,ref: 'Truck' },
+    trailerinfo: { type: String, required: false,ref: 'Trailer' },
+    drivername: { type: String, required: false, ref: 'Driver' },
     // drivername: { type: Schema.Types.ObjectId, ref: 'Driver' },
     tripenddate: { type: String, required: true },
     tripstartdate: { type: String, required: true },
@@ -67,8 +73,7 @@ const tripSchema = new mongoose.Schema({
     tripsettime:{ type: String, required: false },
 
     type:{ type: String, required: false },
-
-    odometerimg:{ type: String, required: false }
+    odometerimg:{ type: String, required: false },
 
 
 });

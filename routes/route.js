@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const { createUser,deletuser,updateuser ,updatpassword,blockuser,activeuser} = require('../controllers/userController');
 const { checklogin,sendemail } = require('../controllers/loginController');
-const { addorder,exporttriptabel,holdtrip,unholdtrip,canceltrip} = require('../controllers/orderController');
+const { addorder,exporttriptabel,holdtrip,unholdtrip,canceltrip,edittrip,updatetrip} = require('../controllers/orderController');
 const { creattruck,delettruck,edittruck,updatetruck,archivetruck,unarchivetruck,exporttruck} = require('../controllers/truckController');
 const { creattrailer ,delettrailer,archivetrailer,unarchivetrailer,edittrailer,updatetrailer,exporttrailer} = require('../controllers/trailerController');
 const { creatdriver,activedriver,blockdriver,deletdriver,updatdriverpassword,editdriver,updatedriver,exportdriver} = require('../controllers/driverController');
@@ -41,6 +41,13 @@ router.get('/exporttriptabel/:id?', exporttriptabel);
 router.get('/holdtrip/:id?', holdtrip);
 router.get('/unholdtrip/:id?', unholdtrip); 
 router.get('/canceltrip/:id?', canceltrip);
+
+
+// edit trip 
+router.get('/edittrip/:id?', edittrip);
+router.post('/updatetrip', updatetrip); 
+
+
 
 // truck 
 

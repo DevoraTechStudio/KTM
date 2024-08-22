@@ -35,6 +35,7 @@ mongoose.connect(dbURI, {
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true , limit: '100gb'}));
 app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
 app.use(bodyParser.json({ limit: '100gb' }));
 
 const route = require('./routes/route');
@@ -192,8 +193,6 @@ app.get('/exporttriptabel/:id?', route);
 app.get('/holdtrip/:id?', route);
 app.get('/unholdtrip/:id?', route);
 app.get('/canceltrip/:id?', route);
-
-
 app.get("/creatorder", async  (req, res) => {
     if (req.session.user) {
         const user = req.session.user; 
@@ -215,6 +214,28 @@ app.get("/creatorder", async  (req, res) => {
         res.redirect("/"); 
     }
 });
+app.get('/edittrip/:id?', route);
+app.get("/edittrips",async (req, res) => { 
+    if (req.session.user) {
+        const user = req.session.user; 
+        const message = req.session.message;
+        const error = req.session.error; 
+        const edittrip= req.session.edittrip ;
+        const driver = await Driver.find({ leave: 0 });
+        const trailer = await Trailer.find();
+        const truck = await Truck.find();
+        const latestTrip = await trip.findOne().sort({ uniquetripid: -1 }).exec();
+        let tripid = 1; // Default starting tripid
+
+        if (latestTrip && latestTrip.uniquetripid) {
+            tripid = parseInt(latestTrip.uniquetripid) + 1;
+        }
+        res.render("edittrips",{edittrip,user,message,error,trailer,truck,driver,tripid});
+    } else {
+        res.redirect("/"); 
+    }
+});
+app.post('/updatetrip', route);
 
 
 app.get("/map", async (req, res) => {

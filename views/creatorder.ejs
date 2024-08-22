@@ -128,7 +128,7 @@
 
                 <!-- Cret Order start -->
 
-                <form action="addorder" method="post"  enctype="multipart/form-data">
+                <form action="addorder" method="post"  enctype="multipart/form-data" class="submitform">
                     <div class="mt-4 form-box">
 
                         <div class="row">
@@ -341,7 +341,7 @@
                                 <div class="form-group input-container search-container mb-4">
                                     <img src="imges/Mask group (4).png" alt="" class="input-icon" style="top:62px;">
                                     <label for="tripid" class="input-label">Pick Up Point<span class="text-danger"> *</span></label><br />
-                                    <input type="text" class="col-12 form-input searchTextField" name="stopadress[]" required
+                                    <input type="text" class="col-12 form-input searchTextField" name="stopadress[]" 
                                         placeholder="Enter Pick Point" onkeypress="initialize(event)">
                                         <div class="row mt-2">
                                             <div class="col-md-6"><label for="Location">latitude 1 :</label>
@@ -372,16 +372,16 @@
                          
                             <div class="col-md-3">
                                 <div class="form-group input-container mb-4">
-                                    <label for="clientname" class="input-label">Appointment Time<span class="text-danger"> *</span></label><br />
+                                    <label for="clientname" class="input-label">Appointment Date<span class="text-danger"> *</span></label><br />
                                     <input type="date"  style="padding: 15px 12px;" class="col-12 form-input"  name="appointmenttime[]" required
                                     placeholder="Enter  Stop">
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group input-container mb-4">
-                                    <label for="clientname" class="input-label">Select Date/Time<span class="text-danger"> *</span></label><br />
-                                    <input type="datetime-local" style="padding: 15px 12px;" class="col-12 form-input"  name="stopdatetime[]" required
-                                    placeholder="Enter  Stop">
+                                    <label for="clientname" class="input-label">Select Appointment Time<span class="text-danger"> *</span></label><br />
+                                    <input type="time" style="padding: 15px 12px;" class="col-12 form-input"  name="stopdatetime[]" required
+                                    placeholder="Enter Stop Time">
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -403,7 +403,7 @@
                     <input type="hidden" name="trip_id" id="trip_id" value="1" />
 
                     <div class=" text-center my-5">
-                        <input type="submit" name="submit" class="creat-order col-md-3 col-8 border-0" value="Create Order" />
+                        <input type="submit" name="submit" class="creat-order col-md-3 col-8 border-0" value="Create Trip" />
 
                     </div>
                 </form>

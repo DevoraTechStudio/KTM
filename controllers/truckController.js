@@ -132,7 +132,7 @@ const edittruck = async (req, res) => {
 const updatetruck = async (req, res) => {
 
 
-    
+  
 
     try {
         upload(req, res, async function (err) {
@@ -151,7 +151,7 @@ const updatetruck = async (req, res) => {
 
 
 
-
+            console.log('Requesthyyy Body:', req.body);
 
             const updatedFields = {
                 truckmake,
