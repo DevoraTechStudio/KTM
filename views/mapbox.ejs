@@ -59,20 +59,65 @@ display: none;
 <script>
    
 
-   document.addEventListener('DOMContentLoaded', function () {
-    // Select all order items
-    const orderItems = document.querySelectorAll('.order-item');
 
-    orderItems.forEach(item => {
+
+   document.addEventListener('DOMContentLoaded', function () {
+    // Select all trip details items
+    const tripDetailsItems = document.querySelectorAll('.tripdetails');
+
+    // Function to handle trip data
+    function handleTripData(item) {
+        const dataTrip = item.getAttribute('data-trip');
+        const tripData = JSON.parse(dataTrip);
+        updateTripWithCoordinates(tripData);
+    }
+
+    // Add click event listeners to each item
+    tripDetailsItems.forEach(item => {
         item.addEventListener('click', function () {
-            orderItems.forEach(el => el.classList.remove('selected-order-item'));
-            this.classList.add('selected-order-item');
-            const tripData = JSON.parse(this.getAttribute('data-trip'));
-            updateTripWithCoordinates(tripData);
+            handleTripData(this);
         });
     });
-});
 
+    // Show data for the first trip details item by default
+    if (tripDetailsItems.length > 0) {
+        handleTripData(tripDetailsItems[0]);
+    }
+
+       
+    let currentlySelectedOrderItem = null;
+
+    // Event listener for tripdetails
+    document.querySelectorAll('.tripdetails').forEach(tripdetails => {
+        tripdetails.addEventListener('click', () => {
+            const targetId = tripdetails.getAttribute('data-target');
+
+            const newSelectedOrderItem = document.querySelector(`.order-item[data-id="${targetId}"]`);
+
+            // If there's a currently selected item and it's different from the new one, remove the class
+            if (currentlySelectedOrderItem && currentlySelectedOrderItem !== newSelectedOrderItem) {
+                currentlySelectedOrderItem.classList.remove('selected-order-item');
+            }
+
+            // Add the 'selected-order-item' class to the new selected '.order-item'
+            if (newSelectedOrderItem) {
+                newSelectedOrderItem.classList.add('selected-order-item');
+                // Update the currently selected item
+                currentlySelectedOrderItem = newSelectedOrderItem;
+            } else {
+                // If no new item is found, clear the currently selected item
+                currentlySelectedOrderItem = null;
+            }
+        });
+    });
+
+    // Select the first '.order-item' by default
+    const firstOrderItem = document.querySelector('.order-item');
+    if (firstOrderItem) {
+        firstOrderItem.classList.add('selected-order-item');
+        currentlySelectedOrderItem = firstOrderItem;
+    }
+});
 async function getLiveCoordinates(tripid    ) {
     try {
         const response = await fetch(`/getliveletlong?tripid=${tripid}`);

@@ -357,6 +357,11 @@ const updatetrip = async (req, res) => {
             const stopDatetimes = req.body.stopdatetime || [];
             const customername = req.body.customername || [];
             const notes = req.body.notes || [];
+            const contactname = req.body.contactname || [];
+            const conatctphone = req.body.conatctphone || [];
+            const contactemail = req.body.contactemail || [];
+            const checkin = req.body.checkin || [];
+            const checkout = req.body.checkout || [];
 
             const stopsData = stopTypes.map((stopType, index) => ({
                 stoptype: stopType,
@@ -368,68 +373,41 @@ const updatetrip = async (req, res) => {
                 appointmenttime: appointmentTimes[index],
                 stopdatetime: stopDatetimes[index],
                 customername: customername[index],
-                notes: notes[index]
+                notes: notes[index],
+                contactname: contactname[index],
+                conatctphone: conatctphone[index],
+                contactemail: contactemail[index],
+                checkin: checkin[index],
+                checkout: checkout[index]
             }));
 
             console.log('Stops Data:', stopsData);
 
-            const {
-                clientname,
-                tripid,
-                productrate,
-                linerate,
-                detention,
-                fule,
-                temperature,
-                temperaturetime,
-                temptype,
-                tenderconfirmation,
-                truckinfo,
-                trailerinfo,
-                drivername,
-                tripenddate,
-                tripstartdate
-            } = req.body;
+            
 
 
 
             // If updating an existing trip, find it by ID
             const tripId = req.body.id; // Assuming tripId is passed in the request
             const updatedTrip = await trip.findByIdAndUpdate(tripId, {
-                clientname,
-                tripid,
-                productrate,
-                linerate,
-                detention,
-                fule,
-                temperature,
-                temptype,
-                temperaturetime,
-                tenderconfirmation,
-                truckinfo,
-                trailerinfo,
-                drivername,
-                tripenddate,
-                tripstartdate,
-                stops: stopsData,
-                tripstatus: 0,
+                stops: stopsData
             }, { new: true });
 
             if (!updatedTrip) {
                 req.session.error = 'Trip not found';
-                return res.redirect('/creatorder');
+                return res.redirect('/deliveries');
             }
 
             console.log('Updated Trip:', updatedTrip);
 
             // Respond with success message
             req.session.message = 'Trip updated successfully';
-            res.redirect('/creatorder');
+            res.redirect('/deliveries');
         });
     } catch (error) {
         console.error('Error updating trip:', error);
         req.session.error = 'Failed to update trip';
-        res.redirect('/creatorder');
+        res.redirect('/deliveries');
     }
 };
 

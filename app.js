@@ -203,12 +203,14 @@ app.get("/creatorder", async  (req, res) => {
         const driver = await Driver.find({ leave: 0 });
         const trailer = await Trailer.find();
         const truck = await Truck.find();
-        const latestTrip = await trip.findOne().sort({ uniquetripid: -1 }).exec();
+        const latestTrip = await trip.find().sort({ uniquetripid: -1 }).limit(1).exec();
         let tripid = 1; // Default starting tripid
+if (latestTrip.length > 0 && latestTrip[0].uniquetripid) {
+    tripid = parseInt(latestTrip[0].uniquetripid) + 1;
+}
 
-        if (latestTrip && latestTrip.uniquetripid) {
-            tripid = parseInt(latestTrip.uniquetripid) + 1;
-        }
+console.log('latestTrip', latestTrip);
+console.log('New Trip ID:', tripid);
         res.render("creatorder", { user,message,error,trailer,truck,driver,tripid});
     } else {
         res.redirect("/"); 
@@ -565,6 +567,8 @@ app.post('/drivertrip', route);
 app.get('/getliveletlong', route);
 app.post('/driverpretrip', route);
 app.post('/chat', route);
+app.post('/drivercurrenttrip', route);
+app.post('/drivercompletetrip', route);
 
 
 
