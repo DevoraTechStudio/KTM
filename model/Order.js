@@ -16,8 +16,17 @@ const stopSchema = new Schema({
     contactname: { type: String, required: false },
     conatctphone: { type: String, required: false },
     contactemail: { type: String, required: false },
-    checkin: { type: String, required: false },
-    checkout: { type: String, required: false },
+    chekindate: { type: String, required: false },
+    checkintime: { type: String, required: false },
+    checkouttime: { type: String, required: false },
+    checkoutdate: { type: String, required: false },
+    traileropenphotodes: { type: String, required: false },
+    traileropenphoto: { type: String, required: false },
+    billandingdes: { type: String, required: false },
+    billandingphoto: { type: String, required: false },
+    lumperfeedes: { type: String, required: false },
+    lumperfeephoto: { type: String, required: false },
+    deliveryaddressid: { type: String, required: false },
 
 });
 

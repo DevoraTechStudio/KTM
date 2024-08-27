@@ -33,10 +33,10 @@ mongoose.connect(dbURI, {
 
 
 app.use(bodyParser.json());
-app.use(bodyParser.urlencoded({ extended: true , limit: '100gb'}));
+app.use(bodyParser.urlencoded({ extended: true , limit: '1000gb'}));
 app.use(express.urlencoded({ extended: true }));
-app.use(express.json({ limit: '100gb' })); 
-app.use(bodyParser.json({ limit: '100gb' }));
+app.use(express.json({ limit: '1000gb' }));
+app.use(bodyParser.json({ limit: '1000gb' }));
 
 const route = require('./routes/route');
 const multer = require('multer');
@@ -569,6 +569,7 @@ app.post('/driverpretrip', route);
 app.post('/chat', route);
 app.post('/drivercurrenttrip', route);
 app.post('/drivercompletetrip', route);
+app.post('/proofofdelivery', route);
 
 
 

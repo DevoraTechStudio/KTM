@@ -217,7 +217,7 @@
                                                                 <a href="#" <% if (trip.tenderimg.length> 0) { %>
                                                                     data-bs-toggle="modal" data-bs-target="#viewtender<%= trip.uniquetripid %>"
                                                                         <% } %> >
-                                                                            <img src="imges/<%= trip.tenderimg.length > 0 ? 'Group 1000006219 .png' : 'noeye.png' %>"
+                                                                            <img src="imges/<%= trip.tenderimg.length > 0 ? 'Group 1000006219 .png' : 'noteye.png' %>"
                                                                                 alt=""
                                                                                 style="width: 30px; height: 30px;"
                                                                                 class="me-2">
@@ -1136,11 +1136,11 @@
                                             <div class="d-flex stopdetails my-3">
                                             <div class="col-6">
                                             <p>Check In Date & Time</p>
-                                            <h6>${stop.checkin}</h6>
+                                            <h6>${stop.chekindate}</h6>
                                             </div>
                                             <div class="col-6 text-start">
                                             <p>Check Out Date & Time</p>
-                                            <h6>${stop.checkout}</h6>
+                                            <h6>${stop.checkoutdate}</h6>
                                             </div>
                                             </div>
                                             <div class="d-flex stopdetails my-3">

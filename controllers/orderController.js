@@ -360,8 +360,10 @@ const updatetrip = async (req, res) => {
             const contactname = req.body.contactname || [];
             const conatctphone = req.body.conatctphone || [];
             const contactemail = req.body.contactemail || [];
-            const checkin = req.body.checkin || [];
-            const checkout = req.body.checkout || [];
+            const checkintime = req.body.checkintime || [];
+            const chekindate = req.body.chekindate || [];
+            const checkouttime = req.body.checkouttime || [];
+            const checkoutdate = req.body.checkoutdate || [];
 
             const stopsData = stopTypes.map((stopType, index) => ({
                 stoptype: stopType,
@@ -377,8 +379,10 @@ const updatetrip = async (req, res) => {
                 contactname: contactname[index],
                 conatctphone: conatctphone[index],
                 contactemail: contactemail[index],
-                checkin: checkin[index],
-                checkout: checkout[index]
+                chekindate: chekindate[index],
+                checkintime: checkintime[index],
+                checkouttime: checkouttime[index],
+                checkoutdate: checkoutdate[index]
             }));
 
             console.log('Stops Data:', stopsData);
