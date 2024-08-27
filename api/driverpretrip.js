@@ -55,7 +55,7 @@ if (!drivertrips.length) {
     });
 }
 
-const tripsWithStatus = drivertrips.map(trip => {
+const tripsWithStatus = drivertrips.map(trip => {    
     let tripstatus = '';
     if (trip.tripstatus === '0') {
         tripstatus = 'Booked';
