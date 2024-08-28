@@ -8,6 +8,7 @@ const DriverSchema = new mongoose.Schema({
     email: { type: String, required: true },
     password: { type: String, required: true },
     driveraddress: { type: String, required: true },
+    driverimg: { type: String, required: true },
     driverbirthdate: { type: String, required: true },
     driverhiredate: { type: String, required: true },
     leaseagreement: { type: String, required: true },

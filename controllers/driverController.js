@@ -20,6 +20,7 @@ const fields = [
     { name: 'driverbackside', maxCount: 1 },
     { name: 'dotmedical', maxCount: 1 },
     { name: 'substances', maxCount: 1 },
+    { name: 'driverimg', maxCount: 1 },
     // Add more fields as needed
   ];
   const destinationpath = path.join(__dirname, '../uploads');
@@ -48,7 +49,7 @@ const creatdriver = async (req, res) => {
 
             // Extract fields from req.body and req.files
             const { firstname,lastname,countery,phonenumber,email,password,driveraddress,driverbirthdate,driverhiredate,leaseagreementexpiry,rulesandregulationexpiry,insuranceexpiry,drugtestexpiry,driverfrontsideexpiry,driverbacksideexpiry,dotmedicalexpiry,substancesexpiry} = req.body;
-            const {leaseagreement,rulesandregulation, insurance,drugtest,driverfrontside,driverbackside,dotmedical,substances} = req.files;
+            const {leaseagreement,rulesandregulation, insurance,drugtest,driverfrontside,driverbackside,dotmedical,substances,driverimg} = req.files;
 
             const existingUser = await Driver.findOne({ email });
             if (existingUser) {
@@ -87,6 +88,7 @@ const creatdriver = async (req, res) => {
                 driverbackside: getFileName(driverbackside),
                 dotmedical: getFileName(dotmedical),
                 substances: getFileName(substances),
+                driverimg: getFileName(driverimg),
                 active: 0,
                 leave: 0,
                 verifytoken:'ktmtest',
@@ -223,7 +225,7 @@ const updatedriver = async (req, res) => {
             // Extract fields from req.body and req.files
             const { firstname,lastname,countery,phonenumber,email,password,driveraddress,driverbirthdate,driverhiredate,leaseagreementexpiry,rulesandregulationexpiry,insuranceexpiry,drugtestexpiry,driverfrontsideexpiry,driverbacksideexpiry,dotmedicalexpiry,substancesexpiry,id} = req.body;
             // const { trailerregistration, trailerinsurance} = req.files;
-            const {leaseagreement,rulesandregulation, insurance,drugtest,driverfrontside,driverbackside,dotmedical,substances} = req.files;
+            const {leaseagreement,rulesandregulation, insurance,drugtest,driverfrontside,driverbackside,dotmedical,substances,driverimg} = req.files;
 
             const updatedFields = {
                 firstname,lastname,countery,phonenumber,email,password,driveraddress,driverbirthdate,driverhiredate,leaseagreementexpiry,rulesandregulationexpiry,insuranceexpiry,drugtestexpiry,driverfrontsideexpiry,driverbacksideexpiry,dotmedicalexpiry,substancesexpiry,
@@ -261,6 +263,9 @@ const updatedriver = async (req, res) => {
         }
         if (substances) {
             updatedFields.substances = getFileName(req.body.existingsubstances, substances);
+        }
+        if (driverimg) {
+            updatedFields.driverimg = getFileName(req.body.existingdriverimg, driverimg);
         }
         // Update the database record
         const updatedDriver = await Driver.findByIdAndUpdate(id, updatedFields, { new: true });

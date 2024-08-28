@@ -45,9 +45,10 @@ document.addEventListener('DOMContentLoaded', function() {
   const loader = document.getElementById('loader');
   const links = document.querySelectorAll('a');
   const content = document.getElementById('content');
+  let loaderTimeout;
 
   // Show loader on form submission
- if (form) {
+  if (form) {
     form.addEventListener('submit', function() {
         if (loader) {
             loader.style.display = 'inline-flex'; // Show loader
@@ -56,8 +57,9 @@ document.addEventListener('DOMContentLoaded', function() {
             content.style.display = 'none'; // Hide content
         }
     });
-}
+  }
 
+  // Show loader when a link is clicked
   links.forEach(function(link) {
     link.addEventListener('click', function(event) {
         // Check if the link is navigating to a different page
@@ -69,11 +71,24 @@ document.addEventListener('DOMContentLoaded', function() {
             if (content) {
                 content.style.display = 'none'; // Hide content
             }
+
+            // Set a timeout to remove the loader after 10 seconds if the page hasn't loaded
+            loaderTimeout = setTimeout(function() {
+                if (loader) {
+                    loader.style.display = 'none'; // Hide loader if still showing
+                }
+            }, 10000); // 10 seconds
         }
     });
-});
+  });
 });
 
+// Clear loader timeout when the page has finished loading
+window.addEventListener('load', function() {
+  if (loaderTimeout) {
+    clearTimeout(loaderTimeout); // Clear timeout if the page loads before 10 seconds
+  }
+});
 
 document.addEventListener('DOMContentLoaded', function() {
   const togglePassword = document.querySelector('.toggle-password');

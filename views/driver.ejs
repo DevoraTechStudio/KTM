@@ -274,6 +274,37 @@ left: 27%;
 
                                             <div class="row mb-4">
                                               <div class="col-md-3 truck-details">
+                                                <h6>Driver Imge</h6>
+ 
+
+                                                <div>
+                                                  <% if (drivers.driverimg) { 
+                                                    var ext = drivers.driverimg.split('.').pop().toLowerCase();
+                                                    if (ext === 'pdf') displayContent = '<img src="imges/pdficone.png" alt="PDF Icon" class="me-3" style="width: 25px; height:30px;">';
+                                                    else if (['jpg', 'jpeg'].includes(ext)) displayContent = '<img src="imges/jpgicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                    else if (['png'].includes(ext)) displayContent = '<img src="imges/pngicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                    else if (['doc', 'docx'].includes(ext)) displayContent = '<img src="imges/docicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                    else if (['xml','xmls','xls'].includes(ext)) displayContent = '<img src="imges/xmlicone.png" class="me-3" alt="PDF Icon" style="width: 25px; height:30px;">';
+                                                    const displayFileName = getFileNameWithoutDate(drivers.driverimg);
+                                                    const unqiuename = getFileNameWithoutExtension(drivers.driverimg);
+
+                                                %>
+                                            <div class="d-flex justify-content-between vehicle-doc  position-relative">
+                                              <a href="uploads/<%= drivers.driverimg %>" target="_blank" class="d-flex align-items-center "> <%- displayContent %> <%= displayFileName %>   </a> <i class="fa-solid fa-ellipsis-vertical docview  fs-4 text-dark"  docid="<%= unqiuename %>"></i>
+                                              <div class="action-doc-btn display" id="<%= unqiuename %>">
+                                                  <a href="uploads/<%= drivers.driverimg %>"  type="button" ><i class="ri-eye-line me-3"></i>View</a><br/>
+                                                  <a href="uploads/<%= drivers.driverimg %>" download="driverimg"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
+
+                                                  <a href="/deletdriver/<%= drivers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
+                                              </div>
+                                            </div>
+
+                                                <% } %>
+                                              </div>
+                                              </div>
+
+
+                                              <div class="col-md-3 truck-details">
                                                 <h6>Lease Agreement</h6>
  
 
@@ -362,6 +393,10 @@ left: 27%;
                                                     <% } %>
                                                 </div>
                                               </div>
+                                            
+                                            </div>
+
+                                            <div class="row mb-4">
                                               <div class="col-md-3 truck-details">
                                                 <h6>Drug Test</h6>
                                                 <div>
@@ -392,10 +427,9 @@ left: 27%;
                                                 </div>
                                                 </div>
                                               </div>
-                                            </div>
-
-                                            <div class="row mb-4">
                                               <div class="col-md-3 truck-details">
+                                             
+
                                                 <h6>Driver’s Front License</h6>
                                                 <div>
                                                   <% if (drivers.driverfrontside) { 
@@ -482,6 +516,9 @@ left: 27%;
                                                     <% } %>
                                                 </div>
                                               </div>
+                                         
+                                            </div>
+                                            <div class="row">
                                               <div class="col-md-3 truck-details">
                                                 <h6>Substance Participation</h6>
                                                 <div>

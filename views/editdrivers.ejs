@@ -114,6 +114,17 @@
         <div class="row">
             <div class="col-md-4 mb-4">
                 <div class="form-group input-container mb-1">
+                    <label for="clientname" class="input-label">Driver Imge</label><br />
+                    <input type="file" class="col-12 form-input form-file " name="driverimg">
+                    <input type="hidden" class="col-12 form-input " name="existingdriverimg" value="<%= editdrivers.driverimg %>">
+      
+                  
+                </div>
+                <a href="uploads/<%= editdrivers.driverimg %>" class="" ="_blank"><%= editdrivers.driverimg %></a>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="form-group input-container mb-1">
                     <label for="clientname" class="input-label">Lease Agreement</label><br />
                     <input type="file" class="col-12 form-input form-file " name="leaseagreement">
                     <input type="hidden" class="col-12 form-input " name="existingleaseagreement" value="<%= editdrivers.leaseagreement %>">
@@ -123,8 +134,6 @@
                 </div>
                 <a href="uploads/<%= editdrivers.leaseagreement %>" class="" ="_blank"><%= editdrivers.leaseagreement %></a>
             </div>
-
-
             <div class=" col-md-4 mb-4">
                 <div class="form-group input-container mb-1">
                     
