@@ -32,7 +32,7 @@ try{
 // find driver in rout trip
 const drivertrips = await trip.find({
     drivername: driverid, // Find trips by driver ID
-    tripstatus: { $in: ['2'] }, // Filter by trip status
+    tripstatus: {$in: [1, 2]  }, // Filter by trip status
 })
 .populate('drivername') // Populate the drivername field
 .populate('truckinfo') // Populate the truckinfo field
