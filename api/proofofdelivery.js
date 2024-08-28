@@ -3,6 +3,8 @@ const trip = require('../model/Order');
 const Driver = require('../model/Driver');
 const moment = require('moment');
 const base64Img = require('base64-img');
+const path = require("path");
+const fs = require('fs');
 const formatDate = (date) => {
     const d = new Date(date);
     const month = String(d.getMonth() + 1).padStart(2, '0'); // Months are zero-based
@@ -16,9 +18,7 @@ const formatDate = (date) => {
 // check token
 const proofofdelivery = async (req, res) => {
 try{
-    const { token, driverid,deliveryaddressid,tripid } = req.body;
-    // const { token, driverid,deliveryaddressid,tripid,traileropenphotodes,traileropenphoto,billandingdes,billandingphoto,lumperfeedes,lumperfeephoto,appointmenttime,chekindate,checkintime,checkoutdate,checkouttime,contactname,conatctphone,contactemail } = req.body;
-    // console.log(req.body);
+    const { token, driverid,deliveryaddressid,tripid,traileropenphoto,billandingphoto,lumperfeephoto } = req.body;
    // Verify the token
    const driver = await Driver.findOne({ _id : driverid });
    if (!driver) {
@@ -28,65 +28,97 @@ try{
     return  res.status(200).json({success: false , message: 'Unauthorized: Invalid token'});
 }
 
-const updatedFields = {
-    traileropenphotodes:req.body.traileropenphotodes,
-    traileropenphoto:req.body.traileropenphoto,
-    billandingdes:req.body.billandingdes,
-    billandingphoto:req.body.billandingphoto,
-    lumperfeedes:req.body.lumperfeedes,
-    lumperfeephoto:req.body.lumperfeephoto,
-    appointmenttime:req.body.appointmenttime,
-    chekindate:req.body.chekindate,
-    checkintime:req.body.checkintime,
-    checkoutdate:req.body.checkoutdate,
-    checkouttime:req.body.checkouttime,
-    contactname:req.body.contactname,
-    conatctphone:req.body.conatctphone,
-    contactemail:req.body.contactemail
+const currentDatetime = new Date().toISOString().replace(/[:.]/g, '-'); // Replace colons and dots to make it filesystem-friendly
+const mimeRegex = /^data:(image\/(jpeg|jpg|png));base64,/;
+
+// Function to validate image data
+const isValidImage = (imgData) => mimeRegex.test(imgData);
+const Images = [traileropenphoto, billandingphoto, lumperfeephoto];
+const savedFilenames = []; // Array to store saved image filenames
+console.log("hello",savedFilenames)
+const saveImage = (imgData, index) => {
+  
+    return new Promise((resolve, reject) => {
+        // Generate a unique filename for each image
+        if (!isValidImage(imgData)) {
+            return reject(new Error(`Invalid image format Only jpeh jpg and png  imges valid`));
+        }
+        const filename = `${tripid}_${currentDatetime}_img${index + 1}`; // Unique filename with index
+        
+        base64Img.img(imgData, 'uploads', filename, (err, filepath) => {
+            if (err) {
+                console.error(`Error saving image ${index + 1}:`, err);
+                reject(err); // Reject the promise if there's an error
+            } else {
+                const extractedFilename = filepath.split(/[/\\]/).pop();
+                savedFilenames[index] = extractedFilename; // Store the saved filename
+                console.log(`Image ${index + 1} saved as ${extractedFilename}`);
+                resolve(); // Resolve the promise once the image is saved
+            }
+        });
+    });
 };
 
+// Map saveImage function to each image
+const saveImagePromises = Images.map((imgData, index) => saveImage(imgData, index));
 
+// Wait for all images to be saved
+Promise.all(saveImagePromises)
+    .then(async () => {
+        // Prepare the fields to update
+        const updatedFields = {
+            traileropenphotodes: req.body.traileropenphotodes,
+            traileropenphoto: savedFilenames[0] || req.body.traileropenphoto, // Use saved filename or existing value
+            billandingdes: req.body.billandingdes,
+            billandingphoto: savedFilenames[1] || req.body.billandingphoto,
+            lumperfeedes: req.body.lumperfeedes,
+            lumperfeephoto: savedFilenames[2] || req.body.lumperfeephoto,
+            appointmenttime: req.body.appointmenttime,
+            chekindate: req.body.chekindate,
+            checkintime: req.body.checkintime,
+            checkoutdate: req.body.checkoutdate,
+            checkouttime: req.body.checkouttime,
+            contactname: req.body.contactname,
+            conatctphone: req.body.conatctphone,
+            contactemail: req.body.contactemail
+        };
 
-const trips = await trip.findOne({
-    _id: tripid,
-    drivername: driverid,
-    'stops._id': deliveryaddressid
-});
-if (trips) {
-    // Stop exists, update it
-    // Fetch the current stop details to merge fields
-    const currentStop = trips.stops.find(stop => stop._id.toString() === deliveryaddressid);
+        const trips = await trip.findOne({
+            _id: tripid,
+            drivername: driverid,
+            'stops._id': deliveryaddressid
+        });
 
-    // Create an updated stop object by merging existing fields with new fields
-    const updatedStop = {
-        ...currentStop.toObject(), // Convert to plain object to merge fields
-        ...updatedFields        // Add or update fields from updatedFields
-    };
+        if (trips) {
+            // Stop exists, update it
+            const currentStop = trips.stops.find(stop => stop._id.toString() === deliveryaddressid);
 
-    // Perform the update
-    const updatedTrip = await trip.findOneAndUpdate(
-        { _id: tripid, drivername: driverid, 'stops._id': deliveryaddressid },
-        {
-            $set: { 'stops.$': updatedStop }
-        },
-        { new: true } // Return the updated document
-    );
+            const updatedStop = {
+                ...currentStop.toObject(), // Convert to plain object to merge fields
+                ...updatedFields           // Add or update fields from updatedFields
+            };
 
-}else{
-    return res.status(200).json({ success: false, message: 'Trip Not Found' });
-}
-console.log(updatedTrip);
-if (!updatedTrip) {
-    return res.status(200).json({ success: false, message: 'proof not submit' });
-}
-return res.status(200).json({
-    success: true,
-    message: 'Successfully Submit  Proof',
-    // drivertrips,
-    // trips: tripsWithStatus
+            const updatedTrip = await trip.findOneAndUpdate(
+                { _id: tripid, drivername: driverid, 'stops._id': deliveryaddressid },
+                {
+                    $set: { 'stops.$': updatedStop }
+                },
+                { new: true } // Return the updated document
+            );
 
-});
-        } catch (updateError) {
+            if (!updatedTrip) {
+                return res.status(500).json({ success: false, message: 'Proof not submitted' });
+            }
+
+            return res.status(200).json({
+                success: true,
+                message: 'Successfully Submitted Proof',
+                updatedTrip
+            });
+        } else {
+            return res.status(404).json({ success: false, message: 'Trip not found' });
+        }
+    }) } catch (updateError) {
             console.error(updateError);
             res.status(200).json({ success: false, message: 'Error Submit proof', error: updateError });
         }

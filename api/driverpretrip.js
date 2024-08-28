@@ -40,7 +40,10 @@ console.log(tomorrow);
 const drivertrips = await trip.find({
     drivername: driverid, // Find trips by driver ID
     tripstatus: { $in: ['0'] }, // Filter by trip status
-    tripstartdate:  tomorrow // Trips starting exactly one day from today
+    $or: [
+        { tripstartdate: today }, // Trips starting today
+        { tripstartdate: tomorrow }  // Trips starting tomorrow
+    ]
 })
 .populate('drivername') // Populate the drivername field
 .populate('truckinfo') // Populate the truckinfo field
