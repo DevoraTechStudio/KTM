@@ -480,9 +480,94 @@ console.log(imageFiles);
 };
 
 
+// download all invoices
+const downloadinvoice = async (req, res) => {
+    try {
+      
+        const {    
+            tenderConfImg
+        
+        } = req.body;
+        console.log(req.body.tenderConfImg);
+        // Initialize arrays for files to be included in the ZIP
+        const pdfFiles = [];
+        const docFiles = [];
+        const xlsFiles = [];
+        const imageFiles = [];
+
+    // Function to check if a file path ends with a specific extension
+// Assuming 'uploads' is the folder where all files are stored
+const basePath = path.join(__dirname, '..', 'uploads');
+
+// Function to check if a file path ends with a specific extension or any in a list
+// Function to check if a file path ends with a specific extension
+function isFileType(filePath, extensions) {
+    const lowerCasePath = filePath.toLowerCase();
+    return extensions.some(ext => lowerCasePath.endsWith(`.${ext}`));
+}
+
+
+    exporttenderimg.tenderimg.forEach(imgObj => {
+        const imgPath = imgObj.tenderimg; // Access the tenderimg field
+        console.log('Processing image:', imgPath);
+        
+        if (typeof imgPath === 'string') {
+            // Determine file type and push to corresponding array
+            if (isFileType(imgPath, ['pdf'])) {
+                pdfFiles.push(path.join(basePath, imgPath));
+            } else if (isFileType(imgPath, ['xls', 'xlsx'])) {
+                xlsFiles.push(path.join(basePath, imgPath));
+            } else if (isFileType(imgPath, ['jpg', 'jpeg', 'png'])) {
+                imageFiles.push(path.join(basePath, imgPath));
+            } else if (isFileType(imgPath, ['doc', 'docx'])) {
+                docFiles.push(path.join(basePath, imgPath));
+            }
+        }
+    });
+  
+
+
+dynamicText='';
+        const outputZipPath = path.join(__dirname, '../Zip', 'sample.zip');
+console.log(imageFiles);
+        // Call the createZip function to generate the ZIP file
+        await new Promise((resolve, reject) => {
+            createZip(pdfFiles, docFiles, xlsFiles, imageFiles,dynamicText, outputZipPath);
+            // Ensure the zip is created before proceeding
+            setTimeout(resolve, 1000);
+        });
+
+   
+        res.download(outputZipPath, 'tripinvoice.zip', async (err) => {
+            if (err) {
+                console.error('Error sending ZIP file:', err);
+                req.session.error = 'Error downloading ZIP file';
+                return res.redirect('/deliveries');
+            } else {
+                try {
+                    await fs.unlink(outputZipPath);
+                    console.log(`Deleted ZIP file: ${outputZipPath}`);
+            return res.redirect('/deliveries');
+
+                } catch (unlinkErr) {
+                    console.error('Error deleting ZIP file:', unlinkErr);
+                }
+
+                req.session.message = 'Truck Zip Download successful';
+
+            }
+        });
+
+    } catch (error) {
+        console.error('Failed to export deliveries:', error);
+        req.session.error = 'Failed to Download Zip deliveries';
+        res.redirect('/deliveries');
+    }
+};
+
 module.exports = {
     delettenderimg,
     uploadtenderimg,
     uploadproof,deletdeliveryproof,
-    deletextradoc,uploadextradoc,deletlumper,uploadlumper,delettripexpenses,uploadtripexpenses,downloadtenderimg
+    deletextradoc,uploadextradoc,deletlumper,uploadlumper,delettripexpenses,uploadtripexpenses,downloadtenderimg,downloadinvoice
 };

@@ -767,7 +767,10 @@
                                             </form>
                                         </div>
                                     <div class="tab-pane fade" id="Invoice-tab-pane" role="tabpanel"
-                                        aria-labelledby="Invoice-tab" tabindex="0">.Invoice..</div>
+                                        aria-labelledby="Invoice-tab" tabindex="0">
+                             
+                                    
+                                    </div>
                                     <div class="tab-pane fade px-5" id="Stop-tab-pane" role="tabpanel"
                                         aria-labelledby="Stop-tab" tabindex="0">
                                         
@@ -803,6 +806,10 @@
                                                     console.error('Form with data-form-id not found:', formId);
                                                 }
                                             }
+
+                                            
+  
+
                                             document.addEventListener('DOMContentLoaded', function () {
                                                 // const tripItems = document.querySelectorAll('.tripdetails');
                                                 const tripDetailsItems = document.querySelectorAll('.tripdetails');
@@ -847,6 +854,7 @@
                                             const chattripid = document.getElementById('trip-Id');
                                             const receivername = document.getElementById('receivername');
                                             const showstop = document.getElementById('Stop-tab-pane');
+                                            const invoicetab = document.getElementById('Invoice-tab-pane');
                                             tripchatdriverid.value = chatdriverid;
                                             chattripid.value = tripid;
                                             receivername.value = driverFullName;
@@ -878,7 +886,7 @@
 
                                             // Clear existing content
                                             parentDiv.innerHTML = '';
-
+                                            let invoicetenderImgsHTML = '';
                                             tenderimgarry.forEach((tenderimg, index) => {
                                             
 
@@ -915,11 +923,27 @@
                                             `;
 
                                                 parentDiv.innerHTML += dropdownHtml;
+
+                                                invoicetenderImgsHTML += `
+                                                                                                
+                                           
+                                                  <div>
+                                                                       <div class="proofbox d-flex align-items-center">
+                                                                          <h6>Tender Confirmation </h6>
+                                                                             <form action="" class="ms-2">
+                                                                                <input type="checkbox" name="tenderConf${index}" class="inputcheckbox" data-image="tenderConfImg${index}" data-image-src="${iconPath}">
+                                                                             </form>
+                                                                       </div> 
+                                                                           <a href="uploads/${tenderimg.tenderimg}" class="image-link" data-image="tenderConfImg${index}"><img src="${iconPath}" alt="" class="proofimges"></a>  
+                                                                   </div>                                                                                                              
+                                              
+                                                                            `;
+
                                             });
 
 
                                             proofparentDiv.innerHTML = '';
-
+                                            let invoiceproofparentDiv = '';
                                             deliveryproofarry.forEach((deliveryproof, index) => {
                                                 const ext = deliveryproof.deliveryproof.split('.').pop().toLowerCase();
                                             let iconPath = 'uploads/' + deliveryproof.deliveryproof; // Default to the actual image
@@ -953,17 +977,35 @@
                                             `;
 
                                                 proofparentDiv.innerHTML += proofdropdownHtml;
+
+                                                invoiceproofparentDiv += `
+                                                                   
+                                                                       
+                                                                   
+                                                                     <div>
+                                                                       <div class="proofbox d-flex align-items-center">
+                                                                          <h6>Proof Of Delivery</h6>
+                                                                             <form action="" class="ms-2">
+                                                                                <input type="checkbox" name="proofdelivery${index}" class="inputcheckbox" data-image="proofdeliveryImg${index}" data-image-src="${iconPath}">
+                                                                             </form>
+                                                                       </div> 
+                                                                           <a href="uploads/${deliveryproof.deliveryproof}" class="image-link" data-image="proofdeliveryImg${index}"><img src="${iconPath}" alt="" class="proofimges"></a>  
+                                                                   </div>   
+                                              
+                                                                           `;
+
                                             });
 
 
                                             lumperparentDiv.innerHTML = '';
+                                            let invoicelumperparentDiv = '';
 
                                             lumperfeearry.forEach((lumperfee, index) => {
 
 
                                             const ext = lumperfee.lumperfee.split('.').pop().toLowerCase();
                                             let iconPath = 'uploads/' + lumperfee.lumperfee; // Default to the actual image
-                                            let iconSize = 'width: 110px; height: 43px;'; // Default size
+                                            let iconSize = ''; // Default size
 
                                             // Set icon path and size based on file extension
                                             if (ext === 'pdf') {
@@ -993,19 +1035,34 @@
                                             `;
 
                                                 lumperparentDiv.innerHTML += lumperfeedropdownHtml;
+                                                
+                                                invoicelumperparentDiv += `
+                                                             
+                                                                   
+                                                                      <div>
+                                                                       <div class="proofbox d-flex align-items-center">
+                                                                          <h6>Lumper Fee</h6>
+                                                                             <form action="" class="ms-2">
+                                                                                <input type="checkbox" name="lumperrfees${index}" class="inputcheckbox" data-image="lumperrfeesImg${index}" data-image-src="${iconPath}">
+                                                                             </form>
+                                                                       </div> 
+                                                                           <a href="uploads/${lumperfee.lumperfee}" class="image-link" data-image="lumperrfeesImg${index}"><img src="${iconPath}" alt="" class="proofimges"></a>  
+                                                                   </div>   
+                                              
+                                                                           `;
                                             });
 
 
 
                                             extradocparentDiv.innerHTML = '';
-
+                                            let invoiceextradocparentDiv = '';
                                             extradocarry.forEach((extradoc, index) => {
 
 
 
                                             const ext = extradoc.extradoc.split('.').pop().toLowerCase();
                                             let iconPath = 'uploads/' + extradoc.extradoc; // Default to the actual image
-                                            let iconSize = 'width: 110px; height: 43px;'; // Default size
+                                            let iconSize = ''; // Default size
 
                                             // Set icon path and size based on file extension
                                             if (ext === 'pdf') {
@@ -1035,18 +1092,32 @@
                                             `;
 
                                                 extradocparentDiv.innerHTML += extradocdropdownHtml;
+
+                                                invoiceextradocparentDiv += `
+                                                             
+                                                                       <div>
+                                                                       <div class="proofbox d-flex align-items-center">
+                                                                          <h6>Extra Document</h6>
+                                                                             <form action="" class="ms-2">
+                                                                                <input type="checkbox" name="extradoc${index}" class="inputcheckbox" data-image="extradocImg${index}" data-image-src="${iconPath}">
+                                                                             </form>
+                                                                       </div> 
+                                                                           <a href="uploads/${extradoc.extradoc}" class="image-link" data-image="extradocImg${index}"><img src="${iconPath}" alt="" class="proofimges"></a>  
+                                                                   </div>
+                                              
+                                                                           `;
                                             });
 
 
 
                                             tripexpensesparentDiv.innerHTML = '';
-
+                                            let invoicetripexpensesparentDiv = '';
                                             tripexpensesarry.forEach((tripexpenses, index) => {
 
 
                                             const ext = tripexpenses.tripexpenses.split('.').pop().toLowerCase();
                                             let iconPath = 'uploads/' + tripexpenses.tripexpenses; // Default to the actual image
-                                            let iconSize = 'width: 110px; height: 43px;'; // Default size
+                                            let iconSize = ''; // Default size
 
                                             // Set icon path and size based on file extension
                                             if (ext === 'pdf') {
@@ -1076,6 +1147,22 @@
                                             `;
 
                                                 tripexpensesparentDiv.innerHTML += tripexpensesdropdownHtml;
+
+                                                invoicetripexpensesparentDiv += `
+                                                                   
+                                                                                                                                                                          
+                                              
+
+                                                                    <div>
+                                                                       <div class="proofbox d-flex align-items-center">
+                                                                          <h6>Extra Document</h6>
+                                                                             <form action="" class="ms-2">
+                                                                                <input type="checkbox" name="tripexpence${index}" class="inputcheckbox" data-image="tripexpenceImg${index}" data-image-src="${iconPath}">
+                                                                             </form>
+                                                                       </div> 
+                                                                           <a href="uploads/${tripexpence.tripexpence}" class="image-link" data-image="tripexpenceImg${index}"><img src="${iconPath}" alt="" class="proofimges"></a>  
+                                                                   </div>
+                                                                           `;
                                             });
 
 
@@ -1159,9 +1246,67 @@
                                             <a href="/edittrip/${tripid}" class="edit-stop"><i class="fa-solid fa-pen"></i></a>
                                             </div>
                                             `;
+
+    // ---------------------------------------------------------------------- invoice tab ---------------------------------------------------------------------------------------
+
+    invoicetab.innerHTML =          `<div class="row overflow-auto mt-4" style=" scrollbar-color: rgba(1, 98, 177, 1) rgba(1, 98, 177, 0.1); scrollbar-width: thin; " >
+                                            <div class="col-md-3">
+                                               
+                                                    <div class="invoiceadd ">
+                                                          <form class="uploadForm submitform" data-form-id="form6"
+                                                        action="/uploadextradoc" method="post"
+                                                        enctype="multipart/form-data">
+                                                        <div
+                                                            class="form-group input-container mb-4  form-file-input " style="height: 58px;">
+                                                     
+                                                            <img src="imges/plus (1).png" alt=""
+                                                            class="input-icon position-absolute " style="left: 48px;  top:50%;">
+                                                         
+                                                            <input type="file"
+                                                                class="col-12 form-input form-file-input"
+                                                                id="firstname" name="extradoc" multiple
+                                                                placeholder="Enter First Name" required=""
+                                                                onchange="uploadImage('form6')" style="    width: 97px;height: 58px;">
+                                                        </div>
+
+                                                       <input type="hidden" name="tripid" value="${tripid}">
+                                                    </form> 
+                                              <div class=" overflow-auto" style="height:50vh;  scrollbar-color: rgba(1, 98, 177, 1) rgba(1, 98, 177, 0.1); scrollbar-width: thin; ">
+                                                      ${invoicetenderImgsHTML}
+                                                      ${invoiceproofparentDiv}
+                                                      ${invoicelumperparentDiv}
+                                                      ${invoiceextradocparentDiv}
+                                                      ${invoicetripexpensesparentDiv}
+                                                      </div>
+                                             </div>    
+                                             </div>    
+                                             <div class="col-md-9 overflow-auto " style="height:63vh;  scrollbar-color: rgba(1, 98, 177, 1) rgba(1, 98, 177, 0.1); scrollbar-width: thin; " >
+                                                <div class="invoice-img" id="imageDisplay">
+                                                    <img src="imges/image 480.png" alt="">
+                                                </div>
+                                             </div>   
+                                      </div>
+                                      
+                                      
+                                  
+                                <div class="invoice-download-btn text-center mt-5">
+                                      <form class="uploadForm submitform" data-form-id="form6"
+                                                        action="/downloadinvoice" method="post"
+                                                        enctype="multipart/form-data" id="downloadInvoiceForm">
+                                                        
+                                    <input type="submit" class="chat-btn" value=" Downloads Invoice "<i class="ri-arrow-down-circle-line invoicedownloadicone " style="font-size: 16px;"></i> 
+
+                                        </form> 
+                                </div>
+    `;
+
     }
 
-                                                tripDetailsItems.forEach(item => {
+
+        
+    
+    
+    tripDetailsItems.forEach(item => {
         item.addEventListener('click', function () {
             handleTripData(this);
         });
@@ -1173,8 +1318,56 @@
                                             });
 
 
-    
-                                        </script>
+                                       
+                                            document.addEventListener('DOMContentLoaded', () => {
+        const checkboxes = document.querySelectorAll('.inputcheckbox');
+        const imageDisplay = document.getElementById('imageDisplay');
+
+     
+
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', () => {
+                const imageId = checkbox.getAttribute('data-image');
+                const imageSrc = checkbox.getAttribute('data-image-src');
+                const image = document.querySelector(`.image-link[data-image="${imageId}"] img`);
+                const imageDisplayArea = imageDisplay.querySelector(`img[src="${imageSrc}"]`);
+
+                if (checkbox.checked) {
+                    // Show the image
+                
+                                            if (!imageDisplayArea) {
+                            imageDisplay.appendChild(image.cloneNode());
+
+                            // Create a hidden input field
+                            const hiddenInput = document.createElement('input');
+                            hiddenInput.type = 'hidden';
+                            hiddenInput.name = imageId; // Set the name attribute as needed
+                            hiddenInput.value = imageSrc; // Set the value as needed
+                            hiddenInput.id = `hidden-${imageId}`; // Set the value as needed
+
+                            // Append the hidden input field to the download invoice form
+                            const downloadInvoiceForm = document.getElementById('downloadInvoiceForm');
+                            if (downloadInvoiceForm) {
+                                downloadInvoiceForm.appendChild(hiddenInput);
+                            } 
+                        }
+                } else {
+                    // Hide the image
+                    // Remove the image from the display area
+                    if (imageDisplayArea) {
+                        imageDisplay.removeChild(imageDisplayArea);
+                    }
+                    const hiddenInput = document.getElementById(`hidden-${imageId}`);
+                if (hiddenInput && downloadInvoiceForm) {
+                    downloadInvoiceForm.removeChild(hiddenInput);
+                }
+                   
+                }
+            });
+        });
+    });
+
+                                       </script>
 <!-- -------------------------------------------------------------comment tab ------------------------------------------------------------------- -->
                                         <script src="/socket.io/socket.io.js"></script>
 

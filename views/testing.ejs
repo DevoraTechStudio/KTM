@@ -1,28 +1,99 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Socket.IO Client</title>
-</head>
-<body>
-  <h1>Socket.IO Client</h1>
-  
-  <!-- Include the Socket.IO client-side script -->
-  <script src="../socket.io/socket.io.js"></script>
-  
-  <!-- Your custom JavaScript code -->
-  <script>
-    // Ensure the 'io' object is available
-    const socket = io('http://localhost:3004');
+<div class="row overflow-auto mt-4" style="scrollbar-color: rgba(1, 98, 177, 1) rgba(1, 98, 177, 0.1); scrollbar-width: thin;">
+  <div class="col-md-3">
+      <div class="invoiceadd">
+          <form class="uploadForm submitform" data-form-id="form6" action="/uploadextradoc" method="post" enctype="multipart/form-data">
+              <div class="form-group input-container mb-4 form-file-input" style="height: 58px;">
+                  <img src="imges/plus (1).png" alt="" class="input-icon position-absolute" style="left: 48px; top: 50%;">
+                  <input type="file" class="col-12 form-input form-file-input" id="firstname" name="extradoc" multiple="" placeholder="Enter First Name" required="" onchange="uploadImage('form6')" style="width: 97px; height: 58px;">
+              </div>
+              <input type="hidden" name="tripid" value="66cdc74951d5ec467e940fe6">
+              <!-- Hidden input fields for images -->
+              <input type="hidden" id="selectedImage1" name="selectedImage1">
+              <input type="hidden" id="selectedImage2" name="selectedImage2">
+          </form>
+          <div class="overflow-auto" style="height:50vh; scrollbar-color: rgba(1, 98, 177, 1) rgba(1, 98, 177, 0.1); scrollbar-width: thin;">
+              <div>
+                  <div class="proofbox d-flex align-items-center">
+                      <h6>Tender Confirmation</h6>
+                      <form action="" class="ms-2">
+                          <input type="checkbox" id="tenderConf" name="tenderconf0" class="inputcheckbox" data-image="tenderConfImg" data-image-src="uploads/tenderimg-1724761929930.png">
+                      </form>
+                  </div>
+                  <a href="uploads/tenderimg-1724761929930.png" class="image-link" data-image="tenderConfImg">
+                      <img src="uploads/tenderimg-1724761929930.png" alt="" class="proofimges" style="display: none;">
+                  </a>
+              </div>
+              <div>
+                  <div class="proofbox d-flex align-items-center">
+                      <h6>Proof Of Delivery</h6>
+                      <form action="" class="ms-2">
+                          <input type="checkbox" id="proofDelivery" name="proofdelivery0" class="inputcheckbox" data-image="proofDeliveryImg" data-image-src="uploads/deliveryproof-1724912640198.jpg">
+                      </form>
+                  </div>
+                  <a href="uploads/deliveryproof-1724912640198.jpg" class="image-link" data-image="proofDeliveryImg">
+                      <img src="uploads/deliveryproof-1724912640198.jpg" alt="" class="proofimges" style="display: none;">
+                  </a>
+              </div>
+          </div>
+      </div>
+  </div>
+  <div class="col-md-9" id="imageDisplay">
+      <div class="invoice-img">
+          <img src="imges/image 480.png" alt="">
+      </div>
+  </div>
+</div>
+<script src="js/jquery.min.js" type="text/javascript"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const checkboxes = document.querySelectorAll('.inputcheckbox');
+        const imageDisplay = document.getElementById('imageDisplay');
 
-    // Example: Emit a message to the server
-    socket.emit('message', 'Hello from client!');
+        // Function to update the hidden input fields
+        function updateHiddenInputs(imageSrc) {
+            const inputs = document.querySelectorAll('input[type="hidden"]');
+            let inputUpdated = false;
 
-    // Example: Listen for messages from the server
-    socket.on('message', (data) => {
-      console.log('Message from server:', data);
+            inputs.forEach(input => {
+                if (!input.value && !inputUpdated) {
+                    input.value = imageSrc;
+                    inputUpdated = true;
+                }
+            });
+        }
+
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', () => {
+                const imageId = checkbox.getAttribute('data-image');
+                const imageSrc = checkbox.getAttribute('data-image-src');
+                const image = document.querySelector(`.image-link[data-image="${imageId}"] img`);
+                const imageDisplayArea = imageDisplay.querySelector(`img[src="${imageSrc}"]`);
+
+                if (checkbox.checked) {
+                    // Show the image
+                    image.style.display = 'block';
+                    // Optionally, clone the image and append it to the display area
+                    if (!imageDisplayArea) {
+                        imageDisplay.appendChild(image.cloneNode());
+                    }
+                    // Update hidden input fields
+                    updateHiddenInputs(imageSrc);
+                } else {
+                    // Hide the image
+                    image.style.display = 'none';
+                    // Remove the image from the display area
+                    if (imageDisplayArea) {
+                        imageDisplay.removeChild(imageDisplayArea);
+                    }
+                    // Remove image value from hidden inputs
+                    const inputs = document.querySelectorAll('input[type="hidden"]');
+                    inputs.forEach(input => {
+                        if (input.value === imageSrc) {
+                            input.value = '';
+                        }
+                    });
+                }
+            });
+        });
     });
-  </script>
-</body>
-</html>
+</script>

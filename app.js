@@ -339,6 +339,7 @@ app.get('/deletextradoc/:tripid/:extradocid', route);
 app.post('/uploadtripexpenses', route);
 app.get('/delettripexpenses/:tripid/:tripexpensesid', route);
 app.get('/downloadtenderimg/:id/:type', route);
+app.post('/downloadinvoice', route);
 
 
 
