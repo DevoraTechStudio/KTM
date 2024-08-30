@@ -931,10 +931,10 @@
                                                                        <div class="proofbox d-flex align-items-center">
                                                                           <h6>Tender Confirmation </h6>
                                                                              <form action="" class="ms-2">
-                                                                                <input type="checkbox" name="tenderConf${index}" class="inputcheckbox" data-image="tenderConfImg${index}" data-image-src="${iconPath}">
+                                                                                <input type="checkbox" name="tenderConf${index}" class="inputcheckbox" data-image="tenderConfImg${index}" data-image-src="${iconPath}" add-form="${tenderimg.tenderimg}" tripid="${tripid}" onclick="checkboxfunaction()">
                                                                              </form>
                                                                        </div> 
-                                                                           <a href="uploads/${tenderimg.tenderimg}" class="image-link" data-image="tenderConfImg${index}"><img src="${iconPath}" alt="" class="proofimges"></a>  
+                                                                           <a href="uploads/${tenderimg.tenderimg}" class="image-link" data-image="tenderConfImg${index}"><img src="${iconPath}"  alt=""class="proofimges"></a>  
                                                                    </div>                                                                                                              
                                               
                                                                             `;
@@ -986,7 +986,7 @@
                                                                        <div class="proofbox d-flex align-items-center">
                                                                           <h6>Proof Of Delivery</h6>
                                                                              <form action="" class="ms-2">
-                                                                                <input type="checkbox" name="proofdelivery${index}" class="inputcheckbox" data-image="proofdeliveryImg${index}" data-image-src="${iconPath}">
+                                                                                <input type="checkbox" name="proofdelivery${index}" class="inputcheckbox" data-image="proofdeliveryImg${index}" data-image-src="${iconPath}" add-form="${deliveryproof.deliveryproof}" tripid="${tripid}" onclick="checkboxfunaction()">
                                                                              </form>
                                                                        </div> 
                                                                            <a href="uploads/${deliveryproof.deliveryproof}" class="image-link" data-image="proofdeliveryImg${index}"><img src="${iconPath}" alt="" class="proofimges"></a>  
@@ -1028,7 +1028,7 @@
                                             <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton${index}">
                                             <li><a class="dropdown-item" href="uploads/${lumperfee.lumperfee}" id="lumperfeelink-${index}">View</a></li>
                                             <li><a class="dropdown-item" href="uploads/${lumperfee.lumperfee}" download="">Download</a></li>
-                                            <li><a class="dropdown-item text-danger" href="/deletlumperfee/${tripid}/${lumperfee._id}" id="lumperfeedelet-${index}">Delete</a></li>
+                                            <li><a class="dropdown-item text-danger" href="/deletlumper/${tripid}/${lumperfee._id}" id="lumperfeedelet-${index}">Delete</a></li>
                                             </ul>
                                             </div>
                                             </div>
@@ -1043,7 +1043,7 @@
                                                                        <div class="proofbox d-flex align-items-center">
                                                                           <h6>Lumper Fee</h6>
                                                                              <form action="" class="ms-2">
-                                                                                <input type="checkbox" name="lumperrfees${index}" class="inputcheckbox" data-image="lumperrfeesImg${index}" data-image-src="${iconPath}">
+                                                                                <input type="checkbox" name="lumperrfees${index}" class="inputcheckbox" data-image="lumperrfeesImg${index}" data-image-src="${iconPath}" add-form="${lumperfee.lumperfee}" tripid="${tripid}" onclick="checkboxfunaction()">
                                                                              </form>
                                                                        </div> 
                                                                            <a href="uploads/${lumperfee.lumperfee}" class="image-link" data-image="lumperrfeesImg${index}"><img src="${iconPath}" alt="" class="proofimges"></a>  
@@ -1099,7 +1099,7 @@
                                                                        <div class="proofbox d-flex align-items-center">
                                                                           <h6>Extra Document</h6>
                                                                              <form action="" class="ms-2">
-                                                                                <input type="checkbox" name="extradoc${index}" class="inputcheckbox" data-image="extradocImg${index}" data-image-src="${iconPath}">
+                                                                                <input type="checkbox" name="extradoc${index}" class="inputcheckbox" data-image="extradocImg${index}" data-image-src="${iconPath}" add-form="${extradoc.extradoc}" tripid="${tripid}" onclick="checkboxfunaction()">
                                                                              </form>
                                                                        </div> 
                                                                            <a href="uploads/${extradoc.extradoc}" class="image-link" data-image="extradocImg${index}"><img src="${iconPath}" alt="" class="proofimges"></a>  
@@ -1157,7 +1157,7 @@
                                                                        <div class="proofbox d-flex align-items-center">
                                                                           <h6>Extra Document</h6>
                                                                              <form action="" class="ms-2">
-                                                                                <input type="checkbox" name="tripexpence${index}" class="inputcheckbox" data-image="tripexpenceImg${index}" data-image-src="${iconPath}">
+                                                                                <input type="checkbox" name="tripexpence${index}" class="inputcheckbox" data-image="tripexpenceImg${index}" data-image-src="${iconPath}" add-form="${tripexpenses.tripexpenses}" tripid="${tripid}" onclick="checkboxfunaction()">
                                                                              </form>
                                                                        </div> 
                                                                            <a href="uploads/${tripexpenses.tripexpenses}" class="image-link" data-image="tripexpenceImg${index}"><img src="${iconPath}" alt="" class="proofimges"></a>  
@@ -1281,8 +1281,8 @@
                                              </div>    
                                              </div>    
                                              <div class="col-md-9 overflow-auto " style="height:63vh;  scrollbar-color: rgba(1, 98, 177, 1) rgba(1, 98, 177, 0.1); scrollbar-width: thin; " >
-                                                <div class="invoice-img" id="imageDisplay">
-                                                    <img src="imges/image 480.png" alt="">
+                                                <div class="invoice-img" id="imageDisplay${tripid}">
+                                                    <img src="imges/Proof of Delivery Stop-1 (Invoice).png" alt="">
                                                 </div>
                                              </div>   
                                       </div>
@@ -1290,13 +1290,10 @@
                                       
                                   
                                 <div class="invoice-download-btn text-center mt-5">
-                                      <form class="uploadForm submitform" data-form-id="form6"
-                                                        action="/downloadinvoice" method="post"
-                                                        enctype="multipart/form-data" id="downloadInvoiceForm">
-                                                        
-                                    <input type="submit" class="chat-btn" value=" Downloads Invoice "<i class="ri-arrow-down-circle-line invoicedownloadicone " style="font-size: 16px;"></i> 
-
-                                        </form> 
+                                      <form class="submitform" action="/downloadinvoice" method="post"  id="downloadInvoiceForm${tripid}">     
+                                        <input type="hidden" name="maininvoice" value="image 480.png" id="hidden-lumperrfeesImg0">              
+                                        <input type="submit" class="chat-btn" value=" Downloads Invoice "<i class="ri-arrow-down-circle-line invoicedownloadicone " style="font-size: 16px;"></i> 
+                                      </form> 
                                 </div>
     `;
 
@@ -1319,9 +1316,8 @@
 
 
                                        
-                                            document.addEventListener('DOMContentLoaded', () => {
+                                                function checkboxfunaction(){
         const checkboxes = document.querySelectorAll('.inputcheckbox');
-        const imageDisplay = document.getElementById('imageDisplay');
 
      
 
@@ -1329,6 +1325,11 @@
             checkbox.addEventListener('change', () => {
                 const imageId = checkbox.getAttribute('data-image');
                 const imageSrc = checkbox.getAttribute('data-image-src');
+                const formvalue = checkbox.getAttribute('add-form');
+                const tripid = checkbox.getAttribute('tripid');
+                const imageDisplay = document.getElementById(`imageDisplay${tripid}`);
+                const downloadInvoiceForm = document.getElementById(`downloadInvoiceForm${tripid}`);
+
                 const image = document.querySelector(`.image-link[data-image="${imageId}"] img`);
                 const imageDisplayArea = imageDisplay.querySelector(`img[src="${imageSrc}"]`);
 
@@ -1342,11 +1343,10 @@
                             const hiddenInput = document.createElement('input');
                             hiddenInput.type = 'hidden';
                             hiddenInput.name = imageId; // Set the name attribute as needed
-                            hiddenInput.value = imageSrc; // Set the value as needed
+                            hiddenInput.value = formvalue; // Set the value as needed
                             hiddenInput.id = `hidden-${imageId}`; // Set the value as needed
 
                             // Append the hidden input field to the download invoice form
-                            const downloadInvoiceForm = document.getElementById('downloadInvoiceForm');
                             if (downloadInvoiceForm) {
                                 downloadInvoiceForm.appendChild(hiddenInput);
                             } 
@@ -1365,7 +1365,7 @@
                 }
             });
         });
-    });
+    }
 
                                        </script>
 <!-- -------------------------------------------------------------comment tab ------------------------------------------------------------------- -->
