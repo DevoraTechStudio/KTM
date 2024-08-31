@@ -23,7 +23,7 @@ try{
    console.log(driverid)
    const driver = await Driver.findOne({ _id : driverid });
    console.log(driver)
-   return res.status(200).json({ success: false, message: 'driver not foundsss',token, driverid,deliveryaddressid,tripid,traileropenphoto,billandingphoto,lumperfeephoto });
+//    return res.status(200).json({ success: false, message: 'driver not foundsss',token, driverid,deliveryaddressid,tripid,traileropenphoto,billandingphoto,lumperfeephoto });
    if (!driver) {
        return res.status(200).json({ success: false, message: 'driver not foundsss' });
    }
