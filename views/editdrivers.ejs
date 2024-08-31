@@ -112,7 +112,46 @@
         </div>
 
         <div class="row">
-            <div class="col-md-4 mb-4">
+    
+            <div class="col-xxl-4 col-md-6">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/Mask group (4).png" alt="" class="input-icon">
+                    <label for="Model" class="input-label">Select Truck <span class="text-danger"> *</span></label><br />
+                    <select class="col-12 form-input " name="truckinfo" >
+                        <option value="" class="input-option">Select Truck</option>
+
+                       
+                        <% truck.forEach(trucks => { %>
+                            <option value="<%= trucks._id %>" class="input-option" ><%= trucks.truckmodel %></option>
+                        <% }) %>
+                    </select>
+                    <% if (editdrivers.truckinfo) { %>
+                        <p><%= editdrivers.truckinfo.truckmodel %></p>
+                    <% } %>
+                    <input type="hidden" class="col-12 form-input " name="existingtruckinfo" value="<%= editdrivers.truckinfo %>">
+                </div>
+            </div>
+
+            <div class="col-xxl-4 col-md-6">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/Frame 1000005506.png" alt="" class="input-icon">
+                    <label for="Model" class="input-label">Select Trailer <span class="text-danger"> *</span></label><br />
+                    <select class="col-12 form-input " name="trailerinfo" id="trailerinfo" >
+                        <option value="" class="input-option">Select Trailer</option>
+
+                    
+                        <% trailer.forEach(trailers => { %>
+                            <option value="<%= trailers._id %>"  class="input-option"><%= trailers.trailermodel %></option>
+                            <% }) %>
+                   
+                    </select>
+                    <% if (editdrivers.trailerinfo) { %>
+                        <p><%= editdrivers.trailerinfo.trailermodel %></p>
+                    <% } %>
+                    <input type="hidden" class="col-12 form-input " name="existingtrailerinfo" value="<%= editdrivers.trailerinfo %>">
+                </div>
+            </div>
+        <div class="col-md-4 mb-4">
                 <div class="form-group input-container mb-1">
                     <label for="clientname" class="input-label">Driver Imge</label><br />
                     <input type="file" class="col-12 form-input form-file " name="driverimg">
@@ -122,50 +161,51 @@
                 </div>
                 <a href="uploads/<%= editdrivers.driverimg %>" class="" ="_blank"><%= editdrivers.driverimg %></a>
             </div>
+       </div>
 
-            <div class="col-md-4 mb-4">
-                <div class="form-group input-container mb-1">
-                    <label for="clientname" class="input-label">Lease Agreement</label><br />
-                    <input type="file" class="col-12 form-input form-file " name="leaseagreement">
-                    <input type="hidden" class="col-12 form-input " name="existingleaseagreement" value="<%= editdrivers.leaseagreement %>">
-                    <input  type="text" class="col-12 form-expiry-input" id="Year" name="leaseagreementexpiry"
-                    placeholder="Enter Expiry Date" value="<%= editdrivers.leaseagreementexpiry %>">
-                  
-                </div>
-                <a href="uploads/<%= editdrivers.leaseagreement %>" class="" ="_blank"><%= editdrivers.leaseagreement %></a>
-            </div>
-            <div class=" col-md-4 mb-4">
-                <div class="form-group input-container mb-1">
-                    
-                    <label for="Model" class="input-label">Rules and Regulation <span class="text-danger"> *</span></label><br />
-                    <input 
- type="file" class="col-12 form-input form-file" id="rulesandregulation" name="rulesandregulation"
-                       >
-                    <input type="hidden" class="col-12 form-input " name="existingrulesandregulation" value="<%= editdrivers.rulesandregulation %>">
+<div class="row">
+    <div class=" col-md-4 mb-4">
+        <div class="form-group input-container mb-1">
+            
+            <label for="Model" class="input-label">Insurance <span class="text-danger"> *</span></label><br />
+            <input 
+type="file" class="col-12 form-input form-file" id="insurance" name="insurance"
+               >
+            <input type="hidden" class="col-12 form-input " name="existinginsurance" value="<%= editdrivers.insurance %>">
 
-                       <input  type="text" class="col-12 form-expiry-input"  name="rulesandregulationexpiry"
-                       placeholder="Enter Expiry Date"  value="<%= editdrivers.rulesandregulationexpiry %>" >
-                </div>
-                <a href="uploads/<%= editdrivers.rulesandregulation %>" class="" ="_blank"><%= editdrivers.rulesandregulation %></a>
+               <input  type="text" class="col-12 form-expiry-input"  name="insuranceexpiry"
+               placeholder="Enter Expiry Date" value="<%= editdrivers.insuranceexpiry %>"  >
+        </div>
+        <a href="uploads/<%= editdrivers.insurance %>" class="" ="_blank"><%= editdrivers.insurance %></a>
 
-            </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="form-group input-container mb-1">
+            <label for="clientname" class="input-label">Lease Agreement</label><br />
+            <input type="file" class="col-12 form-input form-file " name="leaseagreement">
+            <input type="hidden" class="col-12 form-input " name="existingleaseagreement" value="<%= editdrivers.leaseagreement %>">
+            <input  type="text" class="col-12 form-expiry-input" id="Year" name="leaseagreementexpiry"
+            placeholder="Enter Expiry Date" value="<%= editdrivers.leaseagreementexpiry %>">
+          
+        </div>
+        <a href="uploads/<%= editdrivers.leaseagreement %>" class="" ="_blank"><%= editdrivers.leaseagreement %></a>
+    </div>
+    <div class=" col-md-4 mb-4">
+        <div class="form-group input-container mb-1">
+            
+            <label for="Model" class="input-label">Rules and Regulation <span class="text-danger"> *</span></label><br />
+            <input 
+type="file" class="col-12 form-input form-file" id="rulesandregulation" name="rulesandregulation"
+               >
+            <input type="hidden" class="col-12 form-input " name="existingrulesandregulation" value="<%= editdrivers.rulesandregulation %>">
 
-            <div class=" col-md-4 mb-4">
-                <div class="form-group input-container mb-1">
-                    
-                    <label for="Model" class="input-label">Insurance <span class="text-danger"> *</span></label><br />
-                    <input 
- type="file" class="col-12 form-input form-file" id="insurance" name="insurance"
-                       >
-                    <input type="hidden" class="col-12 form-input " name="existinginsurance" value="<%= editdrivers.insurance %>">
+               <input  type="text" class="col-12 form-expiry-input"  name="rulesandregulationexpiry"
+               placeholder="Enter Expiry Date"  value="<%= editdrivers.rulesandregulationexpiry %>" >
+        </div>
+        <a href="uploads/<%= editdrivers.rulesandregulation %>" class="" ="_blank"><%= editdrivers.rulesandregulation %></a>
 
-                       <input  type="text" class="col-12 form-expiry-input"  name="insuranceexpiry"
-                       placeholder="Enter Expiry Date" value="<%= editdrivers.insuranceexpiry %>"  >
-                </div>
-                <a href="uploads/<%= editdrivers.insurance %>" class="" ="_blank"><%= editdrivers.insurance %></a>
-
-            </div>
-
+    </div>
+</div>
         
 
 
@@ -268,6 +308,9 @@
             </div>
 
 
+        </div>
+        <div class="row">
+         
         </div>
  
     </div>

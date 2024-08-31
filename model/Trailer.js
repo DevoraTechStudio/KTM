@@ -13,7 +13,12 @@ const TrailerSchema = new mongoose.Schema({
     trailerinsuranceexpiry: { type: String, required: true },
     trailerdotinspectionexpiry: { type: String, required: true },
     trailertype: { type: String, required: true },
-    TrailerId: { type: String, unique: true }
+    TrailerId: { type: String, unique: true },
+    asign: { type: String,required: false  },
+    driverid: { type: String,required: false  },
+    existingtrailerinfo: { type: String,required: false  },
+    
+
 
 });
 

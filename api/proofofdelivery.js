@@ -20,7 +20,10 @@ const proofofdelivery = async (req, res) => {
 try{
     const { token, driverid,deliveryaddressid,tripid,traileropenphoto,billandingphoto,lumperfeephoto } = req.body;
    // Verify the token
+   console.log(driverid)
    const driver = await Driver.findOne({ _id : driverid });
+   console.log(driver)
+
    if (!driver) {
        return res.status(200).json({ success: false, message: 'driver not found' });
    }
@@ -41,7 +44,7 @@ const saveImage = (imgData, index) => {
     return new Promise((resolve, reject) => {
         // Generate a unique filename for each image
         if (!isValidImage(imgData)) {
-            return reject(new Error(`Invalid image format Only jpeh jpg and png  imges valid`));
+            return res.status(200).json({ success: false, message: 'Invalid image format Only jpeh jpg and png  imges valid' });
         }
         const filename = `${tripid}_${currentDatetime}_img${index + 1}`; // Unique filename with index
         
@@ -107,7 +110,7 @@ Promise.all(saveImagePromises)
             );
 
             if (!updatedTrip) {
-                return res.status(500).json({ success: false, message: 'Proof not submitted' });
+                return res.status(200).json({ success: false, message: 'Proof not submitted' });
             }
 
             return res.status(200).json({
@@ -116,7 +119,7 @@ Promise.all(saveImagePromises)
                 updatedTrip
             });
         } else {
-            return res.status(404).json({ success: false, message: 'Trip not found' });
+            return res.status(200).json({ success: false, message: 'Trip not found' });
         }
     }) } catch (updateError) {
             console.error(updateError);

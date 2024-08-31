@@ -4,6 +4,8 @@ const multer = require('multer');
 const fs = require('fs');
 const xlsx = require('xlsx');
 const Driver = require('../model/Driver');
+const Truck = require('../model/Truck');
+const Trailer = require('../model/Trailer');
 const uploadfile = require('./funcation/uploadfile'); 
 const { createZip } = require('./funcation/expportzip'); 
 const md5 = require('md5');
@@ -48,7 +50,7 @@ const creatdriver = async (req, res) => {
 
 
             // Extract fields from req.body and req.files
-            const { firstname,lastname,countery,phonenumber,email,password,driveraddress,driverbirthdate,driverhiredate,leaseagreementexpiry,rulesandregulationexpiry,insuranceexpiry,drugtestexpiry,driverfrontsideexpiry,driverbacksideexpiry,dotmedicalexpiry,substancesexpiry} = req.body;
+            const { firstname,lastname,countery,phonenumber,email,password,driveraddress,driverbirthdate,driverhiredate,leaseagreementexpiry,rulesandregulationexpiry,insuranceexpiry,drugtestexpiry,driverfrontsideexpiry,driverbacksideexpiry,dotmedicalexpiry,substancesexpiry,truckinfo,trailerinfo} = req.body;
             const {leaseagreement,rulesandregulation, insurance,drugtest,driverfrontside,driverbackside,dotmedical,substances,driverimg} = req.files;
 
             const existingUser = await Driver.findOne({ email });
@@ -80,6 +82,8 @@ const creatdriver = async (req, res) => {
                 driverbacksideexpiry,
                 dotmedicalexpiry,
                 substancesexpiry,
+                trailerinfo,
+                truckinfo,
                 leaseagreement: getFileName(leaseagreement),
                 rulesandregulation: getFileName(rulesandregulation),
                 insurance: getFileName(insurance),
@@ -95,10 +99,20 @@ const creatdriver = async (req, res) => {
                 driverid: nextdriverId
                 // Add other fields as needed
             });
-
+           
             // Save the truck data to the database
             const driver = await newdriver.save();
 
+            const asigntrucks = {
+                asign: 1, // Store hashed password
+                driverid:driver._id
+              };
+              const asigntrailers = {
+                asign: 1, // Store hashed password
+                driverid:driver._id
+              };
+            const asigntruck = await Truck.findByIdAndUpdate(truckinfo, asigntrucks, { new: true });
+            const asigntrailer = await Trailer.findByIdAndUpdate(trailerinfo, asigntrailers, { new: true });
             // Respond with success message
             req.session.message = 'Driver created successfully';
             res.redirect('/driver');
@@ -201,7 +215,8 @@ const editdriver = async (req, res) => {
 
     try {
         const { id } = req.params; 
-        const editdriver = await Driver.findById(id);
+        const editdriver = await Driver.findById(id).populate('truckinfo')
+        .populate('trailerinfo').exec();
         req.session.editdriver = editdriver
         res.redirect("/editdrivers");
     } catch (error) {
@@ -223,12 +238,12 @@ const updatedriver = async (req, res) => {
             }
 
             // Extract fields from req.body and req.files
-            const { firstname,lastname,countery,phonenumber,email,password,driveraddress,driverbirthdate,driverhiredate,leaseagreementexpiry,rulesandregulationexpiry,insuranceexpiry,drugtestexpiry,driverfrontsideexpiry,driverbacksideexpiry,dotmedicalexpiry,substancesexpiry,id} = req.body;
+            const { firstname,lastname,countery,phonenumber,email,password,driveraddress,driverbirthdate,driverhiredate,leaseagreementexpiry,rulesandregulationexpiry,insuranceexpiry,drugtestexpiry,driverfrontsideexpiry,driverbacksideexpiry,dotmedicalexpiry,substancesexpiry,id,truckinfo,trailerinfo,existingtruckinfo,existingtrailerinfo,} = req.body;
             // const { trailerregistration, trailerinsurance} = req.files;
             const {leaseagreement,rulesandregulation, insurance,drugtest,driverfrontside,driverbackside,dotmedical,substances,driverimg} = req.files;
 
             const updatedFields = {
-                firstname,lastname,countery,phonenumber,email,password,driveraddress,driverbirthdate,driverhiredate,leaseagreementexpiry,rulesandregulationexpiry,insuranceexpiry,drugtestexpiry,driverfrontsideexpiry,driverbacksideexpiry,dotmedicalexpiry,substancesexpiry,
+                firstname,lastname,countery,phonenumber,email,password,driveraddress,driverbirthdate,driverhiredate,leaseagreementexpiry,rulesandregulationexpiry,insuranceexpiry,drugtestexpiry,driverfrontsideexpiry,driverbacksideexpiry,dotmedicalexpiry,substancesexpiry,trailerinfo,truckinfo,existingtruckinfo,existingtrailerinfo,
             
 
             };
@@ -269,6 +284,43 @@ const updatedriver = async (req, res) => {
         }
         // Update the database record
         const updatedDriver = await Driver.findByIdAndUpdate(id, updatedFields, { new: true });
+        const asigntrucks = {
+            asign: 1, // Store hashed password
+            driverid:updatedDriver._id
+          };
+        if(truckinfo != ''){
+         if(existingtruckinfo !=''){
+            const asigntruck = await Truck.findByIdAndUpdate(
+                existingtruckinfo, // Assuming this is the truck ID
+                { driverid: '', asign: 0 }, // Assuming `asigntrucks` contains the updates
+                { new: true }
+            );
+         }
+       
+            const assigntruck = await Truck.findByIdAndUpdate(truckinfo, asigntrucks, { new: true });
+        }else{
+            const asigntruck = await Truck.findByIdAndUpdate(existingtruckinfo, asigntrucks, { new: true });
+
+        }
+
+          const asignTrailers = {
+            asign: 1, // Store hashed password
+            driverid:updatedDriver._id
+          };
+          if(trailerinfo != ''){
+            if(existingtrailerinfo !=''){
+               const asignTrailer = await Trailer.findByIdAndUpdate(
+                   existingtrailerinfo, // Assuming this is the Trailer ID
+                   { driverid: '', asign: 0 }, // Assuming `asignTrailers` contains the updates
+                   { new: true }
+               );
+            }
+          
+               const assignTrailer = await Trailer.findByIdAndUpdate(trailerinfo, asignTrailers, { new: true });
+           }else{
+               const asignTrailer = await Trailer.findByIdAndUpdate(existingtrailerinfo, asignTrailers, { new: true });
+   
+           }
 
             req.session.message = 'Driver Update successfully';
             res.redirect('/driver');

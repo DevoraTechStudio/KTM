@@ -60,7 +60,8 @@ const creattrailer = async (req, res) => {
                 trailerinsurance: getFileName(trailerinsurance),
                 trailerdotinspection: getFileName(trailerdotinspection),
                 TrailerId: nextTrailerId,
-                archive: 0
+                archive: 0,
+                asign: 0,
                 // Add other fields as needed
             });
 

@@ -200,7 +200,7 @@ app.get("/creatorder", async  (req, res) => {
         const error = req.session.error; 
         req.session.message = null; 
         req.session.error = null; 
-        const driver = await Driver.find({ leave: 0 });
+        const driver = await Driver.find({ leave: 0 , active :0 });
         const trailer = await Trailer.find();
         const truck = await Truck.find();
         const latestTrip = await trip.find().sort({ uniquetripid: -1 }).limit(1).exec();
@@ -348,12 +348,14 @@ app.post('/downloadinvoice', route);
 app.get("/driver",async (req, res) => {
     if (req.session.user) {
         const user = req.session.user; 
-        const driver = await Driver.find();
+        const driver = await Driver.find().populate('truckinfo')
+        .populate('trailerinfo').exec();
+ 
         const message = req.session.message;
         const error = req.session.error;
         req.session.message = null; // Clear session message
         req.session.error = null; 
-        res.render("driver", { user, message, error,driver });
+        res.render("driver", { user, message, error,driver});
     } else {
         res.redirect("/"); 
     }
@@ -526,10 +528,12 @@ app.get("/trailerarchive",async (req, res) => {
 
 
 
-app.get("/adddriver", (req, res) => {
+app.get("/adddriver", async (req, res) => {
     if (req.session.user) {
         const user = req.session.user; 
-        res.render("adddriver", { user });
+        const trailer = await Trailer.find({asign: 0});
+        const truck = await Truck.find({asign: 0});
+        res.render("adddriver", { user,trailer,truck});
     } else {
         res.redirect("/"); 
     }
@@ -541,11 +545,24 @@ app.get('/blockdriver/:id', route);
 app.get('/deletdriver/:id', route);
 app.get('/editdriver/:id', route);
 app.post('/updatedriver', route);
-app.get("/editdrivers", (req, res) => {
+app.get("/editdrivers",async (req, res) => {
     if (req.session.user) {
         const user = req.session.user; 
         const editdrivers= req.session.editdriver ;
-        res.render("editdrivers",{editdrivers,user});
+        const trailer = await Trailer.find({
+            $or: [
+              { asign: 0 },
+              { driverid: editdrivers._id }
+            ]
+          });
+          
+          const truck = await Truck.find({
+            $or: [
+              { asign: 0 },
+              { driverid: editdrivers._id }
+            ]
+          });
+        res.render("editdrivers",{editdrivers,user,trailer,truck});
     } else {
         res.redirect("/"); 
     }

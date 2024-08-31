@@ -37,7 +37,11 @@ const TruckSchema = new mongoose.Schema({
     truckeldmanualexpiry: { type: String, required: true },
     truck2290expiry: { type: String, required: true },
     truckmcsexpiry: { type: String, required: true },
-    truckId: { type: String, unique: true }
+    truckId: { type: String, unique: true },
+    asign: { type: String,required: false  },
+    driverid: { type: String,required: false  },
+    existingtruckinfo: { type: String,required: false  },
+
 });
 
 const Truck = mongoose.model('Truck', TruckSchema);

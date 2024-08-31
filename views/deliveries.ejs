@@ -477,13 +477,13 @@
 
                                     </div>
                                 </div>
-                                <div class="col-lg-7 mt-0 mt-xl-4  ">
+                                <div class="col-lg-7 mt-lg-0 mt-5 mt-xl-4  ">
 
                                     <div class="row justify-content-between pe-5">
-                                        <div class="col-md-6 " id="driver-id">
+                                        <div class="col-sm-6 text-sm-start text-center " id="driver-id">
 
                                         </div>
-                                        <div class="col-md-6 text-end ">
+                                        <div class="col-sm-6 text-sm-end text-center ">
                                             <a href="" class="chat-btn">Chat With Driver <i
                                                     class="fa-regular fa-message"></i></a>
                                         </div>
@@ -509,7 +509,7 @@
                                                 aria-controls="Comments-tab-pane"
                                                 aria-selected="false">Comments</button>
                                         </li>
-                                        <li class="nav-item" role="presentation">
+                                        <li class="nav-item " role="presentation" id="invoiceTab">
                                             <button class="nav-link" id="Invoice-tab" data-bs-toggle="tab"
                                                 data-bs-target="#Invoice-tab-pane" type="button" role="tab"
                                                 aria-controls="Invoice-tab-pane" aria-selected="false">Invoice</button>
@@ -526,8 +526,7 @@
                                             role="tabpanel" aria-labelledby="DeliveryInfo-tab" tabindex="0">
                                             <div class="position-relative" style="height: 80vh;">
                                                 <%- include('mapbox') %>
-                                                    <img src="imges/Basemap image.png" alt="" class="img-fluid"
-                                                        style="height:auto;" class="road-map">
+                                               
                                                     <div class="map-details position-absolute  top-0 start-0 ">
                                                         <div class="d-flex justify-content-between align-items-center ">
                                                             <div class=" col-4 px-3 py-2 " id="driver-name">
@@ -610,7 +609,7 @@
                                                                     <div class="tripidinput"></div>
                                                                 </form>
                                                             </div>
-                                                            <div class="col-md-10 row" id="parentDiv">
+                                                            <div class="col-md-9 row" id="parentDiv">
 
                                                             </div>
 
@@ -847,6 +846,7 @@
                                             const chatdriverid = tripData.drivername._id;
                                             const driverFullName = `${tripData.drivername.firstname} ${tripData.drivername.lastname}`;
                                             const driverid = tripData.uniquetripid;
+                                            const tripstatus = tripData.tripstatus;
                                             const driverlastnameName = tripData.drivername.lastname;
                                             const driverNameElement = document.getElementById('driver-name');
                                             const drivernameid = document.getElementById('driver-id');
@@ -858,7 +858,15 @@
                                             tripchatdriverid.value = chatdriverid;
                                             chattripid.value = tripid;
                                             receivername.value = driverFullName;
+                                         
+    if (tripstatus == 1) {
+        document.getElementById('invoiceTab').classList.add('d-none');
+        document.getElementById('Invoice-tab-pane').classList.add('d-none');
+    }else{
+        document.getElementById('invoiceTab').classList.remove('d-none');
+        document.getElementById('Invoice-tab-pane').classList.remove('d-none');
 
+    }
 
 
                                             driverNameElement.innerHTML = `<p> <div class="d-flex align-items-center " style="  background-color: white;
@@ -899,15 +907,18 @@
                                             if (ext === 'pdf') {
                                             iconPath = 'imges/pdficone.png';
                                             iconSize = 'width: 68px; height: 55px;';
+                                            invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
                                             } else if (['doc', 'docx'].includes(ext)) {
                                             iconPath = 'imges/docicone.png';
                                             iconSize = 'width: 50px; height: 50px;'; // Set specific size for doc icons
+                                            invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
                                             } else if (['xml', 'xlsx', 'xls'].includes(ext)) {
                                             iconPath = 'imges/xmlicone.png';
                                             iconSize = 'width: 40px; height: 40px;'; // Set specific size for XML icons
+                                            invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
                                             }
                                             const dropdownHtml = `
-                                            <div class="col-sm-3 position-relative" style="width: 110px; height: 120px; margin-right: 27px;">
+                                            <div class="col-sm-3 position-relative   document-proof" style="width: 110px; height: 120px; margin-right: 27px;">
                                             <div id="tenderimg-${index}" class="row tenderimg px-0">
                                             <img src="${iconPath}" alt="File Icon"  style=" margin: auto;  ${iconSize}">
                                             </div>
@@ -927,14 +938,14 @@
                                                 invoicetenderImgsHTML += `
                                                                                                 
                                            
-                                                  <div>
+                                                  <div class="col-md-12 col-6  ">
                                                                        <div class="proofbox d-flex align-items-center">
                                                                           <h6>Tender Confirmation </h6>
-                                                                             <form action="" class="ms-2">
-                                                                                <input type="checkbox" name="tenderConf${index}" class="inputcheckbox" data-image="tenderConfImg${index}" data-image-src="${iconPath}" add-form="${tenderimg.tenderimg}" tripid="${tripid}" onclick="checkboxfunaction()">
+                                                                             <form action="" class="ms-2" >
+                                                                                <input type="checkbox" name="tenderConf${index}" class="inputcheckbox" data-image="tenderConfImg${index}" data-image-src="${iconPath}" add-form="${tenderimg.tenderimg}" tripid="${tripid}" onclick="checkboxfunaction('tenderConfImg${index}')">
                                                                              </form>
                                                                        </div> 
-                                                                           <a href="uploads/${tenderimg.tenderimg}" class="image-link" data-image="tenderConfImg${index}"><img src="${iconPath}"  alt=""class="proofimges"></a>  
+                                                                           <a href="uploads/${tenderimg.tenderimg}" class="image-link" data-image="tenderConfImg${index}"><img src="${iconPath}"  alt=""style="${invoiceicone}"></a>  
                                                                    </div>                                                                                                              
                                               
                                                                             `;
@@ -953,15 +964,18 @@
                                             if (ext === 'pdf') {
                                             iconPath = 'imges/pdficone.png';
                                             iconSize = 'width: 68px; height: 55px;';
+                                            invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
                                             } else if (['doc', 'docx'].includes(ext)) {
                                             iconPath = 'imges/docicone.png';
                                             iconSize = 'width: 68px; height: 55px;'; // Set specific size for doc icons
+                                            invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
                                             } else if (['xml', 'xlsx', 'xls'].includes(ext)) {
                                             iconPath = 'imges/xmlicone.png';
                                             iconSize = 'width: 68px; height: 55px;'; // Set specific size for XML icons
+                                            invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
                                             }
                                             const proofdropdownHtml = `
-                                            <div class="col-sm-3 position-relative" style="width: 110px; height: 120px; margin-right: 27px;">
+                                            <div class="col-sm-3 position-relative   document-proof" style="width: 110px; height: 120px; margin-right: 27px;">
                                             <div id="tenderimg-${index}" class="row tenderimg px-0">
                                             <img src="${iconPath}" alt="File Icon"  style=" margin: auto;  ${iconSize}">
                                             </div>
@@ -982,14 +996,14 @@
                                                                    
                                                                        
                                                                    
-                                                                     <div>
+                                                                     <div  class="col-md-12 col-6  ">
                                                                        <div class="proofbox d-flex align-items-center">
                                                                           <h6>Proof Of Delivery</h6>
                                                                              <form action="" class="ms-2">
-                                                                                <input type="checkbox" name="proofdelivery${index}" class="inputcheckbox" data-image="proofdeliveryImg${index}" data-image-src="${iconPath}" add-form="${deliveryproof.deliveryproof}" tripid="${tripid}" onclick="checkboxfunaction()">
+                                                                                <input type="checkbox" name="proofdelivery${index}" class="inputcheckbox" data-image="proofdeliveryImg${index}" data-image-src="${iconPath}" add-form="${deliveryproof.deliveryproof}" tripid="${tripid}" onclick="checkboxfunaction('proofdeliveryImg${index}')">
                                                                              </form>
                                                                        </div> 
-                                                                           <a href="uploads/${deliveryproof.deliveryproof}" class="image-link" data-image="proofdeliveryImg${index}"><img src="${iconPath}" alt="" class="proofimges"></a>  
+                                                                           <a href="uploads/${deliveryproof.deliveryproof}" class="image-link" data-image="proofdeliveryImg${index}"><img src="${iconPath}" alt="" style="${invoiceicone}"></a>  
                                                                    </div>   
                                               
                                                                            `;
@@ -1011,15 +1025,18 @@
                                             if (ext === 'pdf') {
                                             iconPath = 'imges/pdficone.png';
                                             iconSize = 'width: 68px; height: 55px;';
+                                            invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
                                             } else if (['doc', 'docx'].includes(ext)) {
                                             iconPath = 'imges/docicone.png';
                                             iconSize = 'width: 68px; height: 55px;'; // Set specific size for doc icons
+                                            invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
                                             } else if (['xml', 'xlsx', 'xls'].includes(ext)) {
                                             iconPath = 'imges/xmlicone.png';
                                             iconSize = 'width: 68px; height: 55px;'; // Set specific size for XML icons
+                                            invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
                                             }
                                             const lumperfeedropdownHtml = `
-                                            <div class="col-sm-3 position-relative" style="width: 110px; height: 120px; margin-right: 27px;">
+                                            <div class="col-sm-3 position-relative   document-proof" style="width: 110px; height: 120px; margin-right: 27px;">
                                             <div id="tenderimg-${index}" class="row tenderimg">
                                             <img src="${iconPath}" alt="File Icon"  style=" margin: auto;  ${iconSize}">
                                             </div>
@@ -1039,14 +1056,14 @@
                                                 invoicelumperparentDiv += `
                                                              
                                                                    
-                                                                      <div>
+                                                                      <div  class="col-md-12 col-6  ">
                                                                        <div class="proofbox d-flex align-items-center">
                                                                           <h6>Lumper Fee</h6>
                                                                              <form action="" class="ms-2">
-                                                                                <input type="checkbox" name="lumperrfees${index}" class="inputcheckbox" data-image="lumperrfeesImg${index}" data-image-src="${iconPath}" add-form="${lumperfee.lumperfee}" tripid="${tripid}" onclick="checkboxfunaction()">
+                                                                                <input type="checkbox" name="lumperrfees${index}" class="inputcheckbox" data-image="lumperrfeesImg${index}" data-image-src="${iconPath}" add-form="${lumperfee.lumperfee}" tripid="${tripid}" onclick="checkboxfunaction('lumperrfeesImg${index}')">
                                                                              </form>
                                                                        </div> 
-                                                                           <a href="uploads/${lumperfee.lumperfee}" class="image-link" data-image="lumperrfeesImg${index}"><img src="${iconPath}" alt="" class="proofimges"></a>  
+                                                                           <a href="uploads/${lumperfee.lumperfee}" class="image-link" data-image="lumperrfeesImg${index}"><img src="${iconPath}" alt="" style="${invoiceicone}"></a>  
                                                                    </div>   
                                               
                                                                            `;
@@ -1068,15 +1085,18 @@
                                             if (ext === 'pdf') {
                                             iconPath = 'imges/pdficone.png';
                                             iconSize = 'width: 68px; height: 55px;';
+                                            invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
                                             } else if (['doc', 'docx'].includes(ext)) {
                                             iconPath = 'imges/docicone.png';
                                             iconSize = 'width: 68px; height: 55px;'; // Set specific size for doc icons
+                                            invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
                                             } else if (['xml', 'xlsx', 'xls'].includes(ext)) {
                                             iconPath = 'imges/xmlicone.png';
                                             iconSize = 'width: 68px; height: 55px;'; // Set specific size for XML icons
+                                            invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
                                             }
                                             const extradocdropdownHtml = `
-                                            <div class="col-sm-3 position-relative" style="width: 110px; height: 120px; margin-right: 27px;">
+                                            <div class="col-sm-3 position-relative   document-proof" style="width: 110px; height: 120px; margin-right: 27px;">
                                             <div id="tenderimg-${index}" class="row tenderimg">
                                             <img src="${iconPath}" alt="File Icon"  style=" margin: auto;  ${iconSize}">
                                             </div>
@@ -1095,14 +1115,14 @@
 
                                                 invoiceextradocparentDiv += `
                                                              
-                                                                       <div>
+                                                                       <div  class="col-md-12 col-6  ">
                                                                        <div class="proofbox d-flex align-items-center">
                                                                           <h6>Extra Document</h6>
-                                                                             <form action="" class="ms-2">
-                                                                                <input type="checkbox" name="extradoc${index}" class="inputcheckbox" data-image="extradocImg${index}" data-image-src="${iconPath}" add-form="${extradoc.extradoc}" tripid="${tripid}" onclick="checkboxfunaction()">
+                                                                             <form action="" class="ms-2" >
+                                                                                <input type="checkbox" name="extradoc${index}" class="inputcheckbox" data-image="extradocImg${index}" data-image-src="${iconPath}" add-form="${extradoc.extradoc}" tripid="${tripid}" onclick="checkboxfunaction('extradocImg${index}')">
                                                                              </form>
                                                                        </div> 
-                                                                           <a href="uploads/${extradoc.extradoc}" class="image-link" data-image="extradocImg${index}"><img src="${iconPath}" alt="" class="proofimges"></a>  
+                                                                           <a href="uploads/${extradoc.extradoc}" class="image-link" data-image="extradocImg${index}"><img src="${iconPath}" alt="" style="${invoiceicone}"></a>  
                                                                    </div>
                                               
                                                                            `;
@@ -1123,15 +1143,18 @@
                                             if (ext === 'pdf') {
                                             iconPath = 'imges/pdficone.png';
                                             iconSize = 'width: 68px; height: 55px;';
+                                            invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
                                             } else if (['doc', 'docx'].includes(ext)) {
                                             iconPath = 'imges/docicone.png';
                                             iconSize = 'width: 68px; height: 55px;'; // Set specific size for doc icons
+                                            invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
                                             } else if (['xml', 'xlsx', 'xls'].includes(ext)) {
                                             iconPath = 'imges/xmlicone.png';
                                             iconSize = 'width: 68px; height: 55px;'; // Set specific size for XML icons
+                                            invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
                                             }
                                             const tripexpensesdropdownHtml = `
-                                            <div class="col-sm-3 position-relative" style="width: 110px; height: 120px; margin-right: 27px;">
+                                            <div class="col-sm-3 position-relative   document-proof" style="width: 110px; height: 120px; margin-right: 27px;">
                                             <div id="tenderimg-${index}" class="row tenderimg">
                                             <img src="${iconPath}" alt="File Icon"  style=" margin: auto;  ${iconSize}">
                                             </div>
@@ -1153,14 +1176,14 @@
                                                                                                                                                                           
                                               
 
-                                                                    <div>
+                                                                    <div  class="col-md-12 col-6  ">
                                                                        <div class="proofbox d-flex align-items-center">
                                                                           <h6>Extra Document</h6>
                                                                              <form action="" class="ms-2">
-                                                                                <input type="checkbox" name="tripexpence${index}" class="inputcheckbox" data-image="tripexpenceImg${index}" data-image-src="${iconPath}" add-form="${tripexpenses.tripexpenses}" tripid="${tripid}" onclick="checkboxfunaction()">
+                                                                                <input type="checkbox" name="tripexpence${index}" class="inputcheckbox" data-image="tripexpenceImg${index}" data-image-src="${iconPath}" add-form="${tripexpenses.tripexpenses}" tripid="${tripid}" onclick="checkboxfunaction('tripexpenceImg${index}')">
                                                                              </form>
                                                                        </div> 
-                                                                           <a href="uploads/${tripexpenses.tripexpenses}" class="image-link" data-image="tripexpenceImg${index}"><img src="${iconPath}" alt="" class="proofimges"></a>  
+                                                                           <a href="uploads/${tripexpenses.tripexpenses}" class="image-link" data-image="tripexpenceImg${index}"><img src="${iconPath}" alt="" style="${invoiceicone}"></a>  
                                                                    </div>
                                                                            `;
                                             });
@@ -1271,7 +1294,7 @@
 
                                                        <input type="hidden" name="tripid" value="${tripid}">
                                                     </form> 
-                                              <div class=" overflow-auto" style="height:50vh;  scrollbar-color: rgba(1, 98, 177, 1) rgba(1, 98, 177, 0.1); scrollbar-width: thin; ">
+                                              <div class=" overflow-auto row" style="height:50vh;  scrollbar-color: rgba(1, 98, 177, 1) rgba(1, 98, 177, 0.1); scrollbar-width: thin; ">
                                                       ${invoicetenderImgsHTML}
                                                       ${invoiceproofparentDiv}
                                                       ${invoicelumperparentDiv}
@@ -1292,7 +1315,7 @@
                                 <div class="invoice-download-btn text-center mt-5">
                                       <form class="submitform" action="/downloadinvoice" method="post"  id="downloadInvoiceForm${tripid}">     
                                         <input type="hidden" name="maininvoice" value="image 480.png" id="hidden-lumperrfeesImg0">              
-                                        <input type="submit" class="chat-btn" value=" Downloads Invoice "<i class="ri-arrow-down-circle-line invoicedownloadicone " style="font-size: 16px;"></i> 
+                                        <input type="submit" class="chat-btn" value=" Downloads Invoice " style=" font-size: 16px; border:none;     padding: 10px 0px 14px 12px;"></i> 
                                       </form> 
                                 </div>
     `;
@@ -1316,56 +1339,66 @@
 
 
                                        
-                                                function checkboxfunaction(){
-        const checkboxes = document.querySelectorAll('.inputcheckbox');
+                                                function checkboxfunaction(checkid){
+                                               
+                                             
 
+        // const checkboxes = document.querySelectorAll('.inputcheckbox');
+        const checkbox = document.querySelector(`input[data-image="${checkid}"]`);
      
 
-        checkboxes.forEach(checkbox => {
-            checkbox.addEventListener('change', () => {
-                const imageId = checkbox.getAttribute('data-image');
-                const imageSrc = checkbox.getAttribute('data-image-src');
-                const formvalue = checkbox.getAttribute('add-form');
-                const tripid = checkbox.getAttribute('tripid');
-                const imageDisplay = document.getElementById(`imageDisplay${tripid}`);
-                const downloadInvoiceForm = document.getElementById(`downloadInvoiceForm${tripid}`);
+            const imageId = checkbox.getAttribute('data-image');
+        const imageSrc = checkbox.getAttribute('data-image-src');
+        const formValue = checkbox.getAttribute('add-form');
+        const tripId = checkbox.getAttribute('tripid');
+        const imageDisplay = document.getElementById(`imageDisplay${tripId}`);
+        const downloadInvoiceForm = document.getElementById(`downloadInvoiceForm${tripId}`);
 
-                const image = document.querySelector(`.image-link[data-image="${imageId}"] img`);
-                const imageDisplayArea = imageDisplay.querySelector(`img[src="${imageSrc}"]`);
+        const imageHTML = `
+            <div class="d-flex align-items-center mb-3" data-image-id="${imageId}">
+                 <a href="uploads/${formValue}" target="_blank"> <img src="${imageSrc}" alt="PDF Icon" class="me-3" style="    width: 70px;
+    height: 60px;"></a>
+                <a href="uploads/${formValue}" target="_blank" class="text-dark"> <p>${formValue}</p></a>
+            </div>
+            
+            `;
 
-                if (checkbox.checked) {
-                    // Show the image
-                
-                                            if (!imageDisplayArea) {
-                            imageDisplay.appendChild(image.cloneNode());
+        if (checkbox.checked) {
+            // Show the image
+            if (!imageDisplay.querySelector(`div[data-image-id="${imageId}"]`)) {
+                imageDisplay.insertAdjacentHTML('beforeend', imageHTML);
 
-                            // Create a hidden input field
-                            const hiddenInput = document.createElement('input');
-                            hiddenInput.type = 'hidden';
-                            hiddenInput.name = imageId; // Set the name attribute as needed
-                            hiddenInput.value = formvalue; // Set the value as needed
-                            hiddenInput.id = `hidden-${imageId}`; // Set the value as needed
+                // Create a hidden input field
+                const hiddenInput = document.createElement('input');
+                hiddenInput.type = 'hidden';
+                hiddenInput.name = imageId; // Set the name attribute as needed
+                hiddenInput.value = formValue; // Set the value as needed
+                hiddenInput.id = `hidden-${imageId}`; // Set the value as needed
 
-                            // Append the hidden input field to the download invoice form
-                            if (downloadInvoiceForm) {
-                                downloadInvoiceForm.appendChild(hiddenInput);
-                            } 
-                        }
-                } else {
-                    // Hide the image
-                    // Remove the image from the display area
-                    if (imageDisplayArea) {
-                        imageDisplay.removeChild(imageDisplayArea);
-                    }
-                    const hiddenInput = document.getElementById(`hidden-${imageId}`);
-                if (hiddenInput && downloadInvoiceForm) {
-                    downloadInvoiceForm.removeChild(hiddenInput);
+                // Append the hidden input field to the download invoice form
+                if (downloadInvoiceForm) {
+                    downloadInvoiceForm.appendChild(hiddenInput);
                 }
-                   
-                }
-            });
-        });
-    }
+            }
+     
+
+        } else {
+            // Hide the image
+            const imageDisplayArea = imageDisplay.querySelector(`div[data-image-id="${imageId}"]`);
+            if (imageDisplayArea) {
+                imageDisplay.removeChild(imageDisplayArea);
+            }
+
+            // Remove the hidden input field
+            const hiddenInput = document.getElementById(`hidden-${imageId}`);
+            if (hiddenInput && downloadInvoiceForm) {
+                downloadInvoiceForm.removeChild(hiddenInput);
+            }
+        }
+
+                                                
+};
+
 
                                        </script>
 <!-- -------------------------------------------------------------comment tab ------------------------------------------------------------------- -->

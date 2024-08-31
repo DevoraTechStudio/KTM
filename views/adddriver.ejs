@@ -129,25 +129,30 @@ required type="date" class="col-12 form-input"  name="driverbirthdate"
 
             <div class="col-xxl-4 col-md-6">
                 <div class="form-group input-container mb-4">
-                    
-                    <label for="Model" class="input-label">Lease Agreement <span class="text-danger"> *</span></label><br />
-                    <input 
-required type="file" class="col-12 form-input form-file" id="leaseagreement" name="leaseagreement"
-                       >
-                       <input required type="text" class="col-12 form-expiry-input"  name="leaseagreementexpiry"
-                       placeholder="Enter Expiry Date">
+                    <img src="imges/Mask group (4).png" alt="" class="input-icon">
+                    <label for="Model" class="input-label">Select Truck <span class="text-danger"> *</span></label><br />
+                    <select class="col-12 form-input " name="truckinfo" required>
+                        <option value="" class="input-option">Select Truck</option>
+
+                        <% truck.forEach(trucks => { %>
+                        <option value="<%= trucks._id %>" class="input-option"><%= trucks.truckmodel %></option>
+                        <% }) %>
+                        
+                    </select>
                 </div>
             </div>
 
             <div class="col-xxl-4 col-md-6">
                 <div class="form-group input-container mb-4">
-                    
-                    <label for="Model" class="input-label">Rules and Regulation <span class="text-danger"> *</span></label><br />
-                    <input 
-required type="file" class="col-12 form-input form-file" id="rulesandregulation" name="rulesandregulation"
-                       >
-                       <input required type="text" class="col-12 form-expiry-input"  name="rulesandregulationexpiry"
-                       placeholder="Enter Expiry Date">
+                    <img src="imges/Frame 1000005506.png" alt="" class="input-icon">
+                    <label for="Model" class="input-label">Select Trailer <span class="text-danger"> *</span></label><br />
+                    <select class="col-12 form-input " name="trailerinfo" id="trailerinfo" required>
+                        <option value="" class="input-option">Select Trailer</option>
+
+                        <% trailer.forEach(trailers => { %>
+                        <option value="<%= trailers._id %>" type="<%= trailers.trailertype %>" class="input-option"><%= trailers.trailermodel %></option>
+                        <% }) %>
+                    </select>
                 </div>
             </div>
 
@@ -222,6 +227,31 @@ required type="file" class="col-12 form-input form-file" id="newmexico" name="do
  type="file" class="col-12 form-input form-file" id="scac" name="substances"
                        >
                        <input  type="text" class="col-12 form-expiry-input"  name="substancesexpiry"
+                       placeholder="Enter Expiry Date">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xxl-4 col-md-6">
+                <div class="form-group input-container mb-4">
+                    
+                    <label for="Model" class="input-label">Lease Agreement <span class="text-danger"> *</span></label><br />
+                    <input 
+required type="file" class="col-12 form-input form-file" id="leaseagreement" name="leaseagreement"
+                       >
+                       <input required type="text" class="col-12 form-expiry-input"  name="leaseagreementexpiry"
+                       placeholder="Enter Expiry Date">
+                </div>
+            </div>
+
+            <div class="col-xxl-4 col-md-6">
+                <div class="form-group input-container mb-4">
+                    
+                    <label for="Model" class="input-label">Rules and Regulation <span class="text-danger"> *</span></label><br />
+                    <input 
+required type="file" class="col-12 form-input form-file" id="rulesandregulation" name="rulesandregulation"
+                       >
+                       <input required type="text" class="col-12 form-expiry-input"  name="rulesandregulationexpiry"
                        placeholder="Enter Expiry Date">
                 </div>
             </div>

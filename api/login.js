@@ -12,7 +12,9 @@ const driverlogin = async (req, res) => {
  console.log(email);
  const emailRegex = new RegExp(`^${email}$`, 'i');
         // Find driver by email
-        const driver = await Driver.findOne({ email: emailRegex });
+        const driver = await Driver.findOne({ email: emailRegex }).populate('truckinfo') // Populate the truckinfo field
+        .populate('trailerinfo') // Populate the trailerinfo field
+        .exec();
 console.log(driver);
         if (!driver) {
             return   res.status(200).json({success: false , message: 'Driver Not Found' });

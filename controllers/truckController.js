@@ -81,6 +81,7 @@ const creattruck = async (req, res) => {
                 truck2290: getFileName(truck2290),
                 truckmcs: getFileName(truckmcs),
                 archive: 0,
+                asign: 0,
                 truckId: nextTruckId
                 // Add other fields as needed
             });
