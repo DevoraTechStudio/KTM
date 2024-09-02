@@ -1,0 +1,116 @@
+<%- include('header') %>
+   
+
+<style>
+    #user{
+  background-color: var(--light-blue-color);
+  border-radius: 10px;
+  color: var(--white-color) !important;
+  padding: 4px !important;
+
+}
+#user span, #user i{ 
+  color: var(--white-color) !important; 
+}
+
+</style>
+<%- include('sidebar') %>
+      
+
+  <div class="my-5">
+    <a href="client" class="back-btn"> <i class="fa-solid fa-angle-left"></i> Back</a>
+  </div>
+<form action="addclient" method="post" enctype="multipart/form-data" class="submitform">
+    <div class="mt-4 form-box">
+
+
+        <div class="row">
+            <div class="col-md-2 mb-4">
+                <div class="form-group input-container mb-1">
+                    <img src="imges/camera 1.png" alt="" class="input-icon" style="left: 23px;">
+                    <label for="clientname" class="input-label">Profile Image</label><br />
+                    <input type="file" class="col-12 form-input form-file-input" id="firstname" name="profile"
+                        placeholder="Enter First Name" >
+                        
+                </div>
+
+            </div>
+            <div class="col-md-4 ">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/user (1) 1.png" alt="" class="input-icon">
+
+                    <label for="clientname" class="input-label">Client Name <span class="text-danger"> *</span></label><br />
+                    <input 
+required type="text" class="col-12 form-input"  name="clientname"
+                    placeholder="Enter  Client Name">
+                </div>
+            </div>
+            <div class="col-md-4 ">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/user (1) 1.png" alt="" class="input-icon">
+
+                    <label for="clientname" class="input-label">Client Type <span class="text-danger"> *</span></label><br />
+                    <select class="col-12 form-input " name="clienttype" id="clientname-select" required>
+                        <option value="" class="input-option"> Select Type</option>
+                        <option value="customer" class="input-option"> Customer</option>
+                        <option value="broker" class="input-option"> Broker</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-2 mb-4">
+                <div class="form-group input-container mb-1">
+                    <img src="imges/camera 1.png" alt="" class="input-icon" style="left: 23px;">
+                    <label for="clientname" class="input-label">Invoice Templates<span class="text-danger"> *</span></label><br />
+                    <label class="switch">
+                        <input type="checkbox" id="mySwitch" >
+                        <span class="slider round"></span>
+                      </label>
+                      <input type="hidden" id="switchValue" name="invoicetemplates" value="0">
+                        
+                </div>
+
+            </div>
+          
+        </div>
+      
+        
+
+    
+
+   
+
+      
+     
+ 
+    </div>
+    <div class="style9" id="trucktrip"></div>
+
+    <div class=" text-center my-5">
+        <input 
+type="submit" name="submit" class="creat-order col-lg-3 col-8 border-0" value="Create Client" />
+
+    </div>
+</form>
+      
+        </div>
+    </div>
+</body>
+
+</html>
+
+<%- include('footer') %>
+<script>
+    document.addEventListener('DOMContentLoaded', (event) => {
+  const switchElement = document.getElementById('mySwitch');
+  const switchValue = document.getElementById('switchValue');
+
+  // Set initial value based on the initial state of the checkbox
+  switchValue.value = switchElement.checked ? '1' : '0';
+
+  switchElement.addEventListener('change', () => {
+    switchValue.value = switchElement.checked ? '1' : '0';
+    console.log(`Switch is ${switchElement.checked ? 'on' : 'off'}, value: ${switchValue.value}`);
+  });
+});
+
+</script>

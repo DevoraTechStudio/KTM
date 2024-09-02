@@ -47,6 +47,7 @@ const Truck = require("./model/Truck");
 const Trailer = require('./model/Trailer');
 const trip = require('./model/Order');
 const Chat = require('./model/Chat');
+const Client = require('./model/Client');
 const { chat } = require('./controllers/chatController');
 const { fetchchat } = require('./controllers/chatController');
 app.use(require("express-session")({
@@ -296,10 +297,26 @@ app.get('/getBikeLocation', (req, res) => {
     };
     res.json(location);
   });
-app.get("/client", (req, res) => {
+app.get("/client", async (req, res) => {
     if (req.session.user) {
         const user = req.session.user; 
-        res.render("client", { user });
+        const message = req.session.message; 
+        const error = req.session.error;
+        req.session.message = null; 
+        req.session.error = null; 
+        const clients = await Client.find();
+        res.render("client", { user,message, error, clients});
+    } else {
+        res.redirect("/"); 
+    }
+});
+app.post('/addclient', route);
+app.get('/deletclient/:id', route);
+app.post('/updateclient', route);
+app.get("/creatclient", (req, res) => {
+    if (req.session.user) {
+        const user = req.session.user; 
+        res.render("creatclient", { user });
     } else {
         res.redirect("/"); 
     }
@@ -360,14 +377,20 @@ app.get("/driver",async (req, res) => {
         res.redirect("/"); 
     }
 });
-app.get("/financialdashboard", (req, res) => {
-    if (req.session.user) {
-        const user = req.session.user; 
-        res.render("financialdashboard", { user });
-    } else {
-        res.redirect("/"); 
-    }
-});
+// app.get("/financialdashboard", (req, res) => {
+//     if (req.session.user) {
+//         const message = req.session.message;
+//         const error = req.session.error;
+//         const user = req.session.user; 
+//         const driver= req.session.Driver ;
+//         const inactiveDriversCounts= req.session.inactiveDriversCount ;
+//         res.render("financialdashboard", { user ,driver ,message, error,inactiveDriversCounts});
+//     } else {
+//         res.redirect("/"); 
+//     }
+// });
+app.get('/financialdashboard', route);
+
 app.get("/messages", (req, res) => {
     if (req.session.user) {
         const user = req.session.user; 
@@ -588,6 +611,7 @@ app.post('/chat', route);
 app.post('/drivercurrenttrip', route);
 app.post('/drivercompletetrip', route);
 app.post('/proofofdelivery', route);
+app.post('/expense', route);
 
 
 

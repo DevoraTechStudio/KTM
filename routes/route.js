@@ -8,6 +8,8 @@ const { creattrailer ,delettrailer,archivetrailer,unarchivetrailer,edittrailer,u
 const { creatdriver,activedriver,blockdriver,deletdriver,updatdriverpassword,editdriver,updatedriver,exportdriver} = require('../controllers/driverController');
 const { dashboard,tripupdatesatus} = require('../controllers/dashboardController');
 const { chat} = require('../controllers/chatController');
+const { addclient,deletclient,updateclient} = require('../controllers/clientController');
+const { financialdashboard} = require('../controllers/financialdashboardController');
 const { delettenderimg,uploadtenderimg,uploadproof,deletdeliveryproof,deletextradoc,uploadextradoc,deletlumper,uploadlumper,delettripexpenses,uploadtripexpenses,downloadtenderimg,downloadinvoice} = require('../controllers/deliveriesController');
 
 
@@ -23,6 +25,7 @@ const {driverpretrip} = require('../api/driverpretrip');
 const {drivercurrenttrip} = require('../api/drivercurrenttrip');
 const {drivercompletetrip} = require('../api/drivercompletetrip');
 const {proofofdelivery} = require('../api/proofofdelivery');
+const {expense} = require('../api/expense');
 
 
 // dashboard 
@@ -102,6 +105,16 @@ router.post('/downloadinvoice', downloadinvoice);
 router.post('/chat', chat);
 
 
+// financialdeshboard 
+router.get('/financialdashboard', financialdashboard);
+
+//client
+router.post('/addclient', addclient);
+router.get('/deletclient/:id', deletclient);
+router.post('/updateclient', updateclient);
+
+
+
 // api 
 router.get('/tripdata/:filter?', tripdata);
 router.post('/driverlogin', driverlogin);
@@ -113,6 +126,7 @@ router.post('/driverpretrip', driverpretrip);
 router.post('/drivercurrenttrip', drivercurrenttrip);
 router.post('/drivercompletetrip', drivercompletetrip);
 router.post('/proofofdelivery', proofofdelivery);
+router.post('/expense', expense);
 
 
 module.exports = router;

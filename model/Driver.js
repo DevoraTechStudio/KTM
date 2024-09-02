@@ -35,6 +35,6 @@ const DriverSchema = new mongoose.Schema({
     verifytoken: { type: String, required: false },
 });
 
-const Driver = mongoose.model('Driver', DriverSchema);
+const Driver = mongoose.model('Driver', DriverSchema); 
 
 module.exports = Driver;

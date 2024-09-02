@@ -52,9 +52,6 @@ const dashboard = async (req, res) => {
         const lastDayOfPrevyear = moment(todayDate).subtract(1, 'year').endOf('year').format('YYYY-MM-DD') 
 
         if (tripstartdate && tripenddate) {
-
-         
-            
             const startDate = new Date(tripstartdate);
             const endDate = new Date(tripenddate);
             
@@ -171,7 +168,7 @@ const dashboard = async (req, res) => {
 
 
 
-
+ 
    // Calculate the total product rate for trips with tripstatus == 0
    const PendingProductRate = tripss
    .filter(trip => trip.tripstatus == 0)

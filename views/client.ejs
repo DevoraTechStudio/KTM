@@ -13,9 +13,166 @@
   color: var(--white-color) !important;
 }
 </style>
+<% if (message) { %>
+  <div class="alert alert-success custom-alert auto-hide">
+      <%= message %>
+  </div>
+<% } %>
+
+<% if (error) { %>
+  <div class="alert alert-danger custom-alert auto-hide">
+      <%= error %>
+  </div>
+<% } %>
 
 <%- include('sidebar') %>
        
+<div class="row justify-content-between align-items-center  ">
+  <form action="" class="col-sm-5 col-xl-3 d-flex">
+      <div class="form-group input-container ">
+          <i class="ri-search-line input-icon" style="top:44%;"></i>
+          <input type="email" class="col-12 form-input me-2" style="padding: 8px 50px; border-radius: 7px 0px 0px 7px;" id="customSearchBox"
+              name="email" required="" placeholder="Search...">
+      </div>
+      <!-- <div class="filter-order text-center" style=" border-radius: 0px 7px 7px 0px; background-color: rgba(250, 251, 254, 1);">
+          <i class="ri-sound-module-line" style="margin-right: 0px;"></i> 
+      </div> -->
+  </form>
+  
+  <div class="col-sm-5 text-end  d-flex justify-content-end creat-driver mt-3 mt-sm-0  align-items-center">
+    
+      <a href="creatclient" class="creat-order ms-3  "> <i class="ri-add-circle-line me-3" style="  font-size: 20px;"></i>
+         Add New Client</a>
+  </div>
+</div>
+
+  <!-- order history start  -->
+  <div class="o mt-3 ">
+    <div class="history-head row align-items-center justify-content-between">
+       
+     
+        <div class="table-responsive mt-3 w-100">
+            <table  id="driversTable" class="table table-striped  table-bordered">
+                <thead>
+                    <tr style="background: rgba(250, 250, 250, 1);
+">
+                        <th scope="col" class="history-th">Profile</th>
+                        <th scope="col" class="history-th">Client Name</th>
+                        <th scope="col" class="history-th">Client Type</th>
+                        <th scope="col" class="history-th">Invoice Templates</th>
+                        <th scope="col" class="history-th">Action</th>
+
+                    </tr>
+                </thead>
+                <tbody class="driver-td">
+                  <% clients.forEach(client => { %>
+                               
+                    <tr class="">
+                        <td> 
+                            <% if (client.profile) { %>
+                                <img src="uploads/<%= client.profile %>" alt="User Image" class="img-fluid icons" style="height: 50px; width: 50px; border-radius: 5px; margin: auto;">
+                              <% } else { %>
+                                <img src="imges/b09646da213a1899981cdef1c2602dd9.png" alt="Default Image" class="img-fluid icons" style="height: 50px; width: 50px; border-radius: 5px; margin: auto;">
+                              <% } %></td>
+                        <td><%= client.clientname %> </td>
+                        <td class="text-capitalize"><%= client.clienttype %> </td>
+                        <td class="d-flex align-items-center justify-content-center">
+                          
+                          <p class="text-dark h6">No</p>
+                          <label class="switch mx-3">
+                          <input type="checkbox" disabled  <%= client.invoicetemplates == 1 ? 'checked' : '' %>>
+                          <span class="slider round"></span>
+                        </label>
+                      <p class="text-dark h6">Yes</p>
+                      </td>
+                        <td class="position-relative"><i class="fa-solid fa-ellipsis-vertical actionellipsis fs-4 text-dark" actionid="<%= client._id %>"></i>
+                          <div class="action-btn display" id="<%= client._id %>" style="    top: 13px;
+                              left: -168px;
+                              width: 207px;">
+                              <a href="/edittruck/<%= client._id %>" data-bs-toggle="modal" data-bs-target="#exampleModal<%= client._id %>" type="button"><i class="ri-pencil-line me-3"></i>Edit</a><br/>
+                              <a href="/deletclient/<%= client._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
+                               </div>
+                      </td>
+                              <!-- edit modal -->
+                              <div class="modal fade" id="exampleModal<%= client._id %>" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-centered  modal-xl">
+                                  <div class="modal-content">
+                                    <div class="modal-header">
+                                      <h5 class="modal-title License-head text-capitalize" id="exampleModalLabel">Update Client</h5>
+                                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                      
+                                        <form action="updateclient" method="post" enctype="multipart/form-data" class="submitform">
+                
+                                            <div class="row">
+                                                <div class="col-md-2 mb-4">
+                                                    <div class="form-group input-container mb-1">
+                                                        <img src="imges/camera 1.png" alt="" class="input-icon" style="left: 23px;">
+                                                        <label for="clientname" class="input-label">Profile Image</label><br />
+                                                        <input type="file" class="col-12 form-input form-file-input" id="firstname" name="profile"
+                                                            placeholder="Enter First Name" >
+                                                     <input type="hidden" class="col-12 form-input " id="Registration" name="existingprofile" value="<%= client.profile %>">
+                                                            
+                                                    </div>
+                                 <a href="uploads/<%= client.profile %>" class="" ="_blank"><%= client.profile %></a>
+
+                                                </div>
+                                                <div class="col-md-4 ">
+                                                  <div class="form-group input-container mb-4">
+                                                      <img src="imges/user (1) 1.png" alt="" class="input-icon">
+                                  
+                                                      <label for="clientname" class="input-label">Client Name <span class="text-danger"> *</span></label><br />
+                                                      <input 
+                                  required type="text" class="col-12 form-input"  name="clientname"
+                                                      placeholder="Enter  Client Name" value="<%= client.clientname%>">
+                                                  </div>
+                                              </div>
+                                              <div class="col-md-4 ">
+                                                  <div class="form-group input-container mb-4">
+                                                      <img src="imges/user (1) 1.png" alt="" class="input-icon">
+                                  
+                                                      <label for="clientname" class="input-label">Client Type <span class="text-danger"> *</span></label><br />
+                                                      <select class="col-12 form-input " name="clienttype" id="clientname-select" required>
+                                                          <option value="" class="input-option"> Select Type</option>
+                                                          <option value="customer" class="input-option" <%= client.clienttype == 'customer' ? 'selected' : '' %> > Customer</option>
+                                                          <option value="broker" class="input-option"  <%= client.clienttype == 'broker' ? 'selected' : '' %>> Broker</option>
+                                                      </select>
+                                                  </div>
+                                              </div>
+                                              <div class="col-md-2 mb-4">
+                                                  <div class="form-group input-container mb-1">
+                                                      <img src="imges/camera 1.png" alt="" class="input-icon" style="left: 23px;">
+                                                      <label for="clientname" class="input-label">Invoice Templates<span class="text-danger"> *</span></label><br />
+                                                      <label class="switch">
+                                                          <input type="checkbox" id="mySwitch"  <%= client.invoicetemplates == 1 ? 'checked' : '' %>>
+                                                          <span class="slider round"></span>
+                                                        </label>
+                                                        <input type="hidden" id="switchValue" name="invoicetemplates" value="0">
+                                                          
+                                                  </div>
+                                  
+                                              </div>
+                                            </div>
+                
+                                            <div class=" text-center my-2">
+                                                <input type="hidden" name="id" value="<%= client._id %>">
+                                                <input type="submit" name="submit" class="creat-order col-md-3 col-8 border-0" value="Update Client" />
+                        
+                                            </div>
+                                        </form>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                        </tr>
+                        <% }) %>
+                </tbody>
+            </table>
+ 
+        </div>
+    </div>
+</div>
 
   
         
@@ -25,4 +182,19 @@
 
 </html>
 
-<%- include('footer') %>
+<%- include('footer') %> 
+<script>
+  document.addEventListener('DOMContentLoaded', (event) => {
+const switchElement = document.getElementById('mySwitch');
+const switchValue = document.getElementById('switchValue');
+
+// Set initial value based on the initial state of the checkbox
+switchValue.value = switchElement.checked ? '1' : '0';
+
+switchElement.addEventListener('change', () => {
+  switchValue.value = switchElement.checked ? '1' : '0';
+  console.log(`Switch is ${switchElement.checked ? 'on' : 'off'}, value: ${switchValue.value}`);
+});
+});
+
+</script>

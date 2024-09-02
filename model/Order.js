@@ -27,6 +27,7 @@ const stopSchema = new Schema({
     lumperfeedes: { type: String, required: false },
     lumperfeephoto: { type: String, required: false },
     deliveryaddressid: { type: String, required: false },
+ 
 
 });
 
@@ -47,7 +48,10 @@ const extradocSchema = new Schema({
     extradoc: { type: String, required: false }
 });
 const tripexpensesSchema = new Schema({
-    tripexpenses: { type: String, required: false }
+    expensename: { type: String, required: false },
+    expenseprice: { type: String, required: false },
+    description: { type: String, required: false },
+    tripexpenses: { type: String, required: false },
 });
 const tripSchema = new mongoose.Schema({
     clientname: { type: String, required: false },

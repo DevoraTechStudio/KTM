@@ -1,26 +1,178 @@
 <%- include('header') %>
 
-<style>
-    #financialdashboard{
-  background-color: var(--light-blue-color);
-  border-radius: 10px;
-  color: var(--white-color) !important;
-  padding-top: 4px;
+  <style>
+    #financialdashboard {
+      background-color: var(--light-blue-color);
+      border-radius: 10px;
+      color: var(--white-color) !important;
+      padding-top: 4px;
 
-}
-#financialdashboard span,#financialdashboard i{
-  color: var(--white-color) !important;
-}
-</style>
+    }
 
-<%- include('sidebar') %>
+    #financialdashboard span,
+    #financialdashboard i {
+      color: var(--white-color) !important;
+    }
+  </style>
 
-  
-        
-        </div>
+  <%- include('sidebar') %>
+
+    <!-- filter-->
+    <div class="row align-items-center mt-3 ">
+      <h1 class="dashboard-title col-md-3 d-none d-md-block text-satrt">Financial Dashboard</h1>
+      <div class="col-md-6  d-flex   justify-content-sm-end justify-content-center mt-4 mt-sm-0 align-items-center">
+          <form action="financialdashboard" method="get" class="row align-items-center  submitform">
+              <div class="col-sm-4 ">
+                  <div class="form-group input-container ">
+                      <input type="date"  style="padding: 12px;" class="col-12 form-input"name="tripstartdate"
+                     >
+                  </div>
+              </div>
+              <h5 class=" col-sm-1 text-center mt-2 mt-sm-0">To</h5>
+              <div class="col-sm-4  ">
+                  <div class="form-group input-container ">
+                      <input type="date"  style="padding: 12px;" class="col-12 form-input"name="tripenddate" 
+                     >
+                  </div>
+              </div>
+              <div class=" text-center  px-0 col-sm-3 mt-3 mt-sm-0">
+                  <input type="submit" name="submit" class="creat-order  border-0" value="Apply" style="margin-top: 0px;" />
+
+              </div>
+          </form>
+          </div>
+   <div class="col-md-3 d-flex justify-content-sm-end justify-content-center align-items-center  mt-md-0 mt-4">
+      <div class=" position-relative " style="cursor: pointer;">
+
+          <div class="filter-order mainfilter     me-sm-2 me-0 ">
+              <i class="ri-sound-module-line "></i> Filter
+          </div>
+          <div class="action-btn filter-display display" id="filter1">
+             
+                           <div class="d-flex flex-column justify-content-center">
+                              <a href="/financialdashboard?tripweek=''" class="Delivered-btn  actionfilterbtn mt-1"  style="border-radius: 0px;" > Last Week</a>
+                            
+                              <a href="/financialdashboard?tripmonth=''" class="Delivered-btn  actionfilterbtn  mt-1 "  style="border-radius: 0px;"> Last Month</a>
+                              <a href="/financialdashboard?tripyear=''" class="Delivered-btn   actionfilterbtn  mt-1 " style="border-radius: 0px;" > Last Year</a>
+                           </div>
+          
+                                      </div>
+       </div>
+   </div>
+         </div>
+
+
+         <!-- top box  -->
+         <% 
+         let displayText;
+         if (twoDaysAgo) {
+             displayText = `Compared to ${twoDaysAgo} Days`;
+         } else if (pastyear) {
+             displayText = 'Compared to Past Year';
+         } else if (pastmonth) {
+             displayText = 'Compared to Past Month';
+         } else if (pastweek) {
+             displayText = 'Compared to Past Week';
+         } else {
+             displayText = 'Compared to Last Month';
+         }
+     %>
+    <div class="row mt-5">
+      <div class="  col-xxl-3 col-md-6  mt-0 ">
+        <div class="orders">
+          <div class="d-flex justify-content-between ">
+            <h3>Total Drivers</h3>
+          </div>
+          <h4><%= inactiveDriversCount %></h4>
+          <div class="d-flex align-items-center">
+            <div class="d-flex align-items-center">
+              <h5 class="d-flex align-items-center px-1"
+                  style="<%= tripData[0].value === 'Increase' ? 
+                         'background-color: rgba(42, 179, 0, 0.1); color: rgba(42, 179, 0, 1);' : 
+                         'background-color: rgba(255, 0, 0, 0.1); color: rgba(255, 0, 0, 1);' %>">
+                <i class="fa-solid <%= tripData[0].value === 'Increase' ? 'fa-arrow-up' : 'fa-arrow-down' %> me-2"></i>
+                <%= tripData[0].ratio %>
+              </h5>
+              <p class="mt-2 ms-2"><%= displayText %></p>
+            </div>
+          </div>
+
+      </div>
     </div>
-</body>
+      <div class="  col-xxl-3 col-md-6  mt-4 mt-md-0   ">
+        <div class="orders">
+          <div class="d-flex justify-content-between ">
+            <h3>Income</h3>
+          </div>
 
-</html>
+          <h4>$<%= Completeincome %></h4>
+          <div class="d-flex align-items-center">
+            <div class="d-flex align-items-center">
+              <h5 class="d-flex align-items-center px-1"
+                  style="<%= tripData[0].value === 'Increase' ? 
+                         'background-color: rgba(42, 179, 0, 0.1); color: rgba(42, 179, 0, 1);' : 
+                         'background-color: rgba(255, 0, 0, 0.1); color: rgba(255, 0, 0, 1);' %>">
+                <i class="fa-solid <%= tripData[0].value === 'Increase' ? 'fa-arrow-up' : 'fa-arrow-down' %> me-2"></i>
+                <%= tripData[0].ratio %>
+              </h5>
+              <p class="mt-2 ms-2"><%= displayText %></p>
+            </div>
+          </div>
+        </div>
+        </div>
 
-<%- include('footer') %>
+      <div class="  col-xxl-3 col-md-6  mt-4 mt-xxl-0   ">
+        <div class="orders">
+          <div class="d-flex justify-content-between ">
+            <h3>Expenses</h3>
+          </div>
+          <h4>$<%= totalExpense %></h4>
+          <div class="d-flex align-items-center">
+            <div class="d-flex align-items-center">
+              <h5 class="d-flex align-items-center px-1"
+                  style="<%= tripData[0].value === 'Increase' ? 
+                         'background-color: rgba(42, 179, 0, 0.1); color: rgba(42, 179, 0, 1);' : 
+                         'background-color: rgba(255, 0, 0, 0.1); color: rgba(255, 0, 0, 1);' %>">
+                <i class="fa-solid <%= tripData[0].value === 'Increase' ? 'fa-arrow-up' : 'fa-arrow-down' %> me-2"></i>
+                <%= tripData[0].ratio %>
+              </h5>
+              <p class="mt-2 ms-2"><%= displayText %></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="  col-xxl-3 col-md-6   mt-4 mt-xxl-0  ">
+        <div class="orders">
+          <div class="d-flex justify-content-between ">
+            <h3>Profit</h3>
+          </div>
+          <h4><%= Profit %></h4>
+          <div class="d-flex align-items-center">
+            <div class="d-flex align-items-center">
+              <h5 class="d-flex align-items-center px-1"
+                  style="<%= tripData[0].value === 'Increase' ? 
+                         'background-color: rgba(42, 179, 0, 0.1); color: rgba(42, 179, 0, 1);' : 
+                         'background-color: rgba(255, 0, 0, 0.1); color: rgba(255, 0, 0, 1);' %>">
+                <i class="fa-solid <%= tripData[0].value === 'Increase' ? 'fa-arrow-up' : 'fa-arrow-down' %> me-2"></i>
+                <%= tripData[0].ratio %>
+              </h5>
+              <p class="mt-2 ms-2"><%= displayText %></p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+
+
+
+    </div>
+    </div>
+    </body>
+
+    </html>
+
+    <%- include('footer') %>
