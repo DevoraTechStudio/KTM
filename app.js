@@ -239,7 +239,7 @@ app.get("/edittrips",async (req, res) => {
     } else {
         res.redirect("/"); 
     }
-});
+});   
 app.post('/updatetrip', route);
 
 
