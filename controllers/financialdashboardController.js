@@ -183,8 +183,8 @@ const financialdashboard = async (req, res) => {
  console.log(Completeincome);
    const totalExpense = tripss
    .filter(trip => trip.tripstatus == 2)
-   .flatMap(trip => trip.stops)  // Flatten the array of stops
-   .reduce((total, stop) => total + parseFloat(stop.expenseprice || 0), 0);  // Sum up the expenseprice
+   .flatMap(trip => trip.tripexpenses)  // Flatten the array of stops
+   .reduce((total, tripexpensess) => total + parseFloat(tripexpensess.expenseprice || 0), 0);  // Sum up the expenseprice
 
    const Profit = Completeincome - totalExpense;
 // console.log(totalExpense);

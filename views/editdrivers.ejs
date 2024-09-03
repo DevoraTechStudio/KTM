@@ -53,7 +53,7 @@
                      <select type="tel"  disabled class="col-1 form-input select-dropdowen" style="padding: 15px 30px;" id="countery" name="countery"  placeholder="">
                         <option value="11"></option>
                         </select>
-                     <input type="tel" class="col-10 ms-3 form-input" style="padding: 15px 10px;" id="phonenumber" name="phonenumber" ="" placeholder="Enter Phone Number" value="<%= editdrivers.phonenumber %>">
+                     <input type="number" class="col-10 ms-3 form-input" style="padding: 15px 10px;" id="phonenumber" name="phonenumber" ="" placeholder="Enter Phone Number" value="<%= editdrivers.phonenumber %>">
 
                      </div>
                  </div>
@@ -128,7 +128,7 @@
                     <% if (editdrivers.truckinfo) { %>
                         <p><%= editdrivers.truckinfo.truckmodel %></p>
                     <% } %>
-                    <input type="hidden" class="col-12 form-input " name="existingtruckinfo" value="<%= editdrivers.truckinfo %>">
+                    <input type="hidden" class="col-12 form-input " name="existingtruckinfo" value="<%= editdrivers.truckinfo._id %>">
                 </div>
             </div>
 
@@ -148,7 +148,7 @@
                     <% if (editdrivers.trailerinfo) { %>
                         <p><%= editdrivers.trailerinfo.trailermodel %></p>
                     <% } %>
-                    <input type="hidden" class="col-12 form-input " name="existingtrailerinfo" value="<%= editdrivers.trailerinfo %>">
+                    <input type="hidden" class="col-12 form-input " name="existingtrailerinfo" value="<%= editdrivers.trailerinfo._id %>">
                 </div>
             </div>
         <div class="col-md-4 mb-4">

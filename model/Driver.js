@@ -1,5 +1,4 @@
 const mongoose = require('mongoose');
-
 const DriverSchema = new mongoose.Schema({
     firstname: { type: String, required: true },
     lastname: { type: String, required: true },
@@ -12,8 +11,8 @@ const DriverSchema = new mongoose.Schema({
     driverbirthdate: { type: String, required: true },
     driverhiredate: { type: String, required: true },
     leaseagreement: { type: String, required: true },
-    truckinfo: { type: String, required: false,ref: 'Truck'},
-    trailerinfo: { type: String, required: false,ref: 'Trailer' },
+    truckinfo: { type: String, required: false, ref: 'Truck'},
+    trailerinfo: { type: String, required: false, ref: 'Trailer' },
     leaseagreementexpiry: { type: String, required: true },
     rulesandregulation: { type: String, required: true },
     rulesandregulationexpiry: { type: String, required: true },

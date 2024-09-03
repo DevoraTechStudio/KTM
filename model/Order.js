@@ -54,7 +54,7 @@ const tripexpensesSchema = new Schema({
     tripexpenses: { type: String, required: false },
 });
 const tripSchema = new mongoose.Schema({
-    clientname: { type: String, required: false },
+    clientname: { type: String, required: false,ref: 'Client'},
     productrate: { type: String, required: true },
     linerate: { type: String, required: false },
     detention: { type: String, required: false },
@@ -71,7 +71,7 @@ const tripSchema = new mongoose.Schema({
 
     truckinfo: { type: String, required: false,ref: 'Truck' },
     trailerinfo: { type: String, required: false,ref: 'Trailer' },
-    drivername: { type: String, required: false, ref: 'Driver' },
+    drivername: { type: String, required: false, ref: 'Driver' }, 
     // drivername: { type: Schema.Types.ObjectId, ref: 'Driver' },
     tripenddate: { type: String, required: true },
     tripstartdate: { type: String, required: true },

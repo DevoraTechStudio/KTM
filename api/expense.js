@@ -45,7 +45,7 @@ const expense = async (req, res) => {
             }];
             
             // Step 1: Ensure the field exists by initializing it if necessary
-            await trip.updateOne(
+            await trip.updateOne( 
                 { _id: tripid },
                 { $setOnInsert: { tripexpenses: [] } }, // Initialize tripexpenses field if it does not exist
                 { upsert: true }

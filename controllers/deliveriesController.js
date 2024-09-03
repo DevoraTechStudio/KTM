@@ -295,15 +295,19 @@ const uploadtripexpenses = async (req, res) => {
                 req.session.error = 'Error uploading files: ' + err.message;
                 return res.redirect('/deliveries');
             }
-            const tripid = req.body.tripid; // Assuming tripid is sent in the request body
+            const {tripid,  expensename, expenseprice, description } = req.body;
             const tripexpensess = req.files['tripexpenses']; // Array of uploaded files
             
             // Create an array of file paths or data
             const tripexpensesData = tripexpensess.map(file => ({
-             tripexpenses: `${file.filename}` // Correctly set the file path
+             tripexpenses: `${file.filename}` ,// Correctly set the file path
+             expensename:expensename,
+             expenseprice:expenseprice,
+             description:description,
+           
             }));
             // console.log(tripexpensesData);
-            
+             
             // Find the trip by tripid and update the tripexpenses field
          // Step 1: Ensure the field exists by initializing it if necessary
 await trip.updateOne(

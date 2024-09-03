@@ -136,19 +136,28 @@
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/user (1) 1.png" alt="" class="input-icon">
                                     <label for="clientname" class="input-label">Client Name<span class="text-danger"> *</span></label><br />
-                                    <select class="col-12 form-input " name="clientname" id="clientname-select"  disabled>
+                                    <!-- <select class="col-12 form-input " name="clientname" id="clientname-select"  disabled>
                                         <option value="" class="input-option"> Client Name</option>
-                                        <option value="ruan" class="input-option" <%= edittrip.clientname == 'ruan' ? 'selected' : '' %> > Ruan</option>
-                                        <option value="nepal" class="input-option"  <%= edittrip.clientname == 'nepal' ? 'selected' : '' %>> Nepal</option>
+                                        <% clients.forEach(client => { %>
+                                            <option value="<%= client._id %>" class="input-option" <%= edittrip.clientname == client._id.toString() ? 'selected' : '' %>"><%= client.clientname %></option>
+                                        <% }) %>
+                                    </select> -->
+
+                                    <select class="col-12 form-input " name="clientname"  disabled id="clientname-select">
+                                        <option value="" class="input-option"> Client Name</option>
+
+                                        <% clients.forEach(client => { %>
+                                            <option value="<%= client._id %>" class="input-option" data-attribute="<%= client.invoicetemplates %>" <%= edittrip.clientname == client._id.toString() ? 'selected' : '' %>><%= client.clientname %></option>
+                                        <% }) %>
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-md-4"> 
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/Mask group (2).png" alt="" class="input-icon">
                                     <label for="tripid" class="input-label">Customer Trip ID<span class="text-danger"> *</span></label><br />
                                     <input type="text" class="col-12 form-input" id="tripid" name="tripid" 
-                                     value="<%= edittrip.uniquetripid %>"  >
+                                     value="<%= edittrip.uniquetripid %>"  disabled >
                                 </div>
                             </div>
                             <div class="col-md-4">
@@ -156,7 +165,7 @@
                                     <img src="imges/Mask group (3).png" alt="" class="input-icon">
                                     <label for="productrate" class="input-label">Product Rate<span class="text-danger"> *</span></label><br />
                                     <input type="text" class="col-12 form-input" id="productrate" name="productrate" 
-                                        placeholder="Enter Product Rate"  value="<%= edittrip.productrate %>" >
+                                        placeholder="Enter Product Rate"  value="<%= edittrip.productrate %>" disabled >
                                 </div>
                             </div>
                         </div>
@@ -167,7 +176,7 @@
                                     <img src="imges/linerate.png" alt="" class="input-icon">
                                     <label for="clientname" class="input-label">Line Rate</label><br />
                                     <input type="text" class="col-12 form-input" id="productrate" name="linerate" 
-                                    placeholder="Enter Line Rate"  value="<%= edittrip.linerate %>">
+                                    placeholder="Enter Line Rate"  value="<%= edittrip.linerate %>" disabled>
                                 </div>
                             </div>
                         
@@ -176,7 +185,7 @@
                                     <img src="imges/detention.png" alt="" class="input-icon">
                                     <label for="productrate" class="input-label">Detention</label><br />
                                     <input type="text" class="col-12 form-input" id="productrate" name="detention"
-                                        placeholder="Enter Detention "  <%= edittrip.detention %> >
+                                        placeholder="Enter Detention "  value="<%= edittrip.detention %>" disabled  >
                                 </div>
                             </div>
                             <div class="col-md-4">
@@ -184,7 +193,7 @@
                                     <img src="imges/fule.png" alt="" class="input-icon">
                                     <label for="productrate" class="input-label">Fuel</label><br />
                                     <input type="text" class="col-12 form-input" id="productrate" name="fule"
-                                        placeholder="Enter Fule"  <%= edittrip.fule %>>
+                                        placeholder="Enter Fule"  value="<%= edittrip.fule %>" disabled>
                                 </div>
                             </div>
                         </div>
@@ -252,7 +261,7 @@
                                     <img src="imges/clock 1.png" alt="" class="input-icon">
                                     <label for="tripid" class="input-label"> Temperture Set Time</label><br />
                                     <input type="text" style="background-color: rgba(243, 243, 243, 1);" class="col-12 form-input temperature" name="temperaturetime"
-                                        placeholder="Enter Time" disabled value="<%= edittrip.temperaturetime %>">
+                                        placeholder="Enter Time" disabled value="<%= edittrip.temperaturetime %>" >
                                 </div>
                             </div>
                         </div>
@@ -264,7 +273,7 @@
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/user (1) 1.png" alt="" class="input-icon">
                                     <label for="time" class="input-label">Driver Name<span class="text-danger"> *</span></label><br />
-                                    <select class="col-12 form-input " name="drivername" >
+                                    <select class="col-12 form-input " name="drivername"  disabled>
                                         <option value=" Driver Name" class="input-option"> Driver Name
                                         </option>
                                         <% driver.forEach(drivers => { %>
@@ -279,7 +288,7 @@
                             <div class="form-group input-container mb-4">
                                 <label for="time" class="input-label">Tender Confirmation<span class="text-danger"> *</span></label><br />
                                 <input type="text" class="col-12 form-input"name="tenderconfirmation"
-                                placeholder="Type here..."  value="<%= edittrip.tenderconfirmation %>" >
+                                placeholder="Type here..."  value="<%= edittrip.tenderconfirmation %>" disabled >
                             </div>
                         </div>
                         <div class="col-lg-1  p-0" style="margin-top: 33px;">
@@ -294,14 +303,14 @@
                                 <div class="form-group input-container mb-4">
                                     <label for="time" class="input-label">Trip Start Date*<span class="text-danger"> *</span></label><br />
                                     <input type="date"  style="padding: 15px 12px;" class="col-12 form-input"name="tripstartdate"
-                                    value="<%= edittrip.tripstartdate %>" >
+                                    value="<%= edittrip.tripstartdate %>" disabled >
                                 </div>
                             </div>
                             <div class="col-xl-2 col-md-6  ">
                                 <div class="form-group input-container mb-4">
                                     <label for="time" class="input-label">Trip End Date*<span class="text-danger"> *</span></label><br />
                                     <input type="date"  style="padding: 15px 12px;" class="col-12 form-input"name="tripenddate"
-                                    value="<%= edittrip.tripenddate %>" >
+                                    value="<%= edittrip.tripenddate %>" disabled >
                                 </div>
                             </div>
 
@@ -533,15 +542,27 @@ document.querySelectorAll('.searchTextField').forEach(function(field) {
 
 <script>
     
-  document.getElementById('clientname-select').addEventListener('change', function() {
-    var selectedValue = this.value;
+    document.addEventListener('DOMContentLoaded', function() {
+    var clientSelect = document.getElementById('clientname-select');
     var lineRateField = document.getElementById('ruanfiled');
-    if (selectedValue === 'ruan') {
-        lineRateField.classList.remove('display');
-    } else {
-        lineRateField.classList.add('display');
+
+    function updateLineRateField() {
+        var selectedOption = clientSelect.options[clientSelect.selectedIndex];
+        var selectedAttribute = selectedOption.getAttribute('data-attribute');
+
+        if (selectedAttribute === '1') {
+            lineRateField.classList.remove('display');
+        } else {
+            lineRateField.classList.add('display');
+        }
     }
-  });
+
+    // Add event listener for change event
+    clientSelect.addEventListener('change', updateLineRateField);
+
+    // Call the function initially to check the default selected option
+    updateLineRateField();
+});
 
 
 

@@ -243,7 +243,25 @@ const updatedriver = async (req, res) => {
             const {leaseagreement,rulesandregulation, insurance,drugtest,driverfrontside,driverbackside,dotmedical,substances,driverimg} = req.files;
 
             const updatedFields = {
-                firstname,lastname,countery,phonenumber,email,password,driveraddress,driverbirthdate,driverhiredate,leaseagreementexpiry,rulesandregulationexpiry,insuranceexpiry,drugtestexpiry,driverfrontsideexpiry,driverbacksideexpiry,dotmedicalexpiry,substancesexpiry,trailerinfo,truckinfo,existingtruckinfo,existingtrailerinfo,
+                firstname,
+        lastname,
+        countery,
+        phonenumber,
+        email,
+        password,
+        driveraddress,
+        driverbirthdate,
+        driverhiredate,
+        leaseagreementexpiry,
+        rulesandregulationexpiry,
+        insuranceexpiry,
+        drugtestexpiry,
+        driverfrontsideexpiry,
+        driverbacksideexpiry,
+        dotmedicalexpiry,
+        substancesexpiry,
+        trailerinfo:trailerinfo || existingtrailerinfo, // Use existing if new is not provided
+        truckinfo:  truckinfo || existingtruckinfo  
             
 
             };
@@ -297,8 +315,9 @@ const updatedriver = async (req, res) => {
             );
          }
        
-            const assigntruck = await Truck.findByIdAndUpdate(truckinfo, asigntrucks, { new: true });
+            const asigntruck = await Truck.findByIdAndUpdate(truckinfo, asigntrucks, { new: true });
         }else{
+            console.log(existingtruckinfo);
             const asigntruck = await Truck.findByIdAndUpdate(existingtruckinfo, asigntrucks, { new: true });
 
         }

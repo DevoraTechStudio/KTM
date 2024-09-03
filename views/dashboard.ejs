@@ -278,7 +278,7 @@
                                                 }
                             
                                                 // Determine style based on clientName
-                                                if (event.clientName === 'ruan') {
+                                                if (event.clientName === 'Ruan') {
                                                     cellStyle = 'background-color: rgba(17, 85, 204, 1);  ';
                                                 }
                                                 if (event.type === 'Leave') {
@@ -387,7 +387,7 @@
 >
                                           <div class="me-5">
                                                 <p class="mb-1 mt-2 ">Client</p>
-                                                <h6><%= trip.clientname %></h6>
+                                                <h6><%= trip.clientname.clientname %></h6>
                                           </div>
                                           <div class="ms-5">
                                                 <p class="mb-1 mt-2">Trip Date</p>
@@ -502,7 +502,7 @@
                                 <% trips.forEach(trip => { %>
                                 <tr>
                                     <td scope="row" class="history-td">#<%= trip.uniquetripid %></td>
-                                    <td><%= trip.clientname %></td>
+                                    <td><%= trip.clientname.clientname %></td>
                                     <td>
                                         <%= trip.drivername && trip.drivername.firstname ? trip.drivername.firstname : '' %>
                                         <%= trip.drivername && trip.drivername.lastname ? trip.drivername.lastname : '' %>

@@ -2,8 +2,8 @@
 
 <link href="https://fonts.googleapis.com/css?family=Rubik:300,400,500,600%7CIBM+Plex+Sans:300,400,500,600,700" rel="stylesheet">
    <!-- Include Google Maps API script -->
-   <script type="text/javascript" async=""
-	src="https://maps.googleapis.com/maps/api/js?v=3.exp&key=AIzaSyB9uXDL7cIWZE6WW-Kf0qN9h9mvMA03rxI&amp;libraries=places&amp;callback=initialize"></script>
+   <!-- <script type="text/javascript" async=""
+	src="https://maps.googleapis.com/maps/api/js?v=3.exp&key=AIzaSyB9uXDL7cIWZE6WW-Kf0qN9h9mvMA03rxI&amp;libraries=places&amp;callback=initialize"></script> -->
 <script>
     function Createtrip() {
 
@@ -132,18 +132,21 @@
                     <div class="mt-4 form-box">
 
                         <div class="row">
-                            <div class="col-md-4">
+                            <div class="col-md-3">
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/user (1) 1.png" alt="" class="input-icon">
                                     <label for="clientname" class="input-label">Client Name<span class="text-danger"> *</span></label><br />
                                     <select class="col-12 form-input " name="clientname" id="clientname-select" required>
                                         <option value="" class="input-option"> Client Name</option>
-                                        <option value="ruan" class="input-option"> Ruan</option>
-                                        <option value="nepal" class="input-option"> Nepal</option>
+                                        <!-- <option value="ruan" class="input-option"> Ruan</option>
+                                        <option value="nepal" class="input-option"> Nepal</option> -->
+                                        <% clients.forEach(client => { %>
+                                            <option value="<%= client._id %>" class="input-option" data-attribute="<%= client.invoicetemplates %>"><%= client.clientname %></option>
+                                        <% }) %>
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-md-3">
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/Mask group (2).png" alt="" class="input-icon">
                                     <label for="tripid" class="input-label">Customer Trip ID<span class="text-danger"> *</span></label><br />
@@ -151,7 +154,7 @@
                                      value="<%= tripid %>" readonly >
                                 </div>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-md-3">
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/Mask group (3).png" alt="" class="input-icon">
                                     <label for="productrate" class="input-label">Product Rate<span class="text-danger"> *</span></label><br />
@@ -159,65 +162,69 @@
                                         placeholder="Enter Product Rate" required>
                                 </div>
                             </div>
-                        </div>
-
-                        <div class="row display" id="ruanfiled">
-                            <div class="col-md-4">
+                            <div class="col-md-3">
                                 <div class="form-group input-container mb-4">
-                                    <img src="imges/linerate.png" alt="" class="input-icon">
-                                    <label for="clientname" class="input-label">Line Rate</label><br />
-                                    <input type="text" class="col-12 form-input" id="productrate" name="linerate" 
-                                    placeholder="Enter Line Rate" >
-                                </div>
-                            </div>
-                        
-                            <div class="col-md-4">
-                                <div class="form-group input-container mb-4">
-                                    <img src="imges/detention.png" alt="" class="input-icon">
-                                    <label for="productrate" class="input-label">Detention</label><br />
-                                    <input type="text" class="col-12 form-input" id="productrate" name="detention"
-                                        placeholder="Enter Detention " >
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-group input-container mb-4">
-                                    <img src="imges/fule.png" alt="" class="input-icon">
-                                    <label for="productrate" class="input-label">Fuel</label><br />
-                                    <input type="text" class="col-12 form-input" id="productrate" name="fule"
-                                        placeholder="Enter Fule" >
-                                </div>
-                            </div>
-                        </div>
-                      
-
-
-                        <div class="row">
-                            <div class="col-xxl-3 col-md-6  ">
-                                <div class="form-group input-container mb-4">
-                                    <img src="imges/Mask group (4).png" alt="" class="input-icon">
-                                    <label for="droppointt" class="input-label">Truck Info<span class="text-danger"> *</span></label><br />
-                                    <select class="col-12 form-input " name="truckinfo" required>
-                                        <option value="" class="input-option">Select Truck</option>
-
-                                        <% truck.forEach(trucks => { %>
-                                        <option value="<%= trucks._id %>" class="input-option"><%= trucks.truckmodel %></option>
+                                    <img src="imges/user (1) 1.png" alt="" class="input-icon">
+                                    <label for="drivername" class="input-label">Driver Name<span class="text-danger"> *</span></label><br />
+                                    <select class="col-12 form-input" name="drivername" id="drivername" required>
+                                        <option value="">Driver Name</option>
+                                        <% driver.forEach(drivers => { %>
+                                            <option value="<%= drivers._id %>" data-truck="<%= drivers.truckinfo %>" data-trailer="<%= drivers.trailerinfo %>"><%= drivers.firstname %>&nbsp;<%= drivers.lastname %></option>
                                         <% }) %>
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-xxl-3 col-md-6  ">
-                                <div class="form-group input-container mb-4">
-                                    <img src="imges/Frame 1000005506.png" alt="" class="input-icon">
-                                    <label for="tripid" class="input-label">Trailer Info<span class="text-danger"> *</span></label><br />
-                                    <select class="col-12 form-input " name="trailerinfo" id="trailerinfo" required>
-                                        <option value="" class="input-option">Select Trailer</option>
-
-                                        <% trailer.forEach(trailers => { %>
-                                        <option value="<%= trailers._id %>" type="<%= trailers.trailertype %>" class="input-option"><%= trailers.trailermodel %></option>
-                                        <% }) %>
-                                    </select>
+                            
+                            <div class="row display" id="ruanfiled">
+                                <div class="col-md-4">
+                                    <div class="form-group input-container mb-4">
+                                        <img src="imges/linerate.png" alt="" class="input-icon">
+                                        <label for="linerate" class="input-label">Line Rate</label><br />
+                                        <input type="text" class="col-12 form-input" id="linerate" name="linerate" placeholder="Enter Line Rate">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group input-container mb-4">
+                                        <img src="imges/detention.png" alt="" class="input-icon">
+                                        <label for="detention" class="input-label">Detention</label><br />
+                                        <input type="text" class="col-12 form-input" id="detention" name="detention" placeholder="Enter Detention">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group input-container mb-4">
+                                        <img src="imges/fule.png" alt="" class="input-icon">
+                                        <label for="fule" class="input-label">Fuel</label><br />
+                                        <input type="text" class="col-12 form-input" id="fule" name="fule" placeholder="Enter Fuel">
+                                    </div>
                                 </div>
                             </div>
+                            
+                            <div class="row">
+                                <div class="col-xxl-3 col-md-6">
+                                    <div class="form-group input-container mb-4">
+                                        <img src="imges/Mask group (4).png" alt="" class="input-icon">
+                                        <label for="truckinfo" class="input-label">Truck Info<span class="text-danger"> *</span></label><br />
+                                        <select class="col-12 form-input" name="truckinfo" id="truckinfo" required>
+                                            <option value="">Select Truck</option>
+                                            <% truck.forEach(trucks => { %>
+                                                <option value="<%= trucks._id %>"><%= trucks.truckmodel %></option>
+                                            <% }) %>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-xxl-3 col-md-6">
+                                    <div class="form-group input-container mb-4">
+                                        <img src="imges/Frame 1000005506.png" alt="" class="input-icon">
+                                        <label for="trailerinfo" class="input-label">Trailer Info<span class="text-danger"> *</span></label><br />
+                                        <select class="col-12 form-input" name="trailerinfo" id="trailerinfo" required>
+                                            <option value="">Select Trailer</option>
+                                            <% trailer.forEach(trailers => { %>
+                                                <option value="<%= trailers._id %>"><%= trailers.trailermodel %></option>
+                                            <% }) %>
+                                        </select>
+                                    </div>
+                                </div>
+                            
                         
 
                             <div class="col-xxl-3 col-md-6   d-flex position-relative">
@@ -260,19 +267,7 @@
                         <div class="row justify-content-between">
                          
 
-                            <div class="col-xl-4 col-md-6 ">
-                                <div class="form-group input-container mb-4">
-                                    <img src="imges/user (1) 1.png" alt="" class="input-icon">
-                                    <label for="time" class="input-label">Driver Name<span class="text-danger"> *</span></label><br />
-                                    <select class="col-12 form-input " name="drivername" required>
-                                        <option value=" Driver Name" class="input-option"> Driver Name
-                                        </option>
-                                        <% driver.forEach(drivers => { %>
-                                            <option value="<%= drivers._id %>" class="input-option"><%= drivers.firstname %>&nbsp;<%= drivers.lastname %></option>
-                                            <% }) %>
-                                    </select>
-                                </div>
-                            </div>
+                         
 
                       <div class="d-flex col-xl-4  col-md-6 col-12">
                         <div class="col-md-10 me-2">
@@ -290,14 +285,14 @@
                             </div>
                         </div>
                       </div>
-                            <div class="col-xl-2 col-md-6 ">
+                            <div class="col-xl-4 col-md-6 ">
                                 <div class="form-group input-container mb-4">
                                     <label for="time" class="input-label">Trip Start Date*<span class="text-danger"> *</span></label><br />
                                     <input type="date"  style="padding: 15px 12px;" class="col-12 form-input"name="tripstartdate"
                                    required>
                                 </div>
                             </div>
-                            <div class="col-xl-2 col-md-6  ">
+                            <div class="col-xl-4 col-md-6  ">
                                 <div class="form-group input-container mb-4">
                                     <label for="time" class="input-label">Trip End Date*<span class="text-danger"> *</span></label><br />
                                     <input type="date"  style="padding: 15px 12px;" class="col-12 form-input"name="tripenddate"
@@ -489,24 +484,38 @@ document.querySelectorAll('.searchTextField').forEach(function(field) {
 });
 </script>
 
-<script type="text/javascript" loading='async'
-src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBr-ImSqdhSxrsVBH9RTOdS4q2dZsWg9L8&libraries=places&callback=initialize" async defer></script>
+<script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBr-ImSqdhSxrsVBH9RTOdS4q2dZsWg9L8&libraries=places&callback=initialize" async defer></script>
 
 <script>
     
+    document.addEventListener('DOMContentLoaded', function() {
+    const driverSelect = document.getElementById('drivername');
+    const truckSelect = document.getElementById('truckinfo');
+    const trailerSelect = document.getElementById('trailerinfo');
+
+    driverSelect.addEventListener('change', function() {
+        const selectedDriver = driverSelect.options[driverSelect.selectedIndex];
+        const truckId = selectedDriver.getAttribute('data-truck');
+        const trailerId = selectedDriver.getAttribute('data-trailer');
+
+        truckSelect.value = truckId;
+        trailerSelect.value = trailerId;
+    });
+});
+
+
+
   document.getElementById('clientname-select').addEventListener('change', function() {
-    var selectedValue = this.value;
+    var selectedOption = this.options[this.selectedIndex];
+    var selectedAttribute = selectedOption.getAttribute('data-attribute');
     var lineRateField = document.getElementById('ruanfiled');
-    if (selectedValue === 'ruan') {
+    
+    if (selectedAttribute === '1') {
         lineRateField.classList.remove('display');
     } else {
         lineRateField.classList.add('display');
     }
-  });
-
-
-
-
+});
 
 
 document.getElementById('trailerinfo').addEventListener('change', function() {

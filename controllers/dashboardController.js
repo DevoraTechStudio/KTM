@@ -151,14 +151,14 @@ const dashboard = async (req, res) => {
         // console.log()
 
         if (tripstatus) {
-            trips = await trip.find({ tripstatus: tripstatus }).populate('drivername').populate('truckinfo')
+            trips = await trip.find({ tripstatus: tripstatus }).populate('drivername').populate('truckinfo').populate('clientname')
             .populate('trailerinfo').exec();
         }else {
             trips = await trip.find().populate('drivername').populate('truckinfo')
-            .populate('trailerinfo').exec();
+            .populate('trailerinfo').populate('clientname').exec();
         }
         booktrips = await trip.find().populate('drivername').populate('truckinfo')
-        .populate('trailerinfo').exec();
+        .populate('trailerinfo').populate('clientname').exec();
     
         const plannedTripCount = tripss.filter(trip => trip.tripstatus == 0).length;
         const ongoingTripCount = tripss.filter(trip => trip.tripstatus == 1).length;
@@ -310,26 +310,25 @@ const getDriversTripsAndLeaves = async () => {
             const trips = await trip.find({
                 drivername: driver._id, // Replace `drivername` with your actual field name
                 tripstatus: { $in: ['0', '1'] } // Adjust according to your status field values
-            });
+            }).populate('clientname').exec();
 
        
             for (const trip of trips) {
                 const driver = await Driver.findById(trip.drivername);
                 const driverName = driver ? `${driver.firstname} ${driver.lastname}` : 'Unknown';
 
-               
-
+         
                 allTrips.push({
                     tripstartdate: trip.tripstartdate,
                     tripenddate: trip.tripenddate,
                     driverid: trip.drivername,
 
                     drivername: driverName, // Update to use driverName
-                    clientname: trip.clientname,
+                    clientname: trip.clientname.clientname,
                     stops: trip.stops
                 });
             }
-
+console.log(allTrips);
 
             // Find leaves associated with the current driver
             const leaves = await driverleave.find({
@@ -348,7 +347,7 @@ const getDriversTripsAndLeaves = async () => {
                     leaveStartDate: leave.startdate,
                     leaveEndDate: leave.enddate,
                     driverid: leave.driverid,
-                });
+                }); 
             }
         }
 
@@ -369,18 +368,39 @@ const getDriversTripsAndLeaves = async () => {
 
 // Function to calculate min and max dates
 function calculateMinMaxDates(drivertrips, leaves) {
-    const allStartDates = drivertrips.map(trip => new Date(trip.tripstartdate))
-        .concat(leaves.map(leave => new Date(leave.leaveStartDate)));
-    const allEndDates = drivertrips.map(trip => new Date(trip.tripenddate))
-        .concat(leaves.map(leave => new Date(leave.leaveEndDate)));
+    // const allStartDates = drivertrips.map(trip => new Date(trip.tripstartdate))
+    //     .concat(leaves.map(leave => new Date(leave.leaveStartDate)));
+    // const allEndDates = drivertrips.map(trip => new Date(trip.tripenddate))
+    //     .concat(leaves.map(leave => new Date(leave.leaveEndDate)));
 
-    const minStartDate = new Date(Math.min(...allStartDates));
-    const maxEndDate = new Date(Math.max(...allEndDates));
+        const allTripStartDates = drivertrips.map(trip => new Date(trip.tripstartdate));
+        const allTripEndDates = drivertrips.map(trip => new Date(trip.tripenddate));
+        
+        const allLeaveStartDates = leaves.map(leave => new Date(leave.leaveStartDate));
+        const allLeaveEndDates = leaves.map(leave => new Date(leave.leaveEndDate));
 
-    return {
-        minStartDate: minStartDate.toISOString().split('T')[0], // Format to YYYY-MM-DD
-        maxEndDate: maxEndDate.toISOString().split('T')[0] // Format to YYYY-MM-DD
-    };
+        const hasTrips = allTripStartDates.length > 0 || allTripEndDates.length > 0;
+    
+        // If there are trips, use trip dates; otherwise, use leave dates
+        const startDates = hasTrips ? allTripStartDates : allLeaveStartDates;
+        const endDates = hasTrips ? allTripEndDates : allLeaveEndDates;
+    
+        // Return null if no valid dates are found
+        if (startDates.length === 0 || endDates.length === 0) {
+            return {
+                minStartDate: null,
+                maxEndDate: null
+            };
+        }
+    
+        // Calculate min and max dates
+        const minStartDate = new Date(Math.min(...startDates));
+        const maxEndDate = new Date(Math.max(...endDates));
+    
+        return {
+            minStartDate: minStartDate.toISOString().split('T')[0], // Format to YYYY-MM-DD
+            maxEndDate: maxEndDate.toISOString().split('T')[0] // Format to YYYY-MM-DD
+        };
 }
 
 // Call the function to execute

@@ -112,7 +112,7 @@
                                                 <div class="d-flex justify-content-between align-items-center  p-3 ">
                                                     <div>
                                                         <p style="color: black;" class="mt-0">
-                                                            <%= trip.clientname %>
+                                                            <%= trip.clientname.clientname %>
                                                         </p>
                                                         <h5 style="color: rgba(1, 98, 177, 1);">#KTM<%=
                                                                 trip.uniquetripid %>
@@ -722,7 +722,48 @@
                                                                             placeholder="Enter First Name" required=""
                                                                             onchange="uploadImage('form5')">
                                                                     </div>
+<!-- Modal -->
+                                                            <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                                                <div class="modal-dialog modal-dialog-centered">
+                                                                <div class="modal-content">
+                                                                    <div class="modal-header">
+                                                                    <h1 class="modal-title fs-5" id="exampleModalLabel">Add Expense</h1>
+                                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                                    </div>
+                                                                    <div class="modal-body">
+                                                                    <div class="row">
+                                                                        <div class="col-md-6 ">
+                                                                            <div class="form-group input-container mb-4">
+                                                                                <label for="tripid" class="input-label">Expense Name<span class="text-danger"> *</span></label><br />
+                                                                                <input type="text" class=" form-input"  name="expensename" 
+                                                                                 value="" placeholder="Enter Expense Name" required style="padding: 12px 9px;" >
+                                                                            </div>
+                                                                        </div>
 
+                                                                            <div class="col-md-6 ">
+                                                                                <div class="form-group input-container mb-4">
+                                                                                    <label for="time" class="input-label">Price<span class="text-danger"> *</span></label><br />
+                                                                                    <input type="text" class=" form-input"name="expenseprice"
+                                                                                    placeholder="Price" required   style="padding: 12px 9px;" >
+                                                                                </div>
+                                                                            </div>
+                                                                    </div>
+                                                                        
+                                                                          <div class="col-md-12 ">
+                                                                            <div class="form-group input-container mb-4">
+                                                                                <label for="tripid" class="input-label">Description<span class="text-danger"> *</span></label><br />
+                                                                      
+                                                                                 <textarea  type="text" class="col-12 form-input"  name="description" 
+                                                                                 value="" placeholder="Typing here..." required  style="padding: 12px 9px;" ></textarea>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="modal-footer justify-content-center">
+                                                                    <input type="submit" name="submit" class="creat-order col-md-3 col-8 border-0" value="Submit" />
+                                                                    </div>
+                                                                </div>
+                                                                </div>
+                                                            </div>
                                                                     <div class="tripidinput"></div>
                                                                 </form>
                                                             </div>
@@ -798,13 +839,13 @@
 
                                         <script>
                                             function uploadImage(formId) {
-                                                const form = document.querySelector(`form[data-form-id="${formId}"]`);
-                                                if (form) {
-                                                    form.submit();
-                                                } else {
-                                                    console.error('Form with data-form-id not found:', formId);
-                                                }
-                                            }
+    const form = document.querySelector(`form[data-form-id="${formId}"]`);
+    if (formId === 'form5') {
+        $('#exampleModal').modal('show');
+    } else {
+        form.submit();
+    }
+}
 
                                             
   
@@ -926,7 +967,7 @@
                                             <div class="dropdown position-absolute top-0 end-0 mt-2">
                                             <img src="imges/3dot.png" alt="" style="width: 20px; height: 20px;" class="dropdown-toggle" type="button" id="dropdownMenuButton${index}" data-bs-toggle="dropdown" aria-expanded="false">
                                             <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton${index}">
-                                            <li><a class="dropdown-item" href="uploads/${tenderimg.tenderimg}" id="tenderimglink-${index}">View</a></li>
+                                            <li><a class="dropdown-item" target="_blank" href="uploads/${tenderimg.tenderimg}" id="tenderimglink-${index}">View</a></li>
                                             <li><a class="dropdown-item" href="uploads/${tenderimg.tenderimg}" download="">Download</a></li>
                                             <li><a class="dropdown-item text-danger" href="/delettenderimg/${tripid}/${tenderimg._id}" id="tenderimgdelet-${index}">Delete</a></li>
                                             </ul>
@@ -983,7 +1024,7 @@
                                             <div class="dropdown position-absolute top-0 end-0 mt-2">
                                             <img src="imges/3dot.png" alt="" style="width: 20px; height: 20px;" class="dropdown-toggle" type="button" id="dropdownMenuButton${index}" data-bs-toggle="dropdown" aria-expanded="false">
                                             <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton${index}">
-                                            <li><a class="dropdown-item" href="uploads/${deliveryproof.deliveryproof}" id="deliveryprooflink-${index}">View</a></li>
+                                            <li><a class="dropdown-item" target="_blank" href="uploads/${deliveryproof.deliveryproof}" id="deliveryprooflink-${index}">View</a></li>
                                             <li><a class="dropdown-item" href="uploads/${deliveryproof.deliveryproof}" download="">Download</a></li>
                                             <li><a class="dropdown-item text-danger" href="/deletdeliveryproof/${tripid}/${deliveryproof._id}" id="deliveryproofdelet-${index}">Delete</a></li>
                                             </ul>
@@ -1044,7 +1085,7 @@
                                             <div class="dropdown position-absolute top-0 end-0 mt-2">
                                             <img src="imges/3dot.png" alt="" style="width: 20px; height: 20px;" class="dropdown-toggle" type="button" id="dropdownMenuButton${index}" data-bs-toggle="dropdown" aria-expanded="false">
                                             <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton${index}">
-                                            <li><a class="dropdown-item" href="uploads/${lumperfee.lumperfee}" id="lumperfeelink-${index}">View</a></li>
+                                            <li><a class="dropdown-item" target="_blank" href="uploads/${lumperfee.lumperfee}" id="lumperfeelink-${index}">View</a></li>
                                             <li><a class="dropdown-item" href="uploads/${lumperfee.lumperfee}" download="">Download</a></li>
                                             <li><a class="dropdown-item text-danger" href="/deletlumper/${tripid}/${lumperfee._id}" id="lumperfeedelet-${index}">Delete</a></li>
                                             </ul>
@@ -1104,7 +1145,7 @@
                                             <div class="dropdown position-absolute top-0 end-0 mt-2">
                                             <img src="imges/3dot.png" alt="" style="width: 20px; height: 20px;" class="dropdown-toggle" type="button" id="dropdownMenuButton${index}" data-bs-toggle="dropdown" aria-expanded="false">
                                             <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton${index}">
-                                            <li><a class="dropdown-item" href="uploads/${extradoc.extradoc}" id="extradoclink-${index}">View</a></li>
+                                            <li><a class="dropdown-item" target="_blank" href="uploads/${extradoc.extradoc}" id="extradoclink-${index}">View</a></li>
                                             <li><a class="dropdown-item" href="uploads/${extradoc.extradoc}" download="">Download</a></li>
                                             <li><a class="dropdown-item text-danger" href="/deletextradoc/${tripid}/${extradoc._id}" id="extradocdelet-${index}">Delete</a></li>
                                             </ul>
@@ -1162,7 +1203,7 @@
                                             <div class="dropdown position-absolute top-0 end-0 mt-2">
                                             <img src="imges/3dot.png" alt="" style="width: 20px; height: 20px;" class="dropdown-toggle" type="button" id="dropdownMenuButton${index}" data-bs-toggle="dropdown" aria-expanded="false">
                                             <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton${index}">
-                                            <li><a class="dropdown-item" href="uploads/${tripexpenses.tripexpenses}" id="tripexpenseslink-${index}">View</a></li>
+                                            <li><a class="dropdown-item" target="_blank" href="uploads/${tripexpenses.tripexpenses}" id="tripexpenseslink-${index}">View</a></li>
                                             <li><a class="dropdown-item" href="uploads/${tripexpenses.tripexpenses}" download="">Download</a></li>
                                             <li><a class="dropdown-item text-danger" href="/delettripexpenses/${tripid}/${tripexpenses._id}" id="tripexpensesdelet-${index}">Delete</a></li>
                                             </ul>

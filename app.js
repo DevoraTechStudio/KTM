@@ -203,6 +203,7 @@ app.get("/creatorder", async  (req, res) => {
         req.session.error = null; 
         const driver = await Driver.find({ leave: 0 , active :0 });
         const trailer = await Trailer.find();
+        const clients = await Client.find();
         const truck = await Truck.find();
         const latestTrip = await trip.find().sort({ uniquetripid: -1 }).limit(1).exec();
         let tripid = 1; // Default starting tripid
@@ -212,7 +213,7 @@ if (latestTrip.length > 0 && latestTrip[0].uniquetripid) {
 
 console.log('latestTrip', latestTrip);
 console.log('New Trip ID:', tripid);
-        res.render("creatorder", { user,message,error,trailer,truck,driver,tripid});
+        res.render("creatorder", { user,message,error,trailer,truck,driver,tripid,clients});
     } else {
         res.redirect("/"); 
     }
@@ -226,6 +227,7 @@ app.get("/edittrips",async (req, res) => {
         const edittrip= req.session.edittrip ;
         const driver = await Driver.find({ leave: 0 });
         const trailer = await Trailer.find();
+        const clients = await Client.find();
         const truck = await Truck.find();
         const latestTrip = await trip.findOne().sort({ uniquetripid: -1 }).exec();
         let tripid = 1; // Default starting tripid
@@ -233,7 +235,7 @@ app.get("/edittrips",async (req, res) => {
         if (latestTrip && latestTrip.uniquetripid) {
             tripid = parseInt(latestTrip.uniquetripid) + 1;
         }
-        res.render("edittrips",{edittrip,user,message,error,trailer,truck,driver,tripid});
+        res.render("edittrips",{edittrip,user,message,error,trailer,truck,driver,tripid,clients});
     } else {
         res.redirect("/"); 
     }
@@ -248,7 +250,7 @@ app.get("/map", async (req, res) => {
         const error = req.session.error; 
         req.session.message = null; 
         req.session.error = null; 
-        trips = await trip.find({ tripstatus: 1 }).populate('drivername').exec();;
+        trips = await trip.find({ tripstatus: 1 }).populate('drivername').populate('clientname').exec();
 
 
         res.render("map", { user ,trips,message,error});
@@ -330,7 +332,7 @@ app.get("/deliveries", async (req, res) => {
         req.session.message = null; 
         req.session.error = null; 
         const trips = await trip.find({ tripstatus: { $in: [1, 2] } })
-        .populate('drivername')
+        .populate('drivername').populate('clientname')
         .sort({ uniquetripid: -1 })  // Sorting by `uniquetripid` in descending order
         .exec();
  

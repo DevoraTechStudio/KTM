@@ -76,14 +76,16 @@
                               <% } %></td>
                         <td><%= client.clientname %> </td>
                         <td class="text-capitalize"><%= client.clienttype %> </td>
-                        <td class="d-flex align-items-center justify-content-center">
+                        <td >
                           
-                          <p class="text-dark h6">No</p>
-                          <label class="switch mx-3">
-                          <input type="checkbox" disabled  <%= client.invoicetemplates == 1 ? 'checked' : '' %>>
-                          <span class="slider round"></span>
-                        </label>
-                      <p class="text-dark h6">Yes</p>
+                     <div class="d-flex align-items-center justify-content-center">
+                      <p class="text-dark h6">No</p>
+                      <label class="switch mx-3">
+                      <input type="checkbox" disabled  <%= client.invoicetemplates == 1 ? 'checked' : '' %>>
+                      <span class="slider round"></span>
+                    </label>
+                  <p class="text-dark h6">Yes</p>
+                     </div>
                       </td>
                         <td class="position-relative"><i class="fa-solid fa-ellipsis-vertical actionellipsis fs-4 text-dark" actionid="<%= client._id %>"></i>
                           <div class="action-btn display" id="<%= client._id %>" style="    top: 13px;
