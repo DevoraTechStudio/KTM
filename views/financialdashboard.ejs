@@ -34,7 +34,7 @@
                       <input type="date"  style="padding: 12px;" class="col-12 form-input"name="tripenddate" 
                      >
                   </div>
-              </div>
+              </div> 
               <div class=" text-center  px-0 col-sm-3 mt-3 mt-sm-0">
                   <input type="submit" name="submit" class="creat-order  border-0" value="Apply" style="margin-top: 0px;" />
 
@@ -167,6 +167,76 @@
 
 
 
+    <!-- client chart  -->
+     <div class="row mt-5">
+      <div class="col-md-8">
+        <div class="card">
+          <div class="card-body pb-1">
+              <div class="d-flex chart justify-content-between align-items-center mb-">
+                  <h5>Rate Per Mile</h5>
+               
+          <div class=" position-relative mb-2 ">
+              <div class="filter-order chartfilter ">
+                  <i class="ri-sound-module-line"></i> Filter
+              </div>
+              <div class="action-btn filter-display display" id="chartfilter">
+                     
+                  <div class="d-flex flex-column justify-content-center">
+                     <a href="#" class="Delivered-btn   mt-1 actionfilterbtn"  id="filter-lastweek"  style="border-radius: 0px;" > Last Week</a>
+                   
+                     <a href="#"  class="Delivered-btn   mt-1  actionfilterbtn" id="filter-lastmonth"  style="border-radius: 0px;"> Last Month</a>
+                     <a href="#"  class="Delivered-btn   mt-1 actionfilterbtn " id="filter-lastyear" style="border-radius: 0px;" > Last Year</a>
+                  </div>
+ 
+                             </div>
+          </div>
+
+              </div>
+              <div id="" class="my-75"></div>
+          </div>
+      </div>
+        
+      </div>
+      <!-- clietn chart  -->
+       <div class="col-md-4">
+        <div class="card">
+          <div class="card-body pb-1">
+              <div class="d-flex chart justify-content-between align-items-center mb-">
+                  <h5>Income by Client</h5>
+               
+          <div class=" position-relative mb-2 ">
+              <div class="filter-order chartfilter ">
+                  <i class="ri-sound-module-line"></i> Filter
+              </div>
+              <div class="action-btn filter-display display" id="chartfilter">
+                     
+                  <div class="d-flex flex-column justify-content-center">
+                     <a href="#" class="Delivered-btn   mt-1 actionfilterbtn"  id="filter-lastweek"  style="border-radius: 0px;" > Last Week</a>
+                   
+                     <a href="#"  class="Delivered-btn   mt-1  actionfilterbtn" id="filter-lastmonth"  style="border-radius: 0px;"> Last Month</a>
+                     <a href="#"  class="Delivered-btn   mt-1 actionfilterbtn " id="filter-lastyear" style="border-radius: 0px;" > Last Year</a>
+                  </div>
+ 
+                             </div>
+          </div>
+
+              </div>
+               <div class="d-flex">
+        <div class="col-9">
+          <div id="clientchart" class="my-75"></div>
+        </div>
+           <div class="col-2">
+           <!-- <% clients.forEach(client => { %>
+              <p id="<%= client._id %>" ><%= client.clientname %></p>
+          <% }) %> -->
+           </div>
+               </div>
+          </div>
+      </div>
+       </div>
+     </div>
+
+
 
 
     </div>
@@ -176,3 +246,73 @@
     </html>
 
     <%- include('footer') %>
+    <script>
+      // client chart 
+      document.addEventListener('DOMContentLoaded', function() {
+          const chartElement = document.querySelector("#clientchart");
+    
+          // Ensure the `clients` data is correctly passed and parsed
+          const clients = <%- JSON.stringify(clients) %>; // Ensure valid JSON format
+    
+          // Prepare series data and labels from client data
+          const series = clients.map(client => client.value || 0); // Ensure 'value' field exists
+          const labels = clients.map(client => client.clientname);
+          const color = clients.map(client => client.color);
+    
+          var options = {
+              series: [22,66,55,88],
+              chart: {
+                  width: 450,
+                  type: 'donut',
+              },
+              labels: labels,
+              colors: color,
+              dataLabels: {
+                  enabled: false
+              },
+              responsive: [{
+                  breakpoint: 480,
+                  options: {
+                      chart: {
+                          width: 200
+                      },
+                      legend: {
+                          show: false
+                      }
+                  }
+              }],
+              legend: {
+                  position: 'right',
+                  offsetY: 0,
+                  height: 230,
+              }
+          };
+    
+          const chart = new ApexCharts(chartElement, options);
+          chart.render();
+    
+          function appendData() {
+              var arr = chart.w.globals.series[0].slice();
+              arr.push(Math.floor(Math.random() * (100 - 1 + 1)) + 1);
+              return [{ name: 'Client Data', data: arr }];
+          }
+    
+          function removeData() {
+              var arr = chart.w.globals.series[0].slice();
+              arr.pop();
+              return [{ name: 'Client Data', data: arr }];
+          }
+    
+          function randomize() {
+              return [{ name: 'Client Data', data: chart.w.globals.series[0].map(function() {
+                  return Math.floor(Math.random() * (100 - 1 + 1)) + 1;
+              })}];
+          }
+    
+          function reset() {
+              return options.series;
+          }
+   
+      });
+    </script>
+    

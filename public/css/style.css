@@ -1796,3 +1796,9 @@ input:checked + .slider:before {
 .slider.round:before {
   border-radius: 50%;
 }
+.client-color{
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  margin: auto;
+}

@@ -327,7 +327,8 @@
                                                                             <div class="modal-body">
                                                                                 <% if (trip.deliveryproof.length > 0) { %>
                                                                                     <% trip.deliveryproof.forEach((deliveryproof, index) => { %>
-                                                                                        <h6 class="mt-2">Tender Confirmation <%= index + 1 %></h6>
+                                                                                        <h6 class="mt-2">Proof of
+                                                                                            Delivery<%= index + 1 %></h6>
                                                                                         <div class="d-flex">
                                                                                             <div class="ms-3">
                                                                                                 <% if (deliveryproof.deliveryproof) { 
@@ -422,7 +423,7 @@
                                                                             <div class="modal-body">
                                                                                 <% if (trip.lumperfee.length > 0) { %>
                                                                                     <% trip.lumperfee.forEach((lumperfee, index) => { %>
-                                                                                        <h6 class="mt-2">Tender Confirmation <%= index + 1 %></h6>
+                                                                                        <h6 class="mt-2">Lumper Fees <%= index + 1 %></h6>
                                                                                         <div class="d-flex">
                                                                                             <div class="ms-3">
                                                                                                 <% if (lumperfee.lumperfee) { 
@@ -439,7 +440,7 @@
                                                                                                     <% } else if (['doc', 'docx'].includes(ext)) { %>
                                                                                                         <div class="d-flex align-items-center">
                                                                                                             <a href="uploads/<%= lumperfee.lumperfee %>" target="_blank"> <img src="imges/docicone.png" alt="PDF Icon" class="me-3" style="width: 25px; height: 30px;"></a>
-                                                                                                            <p><%= lumperfee.lumperfee %></p>
+                                                                                                            <p><%= lumperfee.lumperfee %></p>  
                                                                                                            </div>
                                                                                                     <% } else if (['xml', 'xlsx', 'xls'].includes(ext)) { %>
                                                 

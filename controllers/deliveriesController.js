@@ -15,6 +15,8 @@ const mammoth = require('mammoth');
 const puppeteer = require('puppeteer');
 const unoconv = require('unoconv-promise');
 const docxPdf = require('docx-pdf');
+
+
 const delettenderimg = async (req, res) => {
 
     const { tripid, tenderimgid } = req.params;

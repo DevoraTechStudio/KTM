@@ -60,6 +60,7 @@
                         <th scope="col" class="history-th">Client Name</th>
                         <th scope="col" class="history-th">Client Type</th>
                         <th scope="col" class="history-th">Invoice Templates</th>
+                        <th scope="col" class="history-th">Color</th>
                         <th scope="col" class="history-th">Action</th>
 
                     </tr>
@@ -87,6 +88,9 @@
                   <p class="text-dark h6">Yes</p>
                      </div>
                       </td>
+                      <td class="text-capitalize">
+                        <p class="client-color" style="background-color:<%= client.color %>;"></p>
+                    </td>
                         <td class="position-relative"><i class="fa-solid fa-ellipsis-vertical actionellipsis fs-4 text-dark" actionid="<%= client._id %>"></i>
                           <div class="action-btn display" id="<%= client._id %>" style="    top: 13px;
                               left: -168px;
@@ -120,7 +124,7 @@
                                  <a href="uploads/<%= client.profile %>" class="" ="_blank"><%= client.profile %></a>
 
                                                 </div>
-                                                <div class="col-md-4 ">
+                                                <div class="col-md-3 ">
                                                   <div class="form-group input-container mb-4">
                                                       <img src="imges/user (1) 1.png" alt="" class="input-icon">
                                   
@@ -130,7 +134,7 @@
                                                       placeholder="Enter  Client Name" value="<%= client.clientname%>">
                                                   </div>
                                               </div>
-                                              <div class="col-md-4 ">
+                                              <div class="col-md-3 ">
                                                   <div class="form-group input-container mb-4">
                                                       <img src="imges/user (1) 1.png" alt="" class="input-icon">
                                   
@@ -155,6 +159,15 @@
                                                   </div>
                                   
                                               </div>
+
+                                              <div class="col-md-2 mt-4">
+                                                <div class="form-group input-container mb-4">
+                                
+                                                    <label for="clientname" class="input-label">Asign Color <span class="text-danger"> *</span></label><br />
+                                                    <input type="color" id="favcolor" name="color" value="<%= client.color%>" required>
+                                                 
+                                                </div>
+                                            </div>
                                             </div>
                 
                                             <div class=" text-center my-2">

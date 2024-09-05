@@ -26,7 +26,7 @@ const addclient = async (req, res) => {
           res.redirect('/client');
 
       }
-      const { clientname, clienttype, invoicetemplates } = req.body;
+      const { clientname, clienttype, invoicetemplates,color } = req.body;
       const { profile} = req.files;
 
 
@@ -36,7 +36,7 @@ const addclient = async (req, res) => {
         clienttype,
         clientname,
       profile: getFileName(profile),
-      invoicetemplates
+      invoicetemplates,color
     };
 
     const Clients = await Client.create(newUser);
@@ -90,7 +90,7 @@ const deletclient = async (req, res) => {
         }
   
       // Hash the password using MD5 
-      const { clientname, clienttype, invoicetemplates,id } = req.body;
+      const { clientname, clienttype, invoicetemplates,id,color } = req.body;
       const { profile} = req.files;
       const getFileName = (existingFile, newFile) => {
         return newFile ? newFile[0].filename : existingFile;
@@ -99,7 +99,8 @@ const deletclient = async (req, res) => {
       const newUser = {
         clienttype,
         clientname,
-      invoicetemplates
+      invoicetemplates,
+      color
       };
       if (profile) {
         newUser.profile = getFileName(req.body.existingprofile, profile);

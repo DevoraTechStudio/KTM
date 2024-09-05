@@ -1,6 +1,7 @@
 const trip = require('../model/Order');
 const Driver = require('../model/Driver');
 const moment = require('moment');
+const Client = require('../model/Client');
 
 
 const financialdashboard = async (req, res) => {
@@ -166,7 +167,7 @@ const financialdashboard = async (req, res) => {
       
         }
         else {
-            tripss = await trip.find();
+            tripss = await trip.find(); 
 
             const drivers = await Driver.find({
                 active: 0
@@ -282,10 +283,12 @@ if (tripweek || tripmonth || tripyear || tripstartdate || tripenddate) {
 //   console.log(tripData);
 }
 
+
+// get client list 
+const clients = await Client.find();
   
 
-            res.render("financialdashboard", {  user,  message, error, inactiveDriversCount ,Completeincome,totalExpense,tripData,twoDaysAgo,pastyear,pastmonth,pastweek,Profit
-            });
+            res.render("financialdashboard", {  user,  message, error, inactiveDriversCount ,Completeincome,totalExpense,tripData,twoDaysAgo,pastyear,pastmonth,pastweek,Profit,clients});
         } else {
             res.redirect("/");
         }

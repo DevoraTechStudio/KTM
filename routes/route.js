@@ -26,6 +26,8 @@ const {drivercurrenttrip} = require('../api/drivercurrenttrip');
 const {drivercompletetrip} = require('../api/drivercompletetrip');
 const {proofofdelivery} = require('../api/proofofdelivery');
 const {expense} = require('../api/expense');
+const {deliverydocument} = require('../api/deliverydocument');
+const {deliverydocumentdelet} = require('../api/deliverydocumentdelet');
 
 
 // dashboard 
@@ -127,6 +129,8 @@ router.post('/drivercurrenttrip', drivercurrenttrip);
 router.post('/drivercompletetrip', drivercompletetrip);
 router.post('/proofofdelivery', proofofdelivery);
 router.post('/expense', expense);
+router.post('/deliverydocument', deliverydocument);
+router.post('/deliverydocumentdelet', deliverydocumentdelet);
 
 
 module.exports = router;
