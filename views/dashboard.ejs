@@ -256,6 +256,7 @@
                                             let lastcity = '';
                                             let laststate = '';
                                             let cellStyle = '';
+                                            let color = '';
                                             let currentColspan = 0;
                             
                                             events.forEach(event => {
@@ -268,6 +269,14 @@
                                                 currentColspan = daysCount;
                                                 if (event.type === 'Leave') {
                                                     eventText = 'Vacations';
+                                                    const currentDate = new Date();
+                                                    if (currentDate > eventEndDate) {
+                                                        // If the leave has finished, set background to gray
+                                                        cellStyle = 'background-color: gray;';
+                                                    } else {
+                                                        // If the leave is ongoing, set background to black
+                                                        cellStyle = 'background-color: black !important;';
+                                                    }
                                                     
                                                 } else {
                                                     eventText = `${event.clientName}`;
@@ -275,25 +284,11 @@
                                                     startstate = `${event.startstate}`;
                                                     lastcity = `${event.lastcity}`;
                                                     laststate = `${event.laststate}`;
+                                                    const color = event.color ? `background-color: ${event.color};` : '';
+        cellStyle = color;
                                                 }
                             
-                                                // Determine style based on clientName
-                                                if (event.clientName === 'Ruan') {
-                                                    cellStyle = 'background-color: rgba(17, 85, 204, 1);  ';
-                                                }
-                                                if (event.type === 'Leave') {
-                                                    const currentDate = new Date();
-    if (currentDate > eventEndDate) {
-        // If the current date is after the leave end date
-        cellStyle = 'background-color: gray;';
-    } else {
-        // If the leave has not finished yet, set the background color to black
-        cellStyle = 'background-color: black !important;';
-    }
-                                                }
-                                                if (event.clientName === 'nepal') {
-                                                    cellStyle = 'background-color:  rgba(180, 95, 6, 1) !important;  ';
-                                                }
+                                    
                             
                             
                                         

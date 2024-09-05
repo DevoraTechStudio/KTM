@@ -2,7 +2,6 @@
 const trip = require('../model/Order');
 const Driver = require('../model/Driver');
 const moment = require('moment');
-const base64Img = require('base64-img');
 const PDFDocument = require('pdfkit');
 const path = require("path");
 const fs = require('fs');
@@ -30,6 +29,14 @@ const proofofdelivery = async (req, res) => {
         if (token !== driver.verifytoken) {
             return res.status(200).json({ success: false, message: 'Unauthorized: Invalid token' });
         }
+
+
+        const existingTrip = await trip.findOne({ _id: tripid });
+        if (!existingTrip) {
+            return res.status(200).json({ success: false, message: 'Trip not found' });
+        }
+
+
 
         // Save images
         const currentDatetime = new Date().toISOString().replace(/[:.]/g, '-');
@@ -60,6 +67,8 @@ const proofofdelivery = async (req, res) => {
         const saveImagePromises = images.map((imgData, index) => saveImage(imgData, index));
         await Promise.all(saveImagePromises);
 
+
+        
         const updatedFields = {
             traileropenphotodes,
             traileropenphoto: savedFilenames[0] || traileropenphoto,

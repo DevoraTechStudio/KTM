@@ -181,7 +181,7 @@ const financialdashboard = async (req, res) => {
    const Completeincome = tripss   
    .filter(trip => trip.tripstatus == 2)
    .reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
- console.log(Completeincome);
+
    const totalExpense = tripss
    .filter(trip => trip.tripstatus == 2)
    .flatMap(trip => trip.tripexpenses)  // Flatten the array of stops
@@ -284,11 +284,29 @@ if (tripweek || tripmonth || tripyear || tripstartdate || tripenddate) {
 }
 
 
-// get client list 
-const clients = await Client.find();
-  
+// get client income 
 
-            res.render("financialdashboard", {  user,  message, error, inactiveDriversCount ,Completeincome,totalExpense,tripData,twoDaysAgo,pastyear,pastmonth,pastweek,Profit,clients});
+const clients = await Client.find(); // Fetch all clients
+let tripsclient = []; // Initialize an array to store trips across clients
+
+for (const client of clients) {
+  // Fetch trips for the current client where tripstatus is 2
+  const clientTrips = await trip.find({ clientname: client._id, tripstatus: 2 });
+
+  if (clientTrips.length > 0) { // Check if there are trips
+    // Calculate the total productRate for the client
+    const totalProductRate = clientTrips.reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
+
+    tripsclient.push({
+      clientName: client.clientname,
+     clientcolor:client.color,
+      totalProductRate: totalProductRate // Add total productRate to the client data
+    });
+    
+  }
+}
+console.log(tripsclient);
+            res.render("financialdashboard", {  user,  message, error, inactiveDriversCount ,Completeincome,totalExpense,tripData,twoDaysAgo,pastyear,pastmonth,pastweek,Profit,tripsclient});
         } else {
             res.redirect("/");
         }

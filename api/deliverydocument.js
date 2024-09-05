@@ -1,9 +1,60 @@
 const trip = require('../model/Order');
 const Driver = require('../model/Driver');
-const base64Img = require('base64-img');
 const { image } = require('pdfkit');
-
+const fs = require('fs');
+const path = require('path');
 // check token
+
+// Function to handle base64 file saving for various formats
+const saveBase64File = (base64Str, folder, filename, callback) => {
+    const mimeRegex = /^data:(.*);base64,/;
+    const matches = base64Str.match(mimeRegex);
+    const mimeType = matches ? matches[1] : 'application/octet-stream'; // Default if no MIME type is found
+
+    // Define MIME types and their corresponding extensions
+    const mimeTypes = {
+        'image/jpeg': 'jpg',
+        'image/png': 'png',
+        'application/pdf': 'pdf',
+        'application/msword': 'doc',
+        'application/vnd.ms-excel': 'xls',
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx',
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'xlsx'
+    };
+
+    const extension = mimeTypes[mimeType] || 'bin'; // Default to binary if MIME type is unknown
+    const base64Data = base64Str.replace(mimeRegex, '');
+    const buffer = Buffer.from(base64Data, 'base64');
+    const filePath = path.join(folder, `${filename}.${extension}`);
+
+    fs.writeFile(filePath, buffer, (err) => {
+        if (err) {
+            return callback(err);
+        }
+        callback(null, `${filename}.${extension}`);
+    });
+};
+
+// Helper function to handle multiple file uploads
+const handleFileUploads = async (files, folder) => {
+    const uploadPromises = files.map((file, index) => {
+        const currentDatetime = new Date().toISOString().replace(/[:.]/g, '-'); // Replace colons and dots to make it filesystem-friendly
+        const filename = `file_${index}_${currentDatetime}`; // Unique filename for each file
+
+        return new Promise((resolve, reject) => {
+            saveBase64File(file, folder, filename, (err, savedFilename) => {
+                if (err) {
+                    return reject(err);
+                }
+                resolve(savedFilename);
+            });
+        });
+    });
+
+    return Promise.all(uploadPromises);
+};
+
+
 const deliverydocument = async (req, res) => {
     try{
         const { token, driverid, tripid, expensename,expenseprice , description , expenseimg,  tenderimg, deliveryproof, lumperfee , extradoc} = req.body;
@@ -25,41 +76,13 @@ const deliverydocument = async (req, res) => {
                 }
 
 
-        //Helper function to handle base64 image upload
-        const uploadBase64Image = (base64Image, folder, filename) => {
-            return new Promise((resolve, reject) => {
-                base64Img.img(base64Image, folder, filename, (err, filepath) => {
-                    if (err) {
-                        return res.status(200).json({ success: false, message: 'Failed to upload image' });
-                    } else {
-                        // Extract filename from filepath
-                        const extractedFilename = filepath.split(/[/\\]/).pop();
-                        resolve(extractedFilename);
-                    }
-                });
-            });
-        };
-        
-                const handleImageUploads = async (images, folder) => {
-                    const uploadPromises = images.map((image, index) => {
-                        const currentDatetime = new Date().toISOString().replace(/[:.]/g, '-'); // Replace colons and dots to make it filesystem-friendly
-                        const filename = `image_${index}_${currentDatetime}`; // Unique filename for each image
-                        
-                        const mimeRegex = /^data:(image\/(jpeg|jpg|png));base64,/;
-                        const matches = image.match(mimeRegex);
-                
-                        if (!matches) {
-                            return res.status(200).json({ success: false, message: 'Invalid image format. Upload only JPEG, PNG, JPG' });
-                        }
-                
-                        return uploadBase64Image(image, folder, filename);
-                    });
-                
-                    return Promise.all(uploadPromises);
-                };
+
+
 
                 const imagesToUpload = [expenseimg, tenderimg, deliveryproof, extradoc,lumperfee].filter(Boolean); // Filter out any empty fields
-                const uploadedFilenames = await handleImageUploads(imagesToUpload, 'uploads');
+                const uploadedFilenames = await handleFileUploads(imagesToUpload, 'uploads');
+
+
           
         
                 if(expenseimg){

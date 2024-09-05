@@ -52,7 +52,7 @@ const pretrip = async (req, res) => {
             tripsettime:currentTime, 
             type,
             odometerimg: extractedFilename,
-            tripstatus: 1 // Trip start status
+            tripstatus: 1 // Trip start status 
         };
 
         try {

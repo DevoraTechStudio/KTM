@@ -307,7 +307,7 @@ app.get("/client", async (req, res) => {
         req.session.message = null; 
         req.session.error = null; 
         const clients = await Client.find();
-        res.render("client", { user,message, error, clients: JSON.stringify(clients)});
+        res.render("client", { user,message, error, clients});
     } else {
         res.redirect("/"); 
     }
@@ -603,6 +603,7 @@ app.get("/logout", (req, res) => {
 
 // api 
 app.get('/tripdata/:filter?', route);
+app.get('/clientincome/:filter?', route);
 app.post('/driverlogin', route);
 app.post('/pretrip', route);
 app.post('/driverlocation', route);

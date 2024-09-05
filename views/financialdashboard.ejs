@@ -211,10 +211,10 @@
               <div class="action-btn filter-display display" id="chartfilter">
                      
                   <div class="d-flex flex-column justify-content-center">
-                     <a href="#" class="Delivered-btn   mt-1 actionfilterbtn"  id="filter-lastweek"  style="border-radius: 0px;" > Last Week</a>
+                     <a href="financialdashboard" class="Delivered-btn   mt-1 actionfilterbtn"  id="filter-lastweek"  style="border-radius: 0px;" > Last Week</a>
                    
-                     <a href="#"  class="Delivered-btn   mt-1  actionfilterbtn" id="filter-lastmonth"  style="border-radius: 0px;"> Last Month</a>
-                     <a href="#"  class="Delivered-btn   mt-1 actionfilterbtn " id="filter-lastyear" style="border-radius: 0px;" > Last Year</a>
+                     <a href="financialdashboard"  class="Delivered-btn   mt-1  actionfilterbtn" id="filter-lastmonth"  style="border-radius: 0px;"> Last Month</a>
+                     <a href="financialdashboard"  class="Delivered-btn   mt-1 actionfilterbtn " id="filter-lastyear" style="border-radius: 0px;" > Last Year</a>
                   </div>
  
                              </div>
@@ -226,9 +226,7 @@
           <div id="clientchart" class="my-75"></div>
         </div>
            <div class="col-2">
-           <!-- <% clients.forEach(client => { %>
-              <p id="<%= client._id %>" ><%= client.clientname %></p>
-          <% }) %> -->
+    
            </div>
                </div>
           </div>
@@ -246,73 +244,75 @@
     </html>
 
     <%- include('footer') %>
-    <script>
-      // client chart 
-      document.addEventListener('DOMContentLoaded', function() {
-          const chartElement = document.querySelector("#clientchart");
-    
-          // Ensure the `clients` data is correctly passed and parsed
-          const clients = <%- JSON.stringify(clients) %>; // Ensure valid JSON format
-    
-          // Prepare series data and labels from client data
-          const series = clients.map(client => client.value || 0); // Ensure 'value' field exists
-          const labels = clients.map(client => client.clientname);
-          const color = clients.map(client => client.color);
-    
-          var options = {
-              series: [22,66,55,88],
-              chart: {
-                  width: 450,
-                  type: 'donut',
-              },
-              labels: labels,
-              colors: color,
-              dataLabels: {
-                  enabled: false
-              },
-              responsive: [{
-                  breakpoint: 480,
-                  options: {
-                      chart: {
-                          width: 200
-                      },
-                      legend: {
-                          show: false
-                      }
+<script>
+  // client chart 
+  document.addEventListener('DOMContentLoaded', function() {
+      const chartElement = document.querySelector("#clientchart");
+
+      // Ensure the `clients` data is correctly passed and parsed
+      const clients = <%- JSON.stringify(tripsclient) %>; // Ensure valid JSON format
+
+      // Prepare series data and labels from client data
+      const series = clients.map(client => client.totalProductRate || 0); // Ensure 'value' field exists
+      const labels = clients.map(client => client.clientName);
+      const color = clients.map(client => client.clientcolor);
+
+      var options = {
+          series: series,
+          chart: {
+              width: 450,
+              type: 'donut',
+              events: {
+                  dataPointSelection: function(event, chartContext, config) {
+                      const dataIndex = config.dataPointIndex;
+                      removeData(dataIndex);
                   }
-              }],
-              legend: {
-                  position: 'right',
-                  offsetY: 0,
-                  height: 230,
               }
-          };
-    
-          const chart = new ApexCharts(chartElement, options);
-          chart.render();
-    
-          function appendData() {
-              var arr = chart.w.globals.series[0].slice();
-              arr.push(Math.floor(Math.random() * (100 - 1 + 1)) + 1);
-              return [{ name: 'Client Data', data: arr }];
+          },
+          labels: labels,
+          colors: color,
+          dataLabels: {
+              enabled: false
+          },
+          responsive: [{
+              breakpoint: 480,
+              options: {
+                  chart: {
+                      width: 200
+                  },
+                  legend: {
+                      show: false
+                  }
+              }
+          }],
+          legend: {
+              position: 'right',
+              offsetY: 0,
+              height: 230,
           }
-    
-          function removeData() {
-              var arr = chart.w.globals.series[0].slice();
-              arr.pop();
-              return [{ name: 'Client Data', data: arr }];
-          }
-    
-          function randomize() {
-              return [{ name: 'Client Data', data: chart.w.globals.series[0].map(function() {
-                  return Math.floor(Math.random() * (100 - 1 + 1)) + 1;
-              })}];
-          }
-    
-          function reset() {
-              return options.series;
-          }
-   
-      });
-    </script>
+      };
+
+      const chart = new ApexCharts(chartElement, options);
+      chart.render();
+
+      function removeData(index) {
+          // Remove the data at the specified index
+          const updatedSeries = chart.w.globals.series.slice();
+          updatedSeries.splice(index, 1); // Remove one item at the index
+
+          // Remove the corresponding label and color
+          const updatedLabels = chart.w.globals.labels.slice();
+          const updatedColors = chart.w.globals.colors.slice();
+          updatedLabels.splice(index, 1);
+          updatedColors.splice(index, 1);
+
+          // Update chart with the new data
+          chart.updateOptions({
+              series: updatedSeries,
+              labels: updatedLabels,
+              colors: updatedColors
+          });
+      }
+  });
+</script>
     

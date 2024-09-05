@@ -321,10 +321,11 @@ const getDriversTripsAndLeaves = async () => {
                 allTrips.push({
                     tripstartdate: trip.tripstartdate,
                     tripenddate: trip.tripenddate,
-                    driverid: trip.drivername,
+                    driverid: trip.drivername, 
 
                     drivername: driverName, // Update to use driverName
                     clientname: trip.clientname.clientname,
+                    color: trip.clientname.color,
                     stops: trip.stops
                 });
             }
@@ -430,7 +431,7 @@ const getDriverTripsAndLeavesByDate = async () => {
     const driverData = {};
 
     // Helper function to add events to driver data
-    const addEventToDriver = (driverId, drivername, startDate, endDate, clientName, type,stops) => {
+    const addEventToDriver = (driverId, drivername, startDate, endDate, clientName, type,stops,color) => {
 // console.log(stops);
 
         if (!driverData[driverId]) {
@@ -450,8 +451,8 @@ const getDriverTripsAndLeavesByDate = async () => {
             if (!driverData[driverId].events[dateString]) {
                 driverData[driverId].events[dateString] = [];
             }
-            driverData[driverId].events[dateString].push({ clientName,startDate,endDate, type,drivername ,   startcity,
-                startstate,laststate,lastcity
+            driverData[driverId].events[dateString].push({ clientName,startDate,endDate, type,drivername ,startcity,
+                startstate,laststate,lastcity,color
             });
             currentDate.setDate(currentDate.getDate() + 1);
         }
@@ -466,7 +467,7 @@ const getDriverTripsAndLeavesByDate = async () => {
     // Process trips
     for (const trip of drivertrips) {
 
-        addEventToDriver(trip.driverid, trip.drivername, trip.tripstartdate, trip.tripenddate, trip.clientname, 'Trip',  trip.stops);
+        addEventToDriver(trip.driverid, trip.drivername, trip.tripstartdate, trip.tripenddate, trip.clientname, 'Trip',  trip.stops,trip.color);
     }
 
     // Process leaves

@@ -151,10 +151,10 @@
                                                       <img src="imges/camera 1.png" alt="" class="input-icon" style="left: 23px;">
                                                       <label for="clientname" class="input-label">Invoice Templates<span class="text-danger"> *</span></label><br />
                                                       <label class="switch">
-                                                          <input type="checkbox" id="mySwitch"  <%= client.invoicetemplates == 1 ? 'checked' : '' %>>
+                                                          <input type="checkbox" class="mySwitch"  <%= client.invoicetemplates == 1 ? 'checked' : '' %>>
                                                           <span class="slider round"></span>
                                                         </label>
-                                                        <input type="hidden" id="switchValue" name="invoicetemplates" value="0">
+                                                        <input type="hidden" class="switchValue" name="invoicetemplates" value="0">
                                                           
                                                   </div>
                                   
@@ -199,17 +199,20 @@
 
 <%- include('footer') %> 
 <script>
-  document.addEventListener('DOMContentLoaded', (event) => {
-const switchElement = document.getElementById('mySwitch');
-const switchValue = document.getElementById('switchValue');
+document.addEventListener('DOMContentLoaded', (event) => {
+  const switches = document.querySelectorAll('.mySwitch');
 
-// Set initial value based on the initial state of the checkbox
-switchValue.value = switchElement.checked ? '1' : '0';
+  switches.forEach((switchElement) => {
+    const switchValue = switchElement.closest('.form-group').querySelector('.switchValue');
 
-switchElement.addEventListener('change', () => {
-  switchValue.value = switchElement.checked ? '1' : '0';
-  console.log(`Switch is ${switchElement.checked ? 'on' : 'off'}, value: ${switchValue.value}`);
-});
+    // Set initial value based on the initial state of the checkbox
+    switchValue.value = switchElement.checked ? '1' : '0';
+
+    switchElement.addEventListener('change', () => {
+      switchValue.value = switchElement.checked ? '1' : '0';
+      console.log(`Switch is ${switchElement.checked ? 'on' : 'off'}, value: ${switchValue.value}`);
+    });
+  });
 });
 
 </script>
