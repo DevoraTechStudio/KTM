@@ -329,7 +329,6 @@ const getDriversTripsAndLeaves = async () => {
                     stops: trip.stops
                 });
             }
-console.log(allTrips);
 
             // Find leaves associated with the current driver
             const leaves = await driverleave.find({
@@ -491,7 +490,6 @@ const tripupdatesatus = async (req, res) => {
 
    
     const {  status, id } = req.params;
-    console.log(req.params);
     const updatetripsatus = {
         tripstatus: status // Trip start status
     };

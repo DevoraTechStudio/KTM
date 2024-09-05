@@ -7,7 +7,7 @@ const path = require('path');
 const expense = async (req, res) => {
     try {
         const { token, driverid, tripid, expenseimg, expensename, expenseprice, description } = req.body;
-
+        return res.status(200).json({ success: false, expenseimg });
         // Verify the token
         const driver = await Driver.findOne({ _id: driverid });
         if (!driver) {

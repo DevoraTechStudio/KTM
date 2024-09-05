@@ -169,23 +169,23 @@
 
     <!-- client chart  -->
      <div class="row mt-5">
-      <div class="col-md-8">
+      <div class="col-xl-8">
         <div class="card">
           <div class="card-body pb-1">
               <div class="d-flex chart justify-content-between align-items-center mb-">
                   <h5>Rate Per Mile</h5>
                
           <div class=" position-relative mb-2 ">
-              <div class="filter-order chartfilter ">
+              <div class="filter-order  ">
                   <i class="ri-sound-module-line"></i> Filter
               </div>
-              <div class="action-btn filter-display display" id="chartfilter">
+              <div class="action-btn filter-display display" >
                      
                   <div class="d-flex flex-column justify-content-center">
-                     <a href="#" class="Delivered-btn   mt-1 actionfilterbtn"  id="filter-lastweek"  style="border-radius: 0px;" > Last Week</a>
+                     <a href="#" class="Delivered-btn   mt-1 actionfilterbtn"    style="border-radius: 0px;" > Last Week</a>
                    
-                     <a href="#"  class="Delivered-btn   mt-1  actionfilterbtn" id="filter-lastmonth"  style="border-radius: 0px;"> Last Month</a>
-                     <a href="#"  class="Delivered-btn   mt-1 actionfilterbtn " id="filter-lastyear" style="border-radius: 0px;" > Last Year</a>
+                     <a href="#"  class="Delivered-btn   mt-1  actionfilterbtn"  style="border-radius: 0px;"> Last Month</a>
+                     <a href="#"  class="Delivered-btn   mt-1 actionfilterbtn "  style="border-radius: 0px;" > Last Year</a>
                   </div>
  
                              </div>
@@ -198,7 +198,7 @@
         
       </div>
       <!-- clietn chart  -->
-       <div class="col-md-4">
+       <div class="col-xl-4">
         <div class="card">
           <div class="card-body pb-1">
               <div class="d-flex chart justify-content-between align-items-center mb-">
@@ -211,10 +211,10 @@
               <div class="action-btn filter-display display" id="chartfilter">
                      
                   <div class="d-flex flex-column justify-content-center">
-                     <a href="financialdashboard" class="Delivered-btn   mt-1 actionfilterbtn"  id="filter-lastweek"  style="border-radius: 0px;" > Last Week</a>
+                     <a href="#" class="Delivered-btn   mt-1 actionfilterbtn"  id="filter-lastweek"  style="border-radius: 0px;" > Last Week</a>
                    
-                     <a href="financialdashboard"  class="Delivered-btn   mt-1  actionfilterbtn" id="filter-lastmonth"  style="border-radius: 0px;"> Last Month</a>
-                     <a href="financialdashboard"  class="Delivered-btn   mt-1 actionfilterbtn " id="filter-lastyear" style="border-radius: 0px;" > Last Year</a>
+                     <a href="#"  class="Delivered-btn   mt-1  actionfilterbtn" id="filter-lastmonth"  style="border-radius: 0px;"> Last Month</a>
+                     <a href="#"  class="Delivered-btn   mt-1 actionfilterbtn " id="filter-lastyear" style="border-radius: 0px;" > Last Year</a>
                   </div>
  
                              </div>
@@ -244,75 +244,103 @@
     </html>
 
     <%- include('footer') %>
-<script>
-  // client chart 
-  document.addEventListener('DOMContentLoaded', function() {
-      const chartElement = document.querySelector("#clientchart");
+    <script>
+   // client chart
+document.addEventListener('DOMContentLoaded', function () {
+    const chartElement = document.querySelector("#clientchart");
 
-      // Ensure the `clients` data is correctly passed and parsed
-      const clients = <%- JSON.stringify(tripsclient) %>; // Ensure valid JSON format
+    let chart; // Declare the chart variable to hold the ApexCharts instance
 
-      // Prepare series data and labels from client data
-      const series = clients.map(client => client.totalProductRate || 0); // Ensure 'value' field exists
-      const labels = clients.map(client => client.clientName);
-      const color = clients.map(client => client.clientcolor);
+    // Function to update the chart based on the filter
+    function updateChart(filter) {  // Default filter to 'lastweek' if not provided
+        fetch(`/clientincome?filter=${filter}`)
+            .then(response => response.json())
+            .then(data => {
+                // Ensure the `clients` data is correctly passed from the server
+                const clients = data.clients; // Assume `data.clients` is an array of client data
 
-      var options = {
-          series: series,
-          chart: {
-              width: 450,
-              type: 'donut',
-              events: {
-                  dataPointSelection: function(event, chartContext, config) {
-                      const dataIndex = config.dataPointIndex;
-                      removeData(dataIndex);
-                  }
-              }
-          },
-          labels: labels,
-          colors: color,
-          dataLabels: {
-              enabled: false
-          },
-          responsive: [{
-              breakpoint: 480,
-              options: {
-                  chart: {
-                      width: 200
-                  },
-                  legend: {
-                      show: false
-                  }
-              }
-          }],
-          legend: {
-              position: 'right',
-              offsetY: 0,
-              height: 230,
-          }
-      };
+                // Prepare series data and labels from client data
+                const series = clients.map(client => client.totalProductRate || 0);
+                const labels = clients.map(client => client.clientName);
+                const colors = clients.map(client => client.clientcolor);
 
-      const chart = new ApexCharts(chartElement, options);
-      chart.render();
+                // Chart options
+                var options = {
+                    series: series,
+                    chart: {
+                        width: 450,
+                        type: 'donut',
+                        events: {
+                            dataPointSelection: function (event, chartContext, config) {
+                                const dataIndex = config.dataPointIndex;
+                                removeData(dataIndex);
+                            }
+                        }
+                    },
+                    labels: labels,
+                    colors: colors,
+                    dataLabels: {
+                        enabled: false
+                    },
+                    responsive: [{
+                        breakpoint: 480,
+                        options: {
+                            chart: {
+                                width: 200
+                            },
+                            legend: {
+                                show: false
+                            }
+                        }
+                    }],
+                    legend: {
+                        position: 'right',
+                        offsetY: 0,
+                        height: 230,
+                    }
+                };
 
-      function removeData(index) {
-          // Remove the data at the specified index
-          const updatedSeries = chart.w.globals.series.slice();
-          updatedSeries.splice(index, 1); // Remove one item at the index
+                // If the chart is already rendered, update its options
+                if (chart) {
+                    chart.updateOptions(options);
+                } else {
+                    // Initialize and render the chart for the first time
+                    chart = new ApexCharts(chartElement, options);
+                    chart.render();
+                }
 
-          // Remove the corresponding label and color
-          const updatedLabels = chart.w.globals.labels.slice();
-          const updatedColors = chart.w.globals.colors.slice();
-          updatedLabels.splice(index, 1);
-          updatedColors.splice(index, 1);
+                // Function to remove a data point from the chart
+                function removeData(index) {
+                    // Remove the data at the specified index
+                    const updatedSeries = chart.w.globals.series.slice();
+                    updatedSeries.splice(index, 1); // Remove one item at the index
 
-          // Update chart with the new data
-          chart.updateOptions({
-              series: updatedSeries,
-              labels: updatedLabels,
-              colors: updatedColors
-          });
-      }
-  });
-</script>
+                    // Remove the corresponding label and color
+                    const updatedLabels = chart.w.globals.labels.slice();
+                    const updatedColors = chart.w.globals.colors.slice();
+                    updatedLabels.splice(index, 1);
+                    updatedColors.splice(index, 1);
+
+                    // Update chart with the new data
+                    chart.updateOptions({
+                        series: updatedSeries,
+                        labels: updatedLabels,
+                        colors: updatedColors
+                    });
+                }
+            })
+            .catch(error => console.error('Error fetching data:', error));
+    }
+
+    // Attach event listeners to filter buttons
+    document.getElementById('filter-lastweek').addEventListener('click', () => updateChart('lastweek'));
+    document.getElementById('filter-lastmonth').addEventListener('click', () => updateChart('lastmonth'));
+    document.getElementById('filter-lastyear').addEventListener('click', () => updateChart('lastyear'));
+
+    // Call updateChart with the default filter (e.g., 'lastweek') on page load
+    updateChart();
+});
+
+    </script>
+    
     
