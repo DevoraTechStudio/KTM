@@ -29,7 +29,7 @@ const expense = async (req, res) => {
             const mimeType = matches ? matches[1] : 'application/octet-stream'; // Default if no MIME type is found
             
             const mimeTypes = {
-                'image/jpeg': 'jpg',
+                'image/jpeg': 'jpeg',
                 'image/png': 'png',
                 'application/pdf': 'pdf',
                 'application/msword': 'doc',

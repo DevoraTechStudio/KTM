@@ -286,10 +286,10 @@ document.addEventListener('DOMContentLoaded', function () {
                         breakpoint: 480,
                         options: {
                             chart: {
-                                width: 200
+                                width: 400
                             },
                             legend: {
-                                show: false
+                                show: true
                             }
                         }
                     }],
@@ -311,22 +311,23 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 // Function to remove a data point from the chart
                 function removeData(index) {
-                    // Remove the data at the specified index
-                    const updatedSeries = chart.w.globals.series.slice();
-                    updatedSeries.splice(index, 1); // Remove one item at the index
+                   // Get the current series and labels
+    const series = chart.w.globals.series.slice();
+    const labels = chart.w.globals.labels.slice();
+    const colors = chart.w.globals.colors.slice();
 
-                    // Remove the corresponding label and color
-                    const updatedLabels = chart.w.globals.labels.slice();
-                    const updatedColors = chart.w.globals.colors.slice();
-                    updatedLabels.splice(index, 1);
-                    updatedColors.splice(index, 1);
+    // Set the color of the series at the specified index to gray
+    colors[index] = '#d3d3d3'; // Gray color for hidden series
 
-                    // Update chart with the new data
-                    chart.updateOptions({
-                        series: updatedSeries,
-                        labels: updatedLabels,
-                        colors: updatedColors
-                    });
+    // Update the series data to make it invisible
+    series[index] = { ...series[index], data: Array(series[index].data.length).fill(null) };
+
+    // Update the chart with the new options
+    chart.updateOptions({
+        series: series,
+        labels: labels,
+        colors: colors
+    });
                 }
             })
             .catch(error => console.error('Error fetching data:', error));

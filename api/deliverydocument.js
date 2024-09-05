@@ -13,7 +13,7 @@ const saveBase64File = (base64Str, folder, filename, callback) => {
 
     // Define MIME types and their corresponding extensions
     const mimeTypes = {
-        'image/jpeg': 'jpg',
+        'image/jpeg': 'jpeg',
         'image/png': 'png',
         'application/pdf': 'pdf',
         'application/msword': 'doc',
