@@ -1659,3 +1659,29 @@
                                                  
                                                 
                                         </script>
+                                        <script>
+                                               // Function to render the PDF thumbnail
+        async function renderThumbnail(pdfUrl) {
+            const loadingTask = pdfjsLib.getDocument(pdfUrl);
+            const pdf = await loadingTask.promise;
+
+            // Fetch the first page
+            const page = await pdf.getPage(1);
+            const viewport = page.getViewport({ scale: 0.2 }); // Scale determines the size of the thumbnail
+
+            // Prepare canvas using PDF page dimensions
+            const canvas = document.getElementById('thumbnail');
+            const context = canvas.getContext('2d');
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+
+            // Render PDF page into canvas context
+            const renderContext = {
+                canvasContext: context,
+                viewport: viewport
+            };
+            await page.render(renderContext).promise;
+        }
+
+        renderThumbnail(pdfUrl);
+                                        </script>

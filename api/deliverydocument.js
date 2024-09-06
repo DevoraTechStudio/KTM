@@ -15,6 +15,7 @@ const saveBase64File = (base64Str, folder, filename, callback) => {
     const mimeTypes = {
         'image/jpeg': 'jpeg',
         'image/png': 'png',
+        'image/jpg': 'jpg',
         'application/pdf': 'pdf',
         'application/msword': 'doc',
         'application/vnd.ms-excel': 'xls',
