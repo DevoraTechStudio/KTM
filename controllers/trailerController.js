@@ -276,9 +276,12 @@ Object.keys(exporttrailer._doc).forEach(key => {
                 Vin: exporttrailer.trailervin
             }
         ];
+ // Ensure the Zip directory exists
 
         const outputZipPath = path.join(__dirname, '../Zip', 'sample.zip');
-
+        if (!fs.existsSync(outputZipPath)) {
+            fs.mkdirSync(outputZipPath, { recursive: true });
+        }
         // Call the createZip function to generate the ZIP file
         await new Promise((resolve, reject) => {
             createZip(pdfFiles, docFiles, xlsFiles, imageFiles, dynamicText, outputZipPath);

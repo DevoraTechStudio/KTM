@@ -449,8 +449,12 @@ if (type === 'tender') {
 
 }
 
-const combinedPdfDoc  = await generateCombinedPdf({ pdfFiles, docFiles, xlsFiles, imageFiles });
-const outputPdfPath = path.join(__dirname, '../Zip', 'combined.pdf');
+const zipDir = path.join(__dirname, '../Zip');
+if (!fs.existsSync(zipDir)) {
+    fs.mkdirSync(zipDir, { recursive: true });
+}
+     const combinedPdfDoc  = await generateCombinedPdf({ pdfFiles, docFiles, xlsFiles, imageFiles });
+     const outputPdfPath = path.join(zipDir, 'combined.pdf');
 
 const pdfBytes = await combinedPdfDoc.save();
 console.log('pdfBytes' ,pdfBytes)
@@ -512,12 +516,15 @@ const downloadinvoice = async (req, res) => {
                 }
             }
         });
-
+   // Ensure the Zip directory exists
+   const zipDir = path.join(__dirname, '../Zip');
+   if (!fs.existsSync(zipDir)) {
+       fs.mkdirSync(zipDir, { recursive: true });
+   }
         const combinedPdfDoc  = await generateCombinedPdf({ pdfFiles, docFiles, xlsFiles, imageFiles });
-        const outputPdfPath = path.join(__dirname, '../Zip', 'combined.pdf');
+        const outputPdfPath = path.join(zipDir, 'combined.pdf');
     
         const pdfBytes = await combinedPdfDoc.save();
-        console.log('pdfBytes' ,pdfBytes)
         await fs.promises.writeFile(outputPdfPath, pdfBytes);
         res.download(outputPdfPath, 'invoice.pdf', async (err) => {
             if (err) {

@@ -17,6 +17,9 @@ const generateCombinedPdf = async (filePaths) => {
 
   
     const basePath = path.join(__dirname,  '../../uploads');
+    const zipDir = path.join(__dirname, '../Zip');
+
+ 
     const combinedPdfDoc = await PDFLib.PDFDocument.create();
 
   
