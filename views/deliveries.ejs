@@ -837,9 +837,44 @@
                                     </html>
 
                                     <%- include('footer') %>
+                                    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.min.js"></script>
 
-                                  
                                         <script>
+function generatePdfThumbnail(pdfPath, index) {
+    const canvas = document.createElement('canvas'); // Create a canvas element
+    const ctx = canvas.getContext('2d');
+
+    // Load the PDF and get the first page
+    pdfjsLib.getDocument(pdfPath).promise.then(function (pdf) {
+        pdf.getPage(1).then(function (page) {
+            const scale = 1.5; // Adjust the thumbnail scale
+            const viewport = page.getViewport({ scale });
+
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+
+            // Render the PDF page to the canvas
+            const renderContext = {
+                canvasContext: ctx,
+                viewport: viewport
+            };
+
+            page.render(renderContext).promise.then(() => {
+                    const thumbnail = canvas.toDataURL('image/png'); // Convert canvas to image data URL
+                    resolve(thumbnail); // Resolve the promise with the thumbnail
+                }).catch(err => {
+                    reject(err); // Reject the promise if rendering fails
+                });
+            }).catch(err => {
+                reject(err); // Reject the promise if getting the page fails
+            });
+        }).catch(err => {
+            reject(err); // Reject the promise if getting the document fails
+        });
+    }
+
+
+
                                             function uploadImage(formId) {
     const form = document.querySelector(`form[data-form-id="${formId}"]`);
     if (formId === 'form5') {
@@ -946,18 +981,21 @@
 
                                             let iconPath = 'uploads/' + tenderimg.tenderimg; // Default to the actual image
                                             let iconSize = ''; // Default size
-                                            let invoiceicone = ''; // Default size
+                                            let invoiceicone = ''; // Default size 
 
                                             // Set icon path and size based on file extension
                                             if (ext === 'pdf') {
-                                            iconPath = 'imges/pdficone.png';
-                                            iconSize = 'width: 68px; height: 55px;';
+                                                iconPath = 'imges/pdficone.png';
+                                            iconSize = 'width:68px; height: 50px';
                                             invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
-                                            } else if (['doc', 'docx'].includes(ext)) {
+
+                                            // const pdfPath = 'uploads/' + tenderimg.tenderimg;
+                                            // generatePdfThumbnail(pdfPath, index); // Generate thumbnail for the PDF
+                                  } else if (['doc', 'docx'].includes(ext)) {
                                             iconPath = 'imges/docicone.png';
                                             iconSize = 'width: 50px; height: 50px;'; // Set specific size for doc icons
                                             invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
-                                            } else if (['xml', 'xlsx', 'xls'].includes(ext)) {
+                                            } else if (['xml', 'xlsx', 'xls'].includes(ext)) { 
                                             iconPath = 'imges/xmlicone.png';
                                             iconSize = 'width: 40px; height: 40px;'; // Set specific size for XML icons
                                             invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"

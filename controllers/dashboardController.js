@@ -406,7 +406,7 @@ function calculateMinMaxDates(drivertrips, leaves) {
 // Call the function to execute
 getDriversTripsAndLeaves().then(result => {
     // console.log('Result:', result);
-});
+}); 
 
 const result = await getDriversTripsAndLeaves();
 const { minStartDate, maxEndDate ,drivertrips,leaves} = result;

@@ -13,6 +13,12 @@
     #financialdashboard i {
       color: var(--white-color) !important;
     }
+    .apexcharts-legend-text{
+      font-family: 'Lexend' !important;
+      font-size: 13px !important;
+      font-weight: 500 !important;
+      
+    }
   </style>
 
   <%- include('sidebar') %>
@@ -20,7 +26,7 @@
     <!-- filter-->
     <div class="row align-items-center mt-3 ">
       <h1 class="dashboard-title col-md-3 d-none d-md-block text-satrt">Financial Dashboard</h1>
-      <div class="col-md-6  d-flex   justify-content-sm-end justify-content-center mt-4 mt-sm-0 align-items-center">
+      <div class="col-md-9  d-flex  flex-sm-row flex-column  justify-content-sm-end justify-content-center mt-4 mt-sm-0 align-items-center">
           <form action="financialdashboard" method="get" class="row align-items-center  submitform">
               <div class="col-sm-4 ">
                   <div class="form-group input-container ">
@@ -40,25 +46,26 @@
 
               </div>
           </form>
-          </div>
-   <div class="col-md-3 d-flex justify-content-sm-end justify-content-center align-items-center  mt-md-0 mt-4">
-      <div class=" position-relative " style="cursor: pointer;">
+          <div class=" position-relative  mt-3 mt-sm-0 " style="cursor: pointer;">
 
-          <div class="filter-order mainfilter     me-sm-2 me-0 ">
-              <i class="ri-sound-module-line "></i> Filter
+            <div class="filter-order mainfilter     me-sm-2 me-0 d-inline ms-sm-3" style="padding: 12px 8px !important;">
+                <i class="ri-sound-module-line "></i> Filter
+            </div>
+            <div class="action-btn filter-display display" id="filter1">
+               
+                             <div class="d-flex flex-column justify-content-center">
+                                <a href="/financialdashboard?tripweek=''" class="Delivered-btn  actionfilterbtn mt-1"  style="border-radius: 0px;" > Last Week</a>
+                              
+                                <a href="/financialdashboard?tripmonth=''" class="Delivered-btn  actionfilterbtn  mt-1 "  style="border-radius: 0px;"> Last Month</a>
+                                <a href="/financialdashboard?tripyear=''" class="Delivered-btn   actionfilterbtn  mt-1 " style="border-radius: 0px;" > Last Year</a>
+                             </div>
+            
+                                        </div>
+         </div>
           </div>
-          <div class="action-btn filter-display display" id="filter1">
-             
-                           <div class="d-flex flex-column justify-content-center">
-                              <a href="/financialdashboard?tripweek=''" class="Delivered-btn  actionfilterbtn mt-1"  style="border-radius: 0px;" > Last Week</a>
-                            
-                              <a href="/financialdashboard?tripmonth=''" class="Delivered-btn  actionfilterbtn  mt-1 "  style="border-radius: 0px;"> Last Month</a>
-                              <a href="/financialdashboard?tripyear=''" class="Delivered-btn   actionfilterbtn  mt-1 " style="border-radius: 0px;" > Last Year</a>
-                           </div>
-          
-                                      </div>
-       </div>
-   </div>
+   <!-- <div class="col-md-3 d-flex justify-content-sm-end justify-content-center align-items-center  mt-md-0 mt-4">
+    
+   </div> -->
          </div>
 
 
@@ -87,11 +94,11 @@
           <div class="d-flex align-items-center">
             <div class="d-flex align-items-center">
               <h5 class="d-flex align-items-center px-1"
-                  style="<%= tripData[0].value === 'Increase' ? 
+                  style="<%= driverdata.value === 'Increase' ? 
                          'background-color: rgba(42, 179, 0, 0.1); color: rgba(42, 179, 0, 1);' : 
                          'background-color: rgba(255, 0, 0, 0.1); color: rgba(255, 0, 0, 1);' %>">
-                <i class="fa-solid <%= tripData[0].value === 'Increase' ? 'fa-arrow-up' : 'fa-arrow-down' %> me-2"></i>
-                <%= tripData[0].ratio %>
+                <i class="fa-solid <%= driverdata.value === 'Increase' ? 'fa-arrow-up' : 'fa-arrow-down' %> me-2"></i>
+                <%= driverdata.ratio %>
               </h5>
               <p class="mt-2 ms-2"><%= displayText %></p>
             </div>
@@ -130,12 +137,12 @@
           <div class="d-flex align-items-center">
             <div class="d-flex align-items-center">
               <h5 class="d-flex align-items-center px-1"
-                  style="<%= tripData[0].value === 'Increase' ? 
-                         'background-color: rgba(42, 179, 0, 0.1); color: rgba(42, 179, 0, 1);' : 
-                         'background-color: rgba(255, 0, 0, 0.1); color: rgba(255, 0, 0, 1);' %>">
-                <i class="fa-solid <%= tripData[0].value === 'Increase' ? 'fa-arrow-up' : 'fa-arrow-down' %> me-2"></i>
-                <%= tripData[0].ratio %>
-              </h5>
+              style="<%= tripData[1].value === 'Increase' ? 
+                      'background-color: rgba(255, 0, 0, 0.1); color: rgba(255, 0, 0, 1);' : 
+                      'background-color: rgba(42, 179, 0, 0.1); color: rgba(42, 179, 0, 1);' %>">
+              <i class="fa-solid <%= tripData[1].value === 'Increase' ? 'fa-arrow-up' : 'fa-arrow-down' %> me-2"></i>
+              <%= tripData[1].ratio %>
+          </h5>
               <p class="mt-2 ms-2"><%= displayText %></p>
             </div>
           </div>
@@ -151,11 +158,11 @@
           <div class="d-flex align-items-center">
             <div class="d-flex align-items-center">
               <h5 class="d-flex align-items-center px-1"
-                  style="<%= tripData[0].value === 'Increase' ? 
+                  style="<%= tripData[2].value === 'Increase' ? 
                          'background-color: rgba(42, 179, 0, 0.1); color: rgba(42, 179, 0, 1);' : 
                          'background-color: rgba(255, 0, 0, 0.1); color: rgba(255, 0, 0, 1);' %>">
-                <i class="fa-solid <%= tripData[0].value === 'Increase' ? 'fa-arrow-up' : 'fa-arrow-down' %> me-2"></i>
-                <%= tripData[0].ratio %>
+                <i class="fa-solid <%= tripData[2].value === 'Increase' ? 'fa-arrow-up' : 'fa-arrow-down' %> me-2"></i>
+                <%= tripData[2].ratio %>
               </h5>
               <p class="mt-2 ms-2"><%= displayText %></p>
             </div>
@@ -169,7 +176,7 @@
 
     <!-- client chart  -->
      <div class="row mt-5">
-      <div class="col-xl-8">
+      <div class="col-xxl-7">
         <div class="card">
           <div class="card-body pb-1">
               <div class="d-flex chart justify-content-between align-items-center mb-">
@@ -198,7 +205,7 @@
         
       </div>
       <!-- clietn chart  -->
-       <div class="col-xl-4">
+       <div class="col-xxl-5 mt-4 mt-xxl-0">
         <div class="card">
           <div class="card-body pb-1">
               <div class="d-flex chart justify-content-between align-items-center mb-">
@@ -293,6 +300,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             }
                         }
                     }],
+                    
                     legend: {
                         position: 'right',
                         offsetY: 0,
@@ -310,25 +318,38 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
 
                 // Function to remove a data point from the chart
-                function removeData(index) {
-                   // Get the current series and labels
-    const series = chart.w.globals.series.slice();
-    const labels = chart.w.globals.labels.slice();
-    const colors = chart.w.globals.colors.slice();
+                let removedSeries = [];
 
-    // Set the color of the series at the specified index to gray
-    colors[index] = '#d3d3d3'; // Gray color for hidden series
+function removeData(index) {
+  const series = chart.w.globals.series.slice();
+                const colors = chart.w.globals.colors.slice();
 
-    // Update the series data to make it invisible
-    series[index] = { ...series[index], data: Array(series[index].data.length).fill(null) };
-
-    // Update the chart with the new options
-    chart.updateOptions({
-        series: series,
-        labels: labels,
-        colors: colors
-    });
+                // Store the original series value and color if not already done
+                if (!removedSeries[index]) {
+                    removedSeries[index] = { value: series[index], color: colors[index] };
                 }
+
+                // Toggle between removing and resetting the series value
+                if (series[index] !== 0) {
+                    // First click: set the value to 0 and change color to gray
+                    series[index] = 0;
+                    colors[index] = '#d3d3d3'; // Gray color for hidden series
+                } else {
+                    // Second click: restore the original value and color
+                    series[index] = removedSeries[index].value;
+                    colors[index] = removedSeries[index].color;
+                }
+
+                // Update the chart with the modified series and colors
+                chart.updateOptions({
+                    series: series,
+                    colors: colors
+                });
+            }
+
+
+
+            
             })
             .catch(error => console.error('Error fetching data:', error));
     }

@@ -88,6 +88,14 @@ const financialdashboard = async (req, res) => {
             
             inactiveDriversCount = drivers.length;
 
+
+            const ratiodrivers = await Driver.find({
+              driverhiredate: { $gte: passtdatestart, $lte: tripstartdate },
+              active: 0
+          });
+          
+          ratiodriversinactiveDriversCount = ratiodrivers.length;
+
         } else if(tripweek){
             tripss = await trip.find({
                 $or: [
@@ -114,6 +122,17 @@ const financialdashboard = async (req, res) => {
                 ]
             });
 
+
+
+
+            const ratiodriversdrivers = await Driver.find({
+              driverhiredate: { $gte: prevweekstartday, $lte: preweekendday },
+              active: 0
+          });
+          
+          ratiodriversinactiveDriversCount = ratiodriversdrivers.length;
+
+
         }
         else if(tripmonth){
     
@@ -138,6 +157,16 @@ const financialdashboard = async (req, res) => {
                     { tripenddate: { $gte: prevweekstartday, $lte: preweekendday } }
                 ]
             });
+
+
+
+
+            const ratiodriversdrivers = await Driver.find({
+              driverhiredate: { $gte: prevweekstartday, $lte: preweekendday },
+              active: 0
+          });
+          
+          ratiodriversinactiveDriversCount = ratiodriversdrivers.length;
         }
         else if(tripyear){
 
@@ -164,6 +193,16 @@ const financialdashboard = async (req, res) => {
                     { tripenddate: { $gte: prevweekstartday, $lte: preweekendday } }
                 ]
             });
+
+
+            const ratiodriversdrivers = await Driver.find({
+              driverhiredate: { $gte: prevweekstartday, $lte: preweekendday },
+              active: 0
+          });
+          
+          ratiodriversinactiveDriversCount = ratiodriversdrivers.length;
+
+
       
         }
         else {
@@ -188,17 +227,19 @@ const financialdashboard = async (req, res) => {
    .reduce((total, tripexpensess) => total + parseFloat(tripexpensess.expenseprice || 0), 0);  // Sum up the expenseprice
 
    const Profit = Completeincome - totalExpense;
-// console.log(totalExpense);
+console.log(totalExpense);
 
 //  ratio 
 let tripData = [];
+let driverdata = [];
 if (tripweek || tripmonth || tripyear || tripstartdate || tripenddate) {
   // Calculate ratios for filtered data
   const filtergetTripRatios = (trips) => {
-    const completeTrips = trips
-      .filter(trip => trip.tripstatus == 2)
-      .reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
-    return { completeTrips };
+    const completeTrips = trips.filter(trip => trip.tripstatus == 2).reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
+   const expense = trips.filter(trip => trip.tripstatus == 2).flatMap(trip => trip.tripexpenses) .reduce((total, tripexpensess) => total + parseFloat(tripexpensess.expenseprice || 0), 0);
+   const Profitrato = completeTrips - expense;
+   
+   return { completeTrips ,expense,Profitrato};
   };
 
   const filtercalculateRatio = (current, previous) => {
@@ -207,7 +248,7 @@ if (tripweek || tripmonth || tripyear || tripstartdate || tripenddate) {
 
   const filtercompareRatios = (currentRatios, prevRatios) => {
     const ratios = {};
-    ['completeTrips'].forEach(type => {
+    ['completeTrips','expense','Profitrato'].forEach(type => {
       ratios[type] = filtercalculateRatio(currentRatios[type], prevRatios[type]);
     });
     return ratios;
@@ -229,6 +270,21 @@ if (tripweek || tripmonth || tripyear || tripstartdate || tripenddate) {
     };
   });
 
+
+  // driver data 
+  const driverdataratio = (current, previous) => {
+    const ratio = previous === 0 ? 0 : (current / previous) * 100; // Calculate the ratio
+    const formattedRatio = `${ratio.toFixed(2)}%`; // Format the ratio with percentage sign and two decimal places
+    const ratiovalue = current < previous ? 'Decrease' : 'Increase'; // Determine if it's a decrease or increase
+    
+    return {
+      ratio: formattedRatio,
+      value: ratiovalue
+    };
+  };
+   driverdata = driverdataratio(inactiveDriversCount, ratiodriversinactiveDriversCount);
+  
+
 } else {
   // Calculate ratios for monthly data
   const currentMonthtripsratio = await trip.find({
@@ -246,19 +302,21 @@ if (tripweek || tripmonth || tripyear || tripstartdate || tripenddate) {
   });
 
   const getTripRatios = (trips) => {
-    const completeTrips = trips
-      .filter(trip => trip.tripstatus == 2)
-      .reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
-    return { completeTrips };
+    const completeTrips = trips.filter(trip => trip.tripstatus == 2).reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
+    const expense = trips.filter(trip => trip.tripstatus == 2).flatMap(trip => trip.tripexpenses) .reduce((total, tripexpensess) => total + parseFloat(tripexpensess.expenseprice || 0), 0);
+    const Profitrato = completeTrips - expense;
+   
+    return { completeTrips ,expense,Profitrato};
   };
 
+ 
   const calculateRatio = (current, previous) => {
     return previous === 0 ? 0 : (current / previous) * 100;
   };
 
   const compareRatios = (currentRatios, prevRatios) => {
     const ratios = {};
-    ['completeTrips'].forEach(type => {
+    ['completeTrips' ,'expense','Profitrato'].forEach(type => {
       ratios[type] = calculateRatio(currentRatios[type], prevRatios[type]);
     });
     return ratios;
@@ -266,6 +324,8 @@ if (tripweek || tripmonth || tripyear || tripstartdate || tripenddate) {
 
   const currentMonthRatios = getTripRatios(currentMonthtripsratio);
   const prevMonthRatios = getTripRatios(PrevtripmonthCountratio);
+  console.log('currentMonthRatios',currentMonthRatios)
+  console.log('prevMonthRatios',prevMonthRatios)
   const tripRatios = compareRatios(currentMonthRatios, prevMonthRatios);
 
   tripData = Object.keys(tripRatios).map(type => {
@@ -280,12 +340,48 @@ if (tripweek || tripmonth || tripyear || tripstartdate || tripenddate) {
     };
   });
 
-//   console.log(tripData);
+
+
+
+  // get driver ratio 
+  const curentmonthdriver = await Driver.find({
+    driverhiredate: { $gte: startOfMonth, $lte: endOfMonth },
+    active: 0
+});
+
+curentmonthdriverCount = curentmonthdriver.length;
+
+ // get driver ratio 
+ const prevmonthdriver = await Driver.find({
+  driverhiredate: { $gte: startDayOfPrevmonth, $lte: lastDayOfPrevmonth },
+  active: 0
+});
+
+prevmonthdriverCount = prevmonthdriver.length;
+
+const driverdataratio = (current, previous) => {
+  const ratio = previous === 0 ? 0 : (current / previous) * 100; // Calculate the ratio
+  const formattedRatio = `${ratio.toFixed(2)}%`; // Format the ratio with percentage sign and two decimal places
+  const ratiovalue = curentmonthdriverCount < prevmonthdriverCount ? 'Decrease' : 'Increase'; // Determine if it's a decrease or increase
+  
+  return {
+    ratio: formattedRatio,
+    value: ratiovalue
+  };
+};
+ driverdata = driverdataratio(curentmonthdriverCount, prevmonthdriverCount);
+
+
 }
 
+  
 
 
-            res.render("financialdashboard", {  user,  message, error, inactiveDriversCount ,Completeincome,totalExpense,tripData,twoDaysAgo,pastyear,pastmonth,pastweek,Profit});
+console.log(tripData);
+
+
+
+            res.render("financialdashboard", {  user,  message, error, inactiveDriversCount ,Completeincome,totalExpense,tripData,driverdata,twoDaysAgo,pastyear,pastmonth,pastweek,Profit});
         } else {
             res.redirect("/");
         }

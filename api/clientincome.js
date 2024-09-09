@@ -8,7 +8,6 @@ const formatDate = (date) => {
 
     const clientincome = async (req, res) => {
         const filter = req.query.filter;
-        console.log('filter' , filter)
         let startDate, endDate;
   
         // Calculate date ranges based on the filter
@@ -52,7 +51,6 @@ for (const client of clients) {
     });
   }
 
-  console.log(clientTrips);
   if (clientTrips.length > 0) { // Check if there are trips
     // Calculate the total productRate for the client
     const totalProductRate = clientTrips.reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);

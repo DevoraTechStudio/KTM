@@ -99,7 +99,8 @@ const requireLogin = (req, res, next) => {
 //     });
 // });
 
-io.on('connection', (socket) => {
+io.on('connection', (socket) => 
+    {
     console.log('A user connected');
 
     // Listen for 'private message' events from clients
@@ -624,5 +625,21 @@ app.post('/deliverydocumentdelet', route);
 // Start the server
 const PORT = process.env.PORT || 3004;
 server.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
+    console.log(`Main server is running on port  ${PORT}`);
+});
+
+
+// Set up a separate server for Socket.IO
+const socketPort = 3005;
+const socketServer = http.createServer(app);
+const socketIo = new Server(socketServer);
+
+
+
+socketIo.on('connection', (socket) => {
+  console.log('Socket.IO user connected');
+});
+
+socketServer.listen(socketPort, () => {
+  console.log(`Socket.IO server is running on port ${socketPort}`);
 });
