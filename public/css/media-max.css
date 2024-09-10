@@ -19,10 +19,30 @@
 }
 @media (max-width:1780px) {
 
-  .document-proof{
-    margin-left: 13px;
-  }
+.doctab{
+  margin-left: 4px;
 }
+}
+@media (max-width:1707px) {
+
+  .doctab {
+    margin-left: 10px;
+}
+  }
+
+  @media (max-width:1620px) {
+
+    .doctab {
+      margin-left: 25px;
+  }
+    }
+
+    @media (max-width:1360px) {
+
+      .doctab {
+        margin-left: 40px;
+    }
+      }
 @media (max-width:1600px) {
 
   .dashboard-width {
@@ -31,15 +51,9 @@
   .invoiceadd {
     width: 105% !important;
 }
-.document-proof{
-  margin-left: 25px;
-}
+
   }
-  @media (max-width: 1519px) {
-    .document-proof {
-        margin-left: 40px;
-    }
-}
+
   @media (max-width:1455px) {
 
     .dashboard-width {
@@ -54,9 +68,7 @@
   .container {
     max-width: 1140px;
   }
-  .document-proof {
-    margin-left: 50px;
-}
+
 
   .Delivered-btn {
     padding: 9px  ;
@@ -72,7 +84,7 @@
     width: 21.666667% !important;
 }
 .dashboard-width {
-  width: 73.333333%;
+  width: 74.333333%;
 }
 }
 
@@ -100,7 +112,7 @@
 }
 } 
 
-@media (min-width: 1525px) and (max-width: 1750px) {
+@media (min-width: 1526px) and (max-width: 1750px) {
   .dashboard-width{
     padding-left: 35px ;
   }
@@ -133,19 +145,26 @@ margin-left: 5px;
     box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.25);
     margin-top: 44px;
 }
-.document-proof {
-  margin-left: 0px;
-}
+
 .invoiceadd {
   margin: auto;
 }
 .invoiceadd {
   width: 73% !important;
 }
+  .doctab {
+      margin-left: -23px;
+  }
+
 }
-@media (max-width: 870px) {
-  .document-proof {
-      margin-left: 12px;
+@media (max-width: 940px) {
+  .doctab {
+      margin-left: -10px;
+  }
+}
+@media (max-width: 775px) {
+  .doctab {
+      margin-left: 10px;
   }
 }
 /* sm */
@@ -154,9 +173,7 @@ margin-left: 5px;
     max-width: 100%;
 
   }
-  .document-proof {
-    margin-left: 27px;
-}
+
 
 
 }

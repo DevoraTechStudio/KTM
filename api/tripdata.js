@@ -59,7 +59,6 @@ const formatDate = (date) => {
         return [];
     }
 };
-console.log(fetchTrips);
 const incomeTrips = (trips, filter) => {
     const plannedTripCount = trips.filter(trip => trip.tripstatus == 0).length;
     const ongoingTripCount = trips.filter(trip => trip.tripstatus == 1).length;
@@ -143,10 +142,11 @@ const formatTrips = (trips, filter,incomeformattedTrips) => {
                     formattedTrips.ongoingOrders[dayIndex]++;
                 } else if (status == 2) {
                     formattedTrips.completeOrders[dayIndex]++;
+                    formattedTrips.totalincome[dayIndex] += income;
                 }
     
                 formattedTrips.totalOrders[dayIndex]++;
-                formattedTrips.totalincome[dayIndex] += income;
+              
                 start.add(1, 'day'); // Move to the next day
          
         } else if (filter == 'lastweek') {
@@ -174,12 +174,13 @@ const formatTrips = (trips, filter,incomeformattedTrips) => {
                             formattedTrips.ongoingOrders[dayIndex]++;
                         } else if (status == 2) {
                             formattedTrips.completeOrders[dayIndex]++;
+                            formattedTrips.totalincome[dayIndex] += income;
                         }
     
                         formattedTrips.totalOrders[dayIndex]++;
-                        formattedTrips.totalincome[dayIndex] += income;
+           
                     }
-                    tripStart.add(1, 'day'); // Move to the next day
+                    tripStart.add(1, 'day'); // Move to the next day 
                 
             }
      
@@ -187,13 +188,14 @@ const formatTrips = (trips, filter,incomeformattedTrips) => {
             // Default or other filters
             const month = start.month(); // Get month index (0-based)
             formattedTrips.totalOrders[month]++;
-            formattedTrips.totalincome[month] += income;
+          
             if (status == 0) {
                 formattedTrips.pendingOrders[month]++;
             } else if (status == 1) {
                 formattedTrips.ongoingOrders[month]++;
             } else if (status == 2) {
                 formattedTrips.completeOrders[month]++;
+                formattedTrips.totalincome[month] += income;
             }
         }
         

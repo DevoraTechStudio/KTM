@@ -17,6 +17,7 @@ const { delettenderimg,uploadtenderimg,uploadproof,deletdeliveryproof,deletextra
 // api 
 const {tripdata} = require('../api/tripdata');
 const {clientincome} = require('../api/clientincome');
+const {analytics} = require('../api/analytics');
 const {driverlogin} = require('../api/login');
 const {pretrip} = require('../api/pretrip');
 const {driverlocations} = require('../api/driverlocation');
@@ -121,6 +122,7 @@ router.post('/updateclient', updateclient);
 // api 
 router.get('/tripdata/:filter?', tripdata);
 router.get('/clientincome/:filter?', clientincome);
+router.get('/analytics/:filter?', analytics);
 router.post('/driverlogin', driverlogin);
 router.post('/pretrip', pretrip);
 router.post('/driverlocation', driverlocations);

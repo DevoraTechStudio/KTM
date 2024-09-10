@@ -93,7 +93,7 @@
                                                 <i class="ri-search-line input-icon" style="top:17%;"></i>
                                                 <input type="email" class="col-12 form-input me-2"
                                                     style="padding: 8px 50px;    " id="customSearchBox" name="search"
-                                                    required="" placeholder="Search...">
+                                                    required="" placeholder="Search Client Trip...">
                                             </div>
                                         </form>
 
@@ -111,7 +111,7 @@
     data-trip='<%= JSON.stringify(trip) %>'>
                                                 <div class="d-flex justify-content-between align-items-center  p-3 ">
                                                     <div>
-                                                        <p style="color: black;" class="mt-0">
+                                                        <p style="color: black;" class="mt-0  clientname">
                                                             <%= trip.clientname.clientname %>
                                                         </p>
                                                         <h5 style="color: rgba(1, 98, 177, 1);">#KTM<%=
@@ -610,7 +610,7 @@
                                                                     <div class="tripidinput"></div>
                                                                 </form>
                                                             </div>
-                                                            <div class="col-md-9 row" id="parentDiv">
+                                                            <div class="col-md-9 doctab row" id="parentDiv">
 
                                                             </div>
 
@@ -639,7 +639,7 @@
                                                                     <div class="tripidinput"></div>
                                                                 </form>
                                                             </div>
-                                                            <div class="col-md-10 row" id="proofparentDiv">
+                                                            <div class="col-md-9  doctab row" id="proofparentDiv">
 
                                                             </div>
 
@@ -667,7 +667,7 @@
                                                                     <div class="tripidinput"></div>
                                                                 </form>
                                                             </div>
-                                                            <div class="col-md-10 row" id="lumperparentDiv">
+                                                            <div class="col-md-9 doctab row" id="lumperparentDiv">
 
                                                             </div>
 
@@ -697,7 +697,7 @@
                                                                     <div class="tripidinput"></div>
                                                                 </form>
                                                             </div>
-                                                            <div class="col-md-10 row" id="extradocparentDiv">
+                                                            <div class="col-md-10 doctab row" id="extradocparentDiv">
 
                                                             </div>
 
@@ -768,7 +768,7 @@
                                                                     <div class="tripidinput"></div>
                                                                 </form>
                                                             </div>
-                                                            <div class="col-md-10 row" id="tripexpensesparentDiv">
+                                                            <div class="col-md-9 doctab row" id="tripexpensesparentDiv">
 
                                                             </div>
 
@@ -838,6 +838,26 @@
 
                                     <%- include('footer') %>
                                     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.min.js"></script>
+                                    <script>
+                                        document.getElementById('customSearchBox').addEventListener('input', function() {
+                                let filter = this.value.toLowerCase();
+                                let tripItems = document.querySelectorAll('.order-item');  // Select all the trip items
+                            
+                                tripItems.forEach(function(tripItem) {
+                                    // Get the client name from each trip item
+                                    let clientNameElement = tripItem.querySelector('.clientname'); 
+                                    let clientName = clientNameElement ? clientNameElement.textContent.toLowerCase() : '';
+                            
+                                    // Check if the client name contains the search filter
+                                    if (clientName.includes(filter)) {
+                                        tripItem.style.display = '';  // Show trip if it matches
+                                    } else {
+                                        tripItem.style.display = 'none';  // Hide trip if it doesn't match
+                                    }
+                                });
+                            });
+                            
+                                    </script>
 
                                         <script>
 function generatePdfThumbnail(pdfPath, index) {

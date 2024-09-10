@@ -25,7 +25,7 @@
                             <i class="ri-search-line input-icon" style="top:44%;"></i>
                             <input type="email" class="col-12 form-input me-2"
                                 style="padding: 8px 50px;    " id="customSearchBox"
-                                name="search" required="" placeholder="Search...">
+                                name="search" required="" placeholder="Search Client Trip...">
                         </div>
                     </form>
 
@@ -96,7 +96,7 @@
 <div class="row px-3">
     <div class="col-6 d-flex ">
         <p class="me-1">Client Name:</p>
-        <p class="text-dark fw-bold"><%= trip.clientname.clientname %></p>
+        <p class="text-dark fw-bold clientname"><%= trip.clientname.clientname %></p>
     </div>
     <div class="col-6 d-flex justify-content-end ">
         <p class="me-1">Driver Name:</p>
@@ -202,3 +202,23 @@ height: 35px;">
         </html>
 
         <%- include('footer') %>
+        <script>
+            document.getElementById('customSearchBox').addEventListener('input', function() {
+    let filter = this.value.toLowerCase();
+    let tripItems = document.querySelectorAll('.order-item');  // Select all the trip items
+
+    tripItems.forEach(function(tripItem) {
+        // Get the client name from each trip item
+        let clientNameElement = tripItem.querySelector('.clientname'); 
+        let clientName = clientNameElement ? clientNameElement.textContent.toLowerCase() : '';
+
+        // Check if the client name contains the search filter
+        if (clientName.includes(filter)) {
+            tripItem.style.display = '';  // Show trip if it matches
+        } else {
+            tripItem.style.display = 'none';  // Hide trip if it doesn't match
+        }
+    });
+});
+
+        </script>

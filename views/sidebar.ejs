@@ -23,18 +23,18 @@
                                     <div class="sidebar-menu mt-5">
                                         <ul id="tab-container">
                                             <li class="tabel-contaent-list  "  id="dashboard"><a href="dashboard" class="sidebar-list"> <i
-                                                        class="ri-function-line sidbar-icon me-3 "></i> Dashboard</a></li>
+                                                        class="ri-function-line sidbar-icon me-3 "></i>  <span>Dashboard</span> </a></li>
                                             <li class="tabel-contaent-list" id="mapview"><a href="map" class="sidebar-list"> <i
-                                                        class="ri-map-2-line sidbar-icon me-3 "></i> Map View</a></li>
+                                                        class="ri-map-2-line sidbar-icon me-3 "></i> <span>Map View</span> </a></li>
                                                         <li class="tabel-contaent-list" id="Deliveries"><a href="deliveries" class="sidebar-list"> <i
-                                                            class="ri-archive-line sidbar-icon me-3"></i> Deliveries</a></li>
+                                                            class="ri-archive-line sidbar-icon me-3"></i> <span>Deliveries</span> </a></li>
                                             <li class="tabel-contaent-list" id="financialdashboard"><a href="financialdashboard" class="sidebar-list"> <i
-                                                        class="ri-artboard-line sidbar-icon  me-3"></i> Financial Dashboard</a></li>
+                                                        class="ri-artboard-line sidbar-icon  me-3"></i> <span>Financial Dashboard</span> </a></li>
                                                         <div class="accordion" id="accordionExample">
                                                             <div class="accordion-item">
                                                               <h2 class="accordion-header" style="padding: 0px;">
                                                                 <button class="accordion-button sidebar-list" id="user" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-                                                                    <i class="ri-user-line sidbar-icon me-3"></i> Admin Panel
+                                                                    <i class="ri-user-line sidbar-icon me-3"></i><span> Admin Panel</span>
                                                                 </button>
                                                               </h2>
                                                               <div id="collapseOne" class="accordion-collapse collapse " data-bs-parent="#accordionExample">
@@ -43,6 +43,7 @@
                                                                     <% if ( user.roll == 'superadmin') { %>
                                                                         <li> <a  class="sidebar-list" style="margin-bottom: 0px !important;" href="/user?role=superadmin"><i class="fa-solid fa-circle me-2 mt-2 " style="font-size: 5px;"></i> Super Admin</a></li>
                                                                         <li><a class="sidebar-list"  style="margin-bottom: 0px !important;"  href="/user?role=manager"> <i class="fa-solid fa-circle me-2 mt-2 " style="font-size: 5px;"></i> Mangers</a></li>
+                                                                        <li><a class="sidebar-list"  style="margin-bottom: 0px !important;"  href="driver"> <i class="fa-solid fa-circle me-2 mt-2 " style="font-size: 5px;"></i> Driver</a></li>
                                                                         <% } else { %>
                                                                         <li class="mb-3"><a class="sidebar-list "    style="margin-bottom: 0px !important;" href="driver"><i class="fa-solid fa-circle me-2 mt-2 " style="font-size: 5px;"></i> Driver</a></li>
                                                                         <% } %>
@@ -52,16 +53,18 @@
                                                             </div>
                                                         </div>
                                             <li class="tabel-contaent-list" id="Vehicles"><a href="vehicles" class="sidebar-list">
-                                                    <i class="ri-truck-line sidbar-icon me-3"></i> Vehicles</a></li>
+                                                    <i class="ri-truck-line sidbar-icon me-3"></i> <span>Vehicles</span></a></li>
                                             <li class="tabel-contaent-list" id="Client"><a href="client" class="sidebar-list">
-                                                    <i class="ri-group-line sidbar-icon me-3"></i> Client</a></li>
+                                                    <i class="ri-group-line sidbar-icon me-3"></i> <span>
+                                                        Client
+                                                    </span></a></li>
                                             <li class="d-flex align-items-center  justify-content-between tabel-contaent-list  " id="Messages"><a href="messages"
-                                                    class="sidebar-list" > <i class="ri-message-2-line sidbar-icon me-3"></i> Messages</a>
+                                                    class="sidebar-list" > <i class="ri-message-2-line sidbar-icon me-3"></i> <span>Messages</span></a>
                                                 <p class="Notification-number ">10</p>
                                             </li>
                                             <li class="d-flex align-items-center justify-content-between tabel-contaent-list" id="Notification"><a href="notification"
                                                     class="sidebar-list" ><i class="fa-regular fa-bell sidbar-icon me-3"></i>
-                                                    Notification</a>
+                                                    <span>Notification</span></a>
                                                 <p class="Notification-number">4</p>
                                             </li>
                                         </ul>
@@ -72,7 +75,7 @@
                                     <div class="d-flex " style="padding: 40px 30px 0px 30px; ">  <div>
                                             <img src="imges/image 13.png" alt="" class="img-fluid">
                                         </div>
-                                        <div class="me-3">
+                                        <div class="me-3"> 
                                             <h6><%= user.firstname %></h6>
                                             <p><%= user.roll %></p>
                                         </div>

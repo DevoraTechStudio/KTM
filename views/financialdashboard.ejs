@@ -13,11 +13,12 @@
     #financialdashboard i {
       color: var(--white-color) !important;
     }
-    .apexcharts-legend-text{
+
+    .apexcharts-legend-text {
       font-family: 'Lexend' !important;
       font-size: 13px !important;
       font-weight: 500 !important;
-      
+
     }
   </style>
 
@@ -26,343 +27,537 @@
     <!-- filter-->
     <div class="row align-items-center mt-3 ">
       <h1 class="dashboard-title col-md-3 d-none d-md-block text-satrt">Financial Dashboard</h1>
-      <div class="col-md-9  d-flex  flex-sm-row flex-column  justify-content-sm-end justify-content-center mt-4 mt-sm-0 align-items-center">
-          <form action="financialdashboard" method="get" class="row align-items-center  submitform">
-              <div class="col-sm-4 ">
-                  <div class="form-group input-container ">
-                      <input type="date"  style="padding: 12px;" class="col-12 form-input"name="tripstartdate"
-                     >
-                  </div>
-              </div>
-              <h5 class=" col-sm-1 text-center mt-2 mt-sm-0">To</h5>
-              <div class="col-sm-4  ">
-                  <div class="form-group input-container ">
-                      <input type="date"  style="padding: 12px;" class="col-12 form-input"name="tripenddate" 
-                     >
-                  </div>
-              </div> 
-              <div class=" text-center  px-0 col-sm-3 mt-3 mt-sm-0">
-                  <input type="submit" name="submit" class="creat-order  border-0" value="Apply" style="margin-top: 0px;" />
-
-              </div>
-          </form>
-          <div class=" position-relative  mt-3 mt-sm-0 " style="cursor: pointer;">
-
-            <div class="filter-order mainfilter     me-sm-2 me-0 d-inline ms-sm-3" style="padding: 12px 8px !important;">
-                <i class="ri-sound-module-line "></i> Filter
+      <div
+        class="col-md-9  d-flex  flex-sm-row flex-column  justify-content-sm-end justify-content-center mt-4 mt-sm-0 align-items-center">
+        <form action="financialdashboard" method="get" class="row align-items-center  submitform">
+          <div class="col-sm-4 ">
+            <div class="form-group input-container ">
+              <input type="date" style="padding: 12px;" class="col-12 form-input" name="tripstartdate">
             </div>
-            <div class="action-btn filter-display display" id="filter1">
-               
-                             <div class="d-flex flex-column justify-content-center">
-                                <a href="/financialdashboard?tripweek=''" class="Delivered-btn  actionfilterbtn mt-1"  style="border-radius: 0px;" > Last Week</a>
-                              
-                                <a href="/financialdashboard?tripmonth=''" class="Delivered-btn  actionfilterbtn  mt-1 "  style="border-radius: 0px;"> Last Month</a>
-                                <a href="/financialdashboard?tripyear=''" class="Delivered-btn   actionfilterbtn  mt-1 " style="border-radius: 0px;" > Last Year</a>
-                             </div>
-            
-                                        </div>
-         </div>
           </div>
-   <!-- <div class="col-md-3 d-flex justify-content-sm-end justify-content-center align-items-center  mt-md-0 mt-4">
+          <h5 class=" col-sm-1 text-center mt-2 mt-sm-0">To</h5>
+          <div class="col-sm-4  ">
+            <div class="form-group input-container ">
+              <input type="date" style="padding: 12px;" class="col-12 form-input" name="tripenddate">
+            </div>
+          </div>
+          <div class=" text-center  px-0 col-sm-3 mt-3 mt-sm-0">
+            <input type="submit" name="submit" class="creat-order  border-0" value="Apply" style="margin-top: 0px;" />
+
+          </div>
+        </form>
+        <div class=" position-relative  mt-3 mt-sm-0 " style="cursor: pointer;">
+
+          <div class="filter-order mainfilter     me-sm-2 me-0 d-inline ms-sm-3" style="padding: 12px 8px !important;">
+            <i class="ri-sound-module-line "></i> Filter
+          </div>
+          <div class="action-btn filter-display display" id="filter1">
+
+            <div class="d-flex flex-column justify-content-center">
+              <a href="/financialdashboard?tripweek=''" class="Delivered-btn  actionfilterbtn mt-1"
+                style="border-radius: 0px;"> Last Week</a>
+
+              <a href="/financialdashboard?tripmonth=''" class="Delivered-btn  actionfilterbtn  mt-1 "
+                style="border-radius: 0px;"> Last Month</a>
+              <a href="/financialdashboard?tripyear=''" class="Delivered-btn   actionfilterbtn  mt-1 "
+                style="border-radius: 0px;"> Last Year</a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <!-- <div class="col-md-3 d-flex justify-content-sm-end justify-content-center align-items-center  mt-md-0 mt-4">
     
    </div> -->
-         </div>
-
-
-         <!-- top box  -->
-         <% 
-         let displayText;
-         if (twoDaysAgo) {
-             displayText = `Compared to ${twoDaysAgo} Days`;
-         } else if (pastyear) {
-             displayText = 'Compared to Past Year';
-         } else if (pastmonth) {
-             displayText = 'Compared to Past Month';
-         } else if (pastweek) {
-             displayText = 'Compared to Past Week';
-         } else {
-             displayText = 'Compared to Last Month';
-         }
-     %>
-    <div class="row mt-5">
-      <div class="  col-xxl-3 col-md-6  mt-0 ">
-        <div class="orders">
-          <div class="d-flex justify-content-between ">
-            <h3>Total Drivers</h3>
-          </div>
-          <h4><%= inactiveDriversCount %></h4>
-          <div class="d-flex align-items-center">
-            <div class="d-flex align-items-center">
-              <h5 class="d-flex align-items-center px-1"
-                  style="<%= driverdata.value === 'Increase' ? 
-                         'background-color: rgba(42, 179, 0, 0.1); color: rgba(42, 179, 0, 1);' : 
-                         'background-color: rgba(255, 0, 0, 0.1); color: rgba(255, 0, 0, 1);' %>">
-                <i class="fa-solid <%= driverdata.value === 'Increase' ? 'fa-arrow-up' : 'fa-arrow-down' %> me-2"></i>
-                <%= driverdata.ratio %>
-              </h5>
-              <p class="mt-2 ms-2"><%= displayText %></p>
-            </div>
-          </div>
-
-      </div>
     </div>
-      <div class="  col-xxl-3 col-md-6  mt-4 mt-md-0   ">
-        <div class="orders">
-          <div class="d-flex justify-content-between ">
-            <h3>Income</h3>
-          </div>
 
-          <h4>$<%= Completeincome %></h4>
-          <div class="d-flex align-items-center">
+
+    <!-- top box  -->
+    <% let displayText; if (twoDaysAgo) { displayText=`Compared to ${twoDaysAgo} Days`; } else if (pastyear) {
+      displayText='Compared to Past Year' ; } else if (pastmonth) { displayText='Compared to Past Month' ; } else if
+      (pastweek) { displayText='Compared to Past Week' ; } else { displayText='Compared to Last Month' ; } %>
+      <div class="row mt-5">
+        <div class="  col-xxl-3 col-md-6  mt-0 ">
+          <div class="orders">
+            <div class="d-flex justify-content-between ">
+              <h3>Total Drivers</h3>
+            </div>
+            <h4>
+              <%= inactiveDriversCount %>
+            </h4>
             <div class="d-flex align-items-center">
-              <h5 class="d-flex align-items-center px-1"
-                  style="<%= tripData[0].value === 'Increase' ? 
+              <div class="d-flex align-items-center">
+                <h5 class="d-flex align-items-center px-1" style="<%= driverdata.value === 'Increase' ? 
                          'background-color: rgba(42, 179, 0, 0.1); color: rgba(42, 179, 0, 1);' : 
                          'background-color: rgba(255, 0, 0, 0.1); color: rgba(255, 0, 0, 1);' %>">
-                <i class="fa-solid <%= tripData[0].value === 'Increase' ? 'fa-arrow-up' : 'fa-arrow-down' %> me-2"></i>
-                <%= tripData[0].ratio %>
-              </h5>
-              <p class="mt-2 ms-2"><%= displayText %></p>
+                  <i class="fa-solid <%= driverdata.value === 'Increase' ? 'fa-arrow-up' : 'fa-arrow-down' %> me-2"></i>
+                  <%= driverdata.ratio %>
+                </h5>
+                <p class="mt-2 ms-2">
+                  <%= displayText %>
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <div class="  col-xxl-3 col-md-6  mt-4 mt-md-0   ">
+          <div class="orders">
+            <div class="d-flex justify-content-between ">
+              <h3>Income</h3>
+            </div>
+
+            <h4>$<%= Completeincome %>
+            </h4>
+            <div class="d-flex align-items-center">
+              <div class="d-flex align-items-center">
+                <h5 class="d-flex align-items-center px-1" style="<%= tripData[0].value === 'Increase' ? 
+                         'background-color: rgba(42, 179, 0, 0.1); color: rgba(42, 179, 0, 1);' : 
+                         'background-color: rgba(255, 0, 0, 0.1); color: rgba(255, 0, 0, 1);' %>">
+                  <i
+                    class="fa-solid <%= tripData[0].value === 'Increase' ? 'fa-arrow-up' : 'fa-arrow-down' %> me-2"></i>
+                  <%= tripData[0].ratio %>
+                </h5>
+                <p class="mt-2 ms-2">
+                  <%= displayText %>
+                </p>
+              </div>
             </div>
           </div>
         </div>
-        </div>
 
-      <div class="  col-xxl-3 col-md-6  mt-4 mt-xxl-0   ">
-        <div class="orders">
-          <div class="d-flex justify-content-between ">
-            <h3>Expenses</h3>
-          </div>
-          <h4>$<%= totalExpense %></h4>
-          <div class="d-flex align-items-center">
+        <div class="  col-xxl-3 col-md-6  mt-4 mt-xxl-0   ">
+          <div class="orders">
+            <div class="d-flex justify-content-between ">
+              <h3>Expenses</h3>
+            </div>
+            <h4>$<%= totalExpense %>
+            </h4>
             <div class="d-flex align-items-center">
-              <h5 class="d-flex align-items-center px-1"
-              style="<%= tripData[1].value === 'Increase' ? 
+              <div class="d-flex align-items-center">
+                <h5 class="d-flex align-items-center px-1" style="<%= tripData[1].value === 'Increase' ? 
                       'background-color: rgba(255, 0, 0, 0.1); color: rgba(255, 0, 0, 1);' : 
                       'background-color: rgba(42, 179, 0, 0.1); color: rgba(42, 179, 0, 1);' %>">
-              <i class="fa-solid <%= tripData[1].value === 'Increase' ? 'fa-arrow-up' : 'fa-arrow-down' %> me-2"></i>
-              <%= tripData[1].ratio %>
-          </h5>
-              <p class="mt-2 ms-2"><%= displayText %></p>
+                  <i
+                    class="fa-solid <%= tripData[1].value === 'Increase' ? 'fa-arrow-up' : 'fa-arrow-down' %> me-2"></i>
+                  <%= tripData[1].ratio %>
+                </h5>
+                <p class="mt-2 ms-2">
+                  <%= displayText %>
+                </p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="  col-xxl-3 col-md-6   mt-4 mt-xxl-0  ">
-        <div class="orders">
-          <div class="d-flex justify-content-between ">
-            <h3>Profit</h3>
-          </div>
-          <h4><%= Profit %></h4>
-          <div class="d-flex align-items-center">
+        <div class="  col-xxl-3 col-md-6   mt-4 mt-xxl-0  ">
+          <div class="orders">
+            <div class="d-flex justify-content-between ">
+              <h3>Profit</h3>
+            </div>
+            <h4>
+              <%= Profit %>
+            </h4>
             <div class="d-flex align-items-center">
-              <h5 class="d-flex align-items-center px-1"
-                  style="<%= tripData[2].value === 'Increase' ? 
+              <div class="d-flex align-items-center">
+                <h5 class="d-flex align-items-center px-1" style="<%= tripData[2].value === 'Increase' ? 
                          'background-color: rgba(42, 179, 0, 0.1); color: rgba(42, 179, 0, 1);' : 
                          'background-color: rgba(255, 0, 0, 0.1); color: rgba(255, 0, 0, 1);' %>">
-                <i class="fa-solid <%= tripData[2].value === 'Increase' ? 'fa-arrow-up' : 'fa-arrow-down' %> me-2"></i>
-                <%= tripData[2].ratio %>
-              </h5>
-              <p class="mt-2 ms-2"><%= displayText %></p>
+                  <i
+                    class="fa-solid <%= tripData[2].value === 'Increase' ? 'fa-arrow-up' : 'fa-arrow-down' %> me-2"></i>
+                  <%= tripData[2].ratio %>
+                </h5>
+                <p class="mt-2 ms-2">
+                  <%= displayText %>
+                </p>
+              </div>
             </div>
           </div>
+
         </div>
-
       </div>
-    </div>
 
 
 
-    <!-- client chart  -->
-     <div class="row mt-5">
-      <div class="col-xxl-7">
-        <div class="card">
-          <div class="card-body pb-1">
+      <!-- Rate Per Mile chart  -->
+      <div class="row mt-5">
+        <div class="col-xxl-7">
+          <div class="card">
+            <div class="card-body pb-1">
               <div class="d-flex chart justify-content-between align-items-center mb-">
-                  <h5>Rate Per Mile</h5>
-               
-          <div class=" position-relative mb-2 ">
-              <div class="filter-order  ">
-                  <i class="ri-sound-module-line"></i> Filter
-              </div>
-              <div class="action-btn filter-display display" >
-                     
-                  <div class="d-flex flex-column justify-content-center">
-                     <a href="#" class="Delivered-btn   mt-1 actionfilterbtn"    style="border-radius: 0px;" > Last Week</a>
-                   
-                     <a href="#"  class="Delivered-btn   mt-1  actionfilterbtn"  style="border-radius: 0px;"> Last Month</a>
-                     <a href="#"  class="Delivered-btn   mt-1 actionfilterbtn "  style="border-radius: 0px;" > Last Year</a>
+                <h5>Rate Per Mile</h5>
+
+                <div class=" position-relative mb-2 ">
+                  <div class="filter-order  ">
+                    <i class="ri-sound-module-line"></i> Filter
                   </div>
- 
-                             </div>
-          </div>
+                  <div class="action-btn filter-display display">
+
+                    <div class="d-flex flex-column justify-content-center">
+                      <a href="#" class="Delivered-btn   mt-1 actionfilterbtn" style="border-radius: 0px;"> Last
+                        Week</a>
+
+                      <a href="#" class="Delivered-btn   mt-1  actionfilterbtn" style="border-radius: 0px;"> Last
+                        Month</a>
+                      <a href="#" class="Delivered-btn   mt-1 actionfilterbtn " style="border-radius: 0px;"> Last
+                        Year</a>
+                    </div>
+
+                  </div>
+                </div>
 
               </div>
               <div id="" class="my-75"></div>
-          </div>
-      </div>
-        
-      </div>
-      <!-- clietn chart  -->
-       <div class="col-xxl-5 mt-4 mt-xxl-0">
-        <div class="card">
-          <div class="card-body pb-1">
-              <div class="d-flex chart justify-content-between align-items-center mb-">
-                  <h5>Income by Client</h5>
-               
-          <div class=" position-relative mb-2 ">
-              <div class="filter-order chartfilter ">
-                  <i class="ri-sound-module-line"></i> Filter
-              </div>
-              <div class="action-btn filter-display display" id="chartfilter">
-                     
-                  <div class="d-flex flex-column justify-content-center">
-                     <a href="#" class="Delivered-btn   mt-1 actionfilterbtn"  id="filter-lastweek"  style="border-radius: 0px;" > Last Week</a>
-                   
-                     <a href="#"  class="Delivered-btn   mt-1  actionfilterbtn" id="filter-lastmonth"  style="border-radius: 0px;"> Last Month</a>
-                     <a href="#"  class="Delivered-btn   mt-1 actionfilterbtn " id="filter-lastyear" style="border-radius: 0px;" > Last Year</a>
-                  </div>
- 
-                             </div>
+            </div>
           </div>
 
-              </div>
-               <div class="d-flex">
-        <div class="col-9">
-          <div id="clientchart" class="my-75"></div>
         </div>
-           <div class="col-2">
-    
-           </div>
-               </div>
+        <!-- clietn chart  -->
+        <div class="col-xxl-5 mt-4 mt-xxl-0">
+          <div class="card">
+            <div class="card-body pb-1">
+              <div class="d-flex chart justify-content-between align-items-center mb-">
+                <h5>Income by Client</h5>
+
+                <div class=" position-relative mb-2 ">
+                  <div class="filter-order chartfilter ">
+                    <i class="ri-sound-module-line"></i> Filter
+                  </div>
+                  <div class="action-btn filter-display display" id="chartfilter">
+
+                    <div class="d-flex flex-column justify-content-center">
+                      <a href="#" class="Delivered-btn   mt-1 actionfilterbtn" id="filter-lastweek"
+                        style="border-radius: 0px;"> Last Week</a>
+
+                      <a href="#" class="Delivered-btn   mt-1  actionfilterbtn" id="filter-lastmonth"
+                        style="border-radius: 0px;"> Last Month</a>
+                      <a href="#" class="Delivered-btn   mt-1 actionfilterbtn " id="filter-lastyear"
+                        style="border-radius: 0px;"> Last Year</a>
+                    </div>
+
+                  </div>
+                </div>
+
+              </div>
+              <div class="d-flex">
+                <div class="col-9">
+                  <div id="clientchart" class="my-75"></div>
+                </div>
+                <div class="col-2">
+
+                </div>
+              </div>
+            </div>
           </div>
+        </div>
       </div>
-       </div>
-     </div>
 
 
 
 
-    </div>
-    </div>
-    </body>
+      <div class="row mt-5">
 
-    </html>
 
-    <%- include('footer') %>
-    <script>
-   // client chart
-document.addEventListener('DOMContentLoaded', function () {
-    const chartElement = document.querySelector("#clientchart");
 
-    let chart; // Declare the chart variable to hold the ApexCharts instance
+        <!-- Equipment Utilization -->
+        <div class="col-xxl-5 mt-4 mt-xxl-0">
+          <div class="card">
+            <div class="card-body pb-1">
+              <div class="d-flex chart justify-content-between align-items-center mb-">
+                <h5>Equipment Utilization</h5>
 
-    // Function to update the chart based on the filter
-    function updateChart(filter) {  // Default filter to 'lastweek' if not provided
-        fetch(`/clientincome?filter=${filter}`)
-            .then(response => response.json())
-            .then(data => {
-                // Ensure the `clients` data is correctly passed from the server
-                const clients = data.clients; // Assume `data.clients` is an array of client data
+                <div class=" position-relative mb-2 ">
+                  <div class="filter-order chartfilter ">
+                    <i class="ri-sound-module-line"></i> Filter
+                  </div>
+                  <div class="action-btn filter-display display" id="chartfilter">
 
-                // Prepare series data and labels from client data
-                const series = clients.map(client => client.totalProductRate || 0);
-                const labels = clients.map(client => client.clientName);
-                const colors = clients.map(client => client.clientcolor);
+                    <div class="d-flex flex-column justify-content-center">
+                      <a href="#" class="Delivered-btn   mt-1 actionfilterbtn" id="filter-lastweek"
+                        style="border-radius: 0px;"> Last Week</a>
 
-                // Chart options
-                var options = {
+                      <a href="#" class="Delivered-btn   mt-1  actionfilterbtn" id="filter-lastmonth"
+                        style="border-radius: 0px;"> Last Month</a>
+                      <a href="#" class="Delivered-btn   mt-1 actionfilterbtn " id="filter-lastyear"
+                        style="border-radius: 0px;"> Last Year</a>
+                    </div>
+
+                  </div>
+                </div>
+
+              </div>
+              <div class="d-flex">
+                <div class="col-9">
+                  <div id="Equipmentchart" class="my-75"></div>
+                </div>
+                <div class="col-2">
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <!--All Analytics chart  -->
+
+        <div class="col-xxl-7">
+          <div class="card">
+            <div class="card-body pb-1">
+              <div class="d-flex chart justify-content-between align-items-center mb-">
+                <h5>All Analytics</h5>
+
+                <div class=" position-relative mb-2 ">
+                  <div class="filter-order  ">
+                    <i class="ri-sound-module-line"></i> Filter
+                  </div>
+                  <div class="action-btn filter-display display">
+
+                    <div class="d-flex flex-column justify-content-center">
+                      <a href="#" class="Delivered-btn   mt-1 actionfilterbtn" style="border-radius: 0px;"> Last
+                        Week</a>
+
+                      <a href="#" class="Delivered-btn   mt-1  actionfilterbtn" style="border-radius: 0px;"> Last
+                        Month</a>
+                      <a href="#" class="Delivered-btn   mt-1 actionfilterbtn " style="border-radius: 0px;"> Last
+                        Year</a>
+                    </div>
+
+                  </div>
+                </div>
+
+              </div>
+              <div id="Analyticschart" class="my-75"></div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      </div>
+      </div>
+      </body>
+
+      </html>
+
+      <%- include('footer') %>
+        <script>
+          // client chart
+          document.addEventListener('DOMContentLoaded', function () {
+            const chartElement = document.querySelector("#clientchart");
+
+            let chart;
+
+            // Function to update the chart based on the filter
+            function updateChart(filter) {  // Default filter to 'lastweek' if not provided
+              fetch(`/clientincome?filter=${filter}`)
+                .then(response => response.json())
+                .then(data => {
+                  // Ensure the `clients` data is correctly passed from the server
+                  const clients = data.clients; // Assume `data.clients` is an array of client data
+
+                  // Prepare series data and labels from client data
+                  const series = clients.map(client => client.totalProductRate || 0);
+                  const labels = clients.map(client => client.clientName);
+                  const colors = clients.map(client => client.clientcolor);
+
+                  // Chart options
+                  var options = {
                     series: series,
                     chart: {
-                        width: 450,
-                        type: 'donut',
-                        events: {
-                            dataPointSelection: function (event, chartContext, config) {
-                                const dataIndex = config.dataPointIndex;
-                                removeData(dataIndex);
-                            }
+                      width: 450,
+                      type: 'donut',
+                      events: {
+                        dataPointSelection: function (event, chartContext, config) {
+                          const dataIndex = config.dataPointIndex;
+                          removeData(dataIndex);
                         }
+                      }
                     },
                     labels: labels,
                     colors: colors,
                     dataLabels: {
-                        enabled: false
+                      enabled: false
                     },
                     responsive: [{
-                        breakpoint: 480,
-                        options: {
-                            chart: {
-                                width: 400
-                            },
-                            legend: {
-                                show: true
-                            }
+                      breakpoint: 480,
+                      options: {
+                        chart: {
+                          width: 400
+                        },
+                        legend: {
+                          show: true
                         }
+                      }
                     }],
-                    
-                    legend: {
-                        position: 'right',
-                        offsetY: 0,
-                        height: 230,
-                    }
-                };
 
-                // If the chart is already rendered, update its options
-                if (chart) {
+                    legend: {
+                      position: 'right',
+                      offsetY: 0,
+                      height: 230,
+                    }
+                  };
+
+                  // If the chart is already rendered, update its options
+                  if (chart) {
                     chart.updateOptions(options);
-                } else {
+                  } else {
                     // Initialize and render the chart for the first time
                     chart = new ApexCharts(chartElement, options);
                     chart.render();
-                }
+                  }
 
-                // Function to remove a data point from the chart
-                let removedSeries = [];
+                  // Function to remove a data point from the chart
+                  let removedSeries = [];
 
-function removeData(index) {
-  const series = chart.w.globals.series.slice();
-                const colors = chart.w.globals.colors.slice();
+                  function removeData(index) {
+                    const series = chart.w.globals.series.slice();
+                    const colors = chart.w.globals.colors.slice();
 
-                // Store the original series value and color if not already done
-                if (!removedSeries[index]) {
-                    removedSeries[index] = { value: series[index], color: colors[index] };
-                }
+                    // Store the original series value and color if not already done
+                    if (!removedSeries[index]) {
+                      removedSeries[index] = { value: series[index], color: colors[index] };
+                    }
 
-                // Toggle between removing and resetting the series value
-                if (series[index] !== 0) {
-                    // First click: set the value to 0 and change color to gray
-                    series[index] = 0;
-                    colors[index] = '#d3d3d3'; // Gray color for hidden series
-                } else {
-                    // Second click: restore the original value and color
-                    series[index] = removedSeries[index].value;
-                    colors[index] = removedSeries[index].color;
-                }
+                    // Toggle between removing and resetting the series value
+                    if (series[index] !== 0) {
+                      // First click: set the value to 0 and change color to gray
+                      series[index] = 0;
+                      colors[index] = '#d3d3d3'; // Gray color for hidden series
+                    } else {
+                      // Second click: restore the original value and color
+                      series[index] = removedSeries[index].value;
+                      colors[index] = removedSeries[index].color;
+                    }
 
-                // Update the chart with the modified series and colors
-                chart.updateOptions({
-                    series: series,
-                    colors: colors
-                });
+                    // Update the chart with the modified series and colors
+                    chart.updateOptions({
+                      series: series,
+                      colors: colors
+                    });
+                  }
+
+
+
+
+                })
+                .catch(error => console.error('Error fetching data:', error));
             }
 
+            // Attach event listeners to filter buttons
+            document.getElementById('filter-lastweek').addEventListener('click', () => updateChart('lastweek'));
+            document.getElementById('filter-lastmonth').addEventListener('click', () => updateChart('lastmonth'));
+            document.getElementById('filter-lastyear').addEventListener('click', () => updateChart('lastyear'));
 
+            // Call updateChart with the default filter (e.g., 'lastweek') on page load
+            updateChart();
+          });
 
-            
-            })
-            .catch(error => console.error('Error fetching data:', error));
-    }
+        </script>
 
-    // Attach event listeners to filter buttons
-    document.getElementById('filter-lastweek').addEventListener('click', () => updateChart('lastweek'));
-    document.getElementById('filter-lastmonth').addEventListener('click', () => updateChart('lastmonth'));
-    document.getElementById('filter-lastyear').addEventListener('click', () => updateChart('lastyear'));
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+      const chartElement = document.querySelector("#Analyticschart");
+      let chart;
 
-    // Call updateChart with the default filter (e.g., 'lastweek') on page load
-    updateChart();
-});
+      // Function to fetch data and update chart
+      function Analyticschart(filter) {
+          fetch(`/tripdata?filter=${filter}`)
+              .then(response => response.json())
+              .then(data => {
+                  const { formattedTrips, startDate, endDate } = data;
+                  let categories = [];
+                  const start = moment(startDate);
+                  const end = moment(endDate);
 
-    </script>
-    
-    
+                  if (filter == 'lastweek' || filter == 'lastmonth') {
+                      while (start <= end) {
+                          categories.push(start.format('YYYY-MM-DD'));
+                          start.add(1, 'days');
+                      }
+                  } else {
+                      categories.push('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec');
+                  }
+
+                  const dataMapping = {
+                      totalincome: new Array(categories.length).fill(0),
+                  };
+
+                  formattedTrips.totalincome.forEach((value, index) => {
+                      if (index < dataMapping.totalincome.length) {
+                          dataMapping.totalincome[index] = value;
+                      }
+                  });
+
+                  var options = {
+                      series: [{
+          name: 'Profit',
+          data: [900, 400, 1000, 600, 492,1500, 100,0,0,0,0,0]
+        }, 
+        {
+                          name: ' Income',
+                          data: dataMapping.totalincome
+                      },{
+          name: 'Expense',
+          data: [800, 770, 1700, 600, 662,100, 1030,0,0,0,0,0]
+        }],
+                      chart: {
+                          height: 350,
+                          type: 'area',
+                      },
+                      colors: ['rgba(51, 129, 196, 1)','rgba(77, 152, 207, 1)','rgba(102, 169, 212, 1)'],
+                      stroke: {
+                               curve: 'straight',
+                          width: [2]
+                      },
+                      dataLabels: {
+                          enabled: false
+                      },
+                      legend: {
+                        position: 'top'
+                    },
+                      xaxis: {
+                          type: 'category',
+                          categories: categories,
+                          labels: {
+                              format: filter === 'lastyear' ? 'MMM' : (filter === 'lastmonth' ? 'DD' : 'YYYY-MM-DD'),
+                              rotate: -45 // Optional: Rotate labels if they overlap
+                          },
+                          tickPlacement: 'on'
+                      },
+                      yaxis: {
+                          title: {
+                              text: 'Income'
+                          },
+                          min: 0,
+                          max: Math.max(...dataMapping.totalincome) * 1.1, // Adding 10% buffer
+                          labels: {
+                              formatter: function (val) {
+                                  return `$${val.toLocaleString()}`;
+                              }
+                          }
+                      }
+                  };
+
+                  if (chart) {
+                      chart.updateOptions(options);
+                  } else {
+                      chart = new ApexCharts(chartElement, options);
+                      chart.render();
+                  }
+              })
+              .catch(error => console.error('Error fetching data:', error));
+      }
+
+      // Attach event listeners to buttons
+      document.getElementById('filter-lastweek').addEventListener('click', () => Analyticschart('lastweek'));
+      document.getElementById('filter-lastmonth').addEventListener('click', () => Analyticschart('lastmonth'));
+      document.getElementById('filter-lastyear').addEventListener('click', () => Analyticschart('lastyear'));
+
+      // Initial load with a default filter, e.g., 'lastmonth'
+      Analyticschart(); // Update this as needed for your default view
+  });
+</script>

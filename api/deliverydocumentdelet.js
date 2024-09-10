@@ -99,7 +99,7 @@ const deliverydocumentdelet = async (req, res) => {
 
  catch (updateError) {
     console.error(updateError);
-    res.status(500).json({ success: false, message: 'Error updating trip', error: updateError });
+    res.status(200).json({ success: false, message: 'Error updating trip', error: updateError });
 }
 
 }

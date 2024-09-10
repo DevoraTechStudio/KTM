@@ -530,6 +530,9 @@ color:var(--gray-color) !important;
 
 
 }
+.dash-arrow{
+  width: 2%; height: 20px;
+}
 .sidbaractive{
   background-color: var(--light-blue-color);
   border-radius: 10px;
@@ -1801,4 +1804,10 @@ input:checked + .slider:before {
   height: 30px;
   border-radius: 50%;
   margin: auto;
+}
+.tenderimg{
+  overflow: hidden;
+}
+.document-proof{
+  margin-bottom: 10px;
 }

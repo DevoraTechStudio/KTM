@@ -83,21 +83,6 @@ const requireLogin = (req, res, next) => {
   };
 
 // Socket.IO event handlers
-// io.on('connection', (socket) => {
-//     console.log('A user connected');
-
-//     socket.on('send name', (username) => {
-//         io.emit('send name', username);
-//     });
-
-//     socket.on('send message', (chat) => {
-//         io.emit('send message', chat);
-//     });
-
-//     socket.on('disconnect', () => {
-//         console.log('User disconnected');
-//     });
-// });
 
 io.on('connection', (socket) => 
     {
@@ -605,6 +590,7 @@ app.get("/logout", (req, res) => {
 // api 
 app.get('/tripdata/:filter?', route);
 app.get('/clientincome/:filter?', route);
+app.get('/analytics/:filter?', route);
 app.post('/driverlogin', route);
 app.post('/pretrip', route);
 app.post('/driverlocation', route);
@@ -630,16 +616,17 @@ server.listen(PORT, () => {
 
 
 // Set up a separate server for Socket.IO
-const socketPort = 3005;
-const socketServer = http.createServer(app);
-const socketIo = new Server(socketServer);
+// const socketPort = 3005;
+// const socketapp = express();
+// const socketServer = http.createServer(socketapp);
+// const socketIo = new Server(socketServer);
 
 
 
-socketIo.on('connection', (socket) => {
-  console.log('Socket.IO user connected');
-});
+// socketIo.on('connection', (socket) => {
+//   console.log('Socket.IO user connected');
+// });
 
-socketServer.listen(socketPort, () => {
-  console.log(`Socket.IO server is running on port ${socketPort}`);
-});
+// socketServer.listen(socketPort, () => {
+//   console.log(`Socket.IO server is running on port ${socketPort}`);
+// });

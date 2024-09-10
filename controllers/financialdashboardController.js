@@ -227,7 +227,6 @@ const financialdashboard = async (req, res) => {
    .reduce((total, tripexpensess) => total + parseFloat(tripexpensess.expenseprice || 0), 0);  // Sum up the expenseprice
 
    const Profit = Completeincome - totalExpense;
-console.log(totalExpense);
 
 //  ratio 
 let tripData = [];
@@ -324,8 +323,7 @@ if (tripweek || tripmonth || tripyear || tripstartdate || tripenddate) {
 
   const currentMonthRatios = getTripRatios(currentMonthtripsratio);
   const prevMonthRatios = getTripRatios(PrevtripmonthCountratio);
-  console.log('currentMonthRatios',currentMonthRatios)
-  console.log('prevMonthRatios',prevMonthRatios)
+
   const tripRatios = compareRatios(currentMonthRatios, prevMonthRatios);
 
   tripData = Object.keys(tripRatios).map(type => {
@@ -376,8 +374,6 @@ const driverdataratio = (current, previous) => {
 
   
 
-
-console.log(tripData);
 
 
 
