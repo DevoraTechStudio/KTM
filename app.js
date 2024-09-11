@@ -191,15 +191,14 @@ app.get("/creatorder", async  (req, res) => {
         const trailer = await Trailer.find();
         const clients = await Client.find();
         const truck = await Truck.find();
-        const latestTrip = await trip.find().sort({ uniquetripid: -1 }).limit(1).exec();
-        let tripid = 1; // Default starting tripid
-if (latestTrip.length > 0 && latestTrip[0].uniquetripid) {
-    tripid = parseInt(latestTrip[0].uniquetripid) + 1;
-}
+//         const latestTrip = await trip.find().sort({ uniquetripid: -1 }).limit(1).exec();
+// //         let tripid = 1; // Default starting tripid
+// // if (latestTrip.length > 0 && latestTrip[0].uniquetripid) {
+// //     tripid = parseInt(latestTrip[0].uniquetripid) + 1;
+// // }
 
-console.log('latestTrip', latestTrip);
-console.log('New Trip ID:', tripid);
-        res.render("creatorder", { user,message,error,trailer,truck,driver,tripid,clients});
+// console.log('latestTrip', latestTrip);
+        res.render("creatorder", { user,message,error,trailer,truck,driver,clients});
     } else {
         res.redirect("/"); 
     }
@@ -215,13 +214,8 @@ app.get("/edittrips",async (req, res) => {
         const trailer = await Trailer.find();
         const clients = await Client.find();
         const truck = await Truck.find();
-        const latestTrip = await trip.findOne().sort({ uniquetripid: -1 }).exec();
-        let tripid = 1; // Default starting tripid
-
-        if (latestTrip && latestTrip.uniquetripid) {
-            tripid = parseInt(latestTrip.uniquetripid) + 1;
-        }
-        res.render("edittrips",{edittrip,user,message,error,trailer,truck,driver,tripid,clients});
+      
+        res.render("edittrips",{edittrip,user,message,error,trailer,truck,driver,clients});
     } else {
         res.redirect("/"); 
     }
@@ -236,7 +230,7 @@ app.get("/map", async (req, res) => {
         const error = req.session.error; 
         req.session.message = null; 
         req.session.error = null; 
-        trips = await trip.find({ tripstatus: 1 }).populate('drivername').populate('clientname').exec();
+        trips = await trip.find({ tripstatus: 1 }).populate('drivername').populate('clientname').sort({ tripstartdate: -1 }).exec();
 
 
         res.render("map", { user ,trips,message,error});
@@ -318,8 +312,7 @@ app.get("/deliveries", async (req, res) => {
         req.session.message = null; 
         req.session.error = null; 
         const trips = await trip.find({ tripstatus: { $in: [1, 2] } })
-        .populate('drivername').populate('clientname')
-        .sort({ uniquetripid: -1 })  // Sorting by `uniquetripid` in descending order
+        .populate('drivername').populate('clientname').sort({ tripstartdate: -1 })
         .exec();
  
 
@@ -379,11 +372,18 @@ app.get("/driver",async (req, res) => {
 // });
 app.get('/financialdashboard', route);
 
-app.get("/messages", (req, res) => {
+app.get("/messages",async (req, res) => {
     if (req.session.user) {
         const user = req.session.user; 
-        res.render("messages", { user });
-    } else {
+        const chatuser = await Driver.find().populate('truckinfo')
+        .populate('trailerinfo').exec();
+ 
+        const message = req.session.message;
+        const error = req.session.error;
+        req.session.message = null; // Clear session message
+        req.session.error = null; 
+        res.render("messages", { user, message, error,chatuser});
+    }  else {
         res.redirect("/"); 
     }
 });

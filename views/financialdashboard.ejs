@@ -8,6 +8,14 @@
       padding-top: 4px;
 
     }
+/* Apply to all data labels */
+/* .apexcharts-datalabels text {
+  fill: #000 !important;  
+  font-family: 'Lexend, sans-serif' !important;
+  font-size: 12px !important;
+  padding: 20px !important;
+} */
+
 
     #financialdashboard span,
     #financialdashboard i {
@@ -207,13 +215,13 @@
                 </div>
 
               </div>
-              <div id="" class="my-75"></div>
+              <div id="milechart" class="my-75"></div>
             </div>
           </div>
 
         </div>
         <!-- clietn chart  -->
-        <div class="col-xxl-5 mt-4 mt-xxl-0">
+        <div class="col-xxl-5 mt-5 mt-xxl-0">
           <div class="card">
             <div class="card-body pb-1">
               <div class="d-flex chart justify-content-between align-items-center mb-">
@@ -260,7 +268,7 @@
 
 
         <!-- Equipment Utilization -->
-        <div class="col-xxl-5 mt-4 mt-xxl-0">
+        <div class="col-xxl-5 ">
           <div class="card">
             <div class="card-body pb-1">
               <div class="d-flex chart justify-content-between align-items-center mb-">
@@ -301,26 +309,23 @@
 
         <!--All Analytics chart  -->
 
-        <div class="col-xxl-7">
+        <div class="col-xxl-7 mt-5 mt-xxl-0">
           <div class="card">
             <div class="card-body pb-1">
               <div class="d-flex chart justify-content-between align-items-center mb-">
                 <h5>All Analytics</h5>
-
-                <div class=" position-relative mb-2 ">
-                  <div class="filter-order  ">
+               
+                <div class=" position-relative mb-2 dropdown ">
+                  <div class="filter-order  " type="button" data-bs-toggle="dropdown" aria-expanded="false">
                     <i class="ri-sound-module-line"></i> Filter
                   </div>
-                  <div class="action-btn filter-display display">
+                  <div class="action-btn filter-display dropdown-menu ">
 
-                    <div class="d-flex flex-column justify-content-center">
-                      <a href="#" class="Delivered-btn   mt-1 actionfilterbtn" style="border-radius: 0px;"> Last
-                        Week</a>
+                    <div class="d-flex flex-column justify-content-center ">
+                      <a href="#" class="Delivered-btn   mt-1 actionfilterbtn" style="border-radius: 0px;" id="Analyticsweek"> Last Week</a>
 
-                      <a href="#" class="Delivered-btn   mt-1  actionfilterbtn" style="border-radius: 0px;"> Last
-                        Month</a>
-                      <a href="#" class="Delivered-btn   mt-1 actionfilterbtn " style="border-radius: 0px;"> Last
-                        Year</a>
+                      <a href="#" class="Delivered-btn   mt-1  actionfilterbtn" style="border-radius: 0px;" id="Analyticsmonth" > Last Month</a>
+                      <a href="#" class="Delivered-btn   mt-1 actionfilterbtn " style="border-radius: 0px;" id="Analyticsyear"> Last Year</a>
                     </div>
 
                   </div>
@@ -343,6 +348,7 @@
       </html>
 
       <%- include('footer') %>
+      <!-- Client chart  -->
         <script>
           // client chart
           document.addEventListener('DOMContentLoaded', function () {
@@ -379,8 +385,23 @@
                     labels: labels,
                     colors: colors,
                     dataLabels: {
-                      enabled: false
-                    },
+                      enabled: true,
+                      formatter: function (val, opts) {
+    const clientName = opts.w.globals.labels[opts.seriesIndex];
+    const value = opts.w.globals.series[opts.seriesIndex];
+    // Display client name and value in the label
+    return `$${value}`;
+  },
+   },
+   tooltip: {
+            enabled: true,
+            y: {
+              formatter: function (val) {
+                // Add the `$` sign and format the value
+                return `$${val}`;
+              }
+            }
+          },
                     responsive: [{
                       breakpoint: 480,
                       options: {
@@ -458,6 +479,8 @@
         </script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+
+<!-- Analyticshart  -->
 <script>
   document.addEventListener('DOMContentLoaded', function() {
       const chartElement = document.querySelector("#Analyticschart");
@@ -491,18 +514,22 @@
                           dataMapping.totalincome[index] = value;
                       }
                   });
+                  var ktmcommissionpercentage = 8; // The percentage value
+                  var ktmCommission = dataMapping.totalincome.map(value => value * (ktmcommissionpercentage / 100));
 
+                  var Factoringpercentage = 2; // The percentage value
+                  var Factoring = dataMapping.totalincome.map(value => value * (Factoringpercentage / 100));
                   var options = {
                       series: [{
-          name: 'Profit',
-          data: [900, 400, 1000, 600, 492,1500, 100,0,0,0,0,0]
+          name: 'Ktm Commision',
+          data: ktmCommission
         }, 
         {
                           name: ' Income',
                           data: dataMapping.totalincome
                       },{
-          name: 'Expense',
-          data: [800, 770, 1700, 600, 662,100, 1030,0,0,0,0,0]
+          name: 'Factoring',
+          data: Factoring
         }],
                       chart: {
                           height: 350,
@@ -553,11 +580,141 @@
       }
 
       // Attach event listeners to buttons
-      document.getElementById('filter-lastweek').addEventListener('click', () => Analyticschart('lastweek'));
-      document.getElementById('filter-lastmonth').addEventListener('click', () => Analyticschart('lastmonth'));
-      document.getElementById('filter-lastyear').addEventListener('click', () => Analyticschart('lastyear'));
+      document.getElementById('Analyticsweek').addEventListener('click', () => Analyticschart('lastweek'));
+      document.getElementById('Analyticsmonth').addEventListener('click', () => Analyticschart('lastmonth'));
+      document.getElementById('Analyticsyear').addEventListener('click', () => Analyticschart('lastyear'));
 
       // Initial load with a default filter, e.g., 'lastmonth'
       Analyticschart(); // Update this as needed for your default view
   });
 </script>
+
+
+
+<!-- mile chart  -->
+<!-- <script>
+  document.addEventListener('DOMContentLoaded', function() {
+      const chartElement = document.querySelector("#milechart");
+      let chart;
+
+      // Function to fetch data and update chart
+      function milechart(filter) {
+          fetch(`/tripdata?filter=${filter}`)
+              .then(response => response.json())
+              .then(data => {
+                  const { formattedTrips, startDate, endDate } = data;
+                  let categories = [];
+                  const start = moment(startDate);
+                  const end = moment(endDate);
+
+                  if (filter == 'lastweek' || filter == 'lastmonth') {
+                      while (start <= end) {
+                          categories.push(start.format('YYYY-MM-DD'));
+                          start.add(1, 'days');
+                      }
+                  } else {
+                      categories.push('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec');
+                  }
+
+                  const dataMapping = {
+                      totalincome: new Array(categories.length).fill(0),
+                  };
+
+                  formattedTrips.totalincome.forEach((value, index) => {
+                      if (index < dataMapping.totalincome.length) {
+                          dataMapping.totalincome[index] = value;
+                      }
+                  });
+                  var ktmcommissionpercentage = 8; // The percentage value
+                  var ktmCommission = dataMapping.totalincome.map(value => value * (ktmcommissionpercentage / 100));
+
+                  var Factoringpercentage = 2; // The percentage value
+                  var Factoring = dataMapping.totalincome.map(value => value * (Factoringpercentage / 100));
+                  var options = {
+          series: [{
+          name: 'Ongoing Trip',
+          data: [44, 55, 41, 67, 22, 43]
+        }, {
+          name: 'Booked Trip',
+          data: [13, 23, 20, 8, 13, 27]
+        }, {
+          name: 'Complete Trip',
+          data: [11, 17, 15, 15, 21, 14]
+        }, {
+          name: 'Total Trip',
+          data: [21, 7, 25, 13, 22, 8]
+        }],
+          chart: {
+          type: 'line',
+          height: 350,
+          stacked: true,
+          toolbar: {
+            show: true
+          },
+          zoom: {
+            enabled: true
+          }
+        },
+        colors: [ 'rgba(51, 129, 196, 1)', 'rgba(77, 152, 207, 1)', 'rgba(1, 73, 127, 1)', 'rgba(1, 60, 102, 1)' ],
+        responsive: [{
+          breakpoint: 480,
+          options: {
+            legend: {
+              position: 'bottom',
+              offsetX: -10,
+              offsetY: 0
+            }
+          }
+        }],
+        plotOptions: {
+          bar: {
+            horizontal: false,
+            borderRadius: 10,
+            borderRadiusApplication: 'end', // 'around', 'end'
+            borderRadiusWhenStacked: 'last', // 'all', 'last'
+            dataLabels: {
+              total: {
+                enabled: true,
+                style: {
+                  fontSize: '13px',
+                  fontWeight: 900
+                }
+              }
+            }
+          },
+        },
+        xaxis: {
+          type: 'datetime',
+          categories: ['01/01/2011 GMT', '01/02/2011 GMT', '01/03/2011 GMT', '01/04/2011 GMT',
+            '01/05/2011 GMT', '01/06/2011 GMT'
+          ],
+        },
+        legend: {
+          position: 'top',
+        },
+        fill: {
+          opacity: 1
+        }
+        };
+
+ 
+
+                  if (chart) {
+                      chart.updateOptions(options);
+                  } else {
+                      chart = new ApexCharts(chartElement, options);
+                      chart.render();
+                  }
+              })
+              .catch(error => console.error('Error fetching data:', error));
+      }
+
+      // Attach event listeners to buttons
+      document.getElementById('Analyticsweek').addEventListener('click', () => milechart('lastweek'));
+      document.getElementById('Analyticsmonth').addEventListener('click', () => milechart('lastmonth'));
+      document.getElementById('Analyticsyear').addEventListener('click', () => milechart('lastyear'));
+
+      // Initial load with a default filter, e.g., 'lastmonth'
+      milechart(); // Update this as needed for your default view
+  });
+</script> -->

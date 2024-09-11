@@ -4,11 +4,7 @@ const fs = require('fs');
 const PDFLib = require('pdf-lib');
 const ExcelJS = require('exceljs');
 const PDFDocument = require('pdfkit');
-const archiver = require('archiver');
-const officegen = require('officegen');
 const XLSX = require('xlsx');
-const mammoth = require('mammoth');
-const puppeteer = require('puppeteer');
 const unoconv = require('unoconv-promise');
 const docxPdf = require('docx-pdf');
 

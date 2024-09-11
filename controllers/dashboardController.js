@@ -152,13 +152,18 @@ const dashboard = async (req, res) => {
 
         if (tripstatus) {
             trips = await trip.find({ tripstatus: tripstatus }).populate('drivername').populate('truckinfo').populate('clientname')
-            .populate('trailerinfo').exec();
+            .populate('trailerinfo').sort({ tripstartdate: -1 }).exec();
         }else {
-            trips = await trip.find().populate('drivername').populate('truckinfo')
-            .populate('trailerinfo').populate('clientname').exec();
+            trips = await trip.find()
+            .populate('drivername')
+            .populate('truckinfo')
+            .populate('trailerinfo')
+            .populate('clientname')
+            .sort({ tripstartdate: -1 }) // Newest to Oldest
+            .exec();
         }
         booktrips = await trip.find().populate('drivername').populate('truckinfo')
-        .populate('trailerinfo').populate('clientname').exec();
+        .populate('trailerinfo').populate('clientname').sort({ tripstartdate: -1 }).exec();
     
         const plannedTripCount = tripss.filter(trip => trip.tripstatus == 0).length;
         const ongoingTripCount = tripss.filter(trip => trip.tripstatus == 1).length;

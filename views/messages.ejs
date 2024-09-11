@@ -20,7 +20,58 @@ color: var(--light-blue-color);
 <%- include('sidebar') %>
        
 
-  
+  <div class="row">
+    <div class="col-md-4">
+      <div class="chatlist">
+        <div class="loginuser mt-4">
+<div class="d-flex align-items-center ">
+  <% if (user.profileimg) { %>
+    <img src="uploads/<%= user.profileimg %>" alt="User Image" class="img-fluid icons" style="height: 60px; width: 60px; border-radius: 50%;">
+  <% } else { %>
+    <img src="imges/b09646da213a1899981cdef1c2602dd9.png" alt="Default Image" class="img-fluid icons" style="height: 60px; width: 60px; border-radius: 50%;">
+  <% } %>
+  <div class="logindetails ms-3">
+    <h6 class="mt-3"><%= user.firstname %></h6>
+    <p><%= user.phonenumber %></p>
+  </div>
+</div>
+        </div>
+<!-- search -->
+        <div class="order-head d-flex align-items-center justify-content-between mt-0 mb-4  mt-xl-4">
+          <form action="" class="d-flex col-11">
+              <div class="form-group input-container  ">
+                  <i class="ri-search-line input-icon" style="top:44%;"></i>
+                  <input type="email" class=" col-12 form-input me-2"
+                      style="padding: 8px 50px;    " id="customSearchBox"
+                      name="search" required="" placeholder="Search ">
+              </div>
+          </form>
+
+      </div>
+
+      <!-- driverlist -->
+      <% chatuser.forEach(chatusers => { %>
+        <div class="loginuser mt-2">
+          <div class="d-flex align-items-center ">
+            <% if (chatusers.driverimg) { %>
+              <img src="uploads/<%= chatusers.driverimg %>" alt="User Image" class="img-fluid icons" style="height: 60px; width: 60px; border-radius: 50%;">
+            <% } else { %>
+              <img src="imges/b09646da213a1899981cdef1c2602dd9.png" alt="Default Image" class="img-fluid icons" style="height: 60px; width: 60px; border-radius: 50%;">
+            <% } %>
+            <div class="logindetails ms-3">
+              <h6 class="mt-3"><%= chatusers.firstname %> &nbsp; <%= chatusers.lastname %></h6>
+              <p>How Are You</p>
+            </div>
+          </div>
+                  </div>
+                  <div class="doted-line col-11 "></div>
+          <% }) %>
+      </div>
+    </div>
+    <div class="col-md-8">
+
+    </div>
+  </div>
         
         </div>
     </div>

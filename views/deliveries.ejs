@@ -104,9 +104,9 @@
 
 
 
-                                            <div class="order-item  mt-4 " data-id="<%= trip.uniquetripid %>" style=" background-color: rgba(250, 251, 254, 1)
+                                            <div class="order-item  mt-4 " data-id="<%= trip._id %>" style=" background-color: rgba(250, 251, 254, 1)
 ;">
-                         <div class=" ktm-trip tripdetails" data-target="<%= trip.uniquetripid %>" data-trip-id="<%= trip._id %>"
+                         <div class=" ktm-trip tripdetails" data-target="<%= trip._id %>" data-trip-id="<%= trip._id %>"
     data-driver-id="<%= trip.drivername._id %>"
     data-trip='<%= JSON.stringify(trip) %>'>
                                                 <div class="d-flex justify-content-between align-items-center  p-3 ">
@@ -215,7 +215,7 @@
                                                                 <!-- <a href="#"  data-bs-toggle="modal" data-bs-target="#viewtender<%= trip.uniquetripid %>"> <img src="imges/Group 1000006219 .png" alt="" style="width: 30px ; height: 30px;" class="me-2" ></a> -->
 
                                                                 <a href="#" <% if (trip.tenderimg.length> 0) { %>
-                                                                    data-bs-toggle="modal" data-bs-target="#viewtender<%= trip.uniquetripid %>"
+                                                                    data-bs-toggle="modal" data-bs-target="#viewtender<%= trip._id %>"
                                                                         <% } %> >
                                                                             <img src="imges/<%= trip.tenderimg.length > 0 ? 'Group 1000006219 .png' : 'noteye.png' %>"
                                                                                 alt=""
@@ -224,7 +224,7 @@
                                                                 </a>
                                                                 <!-- Modal -->
                                                                 <div class="modal fade   "
-                                                                    id="viewtender<%= trip.uniquetripid %>"
+                                                                    id="viewtender<%= trip._id %>"
                                                                     data-bs-backdrop="static" data-bs-keyboard="false"
                                                                     tabindex="-1" aria-labelledby="staticBackdropLabel"
                                                                     aria-hidden="true">
@@ -276,6 +276,7 @@
                                                                                 <% } else { %>
                                                                                     <p>No Tender Confirmation documents available.</p>
                                                                                 <% } %>
+
                                                                             </div>
                                                                             
                                                                         </div>
@@ -296,7 +297,7 @@
                                                             <div class="d-flex">
 
                                                                 <a href="#" <% if (trip.deliveryproof.length> 0) { %>
-                                                                    data-bs-toggle="modal" data-bs-target="#viewproof<%=trip.uniquetripid %>"
+                                                                    data-bs-toggle="modal" data-bs-target="#viewproof<%=trip._id %>"
                                                                         <% } %> >
                                                                             <img src="imges/<%= trip.deliveryproof.length > 0 ? 'Group 1000006219 .png' : 'noteye.png' %>"
                                                                                 alt=""
@@ -305,7 +306,7 @@
                                                                 </a>
                                                                 <!-- Modal -->
                                                                 <div class="modal fade   "
-                                                                    id="viewproof<%= trip.uniquetripid %>"
+                                                                    id="viewproof<%= trip._id %>"
                                                                     data-bs-backdrop="static" data-bs-keyboard="false"
                                                                     tabindex="-1" aria-labelledby="staticBackdropLabel"
                                                                     aria-hidden="true">
@@ -395,7 +396,7 @@
 
                                                                 <a href="#" <% if (trip.lumperfee.length> 0) { %>
                                                                     data-bs-toggle="modal"
-                                                                    data-bs-target="#viewlumperfee<%= trip.uniquetripid%>"
+                                                                    data-bs-target="#viewlumperfee<%= trip._id%>"
                                                                         <% } %> >
                                                                             <img src="imges/<%= trip.lumperfee.length > 0 ? 'Group 1000006219 .png' : 'noteye.png' %>"
                                                                                 alt=""
@@ -404,7 +405,7 @@
                                                                 </a>
                                                                 <!-- Modal -->
                                                                 <div class="modal fade   "
-                                                                    id="viewlumperfee<%= trip.uniquetripid %>"
+                                                                    id="viewlumperfee<%= trip._id %>"
                                                                     data-bs-backdrop="static" data-bs-keyboard="false"
                                                                     tabindex="-1" aria-labelledby="staticBackdropLabel"
                                                                     aria-hidden="true">
@@ -1268,12 +1269,43 @@ function generatePdfThumbnail(pdfPath, index) {
                                             <div class="dropdown position-absolute top-0 end-0 mt-2">
                                             <img src="imges/3dot.png" alt="" style="width: 20px; height: 20px;" class="dropdown-toggle" type="button" id="dropdownMenuButton${index}" data-bs-toggle="dropdown" aria-expanded="false">
                                             <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton${index}">
-                                            <li><a class="dropdown-item" target="_blank" href="uploads/${tripexpenses.tripexpenses}" id="tripexpenseslink-${index}">View</a></li>
+                                            <li><a class="dropdown-item" target="_blank" data-bs-toggle="modal" data-bs-target="#exampleModal${tripexpenses._id}"  href="uploads/${tripexpenses.tripexpenses}" id="tripexpenseslink-${index}">View</a></li>
                                             <li><a class="dropdown-item" href="uploads/${tripexpenses.tripexpenses}" download="">Download</a></li>
                                             <li><a class="dropdown-item text-danger" href="/delettripexpenses/${tripid}/${tripexpenses._id}" id="tripexpensesdelet-${index}">Delete</a></li>
                                             </ul>
                                             </div>
                                             </div>
+                                                <div class="modal fade" id="exampleModal${tripexpenses._id}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                                <div class="modal-dialog modal-dialog-centered">
+                                                    <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <h1 class="modal-title fs-5" id="exampleModalLabel">Expense</h1>
+                                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                      
+                                                                              <div class="expensemodal">
+                                                                                <div class="d-flex justify-content-between">
+                                                                                    <p>Expense Name</p>
+                                                                                    <p class="text-dark">${tripexpenses.expensename}</p>
+                                                                                </div>
+                                                                                <div class="doted-line mb-2"></div>
+                                                                                <div class="d-flex justify-content-between">
+                                                                                    <p>Price</p>
+                                                                                    <p class="text-dark"> <a  target="_blank"href="uploads/${tripexpenses.tripexpenses}" >${tripexpenses.tripexpenses}</a> ${tripexpenses.expenseprice}</p>
+                                                                                </div>
+                                                                                <div class="doted-line mb-2"></div>
+
+                                                                                <div class="d-flex justify-content-between">
+                                                                                    <p>Description</p>
+                                                                                    <p class="text-dark">${tripexpenses.description}</p>
+                                                                                </div>
+                                                                              </div>
+                                                    </div>
+                                                 
+                                                    </div>
+                                                </div>
+                                                </div>
                                             `;
 
                                                 tripexpensesparentDiv.innerHTML += tripexpensesdropdownHtml;

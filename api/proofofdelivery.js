@@ -4,6 +4,7 @@ const Driver = require('../model/Driver');
 const moment = require('moment');
 const PDFDocument = require('pdfkit');
 const path = require("path");
+const base64Img = require('base64-img');
 const fs = require('fs');
 const formatDate = (date) => {
     const d = new Date(date);

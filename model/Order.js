@@ -11,7 +11,7 @@ const stopSchema = new Schema({
     state: { type: String, required: false },
     appointmenttime: { type: String, required: true },
     customername: { type: String, required: true },
-    notes: { type: String, required: true },
+    notes: { type: String, required: false },
     stopdatetime: { type: String, required: false } ,
     contactname: { type: String, required: false },
     conatctphone: { type: String, required: false },
@@ -76,7 +76,7 @@ const tripSchema = new mongoose.Schema({
     tripenddate: { type: String, required: true },
     tripstartdate: { type: String, required: true },
     stops: [stopSchema],
-    uniquetripid: { type: String, unique: true },
+    uniquetripid: { type: String, required: true },
     tripstatus:{ type: String, required: false },
 
 

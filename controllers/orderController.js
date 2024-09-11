@@ -29,15 +29,15 @@ const addorder = async (req, res) => {
                 req.session.error = 'Error uploading files: ' + err.message;
                 return res.redirect('/vehicles');
             }
-            const getNexttripId = async () => {
-                const lastorder = await trip.findOne().sort({ uniquetripid: -1 }).exec();
-                if (!lastorder || !lastorder.uniquetripid) {
-                    return '1';
-                }
-                const lastId = parseInt(lastorder.uniquetripid, 10);
-                const nextId = (lastId + 1).toString();
-                return nextId;
-            };
+            // const getNexttripId = async () => {
+            //     const lastorder = await trip.findOne().sort({ uniquetripid: -1 }).exec();
+            //     if (!lastorder || !lastorder.uniquetripid) {
+            //         return '1';
+            //     }
+            //     const lastId = parseInt(lastorder.uniquetripid, 10);
+            //     const nextId = (lastId + 1).toString();
+            //     return nextId;
+            // };
 
             const stopTypes = req.body.stoptype;
             console.log('sdsadasd',stopTypes);
@@ -92,13 +92,13 @@ const addorder = async (req, res) => {
         } = req.body;
 
             const getFileName = (file) => file ? path.basename(file[0].path) : null;
-            const nexttripId = await getNexttripId();
+            // const nexttripId = await getNexttripId();
 
           // Create new trailer object
           const newtrip = new trip({
             
             clientname,
-            tripid,
+     
             productrate,
             linerate,
             detention,
@@ -115,7 +115,7 @@ const addorder = async (req, res) => {
             stops: stopsData,
             tenderimg: tenderimgData,
 tripstatus:0,
-            uniquetripid:nexttripId
+            uniquetripid:tripid
             // Add other fields as needed
         });
 console.log(newtrip);
@@ -166,9 +166,11 @@ const exporttriptabel = async (req, res) => {
 
         // Filter trips if specific ID is provided
         const specificTripId = id;
-        const filteredTrips = specificTripId ? exportrip.filter(trip => trip.uniquetripid === specificTripId) : exportrip;
-
-
+        const filteredTrips = specificTripId
+        ? exportrip.filter(trip => trip._id.toString() === specificTripId.toString())
+        : exportrip;
+      
+      console.log('filteredTrips', filteredTrips);
         const dynamicText = filteredTrips.map(trip => {
             let stopsText = '';
             trip.stops.forEach(stop => {
@@ -225,6 +227,7 @@ const exporttriptabel = async (req, res) => {
             };
         });
 
+       
         const outputZipPath = path.join(__dirname, '../Zip', 'sample.zip');
 
         // Call the createZip function to generate the ZIP file

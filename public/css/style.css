@@ -1811,3 +1811,28 @@ input:checked + .slider:before {
 .document-proof{
   margin-bottom: 10px;
 }
+.expensemodal{
+  border: 1px solid  rgba(223, 229, 234, 1);
+  border-radius: 10px;
+  padding: 15px;
+
+}
+.expensemodal p{
+  font-family: 'Lexend';font-size: 16px;font-weight: 400;
+}
+
+
+/* message  */
+.chatlist{
+  border-right: 1px solid rgba(223, 229, 234, 1);
+}
+.logindetails h6{
+  font-family: 'Lexend';
+  font-size: 17px;
+  font-weight: 500;
+color: var(--dark-color);
+}
+.logindetails p{
+  font-family: 'Lexend';font-size: 15px;font-weight: 400;
+  color: rgba(104, 119, 138, 1);
+}

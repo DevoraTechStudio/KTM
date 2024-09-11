@@ -594,7 +594,7 @@
                                     <td class="position-relative"><i class="fa-solid fa-ellipsis-vertical actionellipsis fs-4 text-dark" actionid="<%= trip._id %>"></i>
                                         <div class="action-btn display p-3" id="<%= trip._id %>">
                                             <a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal<%= trip._id %>" type="button"  ><i class="ri-eye-line me-3"></i>View</a><br/>
-                                            <a href="/exporttriptabel/<%= trip.uniquetripid %>"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
+                                            <a href="/exporttriptabel/<%= trip._id %>"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
                                             <% if (trip.tripstatus == 0) { %>
                                             <a href="/edittruck/<%= trip._id %>" ><i class="ri-pencil-line me-3"></i>Edit</a><br/>
                                             <a href="/holdtrip/<%= trip._id %>" ><i class="ri-pencil-line me-3"></i>Hold</a><br/>
