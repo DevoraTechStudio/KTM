@@ -1,82 +1,239 @@
 <%- include('header') %>
 
-<style>
-  #Messages{
-  background-color: var(--light-blue-color);
-  border-radius: 10px;
-  color: var(--white-color) !important;
-  padding-top: 4px;
+  <style>
+    #Messages {
+      background-color: var(--light-blue-color);
+      border-radius: 10px;
+      color: var(--white-color) !important;
+      padding-top: 4px;
 
+    }
+
+    #Messages span,
+    #Messages i {
+      color: var(--white-color) !important;
+    }
+
+    #Messages .Notification-number {
+      background-color: var(--white-color);
+      color: var(--light-blue-color);
+    }
+    .selected-order-item {
+  border: 1px solid  rgb(255, 255, 255);
 }
-#Messages span, #Messages i{
-  color: var(--white-color) !important;
-}
-#Messages .Notification-number{
-background-color: var(--white-color);
-color: var(--light-blue-color);
-}
-</style>
+  </style>
 
-<%- include('sidebar') %>
-       
+  <%- include('sidebar') %>
 
-  <div class="row">
-    <div class="col-md-4">
-      <div class="chatlist">
-        <div class="loginuser mt-4">
-<div class="d-flex align-items-center ">
-  <% if (user.profileimg) { %>
-    <img src="uploads/<%= user.profileimg %>" alt="User Image" class="img-fluid icons" style="height: 60px; width: 60px; border-radius: 50%;">
-  <% } else { %>
-    <img src="imges/b09646da213a1899981cdef1c2602dd9.png" alt="Default Image" class="img-fluid icons" style="height: 60px; width: 60px; border-radius: 50%;">
-  <% } %>
-  <div class="logindetails ms-3">
-    <h6 class="mt-3"><%= user.firstname %></h6>
-    <p><%= user.phonenumber %></p>
-  </div>
-</div>
-        </div>
-<!-- search -->
-        <div class="order-head d-flex align-items-center justify-content-between mt-0 mb-4  mt-xl-4">
-          <form action="" class="d-flex col-11">
-              <div class="form-group input-container  ">
-                  <i class="ri-search-line input-icon" style="top:44%;"></i>
-                  <input type="email" class=" col-12 form-input me-2"
-                      style="padding: 8px 50px;    " id="customSearchBox"
-                      name="search" required="" placeholder="Search ">
-              </div>
-          </form>
 
-      </div>
-
-      <!-- driverlist -->
-      <% chatuser.forEach(chatusers => { %>
-        <div class="loginuser mt-2">
-          <div class="d-flex align-items-center ">
-            <% if (chatusers.driverimg) { %>
-              <img src="uploads/<%= chatusers.driverimg %>" alt="User Image" class="img-fluid icons" style="height: 60px; width: 60px; border-radius: 50%;">
-            <% } else { %>
-              <img src="imges/b09646da213a1899981cdef1c2602dd9.png" alt="Default Image" class="img-fluid icons" style="height: 60px; width: 60px; border-radius: 50%;">
-            <% } %>
-            <div class="logindetails ms-3">
-              <h6 class="mt-3"><%= chatusers.firstname %> &nbsp; <%= chatusers.lastname %></h6>
-              <p>How Are You</p>
+    <div class="row">
+      <div class="col-md-4 pe-0">
+        <div class="chatlist">
+          <div class="loginuser mt-3">
+            <div class="d-flex align-items-center ">
+              <% if (user.profileimg) { %>
+                <img src="uploads/<%= user.profileimg %>" alt="User Image" class="img-fluid icons"
+                  style="height: 60px; width: 60px; border-radius: 50%;">
+                <% } else { %>
+                  <img src="imges/b09646da213a1899981cdef1c2602dd9.png" alt="Default Image" class="img-fluid icons"
+                    style="height: 60px; width: 60px; border-radius: 50%;">
+                  <% } %>
+                    <div class="logindetails ms-3">
+                      <h6 class="mt-3">
+                        <%= user.firstname %>
+                      </h6>
+                      <p>
+                        <%= user.phonenumber %>
+                      </p>
+                    </div>
             </div>
           </div>
-                  </div>
-                  <div class="doted-line col-11 "></div>
-          <% }) %>
+          <!-- search -->
+          <div class="order-head d-flex align-items-center justify-content-between mt-0 mb-4  mt-xl-4">
+            <form action="" class="d-flex col-11">
+              <div class="form-group input-container dropdown  ">
+                <i class="ri-search-line input-icon" style="top:44%;"></i>
+                <input type="email" class=" col-12 form-input me-2" style="padding: 8px 50px;    " id="customSearchBox"
+                  name="search" required="" placeholder="Search ">
+                <i class="ri-sound-module-line inputeye-icon text-dark  " style="top: 45%; margin-right: 0px;"
+                  type="button" data-bs-toggle="dropdown" aria-expanded="false"></i>
+                <ul class="dropdown-menu chatfilter">
+                  <li><a class="dropdown-item" href="/messages?type=manager">Manager</a></li>
+                  <li><a class="dropdown-item" href="/messages">Drivers</a></li>
+                </ul>
+              </div>
+            </form>
+
+          </div>
+
+          <!-- driverlist -->
+          <% chatuser.forEach(chatusers=> { %>
+            <div class="loginuser  mt-2 user-item  " data-id="<%= chatusers._id %>">
+              <div class="d-flex align-items-center col-11 chat-users" data-target="<%= chatusers._id %>"
+                data-user-id="<%= chatusers._id %>" data-user='<%= JSON.stringify(chatusers) %>'>
+                <% if (chatusers.driverimg) { %>
+                  <img src="uploads/<%= chatusers.driverimg %>" alt="User Image" class="img-fluid icons"
+                    style="height: 55px; width: 55px; border-radius: 50%;">
+                  <% } else { %>
+                    <img src="imges/b09646da213a1899981cdef1c2602dd9.png" alt="Default Image" class="img-fluid icons"
+                      style="height: 55px; width: 55px; border-radius: 50%;">
+                    <% } %>
+                      <div class="logindetails ms-3 ">
+                        <h6 class="mt-3">
+                          <%= chatusers.firstname %> &nbsp; <%= chatusers.lastname %>
+                        </h6>
+
+                        <p>How Are You</p>
+                      </div>
+                      <div class="ms-auto">
+                        <p class="chattime">02:25pm</p>
+                        <p class="activedot ms-3"></p>
+                      </div>
+              </div>
+            </div>
+            <div class="doted-line col-11 "></div>
+            <% }) %>
+        </div>
+      </div>
+      <div class="col-md-8 ps-0">
+        <div class="loginuser mt-3 ms-4" id="userprofile">
+
+        </div>
+        <hr class="mb-0">
+
+        <div id="messageArea" style=" padding: 0px; height: 79vh;" class="ms-4">hrllo</div>
+
+        <form class="  d-flex  align-items-end " id="form" enctype="multipart/form-data">
+          <input type="hidden" id="myname" value="<%= user._id %>">
+          <input type="hidden" id="sendername" value="<%= user.firstname %>">
+          <input type="hidden" id="driverchatId" value="">
+          <input type="hidden" id="receivername" value="">
+          <input type="hidden" id="trip-Id" value="">
+          <div class="form-group col-12 m-auto" style="display: none;">
+            <input type="file" id="attachment" value="" accept=".png, .jpg, .jpeg">
+          </div>
+          <div class="form-group  position-relative col-11 m-auto  ">
+            <img src="imges/paperclip 1.png" alt="" id="attachment-icon" class="input-icon" style="top:50%;">
+            <!-- <input type="file" id="attachment" name="attachment" multiple> -->
+            <input class="col-12 form-input" type="text" placeholder="Add A Comment...." id="message">
+            <button type="submit" class="inputeye-icon" style="border:none; height: 31px; width: 31px; top: 50%;"><img
+                src="imges/Group 1000005468.png" alt=""></button>
+            <!-- <img src="imges/eye 1.png" alt="" class="inputeye-icon  toggle-password"> -->
+
+          </div>
+
+
+        </form>
       </div>
     </div>
-    <div class="col-md-8">
 
     </div>
-  </div>
-        
-        </div>
     </div>
-</body>
+    </body>
 
-</html>
+    </html>
 
-<%- include('footer') %>
+
+    <%- include('footer') %>
+      <script>
+        // open atcment 
+        const attachmentIcon = document.getElementById('attachment-icon');
+        const fileInput = document.getElementById('attachment');
+
+        // Add an event listener to the attachment icon
+        attachmentIcon.addEventListener('click', function () {
+          // Trigger a click on the file input element
+          fileInput.click();
+        });
+
+
+        // show user chats 
+        // Event listener for tripdetails
+        document.querySelectorAll('.chat-users').forEach(users => {
+          users.addEventListener('click', () => {
+            const targetId = users.getAttribute('data-target');
+
+            const newSelectedOrderItem = document.querySelector(`.user-item[data-id="${targetId}"]`);
+
+            // If there's a currently selected item and it's different from the new one, remove the class
+            if (currentlySelectedOrderItem && currentlySelectedOrderItem !== newSelectedOrderItem) {
+              currentlySelectedOrderItem.classList.remove('selected-order-item');
+            }
+
+            // Add the 'selected-order-item' class to the new selected '.order-item'
+            if (newSelectedOrderItem) {
+              newSelectedOrderItem.classList.add('selected-order-item');
+              // Update the currently selected item
+              currentlySelectedOrderItem = newSelectedOrderItem;
+            } else {
+              // If no new item is found, clear the currently selected item
+              currentlySelectedOrderItem = null;
+            }
+          });
+        });
+
+        // Select the first '.order-item' by default
+        const firstOrderItem = document.querySelector('.user-item');
+        if (firstOrderItem) {
+          firstOrderItem.classList.add('selected-order-item');
+          currentlySelectedOrderItem = firstOrderItem;
+        }
+
+
+
+
+        // show data 
+        document.addEventListener('DOMContentLoaded', function () {
+          // const tripItems = document.querySelectorAll('.tripdetails');
+          const usersDetailsItems = document.querySelectorAll('.chat-users');
+
+
+
+
+
+          function handleusersData(item) {
+            const datauser = item.getAttribute('data-user');
+            const userData = JSON.parse(datauser);
+            const chatuserid = userData._id;
+            const chatmanageruserimg = userData.profileimg;
+            const chatdriveruserimg = userData.driverimg;
+            const chatdriverusername = userData.firstname;
+            const chatdriveruserlname = userData.lastname;
+
+
+
+
+            const UserProfile = document.getElementById('userprofile');
+            UserProfile.innerHTML = `   <div class="d-flex align-items-center ">
+
+              <img src="uploads/${chatdriveruserimg}" alt="User Image" class="img-fluid icons"
+                style="height: 60px; width: 60px; border-radius: 50%;">
+              
+              
+                  <div class="logindetails ms-3">
+                    <h6 class="mt-3">
+                      ${chatdriverusername} &nbsp; ${chatdriveruserlname}
+                  
+                    </h6>
+                    <p>
+                      Online
+                    </p>
+                  </div>
+          </div>`;
+          }
+
+
+
+
+
+          usersDetailsItems.forEach(item => {
+            item.addEventListener('click', function () {
+              handleusersData(this);
+            });
+          });
+
+          if (usersDetailsItems.length > 0) {
+            handleusersData(usersDetailsItems[0]);
+          }
+        });
+      </script>

@@ -372,18 +372,30 @@ app.get("/driver",async (req, res) => {
 // });
 app.get('/financialdashboard', route);
 
-app.get("/messages",async (req, res) => {
+app.get("/messages", async (req, res) => {
     if (req.session.user) {
         const user = req.session.user; 
-        const chatuser = await Driver.find().populate('truckinfo')
-        .populate('trailerinfo').exec();
- 
+        const type = req.query.type; 
+        let chatuser; // Declare chatuser variable here
+
+        if (type === "manager") {
+            chatuser = await User.find({ roll: "manager" });
+        } else {
+            chatuser = await Driver.find()
+                .populate('truckinfo')
+                .populate('trailerinfo')
+                .exec();
+        }
+
         const message = req.session.message;
         const error = req.session.error;
-        req.session.message = null; // Clear session message
+
+        // Clear session messages
+        req.session.message = null; 
         req.session.error = null; 
-        res.render("messages", { user, message, error,chatuser});
-    }  else {
+
+        res.render("messages", { user, message, error, chatuser });
+    } else {
         res.redirect("/"); 
     }
 });

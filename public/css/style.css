@@ -1825,6 +1825,7 @@ input:checked + .slider:before {
 /* message  */
 .chatlist{
   border-right: 1px solid rgba(223, 229, 234, 1);
+  height:96vh;
 }
 .logindetails h6{
   font-family: 'Lexend';
@@ -1835,4 +1836,21 @@ color: var(--dark-color);
 .logindetails p{
   font-family: 'Lexend';font-size: 15px;font-weight: 400;
   color: rgba(104, 119, 138, 1);
+}
+.chattime{
+  font-family: 'Lexend';
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(104, 119, 138, 1);
+  
+}
+.activedot{
+  width: 10px;height: 10px;
+  border-radius: 50%;
+  background:  rgba(1, 98, 177, 1);
+}
+.chatfilter{
+  font-family: 'Lexend';
+  font-size: 15px;
+  font-weight: 600;
 }

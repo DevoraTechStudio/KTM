@@ -840,6 +840,8 @@
                                     <%- include('footer') %>
                                     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.min.js"></script>
                                     <script>
+                     
+
                                         document.getElementById('customSearchBox').addEventListener('input', function() {
                                 let filter = this.value.toLowerCase();
                                 let tripItems = document.querySelectorAll('.order-item');  // Select all the trip items
@@ -1292,7 +1294,7 @@ function generatePdfThumbnail(pdfPath, index) {
                                                                                 <div class="doted-line mb-2"></div>
                                                                                 <div class="d-flex justify-content-between">
                                                                                     <p>Price</p>
-                                                                                    <p class="text-dark"> <a  target="_blank"href="uploads/${tripexpenses.tripexpenses}" >${tripexpenses.tripexpenses}</a> ${tripexpenses.expenseprice}</p>
+                                                                                    <p class="text-dark"> <a  target="_blank"href="uploads/${tripexpenses.tripexpenses}" >${ truncateString(tripexpenses.tripexpenses, 20) }</a> $ ${tripexpenses.expenseprice}</p>
                                                                                 </div>
                                                                                 <div class="doted-line mb-2"></div>
 
@@ -1462,8 +1464,6 @@ function generatePdfThumbnail(pdfPath, index) {
     }
 
 
-        
-    
     
     tripDetailsItems.forEach(item => {
         item.addEventListener('click', function () {
