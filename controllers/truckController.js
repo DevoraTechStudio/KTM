@@ -39,23 +39,14 @@ const creattruck = async (req, res) => {
             }
 
 
-            const getNextTruckId = async () => {
-                const lastTruck = await Truck.findOne().sort({ truckId: -1 }).exec();
-                if (!lastTruck || !lastTruck.truckId) {
-                    return '000001';
-                }
-                const lastId = parseInt(lastTruck.truckId, 10);
-                const nextId = (lastId + 1).toString().padStart(6, '0');
-                return nextId;
-            };
-
+           
 
             // Extract fields from req.body and req.files
-            const { truckmake, truckmodel, truckyear, truckplatenumber, truckvin, truckodometer,truckregistrationexpiry, truckinsuranceexpiry, truckdotinspectionexpiry, truckfmscaexpiry, truckiftalicenseexpiry, truckucrregistrationexpiry, truckkentuckyexpiry, trucknewyorkstickerexpiry, truckconnecticutexpiry, trucknewmexicoexpiry, truckscacexpiry, truckbocexpiry, truckeldmanualexpiry, truck2290expiry, truckmcsexpiry } = req.body;
+            const { truckmake, truckmodel, truckyear, truckplatenumber, truckvin, truckodometer,truckregistrationexpiry, truckinsuranceexpiry, truckdotinspectionexpiry, truckfmscaexpiry, truckiftalicenseexpiry, truckucrregistrationexpiry, truckkentuckyexpiry, trucknewyorkstickerexpiry, truckconnecticutexpiry, trucknewmexicoexpiry, truckscacexpiry, truckbocexpiry, truckeldmanualexpiry, truck2290expiry, truckmcsexpiry ,truckid} = req.body;
             const { truckregistration, truckinsurance, truckdotinspection ,truckfmsca, truckiftalicense, truckucrregistration, truckkentucky, trucknewyorksticker, truckconnecticut, trucknewmexico, truckscac, truckboc, truckeldmanual, truck2290, truckmcs} = req.files;
 
             const getFileName = (file) => file ? path.basename(file[0].path) : null;
- const nextTruckId = await getNextTruckId();
+
             // Create new truck object
             const newTruck = new Truck({
                 truckmake,
@@ -82,7 +73,7 @@ const creattruck = async (req, res) => {
                 truckmcs: getFileName(truckmcs),
                 archive: 0,
                 asign: 0,
-                truckId: nextTruckId
+                truckId: truckid
                 // Add other fields as needed
             });
 

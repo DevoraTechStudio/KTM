@@ -53,7 +53,7 @@
                 <div class="form-group input-container mb-4">
                     <img src="imges/pate_number.png" alt="" class="input-icon">
                     <label for="clientname" class="input-label">Plate Number</label><br />
-                    <input type="number" class="col-12 form-input" id="PlateNumber" name="trailerplatenumber"
+                    <input type="text" class="col-12 form-input" id="PlateNumber" name="trailerplatenumber"
                     placeholder="Enter  Plate Number"  value="<%= edittrailers.trailerplatenumber %>">
                 </div>
             </div>
@@ -89,7 +89,7 @@
                     <label for="clientname" class="input-label">Registration</label><br />
                     <input type="file" class="col-12 form-input form-file " id="Registration" name="trailerregistration">
                     <input type="hidden" class="col-12 form-input " id="Registration" name="existingtrailerregistration" value="<%= edittrailers.trailerregistration %>">
-                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="trailerregistrationexpiry"
+                    <input required type="date" class="col-12 form-expiry-input" id="Year" name="trailerregistrationexpiry"
                     placeholder="Enter Expiry Date" value="<%= edittrailers.trailerregistrationexpiry %>">
                   
                 </div>
@@ -105,7 +105,7 @@
                     <label for="Model" class="input-label">Insurance</label><br /> 
                     <input type="file" class="col-12 form-input form-file" id="Insurance" name="trailerinsurance" >
                     <input type="hidden" class="col-12 form-input " id="Insurance" name="existingtrailerinsurance" value="<%= edittrailers.trailerinsurance %>">
-                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="trailerinsuranceexpiry"
+                    <input required type="date" class="col-12 form-expiry-input" id="Year" name="trailerinsuranceexpiry"
                     placeholder="Enter Expiry Date" value="<%= edittrailers.trailerinsuranceexpiry %>">
                 </div>
                 <a href="uploads/<%= edittrailers.trailerinsurance %>" class="" ="_blank"><%= edittrailers.trailerinsurance %></a>
@@ -117,7 +117,7 @@
                     <label for="productrate" class="input-label">DOT Inspection</label><br />
                     <input type="file" class="col-12 form-input form-file" id="dotinspection" name="trailerdotinspection">
                     <input type="hidden" class="col-12 form-input " id="dotinspection" name="existingtrailerdotinspection" value="<%= edittrailers.trailerdotinspection %>">
-                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="trailerdotinspectionexpiry"
+                    <input required type="date" class="col-12 form-expiry-input" id="Year" name="trailerdotinspectionexpiry"
                     placeholder="Enter Expiry Date" value="<%= edittrailers.trailerdotinspectionexpiry %>">
                 </div>
                 <a href="uploads/<%= edittrailers.trailerdotinspection %>" class="" ="_blank"><%= edittrailers.trailerdotinspection %></a>

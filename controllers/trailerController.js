@@ -27,24 +27,14 @@ const creattrailer = async (req, res) => {
                 req.session.error = 'Error uploading files: ' + err.message;
                 return res.redirect('/vehicles');
             }
-            const getNextTrailerId = async () => {
-                const lastTrailer = await Trailer.findOne().sort({ TrailerId: -1 }).exec();
-                if (!lastTrailer || !lastTrailer.TrailerId) {
-                    return '000001';
-                }
-                const lastId = parseInt(lastTrailer.TrailerId, 10);
-                const nextId = (lastId + 1).toString().padStart(6, '0');
-                return nextId;
-            };
+           
             // xtract fields from req.body and req.files
             const { trailermake, trailermodel, traileryear, trailerplatenumber, trailervin,  trailerregistrationexpiry,
                 trailerinsuranceexpiry,
-                trailerdotinspectionexpiry,trailertype} = req.body;
+                trailerdotinspectionexpiry,trailertype,trailerid} = req.body;
             const { trailerregistration, trailerinsurance, trailerdotinspection } = req.files;
 
             const getFileName = (file) => file ? path.basename(file[0].path) : null;
-            const nextTrailerId = await getNextTrailerId();
-
             // Create new trailer object
             const newtrailer = new Trailer({
                 trailermake,
@@ -59,7 +49,7 @@ const creattrailer = async (req, res) => {
                 trailerregistration: getFileName(trailerregistration),
                 trailerinsurance: getFileName(trailerinsurance),
                 trailerdotinspection: getFileName(trailerdotinspection),
-                TrailerId: nextTrailerId,
+                TrailerId: trailerid,
                 archive: 0,
                 asign: 0,
                 // Add other fields as needed

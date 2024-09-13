@@ -63,6 +63,7 @@
                             <thead>
                                 <tr style="background: rgba(250, 250, 250, 1);
 ">
+                                    <th scope="col" class="history-th">Truck Id</th>
                                     <th scope="col" class="history-th">Make</th>
                                     <th scope="col" class="history-th">Model</th>
                                     <th scope="col" class="history-th">Year</th>
@@ -106,6 +107,7 @@
 
 
                                     <tr class="">
+                                        <td><%= trucks.truckId %> </td>
                                         <td><%= trucks.truckmake %> </td>
                                         <td><%= trucks.truckmodel %> </td>
                                         <td><%= trucks.truckyear %> </td>
@@ -217,7 +219,7 @@
                                                       <a href="/delettruck/<%= trucks._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
                                                   </div>
                                                 </div>
-                                                     <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= trucks.truckregistrationexpiry %></p>
+                                                     <p class="vehicle-doc text-dark expiry-date" >Expiration Date:  <%= formatDate(trucks.truckregistrationexpiry) %> </p>
 
                                                     <% } %>
                                                 </div>
@@ -246,7 +248,7 @@
                                                       <a href="/delettruck/<%= trucks._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
                                                   </div>
                                                 </div>
-                                                     <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= trucks.truckinsuranceexpiry %></p>
+                                                     <p class="vehicle-doc text-dark expiry-date" >Expiration Date:<%= formatDate(trucks.truckinsuranceexpiry) %></p>
 
                                                     <% } %>
                                                 </div>
@@ -280,7 +282,7 @@
                                                   <a href="/delettruck/<%= trucks._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
                                               </div>
                                             </div>
-                                                 <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= trucks.truckdotinspectionexpiry %></p>
+                                                 <p class="vehicle-doc text-dark expiry-date" >Expiration Date:  <%= formatDate(trucks.truckdotinspectionexpiry) %></p>
 
                                                 <% } %>
                                               </div>
@@ -310,7 +312,7 @@
                                                     <a href="/delettruck/<%= trucks._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
                                                 </div>
                                               </div>
-                                                   <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= trucks.truckfmscaexpiry %></p>
+                                                   <p class="vehicle-doc text-dark expiry-date" >Expiration Date:  <%= formatDate(trucks.truckfmscaexpiry) %> </p>
 
                                                   <% } %>
                                                 </div>
@@ -339,7 +341,7 @@
                                                       <a href="/delettruck/<%= trucks._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
                                                   </div>
                                                 </div>
-                                                     <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= trucks.truckiftalicenseexpiry %></p>
+                                                     <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= formatDate(trucks.truckiftalicenseexpiry) %></p>
 
                                                     <% } %>
                                                 </div>
@@ -368,7 +370,7 @@
                                                     <a href="/delettruck/<%= trucks._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
                                                 </div>
                                               </div>
-                                                   <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= trucks.truckucrregistrationexpiry %></p>
+                                                   <p class="vehicle-doc text-dark expiry-date" >Expiration Date:   <%= formatDate(trucks.truckucrregistrationexpiry) %></p>
 
                                                   <% } %>
                                                 </div>
@@ -400,7 +402,7 @@
                                                   <a href="/delettruck/<%= trucks._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
                                               </div>
                                             </div>
-                                                 <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= trucks.truckkentuckyexpiry %></p>
+                                                 <p class="vehicle-doc text-dark expiry-date" >Expiration Date:  <%= formatDate(trucks.truckkentuckyexpiry) %></p>
 
                                                 <% } %>
                                               </div>
@@ -430,7 +432,7 @@
                                                     <a href="/delettruck/<%= trucks._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
                                                 </div>
                                               </div>
-                                                   <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= trucks.trucknewyorkstickerexpiry %></p>
+                                                   <p class="vehicle-doc text-dark expiry-date" >Expiration Date:   <%= formatDate(trucks.trucknewyorkstickerexpiry) %></p>
 
                                                   <% } %>
                                                 </div>
@@ -459,7 +461,7 @@
                                                       <a href="/delettruck/<%= trucks._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
                                                   </div>
                                                 </div>
-                                                     <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= trucks.truckconnecticutexpiry %></p>
+                                                     <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= formatDate(trucks.truckconnecticutexpiry) %></p>
 
                                                     <% } %>
                                                 </div>
@@ -488,7 +490,7 @@
                                                       <a href="/delettruck/<%= trucks._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
                                                   </div>
                                                 </div>
-                                                     <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= trucks.trucknewmexicoexpiry %></p>
+                                                     <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= formatDate(trucks.trucknewmexicoexpiry) %></p>
 
                                                     <% } %>
                                                 </div>
@@ -520,7 +522,7 @@
                                                       <a href="/delettruck/<%= trucks._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
                                                   </div>
                                                 </div>
-                                                     <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= trucks.truckscacexpiry %></p>
+                                                     <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= formatDate(trucks.truckscacexpiry) %></p>
 
                                                     <% } %>
                                               </div>
@@ -550,7 +552,7 @@
                                                     <a href="/delettruck/<%= trucks._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
                                                 </div>
                                               </div>
-                                                   <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= trucks.truckbocexpiry %></p>
+                                                   <p class="vehicle-doc text-dark expiry-date" >Expiration Date:<%= formatDate(trucks.truckbocexpiry) %></p>
 
                                                   <% } %>
                                                 </div>
@@ -579,7 +581,7 @@
                                                     <a href="/delettruck/<%= trucks._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
                                                 </div>
                                               </div>
-                                                   <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= trucks.truckeldmanualexpiry %></p>
+                                                   <p class="vehicle-doc text-dark expiry-date" >Expiration Date:  <%= formatDate(trucks.truckeldmanualexpiry) %></p>
 
                                                   <% } %>
                                                 </div>
@@ -608,7 +610,7 @@
                                                     <a href="/delettruck/<%= trucks._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
                                                 </div>
                                               </div>
-                                                   <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= trucks.truck2290expiry %></p>
+                                                   <p class="vehicle-doc text-dark expiry-date" >Expiration Date:  <%= formatDate(trucks.truck2290expiry) %></p>
 
                                                   <% } %>
                                                 </div>
@@ -639,7 +641,7 @@
                                                   <a href="/delettruck/<%= trucks._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
                                               </div>
                                             </div>
-                                                 <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= trucks.truckmcsexpiry %></p>
+                                                 <p class="vehicle-doc text-dark expiry-date" >Expiration Date:   <%= formatDate(trucks.truckmcsexpiry) %></p>
 
                                                 <% } %>
                                               </div>

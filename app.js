@@ -415,7 +415,15 @@ app.get("/vehicles",async (req, res) => {
         const error = req.session.error;
         req.session.message = null; // Clear session message
         req.session.error = null; 
-        res.render("vehicles", { user, message, error,truck});
+        const formatDate = (date) => {
+            const d = new Date(date);
+            const month = String(d.getMonth() + 1).padStart(2, '0'); // Months are zero-based
+            const day = String(d.getDate()).padStart(2, '0');
+            const year = d.getFullYear();
+            
+            return `${month}/${day}/${year}`;
+        };
+        res.render("vehicles", { user, message, error,truck,formatDate});
     } else {
         res.redirect("/"); 
     }
@@ -503,7 +511,15 @@ app.get("/trailer",async (req, res) => {
         const error = req.session.error;
         req.session.message = null; // Clear session message
         req.session.error = null; 
-        res.render("trailer", { user, message, error,trailer});
+        const formatDate = (date) => {
+            const d = new Date(date);
+            const month = String(d.getMonth() + 1).padStart(2, '0'); // Months are zero-based
+            const day = String(d.getDate()).padStart(2, '0');
+            const year = d.getFullYear();
+            
+            return `${month}/${day}/${year}`;
+        };
+        res.render("trailer", { user, message, error,trailer,formatDate});
     } else {
         res.redirect("/"); 
     }

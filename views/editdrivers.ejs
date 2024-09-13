@@ -125,10 +125,13 @@
                             <option value="<%= trucks._id %>" class="input-option" ><%= trucks.truckmodel %></option>
                         <% }) %>
                     </select>
-                    <% if (editdrivers.truckinfo) { %>
-                        <p><%= editdrivers.truckinfo.truckmodel %></p>
-                    <% } %>
-                    <input type="hidden" class="col-12 form-input " name="existingtruckinfo" value="<%= editdrivers.truckinfo._id %>">
+                
+    <% if (editdrivers.truckinfo && editdrivers.truckinfo.truckmodel) { %>
+        <p><%= editdrivers.truckinfo.truckmodel %></p>
+    <% } else { %>
+        <p></p> <!-- This will show a blank line instead of an error -->
+    <% } %>
+                    <input type="hidden" class="col-12 form-input " name="existingtruckinfo" value="<%= editdrivers.truckinfo ? editdrivers.truckinfo._id || '' : '' %>">
                 </div>
             </div>
 
@@ -136,21 +139,24 @@
                 <div class="form-group input-container mb-4">
                     <img src="imges/Frame 1000005506.png" alt="" class="input-icon">
                     <label for="Model" class="input-label">Select Trailer <span class="text-danger"> *</span></label><br />
-                    <select class="col-12 form-input " name="trailerinfo" id="trailerinfo" >
+                    <select class="col-12 form-input" name="trailerinfo" id="trailerinfo">
                         <option value="" class="input-option">Select Trailer</option>
-
-                    
+            
                         <% trailer.forEach(trailers => { %>
-                            <option value="<%= trailers._id %>"  class="input-option"><%= trailers.trailermodel %></option>
-                            <% }) %>
-                   
+                            <option value="<%= trailers._id %>" class="input-option"><%= trailers.trailermodel %></option>
+                        <% }) %>
                     </select>
-                    <% if (editdrivers.trailerinfo) { %>
+            
+                    <% if (editdrivers.trailerinfo && editdrivers.trailerinfo.trailermodel) { %>
                         <p><%= editdrivers.trailerinfo.trailermodel %></p>
+                    <% } else { %>
+                        <p></p> <!-- This will show a blank line if no trailer model is found -->
                     <% } %>
-                    <input type="hidden" class="col-12 form-input " name="existingtrailerinfo" value="<%= editdrivers.trailerinfo._id %>">
+            
+                    <input type="hidden" class="col-12 form-input" name="existingtrailerinfo" value="<%= editdrivers.trailerinfo ? editdrivers.trailerinfo._id || '' : '' %>">
                 </div>
             </div>
+            
         <div class="col-md-4 mb-4">
                 <div class="form-group input-container mb-1">
                     <label for="clientname" class="input-label">Driver Imge</label><br />

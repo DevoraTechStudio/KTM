@@ -24,7 +24,16 @@
 
 
         <div class="row">
-            <div class="col-lg-4 col-md-6">
+            <div class="col-lg-2 col-md-6">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/Mask group.png" alt="" class="input-icon">
+                    <label for="clientname" class="input-label">Truck ID <span class="text-danger"> *</span></label><br />
+                    <input required type="text" class="col-12 form-input" id="Make" name="truckid"
+                    placeholder="Enter  Truck ID">
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-6">
                 <div class="form-group input-container mb-4">
                     <img src="imges/Mask group.png" alt="" class="input-icon">
                     <label for="clientname" class="input-label">Make <span class="text-danger"> *</span></label><br />
@@ -53,13 +62,13 @@ required type="text" class="col-12 form-input" id="Year" name="truckyear"
                         placeholder="Enter year"> 
                 </div>
             </div>
-            <div class="col-lg-2 col-md-6">
+            <div class="col-lg-2 col-md-12">
                 <div class="form-group input-container mb-4">
                     <img src="imges/pate_number.png" alt="" class="input-icon">
                     
                     <label for="clientname" class="input-label">Plate Number <span class="text-danger"> *</span></label><br />
                     <input 
-required type="number" class="col-12 form-input" id="PlateNumber" name="truckplatenumber"
+required type="text" class="col-12 form-input" id="PlateNumber" name="truckplatenumber"
                     placeholder="Enter  Plate Number">
                 </div>
             </div>
@@ -94,7 +103,7 @@ required type="number" style="    padding: 18px 50px;" class="col-12 form-input"
                     <input 
 required type="file" class="col-12 form-input form-file" id="Registration" name="truckregistration"
                     >
-                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckregistrationexpiry"
+                    <input required type="date" class="col-12 form-expiry-input" id="Year" name="truckregistrationexpiry"
                                             placeholder="Enter Expiry Date">
                 </div>
             </div>
@@ -105,7 +114,7 @@ required type="file" class="col-12 form-input form-file" id="Registration" name=
                     <input 
 required type="file" class="col-12 form-input form-file" id="Insurance" name="truckinsurance"
                        >
-                       <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckinsuranceexpiry"
+                       <input required type="date" class="col-12 form-expiry-input" id="Year" name="truckinsuranceexpiry"
                        placeholder="Enter Expiry Date">
                 </div>
             </div>
@@ -120,7 +129,7 @@ required type="file" class="col-12 form-input form-file" id="Insurance" name="tr
                     <input 
 required type="file" class="col-12 form-input form-file" id="dotinspection" name="truckdotinspection"
                        >
-                       <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckdotinspectionexpiry"
+                       <input required type="date" class="col-12 form-expiry-input" id="Year" name="truckdotinspectionexpiry"
                        placeholder="Enter Expiry Date">
                 </div>
             </div>
@@ -132,7 +141,7 @@ required type="file" class="col-12 form-input form-file" id="dotinspection" name
                     <input 
 required type="file" class="col-12 form-input form-file" id="FMSCA" name="truckfmsca"
                     >
-                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckfmscaexpiry"
+                    <input required type="date" class="col-12 form-expiry-input" id="Year" name="truckfmscaexpiry"
                     placeholder="Enter Expiry Date">
                 </div>
             </div>
@@ -143,7 +152,7 @@ required type="file" class="col-12 form-input form-file" id="FMSCA" name="truckf
                     <input 
 required type="file" class="col-12 form-input form-file" id="iftalicense" name="truckiftalicense"
                        >
-                       <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckiftalicenseexpiry"
+                       <input required type="date" class="col-12 form-expiry-input" id="Year" name="truckiftalicenseexpiry"
                        placeholder="Enter Expiry Date">
                 </div>
             </div>
@@ -158,7 +167,7 @@ required type="file" class="col-12 form-input form-file" id="iftalicense" name="
                     <input 
 required type="file" class="col-12 form-input form-file" id="ucrregistration" name="truckucrregistration"
                        >
-                       <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckucrregistrationexpiry"
+                       <input required type="date" class="col-12 form-expiry-input" id="Year" name="truckucrregistrationexpiry"
                        placeholder="Enter Expiry Date">
                 </div>
             </div>
@@ -170,7 +179,7 @@ required type="file" class="col-12 form-input form-file" id="ucrregistration" na
                     <input 
 required type="file" class="col-12 form-input form-file" id="Kentucky" name="truckkentucky"
                     >
-                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckkentuckyexpiry"
+                    <input required type="date" class="col-12 form-expiry-input" id="Year" name="truckkentuckyexpiry"
                     placeholder="Enter Expiry Date">
                 </div>
             </div>
@@ -181,7 +190,7 @@ required type="file" class="col-12 form-input form-file" id="Kentucky" name="tru
                     <input 
 required type="file" class="col-12 form-input form-file" id="newyourk" name="trucknewyorksticker"
                        >
-                       <input required type="text" class="col-12 form-expiry-input" id="Year" name="trucknewyorkstickerexpiry"
+                       <input required type="date" class="col-12 form-expiry-input" id="Year" name="trucknewyorkstickerexpiry"
                        placeholder="Enter Expiry Date">
                 </div>
             </div>
@@ -197,7 +206,7 @@ required type="file" class="col-12 form-input form-file" id="newyourk" name="tru
                     <input 
 required type="file" class="col-12 form-input form-file" id="Connecticut" name="truckconnecticut"
                        >
-                       <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckconnecticutexpiry"
+                       <input required type="date" class="col-12 form-expiry-input" id="Year" name="truckconnecticutexpiry"
                        placeholder="Enter Expiry Date">
                 </div>
             </div>
@@ -208,7 +217,7 @@ required type="file" class="col-12 form-input form-file" id="Connecticut" name="
                     <input 
 required type="file" class="col-12 form-input form-file" id="newmexico" name="trucknewmexico"
                     >
-                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="trucknewmexicoexpiry"
+                    <input required type="date" class="col-12 form-expiry-input" id="Year" name="trucknewmexicoexpiry"
                     placeholder="Enter Expiry Date">
                 </div>
             </div>
@@ -219,7 +228,7 @@ required type="file" class="col-12 form-input form-file" id="newmexico" name="tr
                     <input 
 required type="file" class="col-12 form-input form-file" id="scac" name="truckscac"
                        >
-                       <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckscacexpiry"
+                       <input required type="date" class="col-12 form-expiry-input" id="Year" name="truckscacexpiry"
                        placeholder="Enter Expiry Date">
                 </div>
             </div>
@@ -233,7 +242,7 @@ required type="file" class="col-12 form-input form-file" id="scac" name="trucksc
                     <input 
 required type="file" class="col-12 form-input form-file" id="boc3" name="truckboc"
                        >
-                       <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckbocexpiry"
+                       <input required type="date" class="col-12 form-expiry-input" id="Year" name="truckbocexpiry"
                        placeholder="Enter Expiry Date">
                 </div>
             </div>
@@ -245,7 +254,7 @@ required type="file" class="col-12 form-input form-file" id="boc3" name="truckbo
                     <input 
 required type="file" class="col-12 form-input form-file" id="eldmanual" name="truckeldmanual"
                     >
-                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckeldmanualexpiry"
+                    <input required type="date" class="col-12 form-expiry-input" id="Year" name="truckeldmanualexpiry"
                     placeholder="Enter Expiry Date">
                 </div>
             </div>
@@ -256,7 +265,7 @@ required type="file" class="col-12 form-input form-file" id="eldmanual" name="tr
                     <input 
 required type="file" class="col-12 form-input form-file" id="2290" name="truck2290"
                        >
-                       <input required type="text" class="col-12 form-expiry-input" id="Year" name="truck2290expiry"
+                       <input required type="date" class="col-12 form-expiry-input" id="Year" name="truck2290expiry"
                        placeholder="Enter Expiry Date">
                 </div>
             </div>
@@ -272,7 +281,7 @@ required type="file" class="col-12 form-input form-file" id="2290" name="truck22
                     <input 
 required type="file" class="col-12 form-input form-file" id="mcs" name="truckmcs"
                        >
-                       <input required type="text" class="col-12 form-expiry-input" id="Year" name="truckmcsexpiry"
+                       <input required type="date" class="col-12 form-expiry-input" id="Year" name="truckmcsexpiry"
                        placeholder="Enter Expiry Date">
                 </div>
             </div>

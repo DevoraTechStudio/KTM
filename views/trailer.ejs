@@ -61,6 +61,7 @@
                             <thead>
                                 <tr style="background: rgba(250, 250, 250, 1);
 ">
+                                    <th scope="col" class="history-th">Trailer Id</th>
                                     <th scope="col" class="history-th">Make</th>
                                     <th scope="col" class="history-th">Model</th>
                                     <th scope="col" class="history-th">Year</th>
@@ -96,6 +97,7 @@
 
 
                                     <tr class="">
+                                      <td><%= trailers.TrailerId %> </td>
                                         <td><%= trailers.trailermake %> </td>
                                         <td><%= trailers.trailermodel %> </td>
                                         <td><%= trailers.traileryear %> </td>
@@ -200,7 +202,7 @@
                                                       <a href="#"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
                                                   </div>
                                                 </div>
-                                                     <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= trailers.trailerregistrationexpiry %></p>
+                                                     <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= formatDate(trailers.trailerregistrationexpiry) %></p>
 
                                                     <% } %>
                                                   </div>
@@ -232,7 +234,7 @@
                                                       <a href="#"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
                                                   </div>
                                                 </div>
-                                                     <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= trailers.trailerinsuranceexpiry %></p>
+                                                     <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= formatDate(trailers.trailerinsuranceexpiry) %></p>
 
                                                     <% } %>
                                                   </div>
@@ -261,7 +263,7 @@
                                                       <a href="#"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
                                                   </div>
                                                 </div>
-                                                     <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= trailers.trailerdotinspectionexpiry %></p>
+                                                     <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= formatDate(trailers.trailerdotinspectionexpiry) %></p>
 
                                                     <% } %>
                                                   </div>

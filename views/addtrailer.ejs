@@ -24,7 +24,17 @@
 
 
         <div class="row">
-            <div class="col-lg-4 col-md-6">
+
+            <div class="col-lg-2 col-md-6">
+                <div class="form-group input-container mb-4">
+                    <img src="imges/Mask group.png" alt="" class="input-icon">
+                    <label for="clientname" class="input-label">Trailer ID</label><br />
+                    <input type="text" class="col-12 form-input" id="Make" name="trailerid"
+                    placeholder="Enter  Trailer ID" value=""  required>
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-6">
                 <div class="form-group input-container mb-4">
                     <img src="imges/Mask group.png" alt="" class="input-icon">
                     <label for="clientname" class="input-label">Make<span class="text-danger"> *</span></label><br />
@@ -33,6 +43,8 @@ required type="text" class="col-12 form-input" id="Make" name="trailermake"
                     placeholder="Enter  Make">
                 </div>
             </div>
+
+           
             <div class="col-lg-4 col-md-6 ">
                 <div class="form-group input-container mb-4">
                     <img src="imges/Mask group (4).png" alt="" class="input-icon">
@@ -53,13 +65,13 @@ required type="text" class="col-12 form-input" id="Year" name="traileryear"
                         placeholder="Enter year">
                 </div>
             </div>
-            <div class="col-lg-2 col-md-6">
+            <div class="col-lg-2 col-md-12">
                 <div class="form-group input-container mb-4">
                     <img src="imges/pate_number.png" alt="" class="input-icon">
                     
                     <label for="clientname" class="input-label">Plate Number<span class="text-danger"> *</span></label><br />
                     <input 
-required type="number" class="col-12 form-input" id="PlateNumber" name="trailerplatenumber"
+required type="text" class="col-12 form-input" id="PlateNumber" name="trailerplatenumber"
                     placeholder="Enter  Plate Number">
                 </div>
             </div>
@@ -96,7 +108,7 @@ required type="number" style="    padding: 18px 50px;" class="col-12 form-input"
                     <input 
 required type="file" class="col-12 form-input form-file" id="Registration" name="trailerregistration"
                     >
-                    <input required type="text" class="col-12 form-expiry-input" id="Year" name="trailerregistrationexpiry"
+                    <input required type="date" class="col-12 form-expiry-input" id="Year" name="trailerregistrationexpiry"
                     placeholder="Enter Expiry Date">
                 </div>
             </div>
@@ -110,7 +122,7 @@ required type="file" class="col-12 form-input form-file" id="Registration" name=
                     <input 
 required type="file" class="col-12 form-input form-file" id="Insurance" name="trailerinsurance"
                        >
-                       <input required type="text" class="col-12 form-expiry-input" id="Year" name="trailerinsuranceexpiry"
+                       <input required type="date" class="col-12 form-expiry-input" id="Year" name="trailerinsuranceexpiry"
                        placeholder="Enter Expiry Date">
                 </div>
             </div>
@@ -121,7 +133,7 @@ required type="file" class="col-12 form-input form-file" id="Insurance" name="tr
                     <input 
 required type="file" class="col-12 form-input form-file" id="dotinspection" name="trailerdotinspection"
                        >
-                       <input required type="text" class="col-12 form-expiry-input" id="Year" name="trailerdotinspectionexpiry"
+                       <input required type="date" class="col-12 form-expiry-input" id="Year" name="trailerdotinspectionexpiry"
                        placeholder="Enter Expiry Date">
                 </div>
             </div>
