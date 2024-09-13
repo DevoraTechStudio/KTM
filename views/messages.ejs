@@ -13,14 +13,18 @@
     #Messages i {
       color: var(--white-color) !important;
     }
-
+.selected-order-item{
+  border: none;
+}
+.selected-chat-user {
+  border: 1px solid rgba(1, 98, 177, 1);
+  box-shadow: 0px 4px 8px rgba(1,98,177,0.1); /* Adjust shadow values as needed */
+}
     #Messages .Notification-number {
       background-color: var(--white-color);
       color: var(--light-blue-color);
     }
-    .selected-order-item {
-  border: 1px solid  rgb(255, 255, 255);
-}
+
   </style>
 
   <%- include('sidebar') %>
@@ -67,32 +71,45 @@
           </div>
 
           <!-- driverlist -->
-          <% chatuser.forEach(chatusers=> { %>
-            <div class="loginuser  mt-2 user-item  " data-id="<%= chatusers._id %>">
-              <div class="d-flex align-items-center col-11 chat-users" data-target="<%= chatusers._id %>"
-                data-user-id="<%= chatusers._id %>" data-user='<%= JSON.stringify(chatusers) %>'>
-                <% if (chatusers.driverimg) { %>
-                  <img src="uploads/<%= chatusers.driverimg %>" alt="User Image" class="img-fluid icons"
-                    style="height: 55px; width: 55px; border-radius: 50%;">
-                  <% } else { %>
-                    <img src="imges/b09646da213a1899981cdef1c2602dd9.png" alt="Default Image" class="img-fluid icons"
-                      style="height: 55px; width: 55px; border-radius: 50%;">
+          <% chatuser.forEach(chatusers => { %>
+            <% if (user._id != chatusers._id) { %> <!-- Check if the user_id and chatusers._id are not the same -->
+              <div class="loginuser  user-item" data-id="<%= chatusers._id %>">
+                <div class="d-flex align-items-center col-11 chat-users ktm-chat" data-target="<%= chatusers._id %>"
+                  data-user-id="<%= chatusers._id %>" uniqueid="<%= chatusers.phonenumber %>" data-user='<%= JSON.stringify(chatusers) %>' type="<%= type %>">
+          
+                  <% if (type === 'manager') { %>
+                    <% if (chatusers.profileimg) { %>
+                      <img src="uploads/<%= chatusers.profileimg %>" alt="User Image" class="img-fluid icons"
+                        style="height: 55px; width: 55px; border-radius: 50%;">
+                    <% } else { %>
+                      <img src="imges/b09646da213a1899981cdef1c2602dd9.png" alt="Default Manager Image" class="img-fluid icons"
+                        style="height: 55px; width: 55px; border-radius: 50%;">
                     <% } %>
-                      <div class="logindetails ms-3 ">
-                        <h6 class="mt-3">
-                          <%= chatusers.firstname %> &nbsp; <%= chatusers.lastname %>
-                        </h6>
-
-                        <p>How Are You</p>
-                      </div>
-                      <div class="ms-auto">
-                        <p class="chattime">02:25pm</p>
-                        <p class="activedot ms-3"></p>
-                      </div>
+                  <% } else { %> <!-- Assuming type is 'driver' -->
+                    <% if (chatusers.driverimg) { %>
+                      <img src="uploads/<%= chatusers.driverimg %>" alt="User Image" class="img-fluid icons"
+                        style="height: 55px; width: 55px; border-radius: 50%;">
+                    <% } else { %>
+                      <img src="imges/b09646da213a1899981cdef1c2602dd9.png" alt="Default Driver Image" class="img-fluid icons"
+                        style="height: 55px; width: 55px; border-radius: 50%;">
+                    <% } %>
+                  <% } %>
+          
+                  <div class="logindetails ms-3">
+                    <h6 class="mt-3">
+                      <%= chatusers.firstname %> &nbsp; <%= chatusers.lastname %>
+                    </h6>
+                    <p>How Are You</p>
+                  </div>
+                  <div class="ms-auto">
+                    <p class="chattime">02:25pm</p>
+                    <p class="activedot ms-3"></p>
+                  </div>
+                </div>
               </div>
-            </div>
-            <div class="doted-line col-11 "></div>
-            <% }) %>
+            <% } %> <!-- End if user_id !== chatusers._id -->
+          <% }) %>
+          
         </div>
       </div>
       <div class="col-md-8 ps-0">
@@ -104,11 +121,11 @@
         <div id="messageArea" style=" padding: 0px; height: 79vh;" class="ms-4">hrllo</div>
 
         <form class="  d-flex  align-items-end " id="form" enctype="multipart/form-data">
-          <input type="hidden" id="myname" value="<%= user._id %>">
+          <input type="hidden" id="senderid" value="<%= user._id %>">
           <input type="hidden" id="sendername" value="<%= user.firstname %>">
-          <input type="hidden" id="driverchatId" value="">
+          <input type="hidden" id="receiverid" value="">
           <input type="hidden" id="receivername" value="">
-          <input type="hidden" id="trip-Id" value="">
+          <input type="hidden" id="uniqueid" value="">
           <div class="form-group col-12 m-auto" style="display: none;">
             <input type="file" id="attachment" value="" accept=".png, .jpg, .jpeg">
           </div>
@@ -150,34 +167,49 @@
         // show user chats 
         // Event listener for tripdetails
         document.querySelectorAll('.chat-users').forEach(users => {
-          users.addEventListener('click', () => {
-            const targetId = users.getAttribute('data-target');
+  users.addEventListener('click', () => {
+    const targetId = users.getAttribute('data-target');
 
-            const newSelectedOrderItem = document.querySelector(`.user-item[data-id="${targetId}"]`);
+    // Find the corresponding .user-item based on the targetId
+    const newSelectedOrderItem = document.querySelector(`.user-item[data-id="${targetId}"]`);
 
-            // If there's a currently selected item and it's different from the new one, remove the class
-            if (currentlySelectedOrderItem && currentlySelectedOrderItem !== newSelectedOrderItem) {
-              currentlySelectedOrderItem.classList.remove('selected-order-item');
-            }
+    // Remove 'selected-order-item' from the previously selected order item
+    if (currentlySelectedOrderItem && currentlySelectedOrderItem !== newSelectedOrderItem) {
+      currentlySelectedOrderItem.classList.remove('selected-order-item');
+    }
 
-            // Add the 'selected-order-item' class to the new selected '.order-item'
-            if (newSelectedOrderItem) {
-              newSelectedOrderItem.classList.add('selected-order-item');
-              // Update the currently selected item
-              currentlySelectedOrderItem = newSelectedOrderItem;
-            } else {
-              // If no new item is found, clear the currently selected item
-              currentlySelectedOrderItem = null;
-            }
-          });
-        });
+    // Add 'selected-order-item' to the new order item
+    if (newSelectedOrderItem) {
+      newSelectedOrderItem.classList.add('selected-order-item');
+      currentlySelectedOrderItem = newSelectedOrderItem;
+    } else {
+      currentlySelectedOrderItem = null;
+    }
 
-        // Select the first '.order-item' by default
-        const firstOrderItem = document.querySelector('.user-item');
-        if (firstOrderItem) {
-          firstOrderItem.classList.add('selected-order-item');
-          currentlySelectedOrderItem = firstOrderItem;
-        }
+    // Remove 'selected-chat-user' from the previously selected chat user
+    if (currentlySelectedChatUser && currentlySelectedChatUser !== users) {
+      currentlySelectedChatUser.classList.remove('selected-chat-user');
+    }
+
+    // Add 'selected-chat-user' class to the clicked chat user
+    users.classList.add('selected-chat-user');
+    currentlySelectedChatUser = users; // Update the currently selected chat user
+  });
+});
+
+// Select the first '.user-item' and corresponding '.chat-users' by default
+const firstOrderItem = document.querySelector('.user-item');
+const firstChatUser = document.querySelector('.chat-users');
+
+if (firstOrderItem) {
+  firstOrderItem.classList.add('selected-order-item');
+  currentlySelectedOrderItem = firstOrderItem;
+}
+
+if (firstChatUser) {
+  firstChatUser.classList.add('selected-chat-user');
+  currentlySelectedChatUser = firstChatUser;
+}
 
 
 
@@ -192,35 +224,42 @@
 
 
           function handleusersData(item) {
-            const datauser = item.getAttribute('data-user');
-            const userData = JSON.parse(datauser);
-            const chatuserid = userData._id;
-            const chatmanageruserimg = userData.profileimg;
-            const chatdriveruserimg = userData.driverimg;
-            const chatdriverusername = userData.firstname;
-            const chatdriveruserlname = userData.lastname;
+  const datauser = item.getAttribute('data-user');
+  const usertype = item.getAttribute('type');
+  const userData = JSON.parse(datauser);
+  const chatuserid = userData._id;
+  const chatuserfname = userData.firstname;
+  const chatuserlname = userData.lastname;
+  const openchatname = document.getElementById('receivername');
+ 
+  openchatname.value = chatuserfname;
 
+  // Declare chatuserimg outside the if-else block
+  let chatuserimg;
 
+  if (usertype === "manager") {
+    chatuserimg = userData.profileimg;
+  } else {
+    chatuserimg = userData.driverimg;
+  }
 
+ 
 
-            const UserProfile = document.getElementById('userprofile');
-            UserProfile.innerHTML = `   <div class="d-flex align-items-center ">
-
-              <img src="uploads/${chatdriveruserimg}" alt="User Image" class="img-fluid icons"
-                style="height: 60px; width: 60px; border-radius: 50%;">
-              
-              
-                  <div class="logindetails ms-3">
-                    <h6 class="mt-3">
-                      ${chatdriverusername} &nbsp; ${chatdriveruserlname}
-                  
-                    </h6>
-                    <p>
-                      Online
-                    </p>
-                  </div>
-          </div>`;
-          }
+  const UserProfile = document.getElementById('userprofile');
+  UserProfile.innerHTML = `
+    <div class="d-flex align-items-center">
+      <img src="uploads/${chatuserimg}" alt="User Image" class="img-fluid icons"
+        style="height: 60px; width: 60px; border-radius: 50%;">
+      
+      <div class="logindetails ms-3">
+        <h6 class="mt-3">
+          ${chatuserfname} &nbsp; ${chatuserlname}
+        </h6>
+        <p>Online</p>
+      </div>
+    </div>
+  `;
+}
 
 
 
@@ -236,4 +275,217 @@
             handleusersData(usersDetailsItems[0]);
           }
         });
+
+
+
+</script>
+        // Socket 
+        <script src="/socket.io/socket.io.js"></script>
+
+        <script>
+          function formatChatTime(timestamp) {
+              const messageDate = new Date(timestamp);
+              const now = new Date();
+
+              const diffInTime = now.getTime() - messageDate.getTime();
+              const diffInDays = Math.floor(diffInTime / (1000 * 3600 * 24));
+
+              if (diffInDays === 0) {
+                  // Message was sent today
+                  return ` ${messageDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+              } else if (diffInDays === 1) {
+                  // Message was sent yesterday
+                  return `Yesterday at ${messageDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+              } else if (diffInDays < 7) {
+                  // Message was sent within the last week
+                  return `${messageDate.toLocaleDateString([], { weekday: 'long' })} at ${messageDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+              } else {
+                  // Message was sent more than a week ago
+                  return messageDate.toLocaleDateString([], { day: '2-digit', month: 'short', year: 'numeric' });
+              }
+          }
+
+
+
+          
+
+      </script>
+      <script>
+
+
+          let Chatbtn = document.querySelectorAll('.ktm-chat');
+
+          Chatbtn.forEach(item => {
+              item.addEventListener('click', function () {
+                  handlechat(this);
+              });
+          });
+
+          if (Chatbtn.length > 0) {
+              handlechat(Chatbtn[0]);
+          }
+          function handlechat(item){
+                  let uniqueid = 123456; // Get trip ID from the clicked button  
+                  let receiverid = item.getAttribute('data-user-id'); // Get driver ID from the clicked button
+
+
+                  document.getElementById('uniqueid').value = uniqueid;
+                  document.getElementById('receiverid').value = receiverid;
+
+                  logElementValues(uniqueid, receiverid);
+              };
+
+          function logElementValues(uniqueid, receiverid) {
+              let socket = io();
+
+              let form = document.getElementById('form');
+              let message = document.getElementById('message');
+              let messageArea = document.getElementById("messageArea");
+
+              let senderId = document.getElementById('senderid').value;
+              let sendername = document.getElementById('sendername').value;
+
+
+              let base64Image = null;
+           
+              
+              document.getElementById('attachment').addEventListener('change', (event) => {
+                  const selectedFile = event.target.files[0];
+                  
+                      const fileReader = new FileReader();
+                      console.log('fileReader:', fileReader);
+                   if(base64Image == ''){
+                      fileReader.onload = () => {
+                          base64Image = fileReader.result;
+                          console.log('base64:', base64Image);
+                      };
+                  }
+                      fileReader.readAsDataURL(selectedFile);
+                 
+              });
+
+
+
+
+              socket.emit('fetch history', { senderId: senderId, receiverId: receiverid, tripid: uniqueid });
+
+              socket.on('chat history', (chatHistory) => {
+                  // Clear the previous messages to avoid mixing messages from different trips
+                  messageArea.innerHTML = '';
+
+                  chatHistory.forEach((chat) => {
+
+                    if ((chat.senderId === senderId && chat.receiverId === receiverid && chat.type === 'mainchat') ||
+                      (chat.senderId === receiverid && chat.receiverId === senderId && chat.type === 'mainchat')) {
+                      displayMessage(chat);
+                  }
+                     
+                  });
+              });
+
+            
+
+
+              // Handle form submission without refreshing the page
+              form.addEventListener("submit", (e) => {
+                  e.preventDefault(); // Prevent the default form submission which causes page refresh
+
+                  uniqueid = document.getElementById('uniqueid').value;
+                  receivername = document.getElementById('receivername').value;
+                  receiverid = document.getElementById('receiverid').value;
+                 let attachment = document.getElementById('attachment').value;
+
+     // console.log("ghgh",base64Image);
+                  if (message.value || base64Image) {
+                      // Emit the message along with senderId, driverId, and type to identify the conversation
+                      socket.emit('private message', {
+                          senderId: senderId,
+                          sendername: sendername,
+                          receiverId: receiverid,
+                          receivername: receivername,
+                          tripid: uniqueid,
+                          attachment: base64Image,
+                          message: message.value,
+                          type: 'mainchat',
+                          timestamp: new Date()
+                      });
+
+                      // Clear the message input after sending
+                      document.getElementById('message').value = "";
+                      document.getElementById('attachment').value = "";
+                      base64Image = ""; // Clear the base64 image
+                  }
+              });
+
+              // Handle incoming messages and display them based on their type
+              socket.on("private message", (data) => {
+                      displayMessage(data);
+                  
+              });
+
+              // Function to display messages based on type
+              function displayMessage(chat) {
+                  // Create a container for the chat message
+                  let chatContainer = document.createElement("div");
+                  chatContainer.classList.add("chat-message-container");
+
+                  // Create an element for the sender's image
+                  let senderImage = document.createElement("img");
+                  senderImage.src = chat.senderImage; // Assuming chat.senderImage contains the sender's image URL
+                  senderImage.alt = chat.senderId + "'s avatar"; // Assuming chat.senderName contains the sender's name
+                  senderImage.classList.add("chat-user-image");
+
+                  // Create an element for the sender's name
+                  let senderName = document.createElement("span");
+                  senderName.textContent = chat.sendername; // Assuming chat.senderName contains the sender's name
+                  senderName.classList.add("chat-user-name");
+
+
+                  let messageTime = document.createElement("span");
+                  messageTime.textContent = formatChatTime(chat.timestamp); // Assuming chat.timestamp is the timestamp
+                  messageTime.classList.add("chat-message-time");
+
+         
+
+                  // Create an element for the message content
+                  let chatContent = document.createElement("p");
+                  chatContent.textContent = chat.message;
+
+                  chatContent.classList.add("chat-message-content");
+                  if (chat.senderId === senderId) {
+                      chatContainer.classList.add("chat-message-right");
+                  } else {
+                      chatContainer.classList.add("chat-message-left");
+                  }
+
+                  // Append the sender image, sender name, receiver name, and time to the container
+                  // chatContainer.appendChild(senderImage);
+                  chatContainer.appendChild(senderName);
+                  // chatContainer.appendChild(receiverName);
+                  chatContainer.appendChild(messageTime);
+                  // chatContainer.appendChild(attachment);
+
+                  // Append the message content below the user's details
+                  chatContainer.appendChild(chatContent);
+                  if (chat.attachment) {
+                      let imgElement = document.createElement("img");
+                      if (chat.attachment.startsWith("data:image")) {
+                       imgElement.src = chat.attachment;
+                          } else {
+                       // If it's a file path, construct the URL
+                        imgElement.src = `uploads/${chat.attachment}`;
+                        }
+                      imgElement.classList.add("chat-attachment");
+                      chatContainer.appendChild(imgElement);
+                  }
+
+                  // Append the chat container to the message area
+                  messageArea.appendChild(chatContainer);
+              }
+
+          }
+
+
+               
+              
       </script>

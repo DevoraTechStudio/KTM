@@ -107,6 +107,7 @@ io.on('connection', (socket) =>
 
             socket.emit('private message', data); // Send back to the sender
             socket.to(data.receiverId).emit('private message', data); 
+            
         } catch (error) {
             console.error("Error in saving message:", error);
         }
@@ -353,7 +354,15 @@ app.get("/driver",async (req, res) => {
         const error = req.session.error;
         req.session.message = null; // Clear session message
         req.session.error = null; 
-        res.render("driver", { user, message, error,driver});
+        const formatDate = (date) => {
+            const d = new Date(date);
+            const month = String(d.getMonth() + 1).padStart(2, '0'); // Months are zero-based
+            const day = String(d.getDate()).padStart(2, '0');
+            const year = d.getFullYear();
+            
+            return `${month}/${day}/${year}`;
+        };
+        res.render("driver", { user, message, error,driver,formatDate});
     } else {
         res.redirect("/"); 
     }
@@ -394,7 +403,7 @@ app.get("/messages", async (req, res) => {
         req.session.message = null; 
         req.session.error = null; 
 
-        res.render("messages", { user, message, error, chatuser });
+        res.render("messages", { user, message, error, chatuser,type });
     } else {
         res.redirect("/"); 
     }

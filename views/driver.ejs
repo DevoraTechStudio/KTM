@@ -346,7 +346,7 @@ left: 27%;
                                                   <a href="/deletdriver/<%= drivers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
                                               </div>
                                             </div>
-                                                 <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= drivers.leaseagreementexpiry %></p>
+                                                 <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= formatDate(drivers.leaseagreementexpiry) %></p>
 
                                                 <% } %>
                                               </div>
@@ -381,7 +381,7 @@ left: 27%;
                                                     <a href="/deletdriver/<%= drivers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
                                                 </div>
                                               </div>
-                                                   <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= drivers.drugtestexpiry %></p>
+                                                   <p class="vehicle-doc text-dark expiry-date" >Expiration Date:  <%= formatDate(drivers.drugtestexpiry) %></p>
 
                                                   <% } %>
                                                 </div>
@@ -412,7 +412,7 @@ left: 27%;
                                                   <a href="/deletdriver/<%= drivers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
                                               </div>
                                             </div>
-                                                 <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= drivers.driverfrontsideexpiry %></p>
+                                                 <p class="vehicle-doc text-dark expiry-date" >Expiration Date:<%= formatDate(drivers.driverfrontsideexpiry) %></p>
 
                                                 <% } %>
                                               </div>
@@ -442,7 +442,7 @@ left: 27%;
                                                     <a href="/deletdriver/<%= drivers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
                                                 </div>
                                               </div>
-                                                   <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= drivers.driverbacksideexpiry %></p>
+                                                   <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= formatDate(drivers.driverbacksideexpiry) %></p>
 
                                                   <% } %>
                                                 </div>
@@ -471,7 +471,7 @@ left: 27%;
                                                       <a href="/deletdriver/<%= drivers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
                                                   </div>
                                                 </div>
-                                                     <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= drivers.dotmedicalexpiry %></p>
+                                                     <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= formatDate(drivers.dotmedicalexpiry) %></p>
 
                                                     <% } %>
                                                 </div>
@@ -503,7 +503,7 @@ left: 27%;
                                                       <a href="/deletdriver/<%= drivers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
                                                   </div>
                                                 </div>
-                                                     <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= drivers.substancesexpiry %></p>
+                                                     <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= formatDate(drivers.substancesexpiry) %></p>
 
                                                     <% } %>
                                                 </div>
@@ -533,7 +533,7 @@ left: 27%;
                                                     <a href="/deletdriver/<%= drivers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
                                                 </div>
                                               </div>
-                                                   <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= drivers.rulesandregulationexpiry %></p>
+                                                   <p class="vehicle-doc text-dark expiry-date" >Expiration Date:  <%= formatDate(drivers.rulesandregulationexpiry) %></p>
 
                                                   <% } %>
                                                 </div>
@@ -562,7 +562,7 @@ left: 27%;
                                                       <a href="/deletdriver/<%= drivers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
                                                   </div>
                                                 </div>
-                                                     <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= drivers.insuranceexpiry %></p>
+                                                     <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= formatDate(drivers.insuranceexpiry) %></p>
 
                                                     <% } %>
                                                 </div>
