@@ -24,7 +24,74 @@
       background-color: var(--white-color);
       color: var(--light-blue-color);
     }
+.chat-message-container {
+  border-bottom: none;
+  display: block;
+  padding: 10px 35px;
+}
+ .chat-message-content{
 
+padding: 10px;
+
+font-family: 'Lexend';font-size: 15px;font-weight: 400;
+
+margin-bottom: 8px !important;
+}
+.chat-message-time{
+  margin-top: 15px;
+}
+
+.chat-message-right .chat-message-content{
+  background: rgba(1, 98, 177, 1);
+border-radius: 5px 5px 0px 5px;
+color: white;
+
+}
+.chat-message-left .chat-message-content{
+  background: rgba(240, 244, 255, 1);
+border-radius: 5px;
+
+color: black;
+
+}
+.chat-message-left{
+  display: flex;
+}
+.chat-date-label {
+    font-family: 'Lexend';
+    font-size: 14px;
+    color: rgba(104, 119, 138, 1);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content:center ;
+  }
+  .afterP , .beforeP{
+    width: 80px;
+    height: 1px;
+    background-color: rgba(223, 229, 234, 1);
+    margin-bottom: 0px;
+  }
+  .datetime{
+    margin: 0px 5px;
+  }
+  .chat-message-right .chat-attachment {
+  margin-left: auto;
+}
+.chat-attachment{
+  margin-top: 0px;
+  height: auto;
+}
+.senderchatimg{
+  width: 40px;height: 40px;border-radius: 50%;
+}
+.chat-message-left>.mainchat-message-container{
+  display: flex;
+}
+.chat-message-left .mainchat-message-container .subchat-message-container {
+    margin-top: 10px;
+    margin-left: 10px;
+}
   </style>
 
   <%- include('sidebar') %>
@@ -75,7 +142,9 @@
             <% if (user._id != chatusers._id) { %> <!-- Check if the user_id and chatusers._id are not the same -->
               <div class="loginuser  user-item" data-id="<%= chatusers._id %>">
                 <div class="d-flex align-items-center col-11 chat-users ktm-chat" data-target="<%= chatusers._id %>"
-                  data-user-id="<%= chatusers._id %>" uniqueid="<%= chatusers.phonenumber %>" data-user='<%= JSON.stringify(chatusers) %>' type="<%= type %>">
+                  data-user-id="<%= chatusers._id %>" 
+             
+                uniqueid="<%= chatusers.phonenumber %>" data-user='<%= JSON.stringify(chatusers) %>' type="<%= type %>">
           
                   <% if (type === 'manager') { %>
                     <% if (chatusers.profileimg) { %>
@@ -96,7 +165,7 @@
                   <% } %>
           
                   <div class="logindetails ms-3">
-                    <h6 class="mt-3">
+                    <h6 class="mt-3 username">
                       <%= chatusers.firstname %> &nbsp; <%= chatusers.lastname %>
                     </h6>
                     <p>How Are You</p>
@@ -123,6 +192,8 @@
         <form class="  d-flex  align-items-end " id="form" enctype="multipart/form-data">
           <input type="hidden" id="senderid" value="<%= user._id %>">
           <input type="hidden" id="sendername" value="<%= user.firstname %>">
+          <input type="hidden" id="senderimg" value="<%= user.profileimg %>">
+
           <input type="hidden" id="receiverid" value="">
           <input type="hidden" id="receivername" value="">
           <input type="hidden" id="uniqueid" value="">
@@ -131,16 +202,21 @@
           </div>
           <div class="form-group  position-relative col-11 m-auto  ">
             <img src="imges/paperclip 1.png" alt="" id="attachment-icon" class="input-icon" style="top:50%;">
-            <!-- <input type="file" id="attachment" name="attachment" multiple> -->
             <input class="col-12 form-input" type="text" placeholder="Add A Comment...." id="message">
             <button type="submit" class="inputeye-icon" style="border:none; height: 31px; width: 31px; top: 50%;"><img
                 src="imges/Group 1000005468.png" alt=""></button>
-            <!-- <img src="imges/eye 1.png" alt="" class="inputeye-icon  toggle-password"> -->
 
           </div>
 
 
         </form>
+
+          <!-- Message Input
+    <input id="message" autocomplete="off" />
+    <button onclick="sendMessage()">Send</button>
+
+    Chat Messages Display
+    <ul id="messages"></ul> -->
       </div>
     </div>
 
@@ -153,6 +229,29 @@
 
     <%- include('footer') %>
       <script>
+
+
+
+
+// user search
+document.getElementById('customSearchBox').addEventListener('input', function() {
+    let filter = this.value.toLowerCase();
+    let userItems = document.querySelectorAll('.user-item');  // Select all the trip items
+
+    userItems.forEach(function(userItems) {
+        // Get the client name from each trip item
+        let clientNameElement = userItems.querySelector('.username'); 
+        let clientName = clientNameElement ? clientNameElement.textContent.toLowerCase() : '';
+
+        // Check if the client name contains the search filter
+        if (clientName.includes(filter)) {
+            userItems.style.display = '';  // Show trip if it matches
+        } else {
+            userItems.style.display = 'none';  // Hide trip if it doesn't match
+        }
+    });
+});
+
         // open atcment 
         const attachmentIcon = document.getElementById('attachment-icon');
         const fileInput = document.getElementById('attachment');
@@ -281,6 +380,21 @@ if (firstChatUser) {
 </script>
         // Socket 
         <script src="/socket.io/socket.io.js"></script>
+        <!-- <script>
+                 const socket = io();
+            function sendMessage() {
+            const msg = document.getElementById('message').value;
+            socket.emit('chat message', msg);  // Send message to the server
+            document.getElementById('message').value = '';  // Clear input field
+        }
+
+        // Receive message from the server
+        socket.on('chat message', (msg) => {
+            const li = document.createElement('li');
+            li.textContent = msg;
+            document.getElementById('messages').appendChild(li);  // Append message to the list
+        });
+        </script> -->
 
         <script>
           function formatChatTime(timestamp) {
@@ -290,19 +404,9 @@ if (firstChatUser) {
               const diffInTime = now.getTime() - messageDate.getTime();
               const diffInDays = Math.floor(diffInTime / (1000 * 3600 * 24));
 
-              if (diffInDays === 0) {
                   // Message was sent today
                   return ` ${messageDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
-              } else if (diffInDays === 1) {
-                  // Message was sent yesterday
-                  return `Yesterday at ${messageDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
-              } else if (diffInDays < 7) {
-                  // Message was sent within the last week
-                  return `${messageDate.toLocaleDateString([], { weekday: 'long' })} at ${messageDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
-              } else {
-                  // Message was sent more than a week ago
-                  return messageDate.toLocaleDateString([], { day: '2-digit', month: 'short', year: 'numeric' });
-              }
+          
           }
 
 
@@ -312,9 +416,13 @@ if (firstChatUser) {
       </script>
       <script>
 
-
+function scrollToBottom() {
+    const messageArea = document.getElementById('messageArea');
+    messageArea.scrollTop = messageArea.scrollHeight;  // Scroll to the bottom
+}
           let Chatbtn = document.querySelectorAll('.ktm-chat');
-
+          let socket = io();
+          let isFormListenerAttached = false; 
           Chatbtn.forEach(item => {
               item.addEventListener('click', function () {
                   handlechat(this);
@@ -336,7 +444,7 @@ if (firstChatUser) {
               };
 
           function logElementValues(uniqueid, receiverid) {
-              let socket = io();
+             
 
               let form = document.getElementById('form');
               let message = document.getElementById('message');
@@ -344,6 +452,7 @@ if (firstChatUser) {
 
               let senderId = document.getElementById('senderid').value;
               let sendername = document.getElementById('sendername').value;
+              let senderimg = document.getElementById('senderimg').value;
 
 
               let base64Image = null;
@@ -387,6 +496,8 @@ if (firstChatUser) {
 
 
               // Handle form submission without refreshing the page
+               // Attach form submit listener only if it hasn't been attached before
+    
               form.addEventListener("submit", (e) => {
                   e.preventDefault(); // Prevent the default form submission which causes page refresh
 
@@ -403,6 +514,7 @@ if (firstChatUser) {
                           sendername: sendername,
                           receiverId: receiverid,
                           receivername: receivername,
+                          senderimg: senderimg,
                           tripid: uniqueid,
                           attachment: base64Image,
                           message: message.value,
@@ -416,72 +528,145 @@ if (firstChatUser) {
                       base64Image = ""; // Clear the base64 image
                   }
               });
-
+       
               // Handle incoming messages and display them based on their type
+              if (!isFormListenerAttached) {
               socket.on("private message", (data) => {
+                if ((data.senderId === senderId && data.receiverId === receiverid && data.type === 'mainchat') ||
+                      (data.senderId === receiverid && data.receiverId === senderId && data.type === 'mainchat')) {
                       displayMessage(data);
+                  }
                   
               });
-
+              isFormListenerAttached = true; // Mark that the listener is now attached
+            }
+              
               // Function to display messages based on type
-              function displayMessage(chat) {
-                  // Create a container for the chat message
-                  let chatContainer = document.createElement("div");
-                  chatContainer.classList.add("chat-message-container");
-
-                  // Create an element for the sender's image
-                  let senderImage = document.createElement("img");
-                  senderImage.src = chat.senderImage; // Assuming chat.senderImage contains the sender's image URL
-                  senderImage.alt = chat.senderId + "'s avatar"; // Assuming chat.senderName contains the sender's name
-                  senderImage.classList.add("chat-user-image");
-
-                  // Create an element for the sender's name
-                  let senderName = document.createElement("span");
-                  senderName.textContent = chat.sendername; // Assuming chat.senderName contains the sender's name
-                  senderName.classList.add("chat-user-name");
+       
 
 
-                  let messageTime = document.createElement("span");
-                  messageTime.textContent = formatChatTime(chat.timestamp); // Assuming chat.timestamp is the timestamp
-                  messageTime.classList.add("chat-message-time");
+              function formatDate(messageDate) {
+    const today = new Date();
+    const yesterday = new Date(today);
+    yesterday.setDate(today.getDate() - 1); // Set yesterday's date
+    
+    // Format month and date
+    const options = { month: 'short', day: 'numeric' }; // Format like "Jun 18"
+    const optionsyear = { day: 'numeric', month: 'short', year: 'numeric' }; // Format like "Jun 18"
 
-         
+    // Check if it's today
+    if (messageDate.toDateString() === today.toDateString()) {
+      return `Today, ${messageDate.toLocaleDateString('en-US', options)}`;
+    }
+    // Check if it's yesterday
+    else if (messageDate.toDateString() === yesterday.toDateString()) {
+        return `Yesterday, ${messageDate.toLocaleDateString('en-US', options)}`;
+    }
+    // Else, return the full date (e.g., "Jun 18")
+    else {
+        return messageDate.toLocaleDateString('en-US', optionsyear);
+    }
+}
 
-                  // Create an element for the message content
-                  let chatContent = document.createElement("p");
-                  chatContent.textContent = chat.message;
+let lastMessageDate = null;
 
-                  chatContent.classList.add("chat-message-content");
-                  if (chat.senderId === senderId) {
-                      chatContainer.classList.add("chat-message-right");
-                  } else {
-                      chatContainer.classList.add("chat-message-left");
-                  }
+function displayMessage(chat) {
+    const messageDate = new Date(chat.timestamp); // Convert timestamp to Date object
+    const formattedDate = formatDate(messageDate); // Format the date as needed
 
-                  // Append the sender image, sender name, receiver name, and time to the container
-                  // chatContainer.appendChild(senderImage);
-                  chatContainer.appendChild(senderName);
-                  // chatContainer.appendChild(receiverName);
-                  chatContainer.appendChild(messageTime);
-                  // chatContainer.appendChild(attachment);
+    // If the date has changed or it's the first message, show the date label
+    if (!lastMessageDate || lastMessageDate.toDateString() !== messageDate.toDateString()) {
+        // Create the date label container
+        let dateLabel = document.createElement("div");
+        dateLabel.classList.add("chat-date-label");
 
-                  // Append the message content below the user's details
-                  chatContainer.appendChild(chatContent);
-                  if (chat.attachment) {
-                      let imgElement = document.createElement("img");
-                      if (chat.attachment.startsWith("data:image")) {
-                       imgElement.src = chat.attachment;
-                          } else {
-                       // If it's a file path, construct the URL
-                        imgElement.src = `uploads/${chat.attachment}`;
-                        }
-                      imgElement.classList.add("chat-attachment");
-                      chatContainer.appendChild(imgElement);
-                  }
+        // Create the <p> tag before the date
+        let beforeP = document.createElement("p");
+        beforeP.classList.add("beforeP");
+        // Create the <p> tag for the actual date
+        let dateText = document.createElement("p");
+        dateText.classList.add("datetime");
 
-                  // Append the chat container to the message area
-                  messageArea.appendChild(chatContainer);
-              }
+        dateText.textContent = formattedDate; // Display the formatted date
+
+        // Create the <p> tag after the date
+        let afterP = document.createElement("p");
+        afterP.classList.add("afterP");
+
+
+        // Append all <p> tags to the date label container
+        dateLabel.appendChild(beforeP);
+        dateLabel.appendChild(dateText);
+        dateLabel.appendChild(afterP);
+
+        // Append the date label to the message area
+        messageArea.appendChild(dateLabel);
+    }
+
+    lastMessageDate = messageDate; // Update lastMessageDate to the current message's date
+
+    // Create the chat message container and other elements as before
+    let chatContainer = document.createElement("div");
+    chatContainer.classList.add("chat-message-container");
+
+    let mainchatContainer = document.createElement("div");
+    mainchatContainer.classList.add("mainchat-message-container");
+
+    let subchatContainer = document.createElement("div");
+    subchatContainer.classList.add("subchat-message-container");
+
+
+
+    let chatContent = document.createElement("span");
+    chatContent.textContent = chat.message;
+// Check if chat.message is not empty or whitespace
+if (chatContent.textContent === "") {
+    // If there's no content, don't add the class
+    chatContent.classList.remove("chat-message-content");
+} else {
+    // If there's content, add the class
+    chatContent.classList.add("chat-message-content");
+}
+
+// timestamp
+    let messageTime = document.createElement("p");
+    messageTime.textContent = formatChatTime(chat.timestamp);
+    messageTime.classList.add("chat-message-time");
+
+    // get reciver img 
+    let senderimg = document.createElement("img");
+    senderimg.src = `uploads/${chat.senderimg}`;
+    senderimg.classList.add("senderchatimg");
+
+    if (chat.senderId === senderId) {
+        chatContainer.classList.add("chat-message-right");
+    } else {
+        chatContainer.classList.add("chat-message-left");
+        mainchatContainer.appendChild(senderimg);
+   
+
+    }
+    
+
+    subchatContainer.appendChild(chatContent);
+    subchatContainer.appendChild(messageTime);
+    
+    
+    chatContainer.appendChild(mainchatContainer);
+    mainchatContainer.appendChild(subchatContainer);
+
+    if (chat.attachment) {
+        let imgElement = document.createElement("img");
+        imgElement.src = chat.attachment.startsWith("data:image") ? chat.attachment : `uploads/${chat.attachment}`;
+        imgElement.classList.add("chat-attachment");
+        subchatContainer.appendChild(imgElement);
+        subchatContainer.appendChild(messageTime);
+
+    }
+
+    messageArea.appendChild(chatContainer);
+    scrollToBottom(); 
+}
 
           }
 

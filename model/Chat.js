@@ -7,6 +7,7 @@ const chatSchema = new Schema({
     sendername: String,       // ID of the user who sent the message
     receivername: String,       // ID of the user who sent the message
     receiverId: String,     // ID of the user who received the message
+    senderimg: String,     // ID of the user who received the message
     tripid: String,     // ID of the user who received the message
     message: String,        // The message content
     attachment: String,        // The message content

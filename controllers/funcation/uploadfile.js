@@ -26,10 +26,11 @@ function uploadfile(fields=[], destinationpath=[]) {
         limits: { fileSize: maxSize }, // Limit file size to maxSize
         fileFilter: function (req, file, cb) {
             // Allowed extensions and MIME types
-            const filetypes = /jpeg|jpg|png|pdf|doc|docx|xls|xlsx/;
+            const filetypes = /jpeg|jpg|webp|png|pdf|doc|docx|xls|xlsx/;
             const mimeTypes = [
                 'image/jpeg',
                 'image/png',
+                'image/webp',
                 'application/pdf',
                 'application/msword',
                 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',

@@ -84,6 +84,26 @@ const requireLogin = (req, res, next) => {
 
 // Socket.IO event handlers
 
+// io.on('connection', (socket) => {
+//     console.log('A user connected');
+
+//     // Listening for a custom event from the client
+//     socket.on('chat message', (msg) => {
+//         console.log('Message received: ' + msg);
+
+//         // Send message back to all connected clients
+//         io.emit('chat message', msg);
+//     });
+
+//     // Handle user disconnecting
+//     socket.on('disconnect', () => {
+//         console.log('A user disconnected');
+//     });
+// });
+
+
+
+
 io.on('connection', (socket) => 
     {
     console.log('A user connected');
@@ -105,8 +125,8 @@ io.on('connection', (socket) =>
             // Call the chat controller function
             await chat(mockReq, mockRes);
 
-            socket.emit('private message', data); // Send back to the sender
-            socket.to(data.receiverId).emit('private message', data); 
+            io.emit('private message', data); // Send back to the sender
+            io.to(data.receiverId).emit('private message', data); 
             
         } catch (error) {
             console.error("Error in saving message:", error);

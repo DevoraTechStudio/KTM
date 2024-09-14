@@ -57,6 +57,7 @@ const chat = async (req, res) => {
             sendername: messageData.sendername,
             receivername: messageData.receivername,
             receiverId: messageData.receiverId,
+            senderimg: messageData.senderimg,
             tripid: messageData.tripid,
             message: messageData.message,
             attachment: extractedFilename, // Use the filename here

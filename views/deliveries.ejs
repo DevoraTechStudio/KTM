@@ -1579,7 +1579,10 @@ function generatePdfThumbnail(pdfPath, index) {
 
                                         </script>
                                         <script>
-
+function scrollToBottom() {
+    const messageArea = document.getElementById('messageArea');
+    messageArea.scrollTop = messageArea.scrollHeight;  // Scroll to the bottom
+}
 
                                             let tripButtons = document.querySelectorAll('.ktm-trip');
 
@@ -1746,6 +1749,7 @@ function generatePdfThumbnail(pdfPath, index) {
 
                                                     // Append the chat container to the message area
                                                     messageArea.appendChild(chatContainer);
+                                                    scrollToBottom(); 
                                                 }
 
                                             }
