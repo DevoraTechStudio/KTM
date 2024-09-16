@@ -62,7 +62,8 @@ const chat = async (req, res) => {
             message: messageData.message,
             attachment: extractedFilename, // Use the filename here
             type: messageData.type,
-            timestamp: timestampUTC
+            timestamp: timestampUTC,
+            read: false
         });
 
         await newChat.save();

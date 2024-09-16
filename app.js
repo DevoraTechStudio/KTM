@@ -103,10 +103,27 @@ const requireLogin = (req, res, next) => {
 
 
 
-
+const onlineUsers = new Set(); 
 io.on('connection', (socket) => 
     {
     console.log('A user connected');
+    
+    const userId = socket.handshake.query.userId; // Get userId from the query
+
+    if (userId) {
+        console.log('User is online:', userId);
+
+        // Add the user to the online users set
+        onlineUsers.add(userId);
+        console.log('all online users:', onlineUsers);
+
+        // Broadcast the new user's online status to all clients
+        io.emit('user status', { userId, status: 'online' });
+
+        // Emit the current online users to the newly connected client
+        io.emit('all online users', Array.from(onlineUsers));
+    }
+
 
     // Listen for 'private message' events from clients
     socket.on('private message', async (data) => {
@@ -162,6 +179,17 @@ io.on('connection', (socket) =>
 
     socket.on('disconnect', () => {
         console.log('A user disconnected');
+
+      
+        if (userId) {
+            console.log('User is offline:', userId);
+
+            // Remove the user from the online users set
+            onlineUsers.delete(userId);
+
+            // Broadcast the user's offline status to all clients
+            io.emit('user status', { userId, status: 'offline' });
+        }
     });
 });
 
@@ -409,6 +437,8 @@ app.get("/messages", async (req, res) => {
 
         if (type === "manager") {
             chatuser = await User.find({ roll: "manager" });
+        }else if (type === "admin") {
+            chatuser = await User.find({ roll: "superadmin" });
         } else {
             chatuser = await Driver.find()
                 .populate('truckinfo')

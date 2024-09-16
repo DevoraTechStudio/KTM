@@ -92,6 +92,36 @@ color: black;
     margin-top: 10px;
     margin-left: 10px;
 }
+
+
+
+.status-indicator.online {
+  color: rgba(104, 119, 138, 1);
+}
+.status-dot {
+  width: 15px;
+  height: 15px;
+  background: rgba(253, 199, 98, 1); /* Default offline color */
+  border-radius: 50%;
+  bottom: 0;
+  right: 0;
+  border: 3px solid white; /* Optional: adds a white border around the dot */
+}
+.useronline{
+  background-color:green !important ;
+}
+.liststatus-dot {
+  width: 15px;
+  height: 15px;
+  background: rgba(253, 199, 98, 1); /* Default offline color */
+  border-radius: 50%;
+  bottom: 0;
+  right: 0;
+  border: 3px solid white; /* Optional: adds a white border around the dot */
+}
+
+
+
   </style>
 
   <%- include('sidebar') %>
@@ -129,6 +159,7 @@ color: black;
                 <i class="ri-sound-module-line inputeye-icon text-dark  " style="top: 45%; margin-right: 0px;"
                   type="button" data-bs-toggle="dropdown" aria-expanded="false"></i>
                 <ul class="dropdown-menu chatfilter">
+                  <li><a class="dropdown-item" href="/messages?type=admin">Admin</a></li>
                   <li><a class="dropdown-item" href="/messages?type=manager">Manager</a></li>
                   <li><a class="dropdown-item" href="/messages">Drivers</a></li>
                 </ul>
@@ -140,16 +171,17 @@ color: black;
           <!-- driverlist -->
           <% chatuser.forEach(chatusers => { %>
             <% if (user._id != chatusers._id) { %> <!-- Check if the user_id and chatusers._id are not the same -->
-              <div class="loginuser  user-item" data-id="<%= chatusers._id %>">
-                <div class="d-flex align-items-center col-11 chat-users ktm-chat" data-target="<%= chatusers._id %>"
-                  data-user-id="<%= chatusers._id %>" 
+              <div class="loginuser  user-item" data-id="<%= chatusers._id %>" id="listid-<%= chatusers._id %>"  >
+                <div class="d-flex align-items-center col-11 chat-users ktm-chat " data-target="<%= chatusers._id %>"
+                  data-user-id="<%= chatusers._id %>"  
              
                 uniqueid="<%= chatusers.phonenumber %>" data-user='<%= JSON.stringify(chatusers) %>' type="<%= type %>">
-          
-                  <% if (type === 'manager') { %>
+                <div class="position-relative" >
+                  <% if (type === 'manager' || type === 'admin') { %>
                     <% if (chatusers.profileimg) { %>
-                      <img src="uploads/<%= chatusers.profileimg %>" alt="User Image" class="img-fluid icons"
+                      <img src="uploads/<%= chatusers.profileimg %>" alt="User Image" class="img-fluid icons "
                         style="height: 55px; width: 55px; border-radius: 50%;">
+                     
                     <% } else { %>
                       <img src="imges/b09646da213a1899981cdef1c2602dd9.png" alt="Default Manager Image" class="img-fluid icons"
                         style="height: 55px; width: 55px; border-radius: 50%;">
@@ -163,7 +195,8 @@ color: black;
                         style="height: 55px; width: 55px; border-radius: 50%;">
                     <% } %>
                   <% } %>
-          
+                  <span class="liststatus-dot position-absolute "></span>
+                </div>
                   <div class="logindetails ms-3">
                     <h6 class="mt-3 username">
                       <%= chatusers.firstname %> &nbsp; <%= chatusers.lastname %>
@@ -171,23 +204,29 @@ color: black;
                     <p>How Are You</p>
                   </div>
                   <div class="ms-auto">
-                    <p class="chattime">02:25pm</p>
+                    <p id="chattime<%= chatusers._id %>">02:25pm</p>
                     <p class="activedot ms-3"></p>
                   </div>
                 </div>
               </div>
             <% } %> <!-- End if user_id !== chatusers._id -->
           <% }) %>
-          
+          <!-- <ul id="chat-user-list">
+            <li id="user-123" class="chat-user">
+                <img src="profile-img.jpg" alt="User Image" class="profile-image">
+                <span class="username">John Doe</span>
+                <span class="status-indicator offline">Offline</span>
+            </li>
+        </ul> -->
         </div>
       </div>
       <div class="col-md-8 ps-0">
-        <div class="loginuser mt-3 ms-4" id="userprofile">
+        <div class="loginuser mt-3 ms-4 userid" id="userprofile">
 
         </div>
         <hr class="mb-0">
 
-        <div id="messageArea" style=" padding: 0px; height: 79vh;" class="ms-4">hrllo</div>
+        <div id="messageArea" style=" padding: 0px; height: 79vh;" class="ms-4"></div>
 
         <form class="  d-flex  align-items-end " id="form" enctype="multipart/form-data">
           <input type="hidden" id="senderid" value="<%= user._id %>">
@@ -318,13 +357,13 @@ if (firstChatUser) {
           // const tripItems = document.querySelectorAll('.tripdetails');
           const usersDetailsItems = document.querySelectorAll('.chat-users');
 
-
-
+//
 
 
           function handleusersData(item) {
   const datauser = item.getAttribute('data-user');
   const usertype = item.getAttribute('type');
+  const datastatus = item.getAttribute('data-status');
   const userData = JSON.parse(datauser);
   const chatuserid = userData._id;
   const chatuserfname = userData.firstname;
@@ -336,27 +375,34 @@ if (firstChatUser) {
   // Declare chatuserimg outside the if-else block
   let chatuserimg;
 
-  if (usertype === "manager") {
-    chatuserimg = userData.profileimg;
-  } else {
-    chatuserimg = userData.driverimg;
-  }
+  if (usertype === "manager" || usertype === "admin") {
+  chatuserimg = userData.profileimg;
+} else {
+  chatuserimg = userData.driverimg;
+}
 
- 
+console.log('datastatus',datastatus)
 
+if(datastatus == "online"){
+dotstuts = "useronline"
+stutstext = "Online"
+}else{
+dotstuts = "userofline"
+stutstext = "Offline"
+}
   const UserProfile = document.getElementById('userprofile');
   UserProfile.innerHTML = `
-    <div class="d-flex align-items-center">
-      <img src="uploads/${chatuserimg}" alt="User Image" class="img-fluid icons"
-        style="height: 60px; width: 60px; border-radius: 50%;">
-      
-      <div class="logindetails ms-3">
-        <h6 class="mt-3">
-          ${chatuserfname} &nbsp; ${chatuserlname}
-        </h6>
-        <p>Online</p>
-      </div>
-    </div>
+<div class="d-flex align-items-center position-relative " id="userid-${chatuserid}" >
+  <div class="position-relative">
+    <img src="uploads/${chatuserimg}" alt="User Image" class="img-fluid icons"
+      style="height: 60px; width: 60px; border-radius: 50%;">
+    <span class="status-dot position-absolute ${dotstuts} "></span>
+  </div>
+  <div class="logindetails ms-3">
+    <h6 class="mt-3">${chatuserfname} &nbsp; ${chatuserlname}</h6>
+    <p class="status-indicator">${stutstext}</p>
+  </div>
+</div>
   `;
 }
 
@@ -421,7 +467,15 @@ function scrollToBottom() {
     messageArea.scrollTop = messageArea.scrollHeight;  // Scroll to the bottom
 }
           let Chatbtn = document.querySelectorAll('.ktm-chat');
-          let socket = io();
+
+          // Listen for user status updates
+          let userid = document.getElementById('senderid').value;
+          let socket = io({
+    query: {
+        userId: userid // Send the userId as part of the query
+    }
+});
+
           let isFormListenerAttached = false; 
           Chatbtn.forEach(item => {
               item.addEventListener('click', function () {
@@ -446,6 +500,11 @@ function scrollToBottom() {
           function logElementValues(uniqueid, receiverid) {
              
 
+
+       
+
+
+
               let form = document.getElementById('form');
               let message = document.getElementById('message');
               let messageArea = document.getElementById("messageArea");
@@ -457,6 +516,71 @@ function scrollToBottom() {
 
               let base64Image = null;
            
+
+
+
+// Listen for status changes for a specific user
+socket.on('user status', (data) => {
+    const { userId, status } = data;
+    updateUserStatus(userId, status);
+});
+
+// Listen for all online users when a new client connects
+socket.on('all online users', (onlineUsers) => {
+
+    onlineUsers.forEach(userId => {
+        updateUserStatus(userId, 'online');
+    });
+});
+
+// Function to update a user's status on the client side
+function updateUserStatus(userId, status) {
+    let userElement = document.querySelector(`#userid-${userId}`);
+        console.log('userElement', `userid-${userId}`,userElement);
+    const listElement = document.querySelector(`#listid-${userId}`);
+    if (userElement) {
+        const statusElement = userElement.querySelector('.status-indicator');
+        const statusDot = userElement.querySelector('.status-dot');
+
+        if (statusElement && statusDot) {
+            statusElement.innerText = status === 'online' ? 'Online' : 'Offline';
+            statusDot.style.backgroundColor = status === 'online' ? 'green' : 'rgba(253, 199, 98, 1)';
+        }
+    }
+
+    if (listElement) {
+    // Find the dot and user elements within the listElement
+    const listDot = listElement.querySelector('.liststatus-dot');
+    const listUser = listElement.querySelector('.chat-users');
+
+    if (listDot) {
+        // Update dot color and manage classes based on status
+        if (status === 'online') {
+            listDot.style.backgroundColor = 'green'; // Set the dot color to green for online status
+            listDot.classList.add('online'); // Add the 'online' class
+            listDot.classList.remove('offline'); // Remove the 'offline' class if it exists
+        } else {
+            listDot.style.backgroundColor = 'rgba(253, 199, 98, 1)'; // Set the dot color to a yellowish color for offline status
+            listDot.classList.add('offline'); // Add the 'offline' class
+            listDot.classList.remove('online'); // Remove the 'online' class if it exists
+        }
+    }
+
+    if (listUser) {
+      if (status === 'online') {
+        listUser.setAttribute('data-status', 'online');
+        } else {
+          listUser.setAttribute('data-status', 'offline');
+        }
+        // Set a custom attribute to indicate the user's status
+       
+    }
+}
+
+
+}
+
+
               
               document.getElementById('attachment').addEventListener('change', (event) => {
                   const selectedFile = event.target.files[0];
@@ -472,7 +596,6 @@ function scrollToBottom() {
                       fileReader.readAsDataURL(selectedFile);
                  
               });
-
 
 
 
@@ -545,6 +668,7 @@ function scrollToBottom() {
        
 
 
+
               function formatDate(messageDate) {
     const today = new Date();
     const yesterday = new Date(today);
@@ -573,33 +697,26 @@ let lastMessageDate = null;
 function displayMessage(chat) {
     const messageDate = new Date(chat.timestamp); // Convert timestamp to Date object
     const formattedDate = formatDate(messageDate); // Format the date as needed
+    const formattedTime = formatChatTime(chat.timestamp); // Format the time
 
-    // If the date has changed or it's the first message, show the date label
+    // Create or update date label if needed
     if (!lastMessageDate || lastMessageDate.toDateString() !== messageDate.toDateString()) {
-        // Create the date label container
         let dateLabel = document.createElement("div");
         dateLabel.classList.add("chat-date-label");
 
-        // Create the <p> tag before the date
         let beforeP = document.createElement("p");
         beforeP.classList.add("beforeP");
-        // Create the <p> tag for the actual date
         let dateText = document.createElement("p");
         dateText.classList.add("datetime");
+        dateText.textContent = formattedDate;
 
-        dateText.textContent = formattedDate; // Display the formatted date
-
-        // Create the <p> tag after the date
         let afterP = document.createElement("p");
         afterP.classList.add("afterP");
 
-
-        // Append all <p> tags to the date label container
         dateLabel.appendChild(beforeP);
         dateLabel.appendChild(dateText);
         dateLabel.appendChild(afterP);
 
-        // Append the date label to the message area
         messageArea.appendChild(dateLabel);
     }
 
@@ -615,25 +732,19 @@ function displayMessage(chat) {
     let subchatContainer = document.createElement("div");
     subchatContainer.classList.add("subchat-message-container");
 
-
-
     let chatContent = document.createElement("span");
     chatContent.textContent = chat.message;
-// Check if chat.message is not empty or whitespace
-if (chatContent.textContent === "") {
-    // If there's no content, don't add the class
-    chatContent.classList.remove("chat-message-content");
-} else {
-    // If there's content, add the class
-    chatContent.classList.add("chat-message-content");
-}
 
-// timestamp
+    if (chatContent.textContent.trim() === "") {
+        chatContent.classList.remove("chat-message-content");
+    } else {
+        chatContent.classList.add("chat-message-content");
+    }
+
     let messageTime = document.createElement("p");
-    messageTime.textContent = formatChatTime(chat.timestamp);
+    messageTime.textContent = formattedTime;
     messageTime.classList.add("chat-message-time");
 
-    // get reciver img 
     let senderimg = document.createElement("img");
     senderimg.src = `uploads/${chat.senderimg}`;
     senderimg.classList.add("senderchatimg");
@@ -643,15 +754,11 @@ if (chatContent.textContent === "") {
     } else {
         chatContainer.classList.add("chat-message-left");
         mainchatContainer.appendChild(senderimg);
-   
-
     }
-    
 
     subchatContainer.appendChild(chatContent);
     subchatContainer.appendChild(messageTime);
-    
-    
+
     chatContainer.appendChild(mainchatContainer);
     mainchatContainer.appendChild(subchatContainer);
 
@@ -661,11 +768,32 @@ if (chatContent.textContent === "") {
         imgElement.classList.add("chat-attachment");
         subchatContainer.appendChild(imgElement);
         subchatContainer.appendChild(messageTime);
-
     }
 
     messageArea.appendChild(chatContainer);
-    scrollToBottom(); 
+    scrollToBottom();
+
+    // Update the <p class="chattime"> element with the latest time
+    updateChatTimeDisplay(chat.receiverId, formattedTime);
+}
+function updateChatTimeDisplay(userId, formattedTime) {
+    // Create a unique ID for the time element
+    const timeElementId = `chattime${userId}`;
+    let chatTimeElement = document.getElementById(timeElementId);
+    
+
+    if (!chatTimeElement) {
+        // Create the element if it doesn't exist
+        chatTimeElement = document.createElement("p");
+        chatTimeElement.id = timeElementId; // Set the unique ID
+        chatTimeElement.classList.add("chattime");
+
+        // Append to a specific container (adjust as needed)
+        document.querySelector(`.logindetails`).appendChild(chatTimeElement);
+    }
+
+    // Update the text content with the latest message time
+    chatTimeElement.textContent = formattedTime;
 }
 
           }

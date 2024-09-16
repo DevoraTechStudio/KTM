@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const { read } = require('pdfkit');
 const Schema = mongoose.Schema;
 
 const chatSchema = new Schema({
@@ -13,6 +14,7 @@ const chatSchema = new Schema({
     attachment: String,        // The message content
     type: String,           // Type of message (e.g., 'commentchat')
     timestamp: String,           // Type of message (e.g., 'commentchat')
+    read: { type: Boolean, default: false }
 });
 
 const Chat = mongoose.model('Chat', chatSchema);
