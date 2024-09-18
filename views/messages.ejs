@@ -171,46 +171,79 @@ color: black;
           <!-- driverlist -->
           <% chatuser.forEach(chatusers => { %>
             <% if (user._id != chatusers._id) { %> <!-- Check if the user_id and chatusers._id are not the same -->
-              <div class="loginuser  user-item" data-id="<%= chatusers._id %>" id="listid-<%= chatusers._id %>"  >
-                <div class="d-flex align-items-center col-11 chat-users ktm-chat " data-target="<%= chatusers._id %>"
-                  data-user-id="<%= chatusers._id %>"  
-             
-                uniqueid="<%= chatusers.phonenumber %>" data-user='<%= JSON.stringify(chatusers) %>' type="<%= type %>">
-                <div class="position-relative" >
-                  <% if (type === 'manager' || type === 'admin') { %>
-                    <% if (chatusers.profileimg) { %>
-                      <img src="uploads/<%= chatusers.profileimg %>" alt="User Image" class="img-fluid icons "
-                        style="height: 55px; width: 55px; border-radius: 50%;">
-                     
-                    <% } else { %>
-                      <img src="imges/b09646da213a1899981cdef1c2602dd9.png" alt="Default Manager Image" class="img-fluid icons"
-                        style="height: 55px; width: 55px; border-radius: 50%;">
+              <div class="loginuser user-item" data-id="<%= chatusers._id %>" id="listid-<%= chatusers._id %>">
+                <div class="d-flex align-items-center col-11 chat-users ktm-chat"
+                     data-target="<%= chatusers._id %>"
+                     data-user-id="<%= chatusers._id %>"
+                     uniqueid="<%= chatusers.phonenumber %>"
+                     data-user='<%= JSON.stringify(chatusers) %>'
+                     type="<%= type %>">
+                  
+                  <div class="position-relative">
+                    <% if (type === 'manager' || type === 'admin') { %>
+                      <% if (chatusers.profileimg) { %>
+                        <img src="uploads/<%= chatusers.profileimg %>" alt="User Image"
+                             class="img-fluid icons"
+                             style="height: 55px; width: 55px; border-radius: 50%;">
+                      <% } else { %>
+                        <img src="imges/b09646da213a1899981cdef1c2602dd9.png" alt="Default Manager Image"
+                             class="img-fluid icons"
+                             style="height: 55px; width: 55px; border-radius: 50%;">
+                      <% } %>
+                    <% } else { %> <!-- Assuming type is 'driver' -->
+                      <% if (chatusers.driverimg) { %>
+                        <img src="uploads/<%= chatusers.driverimg %>" alt="User Image"
+                             class="img-fluid icons"
+                             style="height: 55px; width: 55px; border-radius: 50%;">
+                      <% } else { %>
+                        <img src="imges/b09646da213a1899981cdef1c2602dd9.png" alt="Default Driver Image"
+                             class="img-fluid icons"
+                             style="height: 55px; width: 55px; border-radius: 50%;">
+                      <% } %>
                     <% } %>
-                  <% } else { %> <!-- Assuming type is 'driver' -->
-                    <% if (chatusers.driverimg) { %>
-                      <img src="uploads/<%= chatusers.driverimg %>" alt="User Image" class="img-fluid icons"
-                        style="height: 55px; width: 55px; border-radius: 50%;">
-                    <% } else { %>
-                      <img src="imges/b09646da213a1899981cdef1c2602dd9.png" alt="Default Driver Image" class="img-fluid icons"
-                        style="height: 55px; width: 55px; border-radius: 50%;">
-                    <% } %>
-                  <% } %>
-                  <span class="liststatus-dot position-absolute "></span>
-                </div>
-                  <div class="logindetails ms-3">
-                    <h6 class="mt-3 username">
+                    <span class="liststatus-dot position-absolute"></span>
+                  </div>
+                  
+                  <div class=" logindetails ms-3" id="messageshow<%= chatusers._id %>">
+                    <h6 class="username">
                       <%= chatusers.firstname %> &nbsp; <%= chatusers.lastname %>
                     </h6>
-                    <p>How Are You</p>
+                    <% 
+                    // Get the latest message where user and chatusers are involved in either direction
+                    let latestMessage = chats
+                      .filter(chat => 
+                        (user._id == chat.senderId && chatusers._id == chat.receiverId) || 
+                        (user._id == chat.receiverId && chatusers._id == chat.senderId)
+                      )
+                      .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))[0];
+                      let formattedTime = latestMessage ? new Date(latestMessage.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
+                  %>
+                  
+                  <% if (latestMessage) { %>
+                    <p id="chatmessage<%= chatusers._id %>" class="mb-0"><%= latestMessage.message %></p>
+                  <% } else {%>
+                    <p id="chatmessage<%= chatusers._id %>" class="mb-0"></p>
+                    <% } %>
                   </div>
+                  
                   <div class="ms-auto">
-                    <p id="chattime<%= chatusers._id %>">02:25pm</p>
-                    <p class="activedot ms-3"></p>
+                    
+                       <% if (latestMessage) { %>
+                        <p style="font-size: 15px; font-weight: 600; color: rgba(104, 119, 138, 1);"
+                        id="chattime<%= chatusers._id %>"><%= formattedTime %></p>
+                        <% } else {%>
+                          <p style="font-size: 15px; font-weight: 600; color: rgba(104, 119, 138, 1);"
+                          id="chattime<%= chatusers._id %>"></p>
+                          <% } %>
+                      
+                    <!-- <p class="activedot ms-3" id="unread-<%= chatusers._id %>"></p> -->
                   </div>
+                  
                 </div>
               </div>
             <% } %> <!-- End if user_id !== chatusers._id -->
           <% }) %>
+          
           <!-- <ul id="chat-user-list">
             <li id="user-123" class="chat-user">
                 <img src="profile-img.jpg" alt="User Image" class="profile-image">
@@ -361,6 +394,7 @@ if (firstChatUser) {
 
 
           function handleusersData(item) {
+            
   const datauser = item.getAttribute('data-user');
   const usertype = item.getAttribute('type');
   const datastatus = item.getAttribute('data-status');
@@ -413,6 +447,7 @@ stutstext = "Offline"
           usersDetailsItems.forEach(item => {
             item.addEventListener('click', function () {
               handleusersData(this);
+
             });
           });
 
@@ -597,6 +632,8 @@ function updateUserStatus(userId, status) {
                  
               });
 
+  
+
 
 
               socket.emit('fetch history', { senderId: senderId, receiverId: receiverid, tripid: uniqueid });
@@ -611,8 +648,11 @@ function updateUserStatus(userId, status) {
                       (chat.senderId === receiverid && chat.receiverId === senderId && chat.type === 'mainchat')) {
                       displayMessage(chat);
                   }
-                     
+                  // const formattedTime = formatChatTime(chat.timestamp); 
+                  // updateChatTimeDisplay(chat.senderId, chat.receiverId, formattedTime,chat.message);
                   });
+
+             
               });
 
             
@@ -658,12 +698,16 @@ function updateUserStatus(userId, status) {
                 if ((data.senderId === senderId && data.receiverId === receiverid && data.type === 'mainchat') ||
                       (data.senderId === receiverid && data.receiverId === senderId && data.type === 'mainchat')) {
                       displayMessage(data);
+                   
                   }
                   
               });
               isFormListenerAttached = true; // Mark that the listener is now attached
             }
               
+
+    socket.emit('mark as read', { senderId: senderId, receiverId: receiverid });
+ 
               // Function to display messages based on type
        
 
@@ -774,31 +818,41 @@ function displayMessage(chat) {
     scrollToBottom();
 
     // Update the <p class="chattime"> element with the latest time
-    updateChatTimeDisplay(chat.receiverId, formattedTime);
+    updateChatTimeDisplay(chat.senderId, chat.receiverId, formattedTime,chat.message);
 }
-function updateChatTimeDisplay(userId, formattedTime) {
-    // Create a unique ID for the time element
-    const timeElementId = `chattime${userId}`;
-    let chatTimeElement = document.getElementById(timeElementId);
-    
 
-    if (!chatTimeElement) {
-        // Create the element if it doesn't exist
-        chatTimeElement = document.createElement("p");
-        chatTimeElement.id = timeElementId; // Set the unique ID
-        chatTimeElement.classList.add("chattime");
 
-        // Append to a specific container (adjust as needed)
-        document.querySelector(`.logindetails`).appendChild(chatTimeElement);
-    }
 
-    // Update the text content with the latest message time
-    chatTimeElement.textContent = formattedTime;
-}
 
           }
 
 
-               
+          function updateChatTimeDisplay(userId, receiverId, formattedTime,message) {
+    // Create unique IDs for the time elements
+    const userTimeElementId = `chattime${userId}`;
+    const receiverTimeElementId = `chattime${receiverId}`;
+
+    const sendermessage =`chatmessage${userId}`;
+   const recivermessage =`chatmessage${receiverId}`;
+
+    // Try to find the element for the userId
+    let chatTimeElement = document.getElementById(userTimeElementId);
+    let chatmsgElement = document.getElementById(sendermessage);
+
+    if (!chatTimeElement) {
+        // If not found, try the receiverId
+        chatTimeElement = document.getElementById(receiverTimeElementId);
+        chatmsgElement = document.getElementById(recivermessage);
+    }
+
+    
+
+    
+    chatTimeElement.textContent = ''; 
+    chatmsgElement.textContent = ''; 
+    // Update the text content with the latest message time
+    chatTimeElement.textContent = formattedTime;
+    chatmsgElement.textContent = message;
+}
               
       </script>

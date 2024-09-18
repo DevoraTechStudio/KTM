@@ -1857,6 +1857,6 @@ color: var(--dark-color);
 .chat-users{
   border: 1px solid rgba(223, 229, 234, 1);
   border-radius: 5px;
-  padding: 0px 15px ;
+  padding: 15px 15px ;
   margin-bottom: 20px;
 }

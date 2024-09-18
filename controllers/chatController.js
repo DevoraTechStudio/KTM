@@ -83,6 +83,19 @@ async function fetchchat(req, res) {
         const conversationId1 = `${senderId}-${receiverId}-${tripid}`;
         const conversationId2 = `${receiverId}-${senderId}-${tripid}`;
         
+                // Update read status for messages that were sent to the receiver
+        // and have not been read yet
+        await Chat.updateMany(
+            {
+                conversationId: { $in: [conversationId1, conversationId2] },
+                receiverId: receiverId,
+                readStatus: false // Assuming false means unread
+            },
+            { $set: { readStatus: true } } // Update to true to mark as read
+        );
+
+
+        
         // Fetch the chat history from the database
         const chatHistory = await Chat.find({
             $or: [

@@ -149,9 +149,18 @@ io.on('connection', (socket) =>
             console.error("Error in saving message:", error);
         }
     });
+    socket.on('mark as read', async ({ senderId, receiverId }) => {
+        await Chat.updateMany({ senderId, receiverId, read: false }, { $set: { read: true } });
+    });
+    
+   
+
     socket.on('fetch history', async (data) => {
         try {
-            // Create mock req and res objects for the fetchchat function
+         
+
+   
+
             const mockReq = { body: data };
             const mockRes = {
                 status: (code) => ({
@@ -171,11 +180,17 @@ io.on('connection', (socket) =>
             // Call the fetchchat function with mock req and res
             await fetchchat(mockReq, mockRes);
     
+
         } catch (error) {
             console.error("Error in fetching chat history:", error);
             socket.emit('chat history error', { message: 'Failed to fetch chat history' });
         }
     });
+
+
+
+
+
 
     socket.on('disconnect', () => {
         console.log('A user disconnected');
@@ -448,12 +463,12 @@ app.get("/messages", async (req, res) => {
 
         const message = req.session.message;
         const error = req.session.error;
-
+        const chats = await Chat.find();
         // Clear session messages
         req.session.message = null; 
         req.session.error = null; 
 
-        res.render("messages", { user, message, error, chatuser,type });
+        res.render("messages", { user, message, error, chatuser,type,chats });
     } else {
         res.redirect("/"); 
     }
