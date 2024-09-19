@@ -159,9 +159,15 @@ color: black;
                 <i class="ri-sound-module-line inputeye-icon text-dark  " style="top: 45%; margin-right: 0px;"
                   type="button" data-bs-toggle="dropdown" aria-expanded="false"></i>
                 <ul class="dropdown-menu chatfilter">
+                  <% if ( user.roll == 'superadmin') { %>
+                  <li><a class="dropdown-item" href="/messages?type=manager">Manager</a></li>
+                  <li><a class="dropdown-item" href="/messages">Drivers</a></li>
+                  <% }else{ %>
+                    
                   <li><a class="dropdown-item" href="/messages?type=admin">Admin</a></li>
                   <li><a class="dropdown-item" href="/messages?type=manager">Manager</a></li>
                   <li><a class="dropdown-item" href="/messages">Drivers</a></li>
+                  <% } %>
                 </ul>
               </div>
             </form>
@@ -235,8 +241,18 @@ color: black;
                           <p style="font-size: 15px; font-weight: 600; color: rgba(104, 119, 138, 1);"
                           id="chattime<%= chatusers._id %>"></p>
                           <% } %>
-                      
-                    <!-- <p class="activedot ms-3" id="unread-<%= chatusers._id %>"></p> -->
+
+                           <% 
+  // Get the latest unread message where the user and chatusers are involved in either direction
+  let unreadMessages = chats.filter(chat => 
+    (user._id == chat.receiverId && chatusers._id == chat.senderId && chat.read == false)
+  );
+%>
+<% if (unreadMessages.length > 0) { %>
+  <p class="activedot ms-3" id="unread-<%= chatusers._id %>"></p>
+<% } else {%>
+  <p class=" ms-3" id="unread-<%= chatusers._id %>"></p>
+  <% } %>
                   </div>
                   
                 </div>
@@ -497,19 +513,23 @@ stutstext = "Offline"
       </script>
       <script>
 
-function scrollToBottom() {
-    const messageArea = document.getElementById('messageArea');
-    messageArea.scrollTop = messageArea.scrollHeight;  // Scroll to the bottom
-}
+
           let Chatbtn = document.querySelectorAll('.ktm-chat');
 
           // Listen for user status updates
           let userid = document.getElementById('senderid').value;
+          
           let socket = io({
     query: {
         userId: userid // Send the userId as part of the query
     }
 });
+
+
+function scrollToBottom() {
+    const messageArea = document.getElementById('messageArea');
+    messageArea.scrollTop = messageArea.scrollHeight;  // Scroll to the bottom
+}
 
           let isFormListenerAttached = false; 
           Chatbtn.forEach(item => {
@@ -698,15 +718,15 @@ function updateUserStatus(userId, status) {
                 if ((data.senderId === senderId && data.receiverId === receiverid && data.type === 'mainchat') ||
                       (data.senderId === receiverid && data.receiverId === senderId && data.type === 'mainchat')) {
                       displayMessage(data);
-                   
+                      
                   }
-                  
+              
               });
               isFormListenerAttached = true; // Mark that the listener is now attached
             }
               
-
-    socket.emit('mark as read', { senderId: senderId, receiverId: receiverid });
+          
+    // socket.emit('mark as read', { senderId: senderId, receiverId: receiverid });
  
               // Function to display messages based on type
        
@@ -742,6 +762,12 @@ function displayMessage(chat) {
     const messageDate = new Date(chat.timestamp); // Convert timestamp to Date object
     const formattedDate = formatDate(messageDate); // Format the date as needed
     const formattedTime = formatChatTime(chat.timestamp); // Format the time
+    console.log('chat.receiverid',chat.receiverId ,"senderId",senderId)
+    if (chat.receiverId == senderId ) {
+        socket.emit('mark as read', { senderId: chat.senderId, receiverId: chat.receiverId });
+    }
+
+
 
     // Create or update date label if needed
     if (!lastMessageDate || lastMessageDate.toDateString() !== messageDate.toDateString()) {
@@ -818,7 +844,7 @@ function displayMessage(chat) {
     scrollToBottom();
 
     // Update the <p class="chattime"> element with the latest time
-    updateChatTimeDisplay(chat.senderId, chat.receiverId, formattedTime,chat.message);
+    updateChatTimeDisplay(chat.senderId, chat.receiverId, formattedTime,chat.message,chat.read,senderId);
 }
 
 
@@ -826,33 +852,54 @@ function displayMessage(chat) {
 
           }
 
-
-          function updateChatTimeDisplay(userId, receiverId, formattedTime,message) {
+          function updateChatTimeDisplay(userId, receiverId, formattedTime, message, read,senderId) {
     // Create unique IDs for the time elements
     const userTimeElementId = `chattime${userId}`;
     const receiverTimeElementId = `chattime${receiverId}`;
 
-    const sendermessage =`chatmessage${userId}`;
-   const recivermessage =`chatmessage${receiverId}`;
+    const senderMessageElementId = `chatmessage${userId}`;
+    const receiverMessageElementId = `chatmessage${receiverId}`;
 
     // Try to find the element for the userId
     let chatTimeElement = document.getElementById(userTimeElementId);
-    let chatmsgElement = document.getElementById(sendermessage);
+    let chatMsgElement = document.getElementById(senderMessageElementId);
 
     if (!chatTimeElement) {
         // If not found, try the receiverId
         chatTimeElement = document.getElementById(receiverTimeElementId);
-        chatmsgElement = document.getElementById(recivermessage);
+        chatMsgElement = document.getElementById(receiverMessageElementId);
     }
 
-    
+    // Update the text content with the latest message time and message
+    if (chatTimeElement) chatTimeElement.textContent = formattedTime;
+    if (chatMsgElement) chatMsgElement.textContent = message;
 
-    
-    chatTimeElement.textContent = ''; 
-    chatmsgElement.textContent = ''; 
-    // Update the text content with the latest message time
-    chatTimeElement.textContent = formattedTime;
-    chatmsgElement.textContent = message;
-}
+    // Convert read to boolean if it's a string
+    const isRead = read === 'false' ? false : Boolean(read);
+
+    // Handle active dot based on the read status
+    const activeDotContainerId = `unread-${userId}`;
+    let activeDotContainer = document.getElementById(activeDotContainerId);
+
+    if (activeDotContainer) {
+        if (!isRead) {
+            // Check if the active dot already exists
+            if (!activeDotContainer.querySelector('.activedot')) {
+                // Create and append the active dot if it does not exist
+                const activedotElement = document.createElement("p");
+                activedotElement.classList.add("activedot");
+                activeDotContainer.appendChild(activedotElement);
+            }
+        } else {
+            // If the message is read, remove the active dot if it exists
+            const existingActiveDot = activeDotContainer.querySelector('.activedot');
+            if (existingActiveDot) {
+                activeDotContainer.removeChild(existingActiveDot);
+            }
+        }
+    }
+  }
+
+
               
       </script>
