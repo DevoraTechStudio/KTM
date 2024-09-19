@@ -4,7 +4,16 @@ const { Server } = require('socket.io');
 const path = require('path');
 const app = express();
 const server = http.createServer(app);
-const io = new Server(server);
+// const io = new Server(server);
+const io = new Server(server, {
+    cors: {
+        origin: "http://13.59.68.22:3004/",  // You might want to specify a domain instead of "*"
+        methods: ["GET", "POST"],
+        allowedHeaders: ["my-custom-header"],
+        credentials: true
+    }
+});
+
 
 
 
@@ -251,7 +260,7 @@ app.get("/creatorder", async  (req, res) => {
         const error = req.session.error; 
         req.session.message = null; 
         req.session.error = null; 
-        const driver = await Driver.find({ leave: 0 , active :0 });
+        const driver = await Driver.find({ leave: 0 , active :0 }).populate('trailerinfo');
         const trailer = await Trailer.find();
         const clients = await Client.find();
         const truck = await Truck.find();
@@ -452,6 +461,7 @@ app.get("/messages", async (req, res) => {
 
         if (type === "manager") {
             chatuser = await User.find({ roll: "manager" });
+            
         }else if (type === "admin") {
             chatuser = await User.find({ roll: "superadmin" });
         } else {

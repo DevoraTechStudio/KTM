@@ -169,7 +169,7 @@
                                     <select class="col-12 form-input" name="drivername" id="drivername" required>
                                         <option value="">Driver Name</option>
                                         <% driver.forEach(drivers => { %>
-                                            <option value="<%= drivers._id %>" data-truck="<%= drivers.truckinfo %>" data-trailer="<%= drivers.trailerinfo %>"><%= drivers.firstname %>&nbsp;<%= drivers.lastname %></option>
+                                            <option value="<%= drivers._id %>" data-truck="<%= drivers.truckinfo %>" data-trailer="<%= drivers.trailerinfo._id %>" trailer_type="<%= drivers.trailerinfo.trailertype %>"><%= drivers.firstname %>&nbsp;<%= drivers.lastname %></option>
                                         <% }) %>
                                     </select>
                                 </div>
@@ -219,7 +219,7 @@
                                         <select class="col-12 form-input" name="trailerinfo" id="trailerinfo" required>
                                             <option value="">Select Trailer</option>
                                             <% trailer.forEach(trailers => { %>
-                                                <option value="<%= trailers._id %>"><%= trailers.trailermodel %></option>
+                                                <option class="selectedtrailerinfo"  type="<%= trailers.trailertype%>" value="<%= trailers._id %>"><%= trailers.trailermodel %></option>
                                             <% }) %>
                                         </select>
                                     </div>
@@ -487,7 +487,6 @@ document.querySelectorAll('.searchTextField').forEach(function(field) {
 <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBr-ImSqdhSxrsVBH9RTOdS4q2dZsWg9L8&libraries=places&callback=initialize" async defer></script>
 
 <script>
-    
     document.addEventListener('DOMContentLoaded', function() {
     const driverSelect = document.getElementById('drivername');
     const truckSelect = document.getElementById('truckinfo');
@@ -497,11 +496,38 @@ document.querySelectorAll('.searchTextField').forEach(function(field) {
         const selectedDriver = driverSelect.options[driverSelect.selectedIndex];
         const truckId = selectedDriver.getAttribute('data-truck');
         const trailerId = selectedDriver.getAttribute('data-trailer');
+        const trailerType = selectedDriver.getAttribute('trailer_type'); // Fixed variable name
 
         truckSelect.value = truckId;
         trailerSelect.value = trailerId;
+        
+        var temperatureFields = document.querySelectorAll('.temperature'); // Get all elements with the 'temperature' class
+        var temperatureCheckboxes = document.querySelectorAll('.temperature-checkbox'); 
+        
+        temperatureFields.forEach(function(temperatureField) { // Iterate over each temperature field
+            if (trailerType === 'refrigerated') {
+                temperatureField.removeAttribute('disabled');
+                temperatureField.setAttribute('required', 'required');
+                temperatureField.style.background = 'rgba(250, 251, 254, 1)';
+            } else {
+                temperatureField.setAttribute('disabled', 'disabled');
+                temperatureField.removeAttribute('required');
+                temperatureField.style.background = 'rgba(243, 243, 243, 1)';
+            }
+        });
+
+        temperatureCheckboxes.forEach(function(temperatureCheckbox) {
+            if (trailerType === 'refrigerated') {
+                temperatureCheckbox.removeAttribute('disabled');
+                temperatureCheckbox.setAttribute('required', 'required');
+            } else {
+                temperatureCheckbox.setAttribute('disabled', 'disabled');
+                temperatureCheckbox.removeAttribute('required');
+            }
+        });
     });
 });
+
 
 
 
@@ -518,8 +544,10 @@ document.querySelectorAll('.searchTextField').forEach(function(field) {
 });
 
 
-document.getElementById('trailerinfo').addEventListener('change', function() {
-    var selectedOption = this.options[this.selectedIndex];
+document.addEventListener('DOMContentLoaded', function() {
+    const trailerinfoSelect = document.getElementById('trailerinfo');
+    trailerinfoSelect.addEventListener('change', function() {
+        const selectedOption = trailerinfoSelect.options[trailerinfoSelect.selectedIndex];
     var trailerType = selectedOption.getAttribute('type');
     var temperatureFields = document.querySelectorAll('.temperature'); // Use querySelectorAll to get all elements with the temperature class
     var temperatureCheckboxes = document.querySelectorAll('.temperature-checkbox'); // Use querySelectorAll to get all elements with the temperature class
@@ -550,7 +578,7 @@ document.getElementById('trailerinfo').addEventListener('change', function() {
     });
 });
 
-
+});
   function selectvalue(selectElement, labelId, placeholderId) {
     var selectedValue = selectElement.value;
     var pointLabel = document.getElementById(labelId);
