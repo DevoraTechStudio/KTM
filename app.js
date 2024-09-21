@@ -726,16 +726,20 @@ app.post('/deliverydocumentdelet', route);
 
 
 
+const serverip = https.createServer(options, app);
 
+server.listen(3004, () => {
+    console.log('Server running on port 3004');
+});
 // Start the server
 // const PORT = process.env.PORT || 3004;
 // server.listen(PORT, () => {
 //     console.log(`Main server is running on port  ${PORT}`);
 // });
-const serverip = https.createServer(options, app);
-serverip.listen(3004, () => {
-    console.log('Server is running on https://your-server-ip');
-});
+// const serverip = https.createServer(options, app);
+// serverip.listen(3004, () => {
+//     console.log('Server is running on https://your-server-ip');
+// });
 
 
 // Set up a separate server for Socket.IO
