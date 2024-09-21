@@ -3,6 +3,7 @@ const http = require('http');
 const { Server } = require('socket.io');
 const path = require('path');
 const app = express();
+const fs = require('fs');
 const server = http.createServer(app);
 // const io = new Server(server);
 const io = new Server(server, {
@@ -14,6 +15,10 @@ const io = new Server(server, {
     }
 });
 
+const options = {
+    key: fs.readFileSync('ip-private-key.pem'),
+    cert: fs.readFileSync('ip-certificate.pem')
+};
 
 
 
@@ -157,6 +162,7 @@ io.on('connection', (socket) =>
         } catch (error) {
             console.error("Error in saving message:", error);
         }
+        
     });
     socket.on('mark as read', async ({ senderId, receiverId }) => {
         await Chat.updateMany({ senderId, receiverId, read: false }, { $set: { read: true } });
@@ -725,6 +731,9 @@ const PORT = process.env.PORT || 3004;
 server.listen(PORT, () => {
     console.log(`Main server is running on port  ${PORT}`);
 });
+// https.createServer(options, app).listen(443, () => {
+//     console.log('Server running on https://13.59.68.22');
+// });
 
 
 // Set up a separate server for Socket.IO
