@@ -16,8 +16,8 @@ const io = new Server(server, {
 });
 
 const options = {
-    key: fs.readFileSync('ip-private-key.pem'),
-    cert: fs.readFileSync('ip-certificate.pem')
+    key: fs.readFileSync('ssl/mydomain.key'),
+    cert: fs.readFileSync('ssl/mydomain.crt'),
 };
 
 
@@ -731,8 +731,9 @@ const PORT = process.env.PORT || 3004;
 server.listen(PORT, () => {
     console.log(`Main server is running on port  ${PORT}`);
 });
-https.createServer(options, app).listen(443, () => {
-    console.log('Server running on https://13.59.68.22');
+const serverip = https.createServer(options, app);
+serverip.listen(443, () => {
+    console.log('Server is running on https://your-server-ip');
 });
 
 
