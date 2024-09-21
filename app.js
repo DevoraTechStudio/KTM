@@ -723,6 +723,8 @@ app.post('/proofofdelivery', route);
 app.post('/expense', route);
 app.post('/deliverydocument', route);
 app.post('/deliverydocumentdelet', route);
+app.post('/leave', route);
+app.post('/chatlist', route);
 
 
 

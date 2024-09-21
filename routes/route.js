@@ -30,6 +30,8 @@ const {proofofdelivery} = require('../api/proofofdelivery');
 const {expense} = require('../api/expense');
 const {deliverydocument} = require('../api/deliverydocument');
 const {deliverydocumentdelet} = require('../api/deliverydocumentdelet');
+const {leave} = require('../api/leave');
+const {chatlist} = require('../api/chatlist');
 
 
 // dashboard 
@@ -135,6 +137,8 @@ router.post('/proofofdelivery', proofofdelivery);
 router.post('/expense', expense);
 router.post('/deliverydocument', deliverydocument);
 router.post('/deliverydocumentdelet', deliverydocumentdelet);
+router.post('/leave', leave);
+router.post('/chatlist', chatlist);
 
 
 module.exports = router;

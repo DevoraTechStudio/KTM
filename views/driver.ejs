@@ -147,7 +147,7 @@ left: 27%;
                                         <td><%= drivers.firstname %> </td>
                                         <td><%= drivers.lastname %> </td>
                                         <td><%= drivers.phonenumber %> </td>
-                                        <td><%= drivers.driverhiredate %> </td>
+                                        <td><%= formatDate(drivers.driverhiredate) %> </td>
                                         <td><%= drivers.email %> </td>
                                         <td><%= drivers.driveraddress %> </td>
                                         <td style="text-align: -webkit-center;">
@@ -259,14 +259,14 @@ left: 27%;
                                               <div class="col-md-2 truck-details">
                                                 <h6>Birth Date</h6>
                                                 <div>
-                                                  <p><%= drivers.driverbirthdate %></p>
+                                                  <p><%= formatDate(drivers.driverbirthdate) %></p>
                                                 </div>
                                               </div>
 
                                               <div class="col-md-2 truck-details">
                                                 <h6>Hire Date</h6>
                                                 <div>
-                                                  <p><%= drivers.driverhiredate %></p>
+                                                  <p><%= formatDate(drivers.driverhiredate) %></p>
                                                 </div>
                                               </div>
                                            

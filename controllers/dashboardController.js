@@ -362,7 +362,7 @@ const getDriversTripsAndLeaves = async () => {
         // Return the result including min and max dates
         return {
             minStartDate,
-            maxEndDate,
+            maxEndDate, 
             drivertrips: allTrips,
             leaves: allLeaves
         };
@@ -386,26 +386,35 @@ function calculateMinMaxDates(drivertrips, leaves) {
 
         const hasTrips = allTripStartDates.length > 0 || allTripEndDates.length > 0;
     
-        // If there are trips, use trip dates; otherwise, use leave dates
-        const startDates = hasTrips ? allTripStartDates : allLeaveStartDates;
-        const endDates = hasTrips ? allTripEndDates : allLeaveEndDates;
-    
-        // Return null if no valid dates are found
-        if (startDates.length === 0 || endDates.length === 0) {
-            return {
-                minStartDate: null,
-                maxEndDate: null
-            };
-        }
-    
-        // Calculate min and max dates
-        const minStartDate = new Date(Math.min(...startDates));
-        const maxEndDate = new Date(Math.max(...endDates));
-    
-        return {
-            minStartDate: minStartDate.toISOString().split('T')[0], // Format to YYYY-MM-DD
-            maxEndDate: maxEndDate.toISOString().split('T')[0] // Format to YYYY-MM-DD
-        };
+        // // If there are trips, use trip dates; otherwise, use leave dates
+ 
+
+// Combine both trip and leave dates if available
+const startDates = [...allTripStartDates, ...allLeaveStartDates];
+const endDates = [...allTripEndDates, ...allLeaveEndDates];
+
+// Return null if no valid dates are found
+if (startDates.length === 0 || endDates.length === 0) {
+    return {
+        minStartDate: null,
+        maxEndDate: null
+    };
+}
+
+// Calculate the smallest start date (current date - 3 days)
+const currentDate = new Date();
+const minStartDate = new Date(currentDate.setDate(currentDate.getDate() - 3));
+
+// Reset the current date for maxEndDate calculation (reset to today)
+const today = new Date();
+const maxEndDate = new Date(today.setDate(today.getDate() + 7)); // current date + 7 days
+
+return {
+    minStartDate: minStartDate.toISOString().split('T')[0], // Format to YYYY-MM-DD
+    maxEndDate: maxEndDate.toISOString().split('T')[0] // Format to YYYY-MM-DD
+};
+
+
 }
 
 // Call the function to execute
@@ -417,7 +426,8 @@ const result = await getDriversTripsAndLeaves();
 const { minStartDate, maxEndDate ,drivertrips,leaves} = result;
  const startDate = new Date(minStartDate );
 const endDate = new Date( maxEndDate );
-
+console.log(startDate);
+console.log(endDate);
 // Initialize an array to hold date strings
 let dateArray = [];
 
@@ -482,7 +492,7 @@ const getDriverTripsAndLeavesByDate = async () => {
     return driverData;
 };
 
-
+console.log(dateArray);
 const driverData = await getDriverTripsAndLeavesByDate();
         res.render("dashboard",{  dateArray,drivertrips,driverData,tripData,twoDaysAgo,pastyear,pastmonth,pastweek,
            driver,booktrips,user,trips,tripstatus,formatDate,plannedTripCount,totalProductRate,PendingProductRate,ongoingProductRate,CompleteProductRate,totalTripCount,CompleteTripCount,ongoingTripCount,message,error });

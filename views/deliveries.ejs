@@ -104,11 +104,12 @@
 
 
 
-                                            <div class="order-item  mt-4 " data-id="<%= trip._id %>" style=" background-color: rgba(250, 251, 254, 1)
-;">
-                         <div class=" ktm-trip tripdetails" data-target="<%= trip._id %>" data-trip-id="<%= trip._id %>"
-    data-driver-id="<%= trip.drivername._id %>"
-    data-trip='<%= JSON.stringify(trip) %>' >
+                                            <div class="order-item mt-4" data-id="<%= trip._id %>" style="background-color: rgba(250, 251, 254, 1);">
+                                                <div class="ktm-trip tripdetails"
+                                                     data-target="<%= trip._id %>"
+                                                     data-trip-id="<%= trip._id %>"
+                                                     data-driver-id="<%= trip.drivername && trip.drivername._id ? trip.drivername._id : '' %>"
+                                                     data-trip='<%= JSON.stringify(trip) %>'>
                                                 <div class="d-flex justify-content-between align-items-center  p-3 ">
                                                     <div>
                                                         <p style="color: black;" class="mt-0  clientname">
@@ -1651,7 +1652,7 @@ function scrollToBottom() {
                                                     });
                                                 });
 
-
+                                                let isFormListenerAttached = false; 
                                                 // Handle form submission without refreshing the page
                                                 form.addEventListener("submit", (e) => {
                                                     e.preventDefault(); // Prevent the default form submission which causes page refresh
@@ -1684,13 +1685,16 @@ function scrollToBottom() {
                                                 });
 
                                                 // Handle incoming messages and display them based on their type
+                                                if (!isFormListenerAttached) {
                                                 socket.on("private message", (data) => {
                                                     if ((data.senderId === senderId && data.receiverId === driverId) ||
                                                         (data.senderId === driverId && data.receiverId === senderId)) {
                                                         displayMessage(data);
                                                     }
                                                 });
-
+                                                isFormListenerAttached = true; // Mark that the listener is now attached
+            }
+              
                                                 // Function to display messages based on type
                                                 function displayMessage(chat) {
                                                     // Create a container for the chat message
