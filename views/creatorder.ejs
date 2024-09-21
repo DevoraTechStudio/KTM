@@ -200,7 +200,7 @@
                             </div>
                             
                             <div class="row">
-                                <div class="col-xxl-3 col-md-6">
+                                <div class="col-xxl-4 col-md-6">
                                     <div class="form-group input-container mb-4">
                                         <img src="imges/Mask group (4).png" alt="" class="input-icon">
                                         <label for="truckinfo" class="input-label">Truck Info<span class="text-danger"> *</span></label><br />
@@ -212,7 +212,7 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-xxl-3 col-md-6">
+                                <div class="col-xxl-4 col-md-6">
                                     <div class="form-group input-container mb-4">
                                         <img src="imges/Frame 1000005506.png" alt="" class="input-icon">
                                         <label for="trailerinfo" class="input-label">Trailer Info<span class="text-danger"> *</span></label><br />
@@ -227,7 +227,7 @@
                             
                         
 
-                            <div class="col-xxl-3 col-md-6   d-flex position-relative">
+                            <div class="col-xxl-4 col-md-6   d-flex position-relative">
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/Mask group (7).png" alt="" class="input-icon">
                                     <label for="tripid" class="input-label"> Temperature</label><br />
@@ -252,16 +252,17 @@
                                         </label>
                                     </div>
                                    </div>
+                                   
                             </div>
-                            
-                            <div class="col-xxl-3 col-md-6  ">
+                            <div id="error-message" class="text-end" style="color: red; display: none;">Please select a temperature type.</div>
+                            <!-- <div class="col-xxl-3 col-md-6  ">
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/clock 1.png" alt="" class="input-icon">
                                     <label for="tripid" class="input-label"> Temperture Set Time</label><br />
                                     <input type="text" style="background-color: rgba(243, 243, 243, 1);" class="col-12 form-input temperature" name="temperaturetime"
                                         placeholder="Enter Time" disabled>
                                 </div>
-                            </div>
+                            </div> -->
                         </div>
 
                         <div class="row justify-content-between">
@@ -279,11 +280,13 @@
                         </div>
                         <div class="col-lg-1  p-0" style="margin-top: 33px;">
                             <div class="form-group input-container mb-4">
-                                <img src="imges/upload-cloud (1) 2.png" alt="" class="input-icon" style="left: 23px; top:50%;">
-                                <input type="file" class="col-12 form-input form-file-input" id="firstname" name="tenderimg" multiple
-                                    placeholder="Enter First Name" required>
+                                <img src="imges/upload-cloud (1) 2.png" alt="" class="input-icon" style="left: 23px; top:50%; cursor: pointer;" id="upload-icon">
+                                <input type="file" class="col-12 form-input form-file-input" name="tenderimg" multiple
+                                    placeholder="Enter First Name" required id="tenderimg">
                             </div>
                         </div>
+                       
+                  
                       </div>
                             <div class="col-xl-4 col-md-6 ">
                                 <div class="form-group input-container mb-4">
@@ -375,7 +378,7 @@
                             <div class="col-md-3">
                                 <div class="form-group input-container mb-4">
                                     <label for="clientname" class="input-label">Select Appointment Time<span class="text-danger"> *</span></label><br />
-                                    <input type="time" style="padding: 15px 12px;" class="col-12 form-input"  name="stopdatetime[]" required
+                                    <input type="time" style="padding: 15px 12px;" class="col-12 form-input"  name="stopdatetime[]" 
                                     placeholder="Enter Stop Time">
                                 </div>
                             </div>
@@ -398,7 +401,7 @@
                     <input type="hidden" name="trip_id" id="trip_id" value="1" />
 
                     <div class=" text-center my-5">
-                        <input type="submit" name="submit" class="creat-order col-md-3 col-8 border-0" value="Create Trip" />
+                        <input type="submit" name="submit" id="submit-btn" class="creat-order col-md-3 col-8 border-0" value="Create Trip" />
 
                     </div>
                 </form>
@@ -487,6 +490,32 @@ document.querySelectorAll('.searchTextField').forEach(function(field) {
 <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBr-ImSqdhSxrsVBH9RTOdS4q2dZsWg9L8&libraries=places&callback=initialize" async defer></script>
 
 <script>
+document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('upload-icon').addEventListener('click', function() {
+            document.getElementById('tenderimg').click(); // Trigger click on the file input
+        });
+    })
+
+document.getElementById('submit-btn').addEventListener('click', function(event) {
+        const checked = document.querySelector('input[name="temptype"]:checked');
+        const errorMessage = document.getElementById('error-message');
+
+        // Check if the radio buttons are disabled
+        const isDisabled = document.querySelector('input[name="temptype"]').disabled;
+
+        // If the radio buttons are enabled, check for selection
+        if (!isDisabled) {
+            if (!checked) {
+                errorMessage.style.display = 'block';
+                event.preventDefault(); // Prevent form submission
+            } else {
+                errorMessage.style.display = 'none'; // Hide error message
+            }
+        }
+    });
+
+
+
     document.addEventListener('DOMContentLoaded', function() {
     const driverSelect = document.getElementById('drivername');
     const truckSelect = document.getElementById('truckinfo');
