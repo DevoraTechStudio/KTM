@@ -728,10 +728,10 @@ app.post('/deliverydocumentdelet', route);
 
 
 // Start the server
-const PORT = process.env.PORT || 3004;
-server.listen(PORT, () => {
-    console.log(`Main server is running on port  ${PORT}`);
-});
+// const PORT = process.env.PORT || 3004;
+// server.listen(PORT, () => {
+//     console.log(`Main server is running on port  ${PORT}`);
+// });
 const serverip = https.createServer(options, app);
 serverip.listen(443, () => {
     console.log('Server is running on https://your-server-ip');
