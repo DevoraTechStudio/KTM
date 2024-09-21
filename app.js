@@ -1,6 +1,6 @@
 const express = require('express');
 const http = require('http');
-const https = require('https');
+// const https = require('https');
 const { Server } = require('socket.io');
 const path = require('path');
 const app = express();
@@ -16,10 +16,10 @@ const io = new Server(server, {
     }
 });
 
-const options = {
-    key: fs.readFileSync('ssl/mydomain.key'),
-    cert: fs.readFileSync('ssl/mydomain.crt'),
-};
+// const options = {
+//     key: fs.readFileSync('ssl/mydomain.key'),
+//     cert: fs.readFileSync('ssl/mydomain.crt'),
+// };
 
 
 
@@ -726,7 +726,7 @@ app.post('/deliverydocumentdelet', route);
 
 
 
-const serverip = https.createServer(options, app);
+// const serverip = https.createServer(options, app);
 
 server.listen(3004, () => {
     console.log('Server running on port 3004');
