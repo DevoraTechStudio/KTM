@@ -1808,8 +1808,10 @@ input:checked + .slider:before {
 .tenderimg{
   overflow: hidden;
 }
-.document-proof{
-  margin-bottom: 10px;
+.doctab{
+ overflow: auto;
+ scrollbar-color: rgba(1, 98, 177, 1) rgba(1, 98, 177, 0.1);
+ scrollbar-width: thin;
 }
 .expensemodal{
   border: 1px solid  rgba(223, 229, 234, 1);
