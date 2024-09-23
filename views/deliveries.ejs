@@ -24,7 +24,9 @@
             position: absolute;
             right: 0px;
         }
-
+        label {
+    display: block;
+}
         .map-display {
             position: absolute;
             right: 2px;
@@ -284,7 +286,7 @@
                                                                     </div>
                                                                 </div>
                                                                 <a
-                                                                    href="<%= trip.tenderimg.length > 0 ? 'downloadtenderimg/' + trip._id + '/tender' : '#' %>">
+                                                                    href="<%= trip.tenderimg.length > 0 ? 'downloadtenderimg/' + trip._id + '/tender/' + trip.uniquetripid : '#' %>">
                                                                     <img src="imges/<%= trip.tenderimg.length > 0 ? 'Download Button.png' : 'notdownload.png' %>"
                                                                         alt="" style="width: 30px; height: 30px;">
                                                                 </a>
@@ -372,10 +374,10 @@
                                                                 </div>
 
                                                                 <a
-                                                                    href="<%= trip.deliveryproof.length > 0 ? 'downloadtenderimg/' + trip._id + '/proof' : '#' %>">
-                                                                    <img src="imges/<%= trip.deliveryproof.length > 0 ? 'Download Button.png' : 'notdownload.png' %>"
-                                                                        alt="" style="width: 30px; height: 30px;">
-                                                                </a>
+                                                                href="<%= trip.deliveryproof.length > 0 ? 'downloadtenderimg/' + trip._id + '/proof/' + trip.uniquetripid : '#' %>">
+                                                                <img src="imges/<%= trip.deliveryproof.length > 0 ? 'Download Button.png' : 'notdownload.png' %>"
+                                                                    alt="" style="width: 30px; height: 30px;">
+                                                            </a>
                                                             </div>
 
                                                         </div>
@@ -466,10 +468,12 @@
 
 
                                                                 <a
-                                                                    href="<%= trip.lumperfee.length > 0 ? 'downloadtenderimg/' + trip._id + '/lumper' : '#' %>">
+                                                                    href="<%= trip.lumperfee.length > 0 ? 'downloadtenderimg/' + trip._id + '/lumper/' + trip.uniquetripid : '#' %>">
                                                                     <img src="imges/<%= trip.lumperfee.length > 0 ? 'Download Button.png' : 'notdownload.png' %>"
                                                                         alt="" style="width: 30px; height: 30px;">
                                                                 </a>
+
+                  
                                                             </div>
 
                                                         </div>
@@ -600,8 +604,11 @@
                                                                     enctype="multipart/form-data">
                                                                     <div
                                                                         class="form-group input-container mb-4  form-file-input ">
-                                                                        <img src="imges/upload-cloud (1) 2.png" alt=""
-                                                                            class="input-icon position-absolute top-50 start-50">
+                                                                      
+
+                                                                            <label for="firstname" style="cursor: pointer;">
+                                                                                <img src="imges/upload-cloud (1) 2.png" alt="" class="input-icon position-absolute top-50 start-50">
+                                                                            </label>
                                                                         <input type="file"
                                                                             class="col-12 form-input form-file-input"
                                                                             id="firstname" name="tenderimg" multiple
@@ -629,8 +636,9 @@
                                                                     enctype="multipart/form-data">
                                                                     <div
                                                                         class="form-group input-container mb-4  form-file-input ">
-                                                                        <img src="imges/upload-cloud (1) 2.png" alt=""
-                                                                            class="input-icon position-absolute top-50 start-50">
+                                                                        <label for="firstname" style="cursor: pointer;">
+                                                                            <img src="imges/upload-cloud (1) 2.png" alt="" class="input-icon position-absolute top-50 start-50">
+                                                                        </label>
                                                                         <input type="file"
                                                                             class="col-12 form-input form-file-input"
                                                                             id="firstname" name="deliveryproof" multiple
@@ -657,8 +665,9 @@
                                                                     enctype="multipart/form-data">
                                                                     <div
                                                                         class="form-group input-container mb-4  form-file-input ">
-                                                                        <img src="imges/upload-cloud (1) 2.png" alt=""
-                                                                            class="input-icon position-absolute top-50 start-50">
+                                                                        <label for="firstname" style="cursor: pointer;">
+                                                                            <img src="imges/upload-cloud (1) 2.png" alt="" class="input-icon position-absolute top-50 start-50">
+                                                                        </label>
                                                                         <input type="file"
                                                                             class="col-12 form-input form-file-input"
                                                                             id="firstname" name="lumperfee" multiple
@@ -687,8 +696,9 @@
                                                                     enctype="multipart/form-data">
                                                                     <div
                                                                         class="form-group input-container mb-4  form-file-input ">
-                                                                        <img src="imges/upload-cloud (1) 2.png" alt=""
-                                                                            class="input-icon position-absolute top-50 start-50">
+                                                                        <label for="firstname" style="cursor: pointer;">
+                                                                            <img src="imges/upload-cloud (1) 2.png" alt="" class="input-icon position-absolute top-50 start-50">
+                                                                        </label>
                                                                         <input type="file"
                                                                             class="col-12 form-input form-file-input"
                                                                             id="firstname" name="extradoc" multiple
@@ -717,8 +727,9 @@
                                                                     enctype="multipart/form-data">
                                                                     <div
                                                                         class="form-group input-container mb-4  form-file-input ">
-                                                                        <img src="imges/upload-cloud (1) 2.png" alt=""
-                                                                            class="input-icon position-absolute top-50 start-50">
+                                                                        <label for="firstname" style="cursor: pointer;">
+                                                                            <img src="imges/upload-cloud (1) 2.png" alt="" class="input-icon position-absolute top-50 start-50">
+                                                                        </label>
                                                                         <input type="file"
                                                                             class="col-12 form-input form-file-input"
                                                                             id="firstname" name="tripexpenses" multiple
@@ -782,7 +793,7 @@
                                         <div class="tab-pane fade" id="Comments-tab-pane" role="tabpanel"
                                             aria-labelledby="Comments-tab" tabindex="0">
                                             <div id="messageArea" style=""></div>
-
+                                            <img id="image-preview" src="" alt="Image Preview" style="max-width: 100px; height: 100px; margin-top: -100px; margin-bottom: 15px; margin-left:40px; border-radius: 10px; object-fit: scale-down; display: none;">
                                             <form class="  d-flex  align-items-end" id="form"
                                                 enctype="multipart/form-data">
                                                 <input type="hidden" id="myname" value="<%= user._id %>">
@@ -1423,10 +1434,10 @@ function generatePdfThumbnail(pdfPath, index) {
                                                         enctype="multipart/form-data">
                                                         <div
                                                             class="form-group input-container mb-4  form-file-input " style="height: 58px;">
-                                                     
+                                                      <label for="firstname" style="cursor: pointer;">
                                                             <img src="imges/plus (1).png" alt=""
                                                             class="input-icon position-absolute " style="left: 48px;  top:50%;">
-                                                         
+                                                                            </label>
                                                             <input type="file"
                                                                 class="col-12 form-input form-file-input"
                                                                 id="firstname" name="extradoc" multiple
@@ -1627,9 +1638,14 @@ function scrollToBottom() {
                                                         const fileReader = new FileReader();
                                                         console.log('fileReader:', fileReader);
                                                      if(base64Image == ''){
-                                                        fileReader.onload = () => {
+                                                        fileReader.onload = (e) => {
                                                             base64Image = fileReader.result;
                                                             console.log('base64:', base64Image);
+                   
+                            // Create an img element and set its src to the base64 string
+                            const imagePreview = document.getElementById('image-preview');
+            imagePreview.src = e.target.result; // Set the base64 image as the source
+            imagePreview.style.display = 'block'; // Show the image preview
                                                         };
                                                     }
                                                         fileReader.readAsDataURL(selectedFile);
@@ -1681,6 +1697,10 @@ function scrollToBottom() {
                                                         document.getElementById('message').value = "";
                                                         document.getElementById('attachment').value = "";
                                                         base64Image = ""; // Clear the base64 image
+                                                          // Remove the image preview
+  const imagePreview = document.getElementById('image-preview');
+        imagePreview.src = ""; // Clear the image source
+        imagePreview.style.display = 'none'; // Hide the preview
                                                     }
                                                 });
 

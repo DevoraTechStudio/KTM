@@ -31,7 +31,7 @@
 }
  .chat-message-content{
 
-padding: 10px;
+padding: 8px;
 
 font-family: 'Lexend';font-size: 15px;font-weight: 400;
 
@@ -81,6 +81,7 @@ color: black;
 .chat-attachment{
   margin-top: 0px;
   height: auto;
+  border: 2px solid #bebebe;
 }
 .senderchatimg{
   width: 40px;height: 40px;border-radius: 50%;
@@ -218,18 +219,22 @@ color: black;
                     // Get the latest message where user and chatusers are involved in either direction
                     let latestMessage = chats
                       .filter(chat => 
-                        (user._id == chat.senderId && chatusers._id == chat.receiverId) || 
-                        (user._id == chat.receiverId && chatusers._id == chat.senderId)
+                        (user._id == chat.senderId && chatusers._id == chat.receiverId && chat.type == 'mainchat') || 
+                        (user._id == chat.receiverId && chatusers._id == chat.senderId && chat.type == 'mainchat' )
                       )
                       .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))[0];
                       let formattedTime = latestMessage ? new Date(latestMessage.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
                   %>
                   
-                  <% if (latestMessage) { %>
+                  <% if (latestMessage && latestMessage.message) { %>
                     <p id="chatmessage<%= chatusers._id %>" class="mb-0"><%= latestMessage.message %></p>
-                  <% } else {%>
+                <% } else if (latestMessage && latestMessage.message == '') { %>
+                    <p id="chatmessage<%= chatusers._id %>" class="mb-0">Images</p>
+                <% } else { %>
                     <p id="chatmessage<%= chatusers._id %>" class="mb-0"></p>
-                    <% } %>
+                <% } %>
+                
+                
                   </div>
                   
                   <div class="ms-auto">
@@ -276,7 +281,7 @@ color: black;
         <hr class="mb-0">
 
         <div id="messageArea" style=" padding: 0px; height: 79vh;" class="ms-4"></div>
-
+        <img id="image-preview" src="" alt="Image Preview" style="max-width: 100px; height: 100px; margin-top: -100px; margin-bottom: 15px; margin-left:40px; border-radius: 10px; object-fit: scale-down; display: none;">
         <form class="  d-flex  align-items-end " id="form" enctype="multipart/form-data">
           <input type="hidden" id="senderid" value="<%= user._id %>">
           <input type="hidden" id="sendername" value="<%= user.firstname %>">
@@ -285,11 +290,14 @@ color: black;
           <input type="hidden" id="receiverid" value="">
           <input type="hidden" id="receivername" value="">
           <input type="hidden" id="uniqueid" value="">
+       
           <div class="form-group col-12 m-auto" style="display: none;">
             <input type="file" id="attachment" value="" accept=".png, .jpg, .jpeg">
           </div>
+       
           <div class="form-group  position-relative col-11 m-auto  ">
             <img src="imges/paperclip 1.png" alt="" id="attachment-icon" class="input-icon" style="top:50%;">
+       
             <input class="col-12 form-input" type="text" placeholder="Add A Comment...." id="message">
             <button type="submit" class="inputeye-icon" style="border:none; height: 31px; width: 31px; top: 50%;"><img
                 src="imges/Group 1000005468.png" alt=""></button>
@@ -643,10 +651,19 @@ function updateUserStatus(userId, status) {
                       const fileReader = new FileReader();
                       console.log('fileReader:', fileReader);
                    if(base64Image == ''){
-                      fileReader.onload = () => {
+                      fileReader.onload = (e) => {
                           base64Image = fileReader.result;
                           console.log('base64:', base64Image);
-                      };
+                            // Create an img element and set its src to the base64 string
+                            const imagePreview = document.getElementById('image-preview');
+            imagePreview.src = e.target.result; // Set the base64 image as the source
+            imagePreview.style.display = 'block'; // Show the image preview
+
+                          // Append the image to the chat area
+                          document.getElementById('chat-area').appendChild(imgTag);
+
+        
+                                };
                   }
                       fileReader.readAsDataURL(selectedFile);
                  
@@ -708,8 +725,16 @@ function updateUserStatus(userId, status) {
                       // Clear the message input after sending
                       document.getElementById('message').value = "";
                       document.getElementById('attachment').value = "";
+        
+  // Remove the image preview
+  const imagePreview = document.getElementById('image-preview');
+        imagePreview.src = ""; // Clear the image source
+        imagePreview.style.display = 'none'; // Hide the preview
                       base64Image = ""; // Clear the base64 image
                   }
+
+         
+
               });
        
               // Handle incoming messages and display them based on their type
@@ -718,7 +743,7 @@ function updateUserStatus(userId, status) {
                 if ((data.senderId === senderId && data.receiverId === receiverid && data.type === 'mainchat') ||
                       (data.senderId === receiverid && data.receiverId === senderId && data.type === 'mainchat')) {
                       displayMessage(data);
-                      
+             
                   }
               
               });
@@ -872,8 +897,14 @@ function displayMessage(chat) {
 
     // Update the text content with the latest message time and message
     if (chatTimeElement) chatTimeElement.textContent = formattedTime;
-    if (chatMsgElement) chatMsgElement.textContent = message;
-
+   // Check if message is empty or null
+   if (chatMsgElement) {
+    if (message) {
+        chatMsgElement.textContent = message; // Set the message if it exists
+    } else {
+        chatMsgElement.textContent = "Images"; // Set to "Images" if the message is empty
+    }
+}
     // Convert read to boolean if it's a string
     const isRead = read === 'false' ? false : Boolean(read);
 

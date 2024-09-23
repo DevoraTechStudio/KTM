@@ -426,8 +426,7 @@ const result = await getDriversTripsAndLeaves();
 const { minStartDate, maxEndDate ,drivertrips,leaves} = result;
  const startDate = new Date(minStartDate );
 const endDate = new Date( maxEndDate );
-console.log(startDate);
-console.log(endDate);
+
 // Initialize an array to hold date strings
 let dateArray = [];
 
@@ -492,7 +491,6 @@ const getDriverTripsAndLeavesByDate = async () => {
     return driverData;
 };
 
-console.log(dateArray);
 const driverData = await getDriverTripsAndLeavesByDate();
         res.render("dashboard",{  dateArray,drivertrips,driverData,tripData,twoDaysAgo,pastyear,pastmonth,pastweek,
            driver,booktrips,user,trips,tripstatus,formatDate,plannedTripCount,totalProductRate,PendingProductRate,ongoingProductRate,CompleteProductRate,totalTripCount,CompleteTripCount,ongoingTripCount,message,error });

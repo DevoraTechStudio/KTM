@@ -7,7 +7,7 @@ const PDFDocument = require('pdfkit');
 const XLSX = require('xlsx');
 const unoconv = require('unoconv-promise');
 const docxPdf = require('docx-pdf');
-
+const PDFKit = require('pdfkit');
 const generateCombinedPdf = async (filePaths) => {
     const { pdfFiles, docFiles, xlsFiles, imageFiles } = filePaths;
 
@@ -133,36 +133,70 @@ const generateCombinedPdf = async (filePaths) => {
         
         
                 // Add images to the PDF
-                for (const imagePath of imageFiles) {
+                // for (const imagePath of imageFiles) {
 
 
-                    const imgData = await fs.promises.readFile(imagePath);
-                    const imgDoc = new PDFDocument({ autoFirstPage: false });
-                    const tempOutputPath = path.basename(imagePath);
-                    console.log('tempOutputPath',tempOutputPath);
+                //     const imgData = await fs.promises.readFile(imagePath);
+                //     const imgDoc = new PDFDocument({ autoFirstPage: false });
+                //     const tempOutputPath = path.basename(imagePath);
+                //     console.log('tempOutputPath',tempOutputPath);
 
-                    imgDoc.pipe(fs.createWriteStream(tempOutputPath));
-                    imgDoc.addPage();
+                //     imgDoc.pipe(fs.createWriteStream(tempOutputPath));
+                //     imgDoc.addPage();
         
+                //     const pageWidth = imgDoc.page.width;
+                //     const pageHeight = imgDoc.page.height;
+                //     const margin = 72;
+        
+                //     const imgWidth = pageWidth - 2 * margin;
+                //     const imgHeight = pageHeight - 2 * margin;
+        
+                //     imgDoc.image(imgData, margin, margin, { width: imgWidth, height: imgHeight });
+                //     imgDoc.end();
+                //     await new Promise(resolve => imgDoc.on('end', resolve));
+        
+                //     const imgPdfDoc = await PDFLib.PDFDocument.load(await fs.promises.readFile(tempOutputPath));
+                //     const [copiedPage] = await combinedPdfDoc.copyPages(imgPdfDoc, [0]);
+                //     combinedPdfDoc.addPage(copiedPage);
+        
+                //     await fs.promises.unlink(tempOutputPath);
+                // }
+        
+                for (const imagePath of imageFiles) {
+                    const imgData = await fs.promises.readFile(imagePath);
+                    const imgDoc = new PDFKit({ autoFirstPage: false });
+            
+                    // Create a temporary output path
+                       const tempOutputPath = path.basename(imagePath);
+                    console.log('tempOutputPath',tempOutputPath);
+            
+                    const writeStream = fs.createWriteStream(tempOutputPath);
+                    imgDoc.pipe(writeStream);
+            
+                    // Add a new page to the PDF
+                    imgDoc.addPage();
                     const pageWidth = imgDoc.page.width;
                     const pageHeight = imgDoc.page.height;
                     const margin = 72;
-        
+            
                     const imgWidth = pageWidth - 2 * margin;
                     const imgHeight = pageHeight - 2 * margin;
-        
+            
+                    // Add the image to the PDF
                     imgDoc.image(imgData, margin, margin, { width: imgWidth, height: imgHeight });
                     imgDoc.end();
-                    await new Promise(resolve => imgDoc.on('end', resolve));
-        
+            
+                    // Wait for the PDF to finish writing
+                    await new Promise(resolve => writeStream.on('finish', resolve));
+            
+                    // Load the temporary PDF and copy its page to the combined PDF document
                     const imgPdfDoc = await PDFLib.PDFDocument.load(await fs.promises.readFile(tempOutputPath));
                     const [copiedPage] = await combinedPdfDoc.copyPages(imgPdfDoc, [0]);
                     combinedPdfDoc.addPage(copiedPage);
-        
+            
+                    // Clean up the temporary PDF
                     await fs.promises.unlink(tempOutputPath);
                 }
-        
-        
         
                 // Add existing PDFs to the combined PDF
                 for (const pdfFilePath of pdfFiles) {

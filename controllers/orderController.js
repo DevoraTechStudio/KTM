@@ -5,6 +5,8 @@ const fs = require('fs');
 const trip = require('../model/Order');
 const Driver = require('../model/Driver');
 const uploadfile = require('./funcation/uploadfile'); 
+const jsonformate = require('./funcation/jsonformate'); 
+const pdftoimg = require('./funcation/pdftoimg'); 
 const { createZip } = require('./funcation/expportzip'); 
 const path = require("path");
 const xlsx = require('xlsx');
@@ -17,10 +19,12 @@ const fields = [
 const destinationpath = path.join(__dirname, '../uploads');
 
 const upload = uploadfile(fields,destinationpath);
+
+
 //  creat trip
 const addorder = async (req, res) => {
 
-
+    // json = jsonformate(destinationpath);
     // console.log('Request Body:', req.body);
     try {
         upload(req, res, async function (err) {
@@ -40,7 +44,7 @@ const addorder = async (req, res) => {
             // };
 
             const stopTypes = req.body.stoptype;
-            console.log('sdsadasd',stopTypes);
+         
             const stopAddresses = req.body.stopadress;
             const latitude = req.body.latitude;
             const longitude = req.body.longitude;
@@ -51,11 +55,45 @@ const addorder = async (req, res) => {
             const customername = req.body.customername;
             const notes = req.body.notes;
             const tenderimgs = req.files['tenderimg']; // Array of uploaded files
-            
+
+         
             // Create an array of file paths or data
             const tenderimgData = tenderimgs.map(file => ({
-                tenderimg: `${file.filename}` // Correctly set the file path
+                tenderimg: `${file.filename}` 
             }));
+
+            const tenderjason = tenderimgs.map(file => {
+                const json = jsonformate(file.filename); // Call your jsonformate function
+                return {
+                    json: json // Add the json result (if needed)
+                };
+            });
+
+
+            // const tenderjason = await Promise.all(tenderimgs.map(async (file) => {
+            //     // Check the file extension
+            //     if (path.extname(file.filename).toLowerCase() === '.pdf') {
+            //         try {
+            //             // Call pdftoimg for PDF files
+            //             const images = await pdftoimg(file.path);
+            //             return {
+            //                 json: jsonformate(file.filename), // Call jsonformate
+            //                 images: images // Add the generated image filenames
+            //             };
+            //         } catch (error) {
+            //             console.error(`Error converting PDF ${file.filename}:`, error);
+            //             return {
+            //                 json: jsonformate(file.filename), // Call jsonformate even if conversion fails
+            //                 error: 'Conversion failed'
+            //             };
+            //         }
+            //     } else {
+            //         // Call jsonformate for non-PDF files
+            //         return {
+            //             json: jsonformate(file.filename)
+            //         };
+            //     }
+            // }));
     
             const stopsData = stopTypes.map((stopType, index) => ({
                 stoptype: stopType,
@@ -70,7 +108,6 @@ const addorder = async (req, res) => {
                 notes: notes[index]
             }));
 
-            console.log(stopsData);
 
         const {    
             clientname,
@@ -118,7 +155,6 @@ tripstatus:0,
             uniquetripid:tripid
             // Add other fields as needed
         });
-console.log(newtrip);
         // Save the trailer data to the database
         const Order = await newtrip.save();
   

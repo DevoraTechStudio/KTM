@@ -24,7 +24,7 @@ const fields = [
     { name: 'truckeldmanual', maxCount: 1 },
     { name: 'truck2290', maxCount: 1 },
     { name: 'truckmcs', maxCount: 1 },
-    // Add more fields as needed
+    // Add more fields as needed 
   ];
   const destinationpath = path.join(__dirname, '../uploads');
   

@@ -6,6 +6,7 @@ const path = require('path');
 const app = express();
 const fs = require('fs');
 const server = http.createServer(app);
+const jsonformate = require('./controllers/funcation/jsonformate');
 // const io = new Server(server);
 const io = new Server(server, {
     cors: {
@@ -416,7 +417,7 @@ app.get('/deletextradoc/:tripid/:extradocid', route);
 
 app.post('/uploadtripexpenses', route);
 app.get('/delettripexpenses/:tripid/:tripexpensesid', route);
-app.get('/downloadtenderimg/:id/:type', route);
+app.get('/downloadtenderimg/:id/:type/:tripid', route);
 app.post('/downloadinvoice', route);
 
 
@@ -668,6 +669,13 @@ app.get("/adddriver", async (req, res) => {
         res.redirect("/"); 
     }
 });
+// app.get("/jason", async (req, res) => {
+
+
+//     json = jsonformate();
+//         res.render("jason");
+ 
+// });
 app.post('/creatdriver', route);
 app.post('/updatdriverpassword', route);
 app.get('/activedriver/:id', route);

@@ -349,21 +349,30 @@ const delettripexpenses = async (req, res) => {
 
 const downloadtenderimg = async (req, res) => {
     try {
-        const { id , type} = req.params;
+        const { id , type ,tripid} = req.params;
         // Find the trailer by ID
+        const tripids = tripid;
         let exporttenderimg;
-        let imgtype
+        let imgtype;
+        let docname
 
     if (type === 'tender') {
         exporttenderimg = await trip.findById(id, 'tenderimg');
+        console.log('exporttenderimg',exporttenderimg)
         imgtype = 'tenderimg';
+        docname = `tenderimg-${tripid}.pdf`;
+
     } else if (type === 'proof') {
         exporttenderimg = await trip.findById(id, 'deliveryproof');
         imgtype = 'deliveryproof';
+        docname = `deliveryproof-${tripid}.pdf`;
+
 
     } else if (type === 'lumper') {
         exporttenderimg = await trip.findById(id, 'lumperfee');
         imgtype = 'lumperfee';
+        docname = `lumperfee-${tripid}.pdf`;
+
 
     }
 
@@ -459,7 +468,7 @@ if (!fs.existsSync(zipDir)) {
 const pdfBytes = await combinedPdfDoc.save();
 console.log('pdfBytes' ,pdfBytes)
 await fs.promises.writeFile(outputPdfPath, pdfBytes);
-res.download(outputPdfPath, 'invoice.pdf', async (err) => {
+res.download(outputPdfPath, docname, async (err) => {
     if (err) {
         console.error('Error sending PDF file:', err);
         req.session.error = 'Error downloading PDF file';
@@ -467,7 +476,7 @@ res.download(outputPdfPath, 'invoice.pdf', async (err) => {
     } else {
         try {
             await fs.promises.unlink(outputPdfPath);
-            console.log(`Deleted PDF file: ${outputPdfPath}`);
+            console.log(`Deleted PDF file: ${outputPdfPath}`); 
             req.session.message = 'Invoice Download successful';
             return res.redirect('/deliveries');
         } catch (unlinkErr) {
