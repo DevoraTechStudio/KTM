@@ -106,10 +106,11 @@ router.post('/uploadextradoc', uploadextradoc);
 router.get('/deletextradoc/:tripid/:extradocid', deletextradoc);
 router.post('/uploadtripexpenses', uploadtripexpenses);
 router.get('/delettripexpenses/:tripid/:tripexpensesid', delettripexpenses);
+// router.get('/downloadtenderimg/:id/:type/:tripid', downloadtenderimg);
 router.get('/downloadtenderimg/:id/:type/:tripid', downloadtenderimg);
 router.post('/downloadinvoice', downloadinvoice);
 router.post('/chat', chat);
-
+   
 
 // financialdeshboard 
 router.get('/financialdashboard', financialdashboard);
