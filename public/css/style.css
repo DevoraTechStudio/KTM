@@ -526,7 +526,7 @@ padding: 13px 13px 3px 13px  !important;
 border-radius: 10px !important;
 margin-bottom: 14px  !important;
 display: flex !important;
-color:var(--gray-color) !important;
+color:var(--gray-color) ;
 
 
 }
@@ -539,6 +539,30 @@ color:var(--gray-color) !important;
   color: var(--white-color) !important;
   padding-top: 4px;
 
+}
+#exampleModal .modal-dialog {
+  position: absolute;
+  left: calc(330px + 40px); /* Adjust according to your sidebar width */
+  top: 20px;
+  max-width: 280px; /* Adjust width as needed */
+}
+.from-img img{
+  height: 45px; width: 45px; border-radius: 50%;
+}
+.headerdailog{
+  float: left;
+}
+.read-dot{
+  width: 10px; height: 10px; background: rgba(1, 98, 177, 1);
+  border-radius: 50%;
+}
+/* .modal-backdrop {
+  left: 340px;
+  right: 0;
+  width: calc(100% - 340px); 
+} */
+.headermodal{
+  width: 210%; height:90vh;
 }
 .sidbaractive .Notification-number{
 background-color: var(--white-color);
@@ -649,7 +673,6 @@ color: var(--gray-color);
 }
 .sidebar li .icons,
 .sidebar li .text {
-  color: var(--text-color);
   transition: var(--trans-03);
 }
 
@@ -836,8 +859,9 @@ text-align: start;
 }
 
 .log-out {
-  background: rgba(255, 0, 0, 0.1);
+  background: rgba(255, 0, 0, 0.1) !important;
 border-radius: 7px;
+padding: 13px 0px;
 }
 
 .dashboard-title{

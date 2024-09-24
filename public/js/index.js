@@ -1,5 +1,17 @@
 
 // password eye hide and shoe 
+// $('#exampleModal').on('show.bs.modal', function () {
+//   $('.modal-backdrop').remove(); // Remove the default backdrop
+//   $('<div class="custom-backdrop"></div>').appendTo(document.body); // Add custom backdrop
+// });
+
+// $('#exampleModal').on('hidden.bs.modal', function () {
+//   $('.custom-backdrop').remove(); // Remove custom backdrop
+// });
+
+ 
+
+
 
 
     function truncateString(str, maxLength, keepStart = 5, keepEnd =6) {
@@ -13,6 +25,10 @@
 
   
 }
+
+
+
+
 
 
 // const attachmentIcon = document.querySelector('.input-icon');
@@ -296,3 +312,5 @@ $(document).ready(function() {
       table.search(this.value).draw();
   });
 });
+
+

@@ -4,14 +4,14 @@
     #Messages {
       background-color: var(--light-blue-color);
       border-radius: 10px;
-      color: var(--white-color) !important;
+      color: var(--white-color);
       padding-top: 4px;
 
     }
 
     #Messages span,
     #Messages i {
-      color: var(--white-color) !important;
+      color: var(--white-color);
     }
 .selected-order-item{
   border: none;
@@ -176,94 +176,97 @@ color: black;
           </div>
 
           <!-- driverlist -->
-          <% chatuser.forEach(chatusers => { %>
-            <% if (user._id != chatusers._id) { %> <!-- Check if the user_id and chatusers._id are not the same -->
-              <div class="loginuser user-item" data-id="<%= chatusers._id %>" id="listid-<%= chatusers._id %>">
-                <div class="d-flex align-items-center col-11 chat-users ktm-chat"
-                     data-target="<%= chatusers._id %>"
-                     data-user-id="<%= chatusers._id %>"
-                     uniqueid="<%= chatusers.phonenumber %>"
-                     data-user='<%= JSON.stringify(chatusers) %>'
-                     type="<%= type %>">
-                  
-                  <div class="position-relative">
-                    <% if (type === 'manager' || type === 'admin') { %>
-                      <% if (chatusers.profileimg) { %>
-                        <img src="uploads/<%= chatusers.profileimg %>" alt="User Image"
-                             class="img-fluid icons"
-                             style="height: 55px; width: 55px; border-radius: 50%;">
-                      <% } else { %>
-                        <img src="imges/b09646da213a1899981cdef1c2602dd9.png" alt="Default Manager Image"
-                             class="img-fluid icons"
-                             style="height: 55px; width: 55px; border-radius: 50%;">
-                      <% } %>
-                    <% } else { %> <!-- Assuming type is 'driver' -->
-                      <% if (chatusers.driverimg) { %>
-                        <img src="uploads/<%= chatusers.driverimg %>" alt="User Image"
-                             class="img-fluid icons"
-                             style="height: 55px; width: 55px; border-radius: 50%;">
-                      <% } else { %>
-                        <img src="imges/b09646da213a1899981cdef1c2602dd9.png" alt="Default Driver Image"
-                             class="img-fluid icons"
-                             style="height: 55px; width: 55px; border-radius: 50%;">
-                      <% } %>
+       <div class=" overflow-auto" style="height: 73vh; scrollbar-color: rgba(1, 98, 177, 1) rgba(1, 98, 177, 0.1);
+                scrollbar-width: thin;">
+        <% chatuser.forEach(chatusers => { %>
+          <% if (user._id != chatusers._id) { %> <!-- Check if the user_id and chatusers._id are not the same -->
+            <div class="loginuser user-item" data-id="<%= chatusers._id %>" id="listid-<%= chatusers._id %>">
+              <div class="d-flex align-items-center col-11 chat-users ktm-chat"
+                   data-target="<%= chatusers._id %>"
+                   data-user-id="<%= chatusers._id %>"
+                   uniqueid="<%= chatusers.phonenumber %>"
+                   data-user='<%= JSON.stringify(chatusers) %>'
+                   type="<%= type %>">
+                
+                <div class="position-relative">
+                  <% if (type === 'manager' || type === 'admin') { %>
+                    <% if (chatusers.profileimg) { %>
+                      <img src="uploads/<%= chatusers.profileimg %>" alt="User Image"
+                           class="img-fluid icons"
+                           style="height: 55px; width: 55px; border-radius: 50%;">
+                    <% } else { %>
+                      <img src="imges/b09646da213a1899981cdef1c2602dd9.png" alt="Default Manager Image"
+                           class="img-fluid icons"
+                           style="height: 55px; width: 55px; border-radius: 50%;">
                     <% } %>
-                    <span class="liststatus-dot position-absolute"></span>
-                  </div>
-                  
-                  <div class=" logindetails ms-3" id="messageshow<%= chatusers._id %>">
-                    <h6 class="username">
-                      <%= chatusers.firstname %> &nbsp; <%= chatusers.lastname %>
-                    </h6>
-                    <% 
-                    // Get the latest message where user and chatusers are involved in either direction
-                    let latestMessage = chats
-                      .filter(chat => 
-                        (user._id == chat.senderId && chatusers._id == chat.receiverId && chat.type == 'mainchat') || 
-                        (user._id == chat.receiverId && chatusers._id == chat.senderId && chat.type == 'mainchat' )
-                      )
-                      .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))[0];
-                      let formattedTime = latestMessage ? new Date(latestMessage.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
-                  %>
-                  
-                  <% if (latestMessage && latestMessage.message) { %>
-                    <p id="chatmessage<%= chatusers._id %>" class="mb-0"><%= latestMessage.message %></p>
-                <% } else if (latestMessage && latestMessage.message == '') { %>
-                    <p id="chatmessage<%= chatusers._id %>" class="mb-0">Images</p>
-                <% } else { %>
-                    <p id="chatmessage<%= chatusers._id %>" class="mb-0"></p>
-                <% } %>
+                  <% } else { %> <!-- Assuming type is 'driver' -->
+                    <% if (chatusers.driverimg) { %>
+                      <img src="uploads/<%= chatusers.driverimg %>" alt="User Image"
+                           class="img-fluid icons"
+                           style="height: 55px; width: 55px; border-radius: 50%;">
+                    <% } else { %>
+                      <img src="imges/b09646da213a1899981cdef1c2602dd9.png" alt="Default Driver Image"
+                           class="img-fluid icons"
+                           style="height: 55px; width: 55px; border-radius: 50%;">
+                    <% } %>
+                  <% } %>
+                  <span class="liststatus-dot position-absolute"></span>
+                </div>
                 
+                <div class=" logindetails ms-3" id="messageshow<%= chatusers._id %>">
+                  <h6 class="username">
+                    <%= chatusers.firstname %> &nbsp; <%= chatusers.lastname %>
+                  </h6>
+                  <% 
+                  // Get the latest message where user and chatusers are involved in either direction
+                  let latestMessage = chats
+                    .filter(chat => 
+                      (user._id == chat.senderId && chatusers._id == chat.receiverId && chat.type == 'mainchat') || 
+                      (user._id == chat.receiverId && chatusers._id == chat.senderId && chat.type == 'mainchat' )
+                    )
+                    .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))[0];
+                    let formattedTime = latestMessage ? new Date(latestMessage.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
+                %>
                 
-                  </div>
+                <% if (latestMessage && latestMessage.message) { %>
+                  <p id="chatmessage<%= chatusers._id %>" class="mb-0"><%= latestMessage.message %></p>
+              <% } else if (latestMessage && latestMessage.message == '') { %>
+                  <p id="chatmessage<%= chatusers._id %>" class="mb-0">Images</p>
+              <% } else { %>
+                  <p id="chatmessage<%= chatusers._id %>" class="mb-0"></p>
+              <% } %>
+              
+              
+                </div>
+                
+                <div class="ms-auto">
                   
-                  <div class="ms-auto">
-                    
-                       <% if (latestMessage) { %>
+                     <% if (latestMessage) { %>
+                      <p style="font-size: 15px; font-weight: 600; color: rgba(104, 119, 138, 1);"
+                      id="chattime<%= chatusers._id %>"><%= formattedTime %></p>
+                      <% } else {%>
                         <p style="font-size: 15px; font-weight: 600; color: rgba(104, 119, 138, 1);"
-                        id="chattime<%= chatusers._id %>"><%= formattedTime %></p>
-                        <% } else {%>
-                          <p style="font-size: 15px; font-weight: 600; color: rgba(104, 119, 138, 1);"
-                          id="chattime<%= chatusers._id %>"></p>
-                          <% } %>
+                        id="chattime<%= chatusers._id %>"></p>
+                        <% } %>
 
-                           <% 
-  // Get the latest unread message where the user and chatusers are involved in either direction
-  let unreadMessages = chats.filter(chat => 
-    (user._id == chat.receiverId && chatusers._id == chat.senderId && chat.read == false)
-  );
+                         <% 
+// Get the latest unread message where the user and chatusers are involved in either direction
+let unreadMessages = chats.filter(chat => 
+  (user._id == chat.receiverId && chatusers._id == chat.senderId && chat.read == false)
+);
 %>
 <% if (unreadMessages.length > 0) { %>
-  <p class="activedot ms-3" id="unread-<%= chatusers._id %>"></p>
+<p class="activedot ms-3" id="unread-<%= chatusers._id %>"></p>
 <% } else {%>
-  <p class=" ms-3" id="unread-<%= chatusers._id %>"></p>
-  <% } %>
-                  </div>
-                  
+<p class=" ms-3" id="unread-<%= chatusers._id %>"></p>
+<% } %>
                 </div>
+                
               </div>
-            <% } %> <!-- End if user_id !== chatusers._id -->
-          <% }) %>
+            </div>
+          <% } %> <!-- End if user_id !== chatusers._id -->
+        <% }) %>
+       </div>
           
           <!-- <ul id="chat-user-list">
             <li id="user-123" class="chat-user">

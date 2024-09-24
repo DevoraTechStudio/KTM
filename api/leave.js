@@ -1,8 +1,18 @@
 const DriverLeave = require('../model/Driverleave');
 const Driver = require('../model/Driver');
-
+const Notification = require('../model/Notifications');
+const timestampUTC = new Date().toISOString();
+const getNotificationMessage = require('../controllers/funcation/getNotificationMessage');
+function formatDate(dateString) {
+  const date = new Date(dateString);
+  const month = String(date.getMonth() + 1).padStart(2, '0'); // Get month and pad with zero
+  const day = String(date.getDate()).padStart(2, '0'); // Get day and pad with zero
+  const year = date.getFullYear(); // Get full year
+  return `${month}/${day}/${year}`; // Return formatted date
+}
 // Leave function to handle driver leave submission
 const leave = async (req, res) => {
+ 
   try {
     const { token, driverid, startdate, starttime, endtime, enddate, reason } = req.body;
 
@@ -35,6 +45,18 @@ const leave = async (req, res) => {
     // Save the leave record
     await newLeave.save();
 
+    if(newLeave){
+      const Notifications = new Notification({
+   fromid : driverid, 
+   fromidname :`${driver.firstname} ${driver.lastname}`, 
+   toid : 'all',
+   message :`${driver.firstname} ${driver.lastname} is on leave from ${formatDate(startdate)} to ${formatDate(enddate)}`,
+   type : 'leave',
+    fromidimg : driver.driverimg,
+    read: 'false'
+      });
+        await Notifications.save();
+    }
     const updateleave = {
         leave :1
 

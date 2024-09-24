@@ -6,6 +6,14 @@ const io = require('socket.io')(http);
 const Chat = require('../model/Chat');
 const multer = require('multer');
 const base64Img = require('base64-img');
+const Notification = require('../model/Notifications');
+function formatDate(dateString) {
+  const date = new Date(dateString);
+  const month = String(date.getMonth() + 1).padStart(2, '0'); // Get month and pad with zero
+  const day = String(date.getDate()).padStart(2, '0'); // Get day and pad with zero
+  const year = date.getFullYear(); // Get full year
+  return `${month}/${day}/${year}`; // Return formatted date
+}
 
 const chat = async (req, res) => {
     const messageData = req.body;
@@ -67,6 +75,25 @@ const chat = async (req, res) => {
         });
 
         await newChat.save();
+
+        if(newChat){
+            const notificationMessage = messageData.type === 'comment'
+            ? `You have one new comment from ${messageData.sendername}`
+            : `You have one new message from ${messageData.sendername}`;
+
+            const Notifications = new Notification({
+         fromid : messageData.senderId, 
+         fromidname :messageData.sendername, 
+         toid :  messageData.receiverId,
+         message :notificationMessage,
+         type : 'Message',
+          fromidimg :messageData.senderimg,
+          read: 'false'
+            });
+              await Notifications.save();
+          }
+
+
 
         // Send a response after saving
         // res.status(200).json({ success: true, message: 'Message saved successfully' }); 

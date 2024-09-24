@@ -133,6 +133,32 @@ margin-left: 5px;
     width: 94% !important;
     margin-left: 0rem !important;
   }
+  #exampleModal .modal-dialog {
+    position: fixed; /* Use fixed positioning */
+    left: 50%; /* Center horizontally */
+    top: 50%; /* Center vertically */
+    transform: translate(-50%, -50%); /* Offset by half its width and height */
+    max-width: 100%; /* Adjust width as needed */
+    width: 100%; /* Optional: allows the modal to be responsive */
+  }
+  .modal-backdrop {
+    left: 0; /* Remove left offset */
+    right: 0; /* Remove right offset */
+    width: 100%; /* Make the width cover the entire viewport */
+    height: 100%; /* Ensure the height covers the entire viewport */
+    top: 0; /* Optional: explicitly set top to 0 */
+    bottom: 0; /* Optional: explicitly set bottom to 0 */
+}
+  .headerdailog{
+    float: left;
+  }
+  .from-img img{
+    height: 35px; width: 45px; border-radius: 50%;
+  }
+  .headermodal {
+    width: 100%;
+    height: 90vh;
+}
 }
 /* md */
 @media (max-width:991px) {

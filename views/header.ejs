@@ -43,8 +43,32 @@
 </head>
 <style>
 /* Reusable CSS */
+.nonactive{
+  background-color: transparent !important;
+}
+.nonactive i {
+    color: #68778a !important;
+}
+.nonactive span {
+  color: #68778a !important;
 
+}
+#Notification.active {
+    background-color: var(--light-blue-color);
+    border-radius: 10px;
+    color: var(--white-color) !important;
+    padding-top: 4px;
+  }
 
+  #Notification.active span,
+  #Notification.active i {
+    color: var(--white-color) !important;
+  }
+
+  #Notification.active .Notification-number {
+    background-color: var(--white-color);
+    color: var(--light-blue-color);
+  }
 </style>
 <div id="loader" class="loader"><img src="imges/giphy.gif" alt="">
 
@@ -133,17 +157,34 @@
           <li class="nav-link d-flex align-items-center  justify-content-between " id="Messages">
             <a href="messages">
               <i class="ri-message-2-line sidbar-icon  "></i>
-              <span class="text nav-text sidebar-list" style="    padding: 23px 13px 3px 13px !important;">Messages <p class="Notification-number " style="    margin-left: 7rem !important;">10</p></span>
+              <span class="text nav-text sidebar-list"   style="<% if (notificationCount > 0) { %> padding: 23px 13px 3px 13px !important; <% } else { %> padding: 10px 13px 3px 13px !important; <% } %>">Messages 
+                <% if (notificationCount > 0) { %>  <!-- Only display the count if it's greater than 0 -->
+                <p class="Notification-number" style="margin-left: 7rem !important;">
+                    <%= notificationCount %>
+                </p>
+            <% } %>
+              </span>
             </a>
           </li>
-          <li class="nav-link d-flex align-items-center  justify-content-between " id="Notification">
-            <a href="notification">
+          <li class="nav-link d-flex align-items-center  justify-content-between " id="Notification" data-bs-toggle="modal" data-bs-target="#exampleModal">
+            <a href="#">
               <i class="fa-regular fa-bell sidbar-icon  "></i>
-              <span class="text nav-text sidebar-list"    style="    padding: 23px 13px 3px 13px !important;">Notification <p class="Notification-number " style="    margin-left: 6rem !important;">4</p></span>
+              <span class="text nav-text sidebar-list"    style="<% if (unreadCount > 0) { %> padding: 23px 13px 3px 13px !important; <% } else { %> padding: 7px 13px 3px 13px !important; <% } %>">Notification
+                 <% if (unreadCount > 0) { %>  <!-- Only display the count if it's greater than 0 -->
+                 <p class="Notification-number allnoti" id="allnotifactiom" style="margin-left: 6rem !important;">
+                     <%= unreadCount %>
+                 </p>
+             <% } %>
+                </span>
             </a>
           </li>
+
+  
+
+<!-- Modal -->
+
         </ul>
-      </div>
+   
 
       <div class="bottom-content " style="    margin-top: 10rem !important;">
         <li class="nav-link">
@@ -158,7 +199,7 @@
                 <p class="text-secondaery"><%= user.roll %></p></span>
           </a>
         </li>
-        <li class="log-out mt-3 align-items-center " id="logout-link">
+        <p class="log-out mt-3 align-items-center " id="logout-link" >
             <a href="#"  >
             <i class="fa-solid fa-arrow-right-from-bracket text-danger mx-3 "></i>
 
@@ -169,8 +210,164 @@
           <div class="toggle-switch">
             <span class="switch"></span>
           </div>
-        </li>
+        </p>
       </div>
     </div>
   </nav>
+
+
 </div>
+<script>
+  function formatnotificationtime(createdAt) {
+    const date = new Date(createdAt);
+    const options = { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+    return date.toLocaleDateString('en-US', options).replace(',', '');
+}
+</script>
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog headerdailog" >
+    <div class="modal-content headermodal" >
+      <div class="modal-header mt-4 ms-3" style="border-bottom: none;">
+        <h1 class="modal-title fs-5 " id="exampleModalLabel">Notifications</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body ms-3 ">
+<div class="overflow-auto" style="height: 70vh; scrollbar-color: rgba(1, 98, 177, 1) rgba(1, 98, 177, 0.1);
+                scrollbar-width: thin;">
+  <% notifications.forEach(notification => { %>
+    <div class="notification-msg">
+      <div class="d-flex mb-3 " style="border-bottom: 1px solid rgba(240, 241, 244, 1); ">
+        <div class="from-img col-1">
+          <% if (notification.fromidimg) { %>
+            <img src="uploads/<%= notification.fromidimg %>" alt="User Image" class="img-fluid icons" >
+          <% } else { %>
+            <img src="imges/b09646da213a1899981cdef1c2602dd9.png" alt="User Image" class="img-fluid icons">
+          <% } %>
+        </div>
+      <div class="ms-3" >
+      <div class="d-flex align-items-center">
+        <p class="form-message  mb-1" style="font-family: Lexend;font-size: 18px;font-weight: 500;line-height: 21.25px;text-align: left;color: rgba(0, 0, 0, 1);">
+          <%= notification.fromidname %> 
+        </p>
+        <% if (notification.read === 'false') { %> <div class="read-dot ms-2 " style=" "></div><% } %>
+      </div>
+        <p class="col-12  mb-1" style="font-family: Lexend;font-size: 15px;font-weight: 400;line-height: 18.75px;text-align: left; color: rgba(104, 119, 138, 1);">
+          <%= notification.message %>
+
+        </p>
+
+        <p class="  mb-3 " style="font-family: Lexend;font-size: 13px;font-weight: 400;line-height: 18.75px;text-align: left; color: rgba(104, 119, 138, 1);">
+          <%= formatDateToCustomString(notification.createdAt) %>
+
+        </p>
+      </div>
+      </div>
+    </div>
+<% }) %>
+</div>
+
+<!-- Pagination Controls -->
+<!-- <div class="pagination">
+  <% if (currentPage > 1) { %>
+      <a href="/notifications?page=<%= currentPage - 1 %>&limit=<%= notifications.length %>" class="btn btn-secondary">Previous</a>
+  <% } %>
+
+  <% for (let i = 1; i <= totalPages; i++) { %>
+      <a href="/notifications?page=<%= i %>&limit=<%= notifications.length %>" class="btn <%= currentPage === i ? 'btn-primary' : 'btn-light' %>">
+          <%= i %>
+      </a>
+  <% } %>
+
+  <% if (currentPage < totalPages) { %>
+      <a href="/notifications?page=<%= currentPage + 1 %>&limit=<%= notifications.length %>" class="btn btn-secondary">Next</a>
+  <% } %>
+</div> -->
+      </div>
+    
+    </div>
+  </div>
+</div>
+<script>
+
+var exampleModal = document.getElementById('exampleModal');
+  exampleModal.addEventListener('show.bs.modal', function () {
+    // Add custom class to remove backdrop for this specific modal
+    var backdrop = document.querySelector('.modal-backdrop');
+    if (backdrop) {
+      backdrop.style.display = 'none'; // Hide the backdrop
+    }
+  });
+
+
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const notificationLi = document.getElementById("Notification");
+    const otherLiElements = document.querySelectorAll("li:not(#Notification)"); // Select all other li elements
+
+    notificationLi.addEventListener("click", function () {
+        // Add the active class to the clicked notification
+        this.classList.add("active");
+        
+        // Remove the active class from other li elements and add nonactive class
+        otherLiElements.forEach(li => {
+            li.classList.remove("active");
+            li.classList.add("nonactive");
+        });
+    });
+
+    // Listen for the modal hidden event
+    const exampleModal = document.getElementById('exampleModal');
+    exampleModal.addEventListener('hidden.bs.modal', function () {
+        // Remove the active class from the notification
+        notificationLi.classList.remove("active");
+        
+        // Also remove nonactive class from other li elements if needed
+        otherLiElements.forEach(li => {
+            li.classList.remove("nonactive");
+        });
+    });
+});
+document.getElementById('Notification').addEventListener('click', async function () {
+  try {
+    console.log('Notification clicked, sending fetch request...'); // Debugging
+
+    // Send POST request to mark notifications as read
+    const response = await fetch('/notifications/read', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    });
+
+    console.log('Fetch request sent, waiting for response...'); // Debugging
+
+    const result = await response.json();
+
+if (result.success) {
+  console.log('Notifications marked as read');
+
+// Select the element with the id 'allnotifactiom'
+const notificationElement = document.getElementById('allnotifactiom');
+
+// Check if the element exists
+if (notificationElement) {
+  // Remove the 'Notification-number' class
+  document.querySelector('.allnoti').textContent = '';
+  notificationElement.classList.remove('Notification-number');
+
+}
+  // Remove the "read dot" class for all notification items
+  const unreadDots = document.querySelectorAll('.read-dot');
+  unreadDots.forEach(dot => {
+    dot.classList.remove('read-dot');
+  });
+} else {
+  console.error('Failed to mark notifications as read');
+}
+} catch (error) {
+console.error('Error:', error);
+}
+});
+</script>

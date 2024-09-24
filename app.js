@@ -64,6 +64,7 @@ const Trailer = require('./model/Trailer');
 const trip = require('./model/Order');
 const Chat = require('./model/Chat');
 const Client = require('./model/Client');
+const Notification = require('./model/Notifications');
 const { chat } = require('./controllers/chatController');
 const { fetchchat } = require('./controllers/chatController');
 app.use(require("express-session")({
@@ -226,6 +227,129 @@ io.on('connection', (socket) =>
 });
 
 // app.post('/chat', route);
+
+
+
+
+
+app.use(async (req, res, next) => {
+    if (req.session.user) { // Check if the user is logged in
+        try {
+            const page = parseInt(req.query.page) || 1; // Get the current page number from the query string
+            const limit = parseInt(req.query.limit) || 10; // Set the number of notifications per page
+            const skip = (page - 1) * limit;
+
+            const user = req.session.user; 
+
+            // Fetch the notification count for the logged-in user
+            const notificationCount = await Chat.countDocuments({
+                receiverId: user._id,   // Match the receiver's ID
+                type: 'mainchat',       // Match chat type
+                read: false              // Only count chats that have not been read
+            });
+
+            // Fetch notifications for the logged-in user
+            const notifications = await Notification.find({
+                $or: [
+                    { toid: user._id }, 
+                    { toid: 'all' }
+                ]
+            })
+            .sort({ createdAt: -1 })
+            .skip(skip)
+            .limit(limit);
+
+            // Filter for unread notifications
+            const unreadNotifications = notifications.filter(notification => notification.read === 'false');
+            const unreadCount = unreadNotifications.length;
+
+            // Get the total count of notifications
+            const count = await Notification.countDocuments();
+            const totalPages = Math.ceil(count / limit);
+
+            // Function to format date to custom string
+            const formatDateToCustomString = (date) => {
+                const options = { year: 'numeric', month: 'short', day: 'numeric' };
+                const formattedDate = date.toLocaleDateString('en-US', options).replace(/ /g, '');
+                const hours = date.getHours();
+                const minutes = String(date.getMinutes()).padStart(2, '0');
+                const ampm = hours >= 12 ? 'PM' : 'AM';
+                const formattedTime = `${hours % 12 || 12}:${minutes}${ampm}`;
+                return `${formattedDate}.${formattedTime}`;
+            };
+
+            // Set response locals
+            res.locals.formatDateToCustomString = formatDateToCustomString; 
+            res.locals.notifications = notifications; 
+            res.locals.unreadCount = unreadCount;
+            res.locals.notificationCount = notificationCount; // Set notification count as a global variable
+            res.locals.totalPages = totalPages; // Add total pages to locals for pagination
+            res.locals.currentPage = page; // Set current page to locals for pagination
+
+        } catch (err) {
+            console.error('Error fetching notifications:', err);
+            res.locals.notificationCount = 0; // Default to 0 if there's an error
+            res.locals.notifications = []; // Default to an empty array if there's an error
+            res.locals.unreadCount = 0; // Default to 0 if there's an error
+            res.locals.totalPages = 0; // Default total pages to 0 if there's an error
+            res.locals.currentPage = 1; // Default to the first page
+        }
+    } else {
+        res.locals.notificationCount = 0; // Default to 0 if no user is logged in
+        res.locals.notifications = []; // Default to an empty array if no user is logged in
+        res.locals.unreadCount = 0; // Default to 0 if no user is logged in
+        res.locals.totalPages = 0; // Default total pages to 0 if no user is logged in
+        res.locals.currentPage = 1; // Default to the first page
+    }
+    next(); // Proceed to the next middleware or route handler
+});
+
+
+app.post('/notifications/read', async (req, res) => {
+    try {
+      // Assuming req.session.user holds the logged-in user's data
+      const user = req.session.user;
+  
+      if (!user) {
+        return res.status(401).json({ success: false, message: 'User not authenticated' });
+      }
+  
+      // Update the notifications to mark them as read
+      await Notification.updateMany(
+        {
+          $or: [
+            { toid: user._id },
+            { toid: 'all' }
+          ],
+          read: false
+        },
+        { $set: { read: true } }
+      );
+  
+      res.json({ success: true, message: 'Notifications marked as read' });
+    } catch (err) {
+      console.error('Error updating notifications:', err);
+      res.status(500).json({ success: false, message: 'Server error' });
+    }
+  });
+  app.get('/notifications', (req, res) => {
+    const page = parseInt(req.query.page) || 1;
+    const limit = 10; // Number of notifications per page
+    const skip = (page - 1) * limit;
+  
+    Notification.find()
+      .skip(skip)
+      .limit(limit)
+      .then(notifications => {
+        res.json({ notifications });
+      })
+      .catch(err => {
+        res.status(500).json({ error: 'An error occurred while fetching notifications.' });
+      });
+  });
+  
+  
+
 
 // Route to render register.ejs
 app.get("/", (req, res) => {
