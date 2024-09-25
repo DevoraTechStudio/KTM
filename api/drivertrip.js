@@ -25,7 +25,8 @@ const drivertrips = await trip.find({
 .populate('drivername') // Populate the drivername field
 .populate('truckinfo') // Populate the truckinfo field
 .populate('trailerinfo')
-.populate('clientname') // Populate the trailerinfo field
+.populate('clientname')
+.populate('manager') // Populate the trailerinfo field
 .exec();
 
 

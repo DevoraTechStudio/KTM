@@ -86,7 +86,7 @@ const tripSchema = new mongoose.Schema({
     tripsettime:{ type: String, required: false },
 
     type:{ type: String, required: false },
-    manager:{ type: String, required: false },
+    manager:{ type: String, required: false ,ref: 'User'},
     odometerimg:{ type: String, required: false },
 
 
