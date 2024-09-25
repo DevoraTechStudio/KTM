@@ -4,7 +4,20 @@
    <!-- Include Google Maps API script -->
    <!-- <script type="text/javascript" async=""
 	src="https://maps.googleapis.com/maps/api/js?v=3.exp&key=AIzaSyB9uXDL7cIWZE6WW-Kf0qN9h9mvMA03rxI&amp;libraries=places&amp;callback=initialize"></script> -->
+
+    <style>
+.error-message{
+    color: red;
+    font-size: 12px;
+    width: 123px;
+}
+.input-icon {
+    left: 10px;
+      transform: translateY(0%);
+    top: 50px;}
+    </style>
 <script>
+let stopCount = 1; 
     function Createtrip() {
 
         var div = document.getElementById('trucktrip');
@@ -13,23 +26,23 @@
         var divIdName = 'trucktrip' + num;
         num = parseInt(num);
         document.getElementById('trip_id').value = num + 1;
-        var j = num + 1;
+        var stopCount = num + 1;
 
         newdiv.setAttribute('id', divIdName);
-        newdiv.setAttribute('answerimgid', j);
+        newdiv.setAttribute('answerimgid', stopCount);
 
         newdiv.classList.add('card-body');
 
         var newHTML = ` 
    <div class="mt-4 form-box">    
- <h6 class="mb-3 input-label">Stop ${j}</h6>
+ <h6 class="mb-3 input-label">Stop ${stopCount}</h6>
 
                             <div class="row">
                             <div class="col-md-3">
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/Mask group (5).png" alt="" class="input-icon">
                                     <label for="clientname" class="input-label">Stop Type<span class="text-danger"> *</span></label><br />
-                                    <select class="col-12 form-input stoppointtype  " name="stoptype[]" required  onclick="selectvalue(this,${j},'placeholder${j}')">
+                                    <select class="col-12 form-input stoppointtype  " name="stoptype[]" required  onclick="selectvalue(this,${stopCount},'placeholder${stopCount}')">
                                         <option value="" class="input-option"> Select Type</option>
                                         <option value="pickup" class="input-option" > Pick Up</option>
                                         <option value="delivery" class="input-option"> Delivery</option>
@@ -47,14 +60,14 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group input-container search-container mb-4">
-                                    <img src="imges/Mask group (4).png" alt="" class="input-icon pointclass" style="top:62px;">
-                                    <label for="tripid" class="input-label point-label " id="${j}"> Point<span class="text-danger"> *</span></label><br />
-                                    <input type="text" class="col-12 form-input searchTextField" id="placeholder${j}" name="stopadress[]" required
-                                        placeholder="Enter  Point"  onkeypress="initialize(event)">
+                                    <img src="imges/Mask group (4).png" alt="" class="input-icon pointclass">
+                                    <label for="tripid" class="input-label point-label " id="${stopCount}"> Point<span class="text-danger"> *</span></label><br />
+                                    <input type="text" class="col-12 form-input searchTextField" id="placeholder${stopCount}" name="stopadress[]" required
+                                        placeholder="Enter  Point"  onkeypress="initialize(event)" >
                                     <div class="row mt-2">
-                                            <div class="col-md-6"><label for="Location">latitude ${j} :</label>
+                                            <div class="col-md-6"><label for="Location">latitude ${stopCount} :</label>
                                         <input type="text" class="form-control input latitude_txt" id="" name="latitude[]"></div>
-                                            <div class="col-md-6"> <label for="Location">longitude ${j} :</label>
+                                            <div class="col-md-6"> <label for="Location">longitude ${stopCount} :</label>
                                         <input type="text" class="form-control input longitude_txt" id="" name="longitude[]"></div>
                                          <input type="hidden" class="form-control input city_txt" id="" name="city[]">
                                         <input type="hidden" class="form-control input state_txt" id="" name="state[]">
@@ -67,14 +80,14 @@
                          
                             <div class="col-md-3">
                                 <div class="form-group input-container mb-4">
-                                    <label for="clientname" class="input-label">Appointment Time<span class="text-danger"> *</span></label><br />
+                                    <label for="clientname" class="input-label">Appointment Time</label><br />
                                     <input type="date"  style="padding: 15px 12px;" class="col-12 form-input"  name="appointmenttime[]" required
                                     placeholder="Enter  Stop">
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group input-container mb-4">
-                                    <label for="clientname" class="input-label">Select Date/Time<span class="text-danger"> *</span></label><br />
+                                    <label for="clientname" class="input-label">Select Date/Time</label><br />
                                     <input type="time" style="padding: 15px 12px;" class="col-12 form-input"  name="stopdatetime[]" 
                                     placeholder="Enter  Stop">
                                 </div>
@@ -98,8 +111,9 @@
         newdiv.innerHTML = newHTML;
         div.appendChild(newdiv);
 
-        j++;
+        stopCount++;
     }
+    $('#tripadd').on('click', Createtrip);
 </script>
 <% if (message) { %>
     <div class="alert alert-success custom-alert auto-hide">
@@ -110,6 +124,7 @@
 <% if (error) { %>
     <div class="alert alert-danger custom-alert auto-hide">
         <%= error %>
+
     </div>
 <% } %>
 
@@ -127,8 +142,8 @@
             <div class="">
 
                 <!-- Cret Order start -->
-
-                <form action="addorder" method="post"  enctype="multipart/form-data" class="submitform">
+                
+                <form action="addorder" method="post"  enctype="multipart/form-data" class="submitform" id="my">
                     <div class="mt-4 form-box">
 
                         <div class="row">
@@ -211,6 +226,7 @@
                                             <% }) %>
                                         </select>
                                     </div>
+
                                 </div>
                                 <div class="col-xxl-4 col-md-6">
                                     <div class="form-group input-container mb-4">
@@ -275,29 +291,39 @@
                             <div class="form-group input-container mb-4">
                                 <label for="time" class="input-label">Tender Confirmation<span class="text-danger"> *</span></label><br />
                                 <input type="text" class="col-12 form-input"name="tenderconfirmation"
-                                placeholder="Type here..." required>
+                                placeholder="Type here..." required   style="    padding: 15px 12px;">
+                         
+
                             </div>
                         </div>
-                        <div class="col-lg-1  p-0" style="margin-top: 33px;">
-                            <div class="form-group input-container mb-4">
-                                <img src="imges/upload-cloud (1) 2.png" alt="" class="input-icon" style="left: 23px; top:50%; cursor: pointer;" id="upload-icon">
-                                <input type="file" class="col-12 form-input form-file-input" name="tenderimg" multiple
-                                    placeholder="Enter First Name" required id="tenderimg">
+                        <div>
+                            <div class="col-lg-1 p-0" style="margin-top: 33px;">
+                                <div class="form-group input-container mb-4">
+                                    <img src="imges/upload-cloud (1) 2.png" alt="" class="input-icon" style="left: 23px; top:29%; cursor: pointer;  " id="upload-icon">
+                                    <input type="file" class="col-12 form-input form-file-input" name="tenderimg" multiple
+                                        placeholder="Enter First Name"  required id="tenderimg">
+                                </div>
+    
                             </div>
+                            <!-- <div id="uploadStatus"></div> -->
                         </div>
+
+
                        
                   
                       </div>
+
                             <div class="col-xl-4 col-md-6 ">
                                 <div class="form-group input-container mb-4">
-                                    <label for="time" class="input-label">Trip Start Date*<span class="text-danger"> *</span></label><br />
+                                    <label for="time" class="input-label">Trip Start Date<span class="text-danger"> *</span></label><br />
                                     <input type="date"  style="padding: 15px 12px;" class="col-12 form-input"name="tripstartdate"
                                    required>
+                                  
                                 </div>
                             </div>
                             <div class="col-xl-4 col-md-6  ">
                                 <div class="form-group input-container mb-4">
-                                    <label for="time" class="input-label">Trip End Date*<span class="text-danger"> *</span></label><br />
+                                    <label for="time" class="input-label">Trip End Date<span class="text-danger"> *</span></label><br />
                                     <input type="date"  style="padding: 15px 12px;" class="col-12 form-input"name="tripenddate"
                                    required>
                                 </div>
@@ -337,10 +363,10 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group input-container search-container mb-4">
-                                    <img src="imges/Mask group (4).png" alt="" class="input-icon" style="top:62px;">
+                                    <img src="imges/Mask group (4).png" alt="" class="input-icon" >
                                     <label for="tripid" class="input-label">Pick Up Point<span class="text-danger"> *</span></label><br />
                                     <input type="text" class="col-12 form-input searchTextField" name="stopadress[]" 
-                                        placeholder="Enter Pick Point" onkeypress="initialize(event)">
+                                        placeholder="Enter Pick Point" onkeypress="initialize(event)" required id="placeholder1" value="" >
                                         <div class="row mt-2">
                                             <div class="col-md-6"><label for="Location">latitude 1 :</label>
                                         <input type="text" class="form-control input latitude_txt" id="" name="latitude[]"></div>
@@ -377,7 +403,7 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group input-container mb-4">
-                                    <label for="clientname" class="input-label">Select Appointment Time<span class="text-danger"> *</span></label><br />
+                                    <label for="clientname" class="input-label">Select Appointment Time</label><br />
                                     <input type="time" style="padding: 15px 12px;" class="col-12 form-input"  name="stopdatetime[]" 
                                     placeholder="Enter Stop Time">
                                 </div>
@@ -385,7 +411,7 @@
                             <div class="col-md-6">
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/Mask group (4).png" alt="" class="input-icon">
-                                    <label for="tripid" class="input-label">Notes<span class="text-danger"> *</span></label><br />
+                                    <label for="tripid" class="input-label">Notes</label><br />
                                     <input type="text" class="col-12 form-input" id="tripid" name="notes[]" 
                                         placeholder="Type Here....">
                                 </div>
@@ -399,6 +425,7 @@
                     </div>
                     <div class="style9" id="trucktrip"></div>
                     <input type="hidden" name="trip_id" id="trip_id" value="1" />
+                    <input type="hidden" name="manager" id="trip_id" value="<%= user._id %>" />
 
                     <div class=" text-center my-5">
                         <input type="submit" name="submit" id="submit-btn" class="creat-order col-md-3 col-8 border-0" value="Create Trip" />
@@ -409,6 +436,7 @@
             </div>
         </div>
     </div>
+    <div id="result"></div>
 </body>
 
 </html>
@@ -416,66 +444,106 @@
 <script src="https://code.jquery.com/jquery-3.7.1.slim.min.js" integrity="sha256-kmHvs0B+OpCW5GVHUNjv9rOmY0IvSIRcf7zGUDTDQM8=" crossorigin="anonymous"></script>
 
 <script>
+  function findAndInitialize() {
+        // Find all searchTextField inputs and call the initialize function with their values
+        document.querySelectorAll('.searchTextField').forEach(function(field) {
+            const value = field.value; // Get the value of the input field
+            if (value) {
+                initialize(); // Call the initialize function with the field value
+            }
+        });
+    }
 
-
-function initialize() {
-    // Select all elements with the class 'search-text-field'
+    function initialize() {
+    // Select all elements with the class 'searchTextField'
     var searchFields = document.querySelectorAll('.searchTextField');
-    
+
     searchFields.forEach(function(searchField) {
+        // Create the autocomplete instance for the current search field
         var autocomplete = new google.maps.places.Autocomplete(searchField, {
             types: ['geocode'],
         });
 
+        // Set up an initial value if the input already has one
+        var initialValue = searchField.value;
+        if (initialValue) {
+            // Manually set the place based on the initial value (if it's a valid place)
+            handleAutocomplete(autocomplete, initialValue, searchField);
+        }
+
+        // Add an event listener for when the place is changed
         google.maps.event.addListener(autocomplete, 'place_changed', function() {
             var place = autocomplete.getPlace();
-            
-            if (place.geometry) {
-                var latitude = place.geometry.location.lat();
-                var longitude = place.geometry.location.lng();
-                var address = place.formatted_address;
 
-// Extract city and state from address components
-var city = '';
-var state = '';
-
-place.address_components.forEach(function(component) {
-    if (component.types.includes('locality')) {
-        city = component.long_name;
-    }
-    if (component.types.includes('administrative_area_level_1')) {
-        state = component.short_name;
-    }
-});
-
-                // Find the parent or a related container of the search field
-                var parent = searchField.closest('.search-container'); // Adjust if your HTML structure is different
-
-                // Get related latitude and longitude input fields
-                var latitudeInput = parent.querySelector('.latitude_txt');
-                var longitudeInput = parent.querySelector('.longitude_txt');
-                var cityInput = parent.querySelector('.city_txt');
-                var stateInput = parent.querySelector('.state_txt');
-                // Optionally, create a marker on the map
-                if (typeof map !== 'undefined') { // Ensure you have a Google Maps instance available
-                    var marker = new google.maps.Marker({
-                        position: place.geometry.location,
-                        map: map // Ensure you have a Google Maps instance available
-                    });
-                }
-
-                // Call your function to handle latitude and longitude
-                if (latitudeInput && longitudeInput) {
-                    latitudeInput.value = latitude;
-                    longitudeInput.value = longitude;
-                    cityInput.value = city;
-                    stateInput.value = state;
-                }
+            // Check if a valid place was selected
+            if (place && place.geometry) {
+                updateFields(place, searchField);
             }
         });
     });
 }
 
+function handleAutocomplete(autocomplete, value, searchField) {
+    // Create a service to get predictions based on the initial value
+    var service = new google.maps.places.AutocompleteService();
+    service.getPlacePredictions({ input: value }, function(predictions, status) {
+        if (status === google.maps.places.PlacesServiceStatus.OK && predictions) {
+            // Use the first prediction to get the place details
+            var placeId = predictions[0].place_id;
+            var placeRequest = {
+                placeId: placeId,
+                fields: ['geometry', 'address_components']
+            };
+            var service = new google.maps.places.PlacesService(document.createElement('div'));
+            service.getDetails(placeRequest, function(place, status) {
+                if (status === google.maps.places.PlacesServiceStatus.OK) {
+                    updateFields(place, searchField); // Pass the current searchField
+                }
+            });
+        }
+    });
+}
+
+function updateFields(place, searchField) {
+    if (place.geometry) {
+        var latitude = place.geometry.location.lat();
+        var longitude = place.geometry.location.lng();
+        var city = '';
+        var state = '';
+
+        place.address_components.forEach(function(component) {
+            if (component.types.includes('locality')) {
+                city = component.long_name;
+            }
+            if (component.types.includes('administrative_area_level_1')) {
+                state = component.short_name;
+            }
+        });
+
+        // Find the parent or a related container of the search field
+        var parent = searchField.closest('.search-container'); // Adjust if your HTML structure is different
+
+        // Get related latitude and longitude input fields
+        var latitudeInput = parent.querySelector('.latitude_txt');
+        var longitudeInput = parent.querySelector('.longitude_txt');
+        var cityInput = parent.querySelector('.city_txt');
+        var stateInput = parent.querySelector('.state_txt');
+
+        // Update the input fields with latitude, longitude, city, and state
+        if (latitudeInput) latitudeInput.value = latitude;
+        if (longitudeInput) longitudeInput.value = longitude;
+        if (cityInput) cityInput.value = city;
+        if (stateInput) stateInput.value = state;
+
+        // Optionally, create a marker on the map
+        if (typeof map !== 'undefined') { // Ensure you have a Google Maps instance available
+            new google.maps.Marker({
+                position: place.geometry.location,
+                map: map // Ensure you have a Google Maps instance available
+            });
+        }
+    }
+}
 
 
 
@@ -490,16 +558,96 @@ document.querySelectorAll('.searchTextField').forEach(function(field) {
 <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBr-ImSqdhSxrsVBH9RTOdS4q2dZsWg9L8&libraries=places&callback=initialize" async defer></script>
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-        document.getElementById('upload-icon').addEventListener('click', function() {
-            document.getElementById('tenderimg').click(); // Trigger click on the file input
+
+function checkRuanFieldsAndShow() {
+    let linerate = $('#linerate').val();
+    let detention = $('#detention').val();
+    let fule = $('#fule').val();
+
+    // Check if all fields have values
+    if (linerate && detention && fule) {
+        // If all fields have values, show the 'ruanfiled' div
+        $('#ruanfiled').removeClass('display');
+    } else {
+        // If any field is empty, hide the 'ruanfiled' div
+        $('#ruanfiled').addClass('display')
+    }
+}
+    // sav tenderimge in server 
+    $(document).ready(function () {
+        $('#tenderimg').on('change', function () {
+            const fileInput = $(this)[0]; // Get the file input element
+            const file = fileInput.files[0]; // Get the selected file
+
+            if (file) {
+                const formData = new FormData(); // Create a FormData object
+                formData.append('tenderimg', file); // Append the file to FormData
+
+                $.ajax({
+                    url: '/upload-tender-image', // Your upload endpoint
+                    type: 'POST',
+                    data: formData,
+                    contentType: false, // Prevent jQuery from setting content type
+                    processData: false, // Prevent jQuery from processing data
+                    success:  function (response) {
+                            // Display the success message with the file name
+                            $('#uploadStatus').text(`Image uploaded successfully! File name: ${response.file.filename}`);
+                            console.log(response.jsondata);
+                            let loadInfo = response.jsondata['LOAD INFORMATION']['LOAD INFORMATION'];
+                            let loadDetails = response.jsondata['LOAD DETAILS'];
+
+                             let otherDetails = loadInfo['Other'];
+
+                             $('#productrate').val(loadInfo['Total Cost']);
+                             $('#linerate').val(loadInfo['Line Haul']);
+                             $('#detention').val(otherDetails['Detention Loading']);
+                             $('#fule').val(loadInfo['Fuel']);
+
+           // Populate stops from the response
+    let index = 1; // Reset index to match response keys
+    for (let stopKey in loadDetails) {
+        if (loadDetails.hasOwnProperty(stopKey)) {
+            if (index > stopCount) {
+                Createtrip(); // Add more stops dynamically if necessary
+            }
+            let stopDetails = loadDetails[stopKey];
+
+            $(`#placeholder${index}`).val(stopDetails['Address']);
+            index++;
+        }
+    }
+
+    // Ensure the number of added stops matches the response
+    stopCount = Math.max(stopCount, index - 1); 
+
+                             checkRuanFieldsAndShow();
+                             findAndInitialize();
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            $('#uploadStatus').text('Image upload failed: ' + errorThrown);
+                        }
+                });
+            }
         });
-    })
+    });
+
+
+
+
+
+    document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('upload-icon').addEventListener('click', function() {
+                document.getElementById('tenderimg').click(); // Trigger click on the file input
+            });
+
+    
+        })
 
 document.getElementById('submit-btn').addEventListener('click', function(event) {
         const checked = document.querySelector('input[name="temptype"]:checked');
         const errorMessage = document.getElementById('error-message');
-
+        const otherInputs = document.querySelectorAll('input[required], select[required]');
+        let isValid = true;
         // Check if the radio buttons are disabled
         const isDisabled = document.querySelector('input[name="temptype"]').disabled;
 
@@ -513,6 +661,46 @@ document.getElementById('submit-btn').addEventListener('click', function(event) 
             }
         }
     });
+
+
+document.getElementById('submit-btn').addEventListener('click', function(event) {
+    const errorMessages = [];
+    const checked = document.querySelector('input[name="temptype"]:checked');
+    const otherInputs = document.querySelectorAll('input[required], select[required]');
+
+    // Clear previous error messages
+    const existingErrorMessages = document.querySelectorAll('.error-message');
+    existingErrorMessages.forEach(msg => msg.remove());
+
+    // Check if the radio buttons are disabled
+    const isDisabled = document.querySelector('input[name="temptype"]').disabled;
+
+
+
+    // Validate other required inputs
+       otherInputs.forEach(input => {
+        if (!input.value) {
+            const inputContainer = input.closest('.form-group'); 
+            // Find the closest container
+           
+            const msgElement = document.createElement('div');
+            msgElement.className = 'error-message'; // Assign a class for styling
+            msgElement.textContent = `( fill this field)`;
+            inputContainer.appendChild(msgElement); // Append the message under the respective input container
+            
+        }
+        
+    });
+
+    // Prevent form submission if there are any error messages
+    if (document.querySelectorAll('.error-message').length > 0) {
+        event.preventDefault(); // Prevent form submission
+    }
+});
+
+
+
+
 
 
 

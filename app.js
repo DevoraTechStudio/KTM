@@ -6,7 +6,6 @@ const path = require('path');
 const app = express();
 const fs = require('fs');
 const server = http.createServer(app);
-const jsonformate = require('./controllers/funcation/jsonformate');
 // const io = new Server(server);
 const io = new Server(server, {
     cors: {
@@ -66,6 +65,8 @@ const Chat = require('./model/Chat');
 const Client = require('./model/Client');
 const Notification = require('./model/Notifications');
 const { chat } = require('./controllers/chatController');
+const uploadfile = require('./controllers/funcation/uploadfile'); 
+const jsonformate = require('./controllers/funcation/jsonformate');
 const { fetchchat } = require('./controllers/chatController');
 app.use(require("express-session")({
     secret: "Rusty is a dog",
@@ -232,6 +233,50 @@ io.on('connection', (socket) =>
 
 
 
+const fields = [
+    { name: 'tenderimg', maxCount: 1000000},
+    // Add more fields as needed
+  ];
+  const destinationpath = path.join(__dirname, 'uploads');
+  
+  const upload = uploadfile(fields,destinationpath);
+
+// Endpoint to upload tender image
+// Endpoint to upload tender image
+app.post('/upload-tender-image', (req, res) => {
+    upload(req, res, async function (err) {  // Mark this function as async
+        if (err) {
+            return res.status(500).json({ message: 'Image upload failed', error: err });
+        }
+
+        if (!req.files || !req.files.tenderimg) {
+            return res.status(400).json({ message: 'No file uploaded' });
+        }
+
+        const file = req.files.tenderimg[0];
+        console.log('Uploaded file:', file);
+
+        try {
+            // Await the result of jsonformate function
+            const json = await jsonformate(file.filename);  // Correct use of await inside async function
+
+            console.log('json:', json);
+
+            // Respond with success message and file info
+            res.json({
+                message: 'Image uploaded successfully!',
+                file: file,
+                jsondata: json // Include the processed JSON data
+            });
+        } catch (error) {
+            console.error('Error during JSON formatting:', error);
+            res.status(500).json({ message: 'Error processing the image', error: error.message });
+        }
+    });
+});
+
+
+
 app.use(async (req, res, next) => {
     if (req.session.user) { // Check if the user is logged in
         try {
@@ -332,6 +377,9 @@ app.post('/notifications/read', async (req, res) => {
       res.status(500).json({ success: false, message: 'Server error' });
     }
   });
+
+
+
   app.get('/notifications', (req, res) => {
     const page = parseInt(req.query.page) || 1;
     const limit = 10; // Number of notifications per page
@@ -403,7 +451,7 @@ app.get("/creatorder", async  (req, res) => {
 // // }
 
 // console.log('latestTrip', latestTrip);
-        res.render("creatorder", { user,message,error,trailer,truck,driver,clients});
+        res.render("creatorder", { user,message,error,trailer,truck,driver,clients,jsonformate});
     } else {
         res.redirect("/"); 
     }
@@ -865,29 +913,3 @@ app.post('/chatlist', route);
 server.listen(3004, () => {
     console.log('Server running on port 3004');
 });
-// Start the server
-// const PORT = process.env.PORT || 3004;
-// server.listen(PORT, () => {
-//     console.log(`Main server is running on port  ${PORT}`);
-// });
-// const serverip = https.createServer(options, app);
-// serverip.listen(3004, () => {
-//     console.log('Server is running on https://your-server-ip');
-// });
-
-
-// Set up a separate server for Socket.IO
-// const socketPort = 3005;
-// const socketapp = express();
-// const socketServer = http.createServer(socketapp);
-// const socketIo = new Server(socketServer);
-
-
-
-// socketIo.on('connection', (socket) => {
-//   console.log('Socket.IO user connected');
-// });
-
-// socketServer.listen(socketPort, () => {
-//   console.log(`Socket.IO server is running on port ${socketPort}`);
-// });

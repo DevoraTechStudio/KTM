@@ -31,8 +31,10 @@ async function jasonformate(file) {
                 ...formData.getHeaders(), // Set headers for FormData
             },
         });
+        return response.data;
+         // Accessing data directly from response
+        console.log('Response:', response.data);
 
-        console.log('Response:', response.data); // Accessing data directly from response
     } catch (error) {
         console.error('Error during file upload:', error.response ? error.response.data : error.message);
     }

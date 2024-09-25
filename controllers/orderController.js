@@ -125,9 +125,13 @@ const addorder = async (req, res) => {
             drivername, 
             tripenddate, 
             tripstartdate, 
+            manager, 
         
         } = req.body;
-
+        const cleanedProductRate = productrate.replace(/^\$/, '');
+        const cleanedlinerate = linerate.replace(/^\$/, '');
+        const cleaneddetention = detention.replace(/^\$/, '');
+        const cleanedfule = fule.replace(/^\$/, '');
             const getFileName = (file) => file ? path.basename(file[0].path) : null;
             // const nexttripId = await getNexttripId();
 
@@ -136,10 +140,10 @@ const addorder = async (req, res) => {
             
             clientname,
      
-            productrate,
-            linerate,
-            detention,
-            fule,
+            productrate:cleanedProductRate,
+            linerate:cleanedlinerate,
+            detention:cleaneddetention,
+            fule:cleanedfule,
             temperature,
             temptype,
             temperaturetime,
@@ -149,6 +153,7 @@ const addorder = async (req, res) => {
             drivername,
             tripenddate, 
             tripstartdate, 
+            manager, 
             stops: stopsData,
             tenderimg: tenderimgData,
 tripstatus:0,

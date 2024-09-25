@@ -1598,7 +1598,7 @@ function scrollToBottom() {
 }
 
                                             let tripButtons = document.querySelectorAll('.ktm-trip');
-
+                                            let isFormListenerAttached = false;
                                             tripButtons.forEach(item => {
                                                 item.addEventListener('click', function () {
                                                     handlechatTripData(this);
@@ -1669,7 +1669,6 @@ function scrollToBottom() {
                                                     });
                                                 });
 
-                                                let isFormListenerAttached = false; 
                                                 // Handle form submission without refreshing the page
                                                 form.addEventListener("submit", (e) => {
                                                     e.preventDefault(); // Prevent the default form submission which causes page refresh
@@ -1714,6 +1713,7 @@ function scrollToBottom() {
                                                     }
                                                 });
                                                 isFormListenerAttached = true; // Mark that the listener is now attached
+
             }
               
                                                 // Function to display messages based on type

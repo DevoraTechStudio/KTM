@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (loader) {
                     loader.style.display = 'none'; // Hide loader if still showing
                 }
-            }, 8000); // 10 seconds
+            }, 10000); // 10 seconds
         }
     });
   });
