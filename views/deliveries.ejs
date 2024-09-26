@@ -711,7 +711,7 @@
                                                                 </form>
                                                             </div>
                                                             <div class="col-md-10 doctab d-flex" id="extradocparentDiv">
-
+ 
                                                             </div>
 
                                                         </div>
@@ -1469,6 +1469,7 @@ function generatePdfThumbnail(pdfPath, index) {
                                 <div class="invoice-download-btn text-center mt-5">
                                       <form class="submitform" action="/downloadinvoice" method="post"  id="downloadInvoiceForm${tripid}">     
                                         <input type="hidden" name="maininvoice" value="Proof of Delivery Stop-1 (Invoice).png" id="maininvoice">              
+                                        <input type="hidden" name="tripid" value="${driverid}" >              
                                         <input type="submit" class="chat-btn" value=" Downloads Invoice " style=" font-size: 16px; border:none;     padding: 10px 0px 14px 12px;"></i> 
                                       </form> 
                                 </div>

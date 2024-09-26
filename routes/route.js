@@ -32,6 +32,7 @@ const {deliverydocument} = require('../api/deliverydocument');
 const {deliverydocumentdelet} = require('../api/deliverydocumentdelet');
 const {leave} = require('../api/leave');
 const {chatlist} = require('../api/chatlist');
+const {financial} = require('../api/financial');
 
 
 // dashboard 
@@ -139,6 +140,7 @@ router.post('/deliverydocument', deliverydocument);
 router.post('/deliverydocumentdelet', deliverydocumentdelet);
 router.post('/leave', leave);
 router.post('/chatlist', chatlist);
+router.post('/financial', financial);
 
 
 module.exports = router;

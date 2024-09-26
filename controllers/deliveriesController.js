@@ -497,7 +497,7 @@ res.download(outputPdfPath, docname, async (err) => {
 const downloadinvoice = async (req, res) => {
     try {
         console.log(req.body);
-
+const  tripid = req.body.tripid
         const pdfFiles = [];
         const docFiles = [];
         const xlsFiles = [];
@@ -527,7 +527,7 @@ const downloadinvoice = async (req, res) => {
         });
    // Ensure the Zip directory exists
    const zipDir = path.join(__dirname, '../Zip');
-   if (!fs.existsSync(zipDir)) {
+   if (!fs.existsSync(zipDir)) { 
        fs.mkdirSync(zipDir, { recursive: true });
    }
         const combinedPdfDoc  = await generateCombinedPdf({ pdfFiles, docFiles, xlsFiles, imageFiles });
@@ -535,7 +535,7 @@ const downloadinvoice = async (req, res) => {
     
         const pdfBytes = await combinedPdfDoc.save();
         await fs.promises.writeFile(outputPdfPath, pdfBytes);
-        res.download(outputPdfPath, 'invoice.pdf', async (err) => {
+        res.download(outputPdfPath, `${tripid}.pdf`, async (err) => {
             if (err) {
                 console.error('Error sending PDF file:', err);
                 req.session.error = 'Error downloading PDF file';

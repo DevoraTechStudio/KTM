@@ -905,6 +905,7 @@ app.post('/deliverydocument', route);
 app.post('/deliverydocumentdelet', route);
 app.post('/leave', route);
 app.post('/chatlist', route);
+app.post('/financial', route);
 
 
 

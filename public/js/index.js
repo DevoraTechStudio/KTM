@@ -101,7 +101,7 @@ document.addEventListener('DOMContentLoaded', function() {
   links.forEach(function(link) {
     link.addEventListener('click', function(event) {
         // Check if the link is navigating to a different page
-        const href = link.getAttribute('href');
+        const href = link.getAttribute('href'); 
         if (href && !href.startsWith('#') && !href.startsWith('javascript:')) {
             if (loader) {
                 loader.style.display = 'inline-flex'; // Show loader
@@ -129,19 +129,23 @@ window.addEventListener('load', function() {
 });
 
 document.addEventListener('DOMContentLoaded', function() {
-  const togglePassword = document.querySelector('.toggle-password');
-  const passwordField = document.querySelector('#password');
-
-  togglePassword.addEventListener('click', function() {
-      // Toggle the type attribute using the type property
+  const togglePasswordButtons = document.querySelectorAll('.toggle-password');
+  
+  togglePasswordButtons.forEach(togglePassword => {
+    togglePassword.addEventListener('click', function() {
+      const passwordField = this.previousElementSibling; // Assuming the toggle button is next to the password field
+      
+      // Toggle the type attribute
       const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
       passwordField.setAttribute('type', type);
 
-      // Toggle the eye icon (optional, you can add/modify styles here)
+      // Toggle the eye icon (optional)
       this.classList.toggle('ri-eye-off-line'); // Example of icon toggling
       this.classList.toggle('ri-eye-line');
+    });
   });
 });
+
 
 // // sidebar
 // $(document).ready(function() {

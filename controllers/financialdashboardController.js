@@ -157,7 +157,7 @@ const financialdashboard = async (req, res) => {
                     { tripenddate: { $gte: prevweekstartday, $lte: preweekendday } }
                 ]
             });
-
+ 
 
 
 
@@ -227,6 +227,7 @@ const financialdashboard = async (req, res) => {
    .reduce((total, tripexpensess) => total + parseFloat(tripexpensess.expenseprice || 0), 0);  // Sum up the expenseprice
 
    const Profit = Completeincome - totalExpense;
+   const ktmcommission = Profit * 8 / 100;
 
 //  ratio 
 let tripData = [];
@@ -237,8 +238,8 @@ if (tripweek || tripmonth || tripyear || tripstartdate || tripenddate) {
     const completeTrips = trips.filter(trip => trip.tripstatus == 2).reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
    const expense = trips.filter(trip => trip.tripstatus == 2).flatMap(trip => trip.tripexpenses) .reduce((total, tripexpensess) => total + parseFloat(tripexpensess.expenseprice || 0), 0);
    const Profitrato = completeTrips - expense;
-   
-   return { completeTrips ,expense,Profitrato};
+   const ktmcommissionratio = Profitrato * 8 / 100;
+   return { completeTrips ,expense,ktmcommissionratio};
   };
 
   const filtercalculateRatio = (current, previous) => {
@@ -247,7 +248,7 @@ if (tripweek || tripmonth || tripyear || tripstartdate || tripenddate) {
 
   const filtercompareRatios = (currentRatios, prevRatios) => {
     const ratios = {};
-    ['completeTrips','expense','Profitrato'].forEach(type => {
+    ['completeTrips','expense','ktmcommissionratio'].forEach(type => {
       ratios[type] = filtercalculateRatio(currentRatios[type], prevRatios[type]);
     });
     return ratios;
@@ -304,8 +305,8 @@ if (tripweek || tripmonth || tripyear || tripstartdate || tripenddate) {
     const completeTrips = trips.filter(trip => trip.tripstatus == 2).reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
     const expense = trips.filter(trip => trip.tripstatus == 2).flatMap(trip => trip.tripexpenses) .reduce((total, tripexpensess) => total + parseFloat(tripexpensess.expenseprice || 0), 0);
     const Profitrato = completeTrips - expense;
-   
-    return { completeTrips ,expense,Profitrato};
+    const ktmcommissionratio = Profitrato * 8 / 100;
+    return { completeTrips ,expense,ktmcommissionratio};
   };
 
  
@@ -315,7 +316,7 @@ if (tripweek || tripmonth || tripyear || tripstartdate || tripenddate) {
 
   const compareRatios = (currentRatios, prevRatios) => {
     const ratios = {};
-    ['completeTrips' ,'expense','Profitrato'].forEach(type => {
+    ['completeTrips' ,'expense','ktmcommissionratio'].forEach(type => {
       ratios[type] = calculateRatio(currentRatios[type], prevRatios[type]);
     });
     return ratios;
@@ -377,7 +378,7 @@ const driverdataratio = (current, previous) => {
 
 
 
-            res.render("financialdashboard", {  user,  message, error, inactiveDriversCount ,Completeincome,totalExpense,tripData,driverdata,twoDaysAgo,pastyear,pastmonth,pastweek,Profit});
+            res.render("financialdashboard", { ktmcommission, user,  message, error, inactiveDriversCount ,Completeincome,totalExpense,tripData,driverdata,twoDaysAgo,pastyear,pastmonth,pastweek,Profit});
         } else {
             res.redirect("/");
         }

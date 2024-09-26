@@ -55,7 +55,7 @@ let stopCount = 1;
                                     <img src="imges/user (1) 1.png" alt="" class="input-icon">
                                     <label for="clientname" class="input-label">Customer Name<span class="text-danger"> *</span></label><br />
                                     <input type="text"   class="col-12 form-input"  name="customername[]" required
-                                    placeholder="Enter  Customer Name">
+                                    placeholder="Enter  Customer Name" id="customer${stopCount}">
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -301,9 +301,10 @@ let stopCount = 1;
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/upload-cloud (1) 2.png" alt="" class="input-icon" style="left: 23px; top:29%; cursor: pointer;  " id="upload-icon">
                                     <input type="file" class="col-12 form-input form-file-input" name="tenderimg" multiple
-                                        placeholder="Enter First Name"  required id="tenderimg">
+                                        placeholder="Enter First Name"  required id="tenderimg" onchange="loadFile(event)">
                                 </div>
-    
+                                <img id="output">
+                        
                             </div>
                             <!-- <div id="uploadStatus"></div> -->
                         </div>
@@ -317,7 +318,7 @@ let stopCount = 1;
                                 <div class="form-group input-container mb-4">
                                     <label for="time" class="input-label">Trip Start Date<span class="text-danger"> *</span></label><br />
                                     <input type="date"  style="padding: 15px 12px;" class="col-12 form-input"name="tripstartdate"
-                                   required>
+                                   required id="startdate">
                                   
                                 </div>
                             </div>
@@ -325,7 +326,7 @@ let stopCount = 1;
                                 <div class="form-group input-container mb-4">
                                     <label for="time" class="input-label">Trip End Date<span class="text-danger"> *</span></label><br />
                                     <input type="date"  style="padding: 15px 12px;" class="col-12 form-input"name="tripenddate"
-                                   required>
+                                   required id="enddate">
                                 </div>
                             </div>
 
@@ -358,7 +359,7 @@ let stopCount = 1;
                                     <img src="imges/user (1) 1.png" alt="" class="input-icon">
                                     <label for="clientname" class="input-label">Customer Name<span class="text-danger"> *</span></label><br />
                                     <input type="text"   class="col-12 form-input"  name="customername[]" required
-                                    placeholder="Enter  Customer Name">
+                                    placeholder="Enter  Customer Name" id="customer1">
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -444,6 +445,33 @@ let stopCount = 1;
 <script src="https://code.jquery.com/jquery-3.7.1.slim.min.js" integrity="sha256-kmHvs0B+OpCW5GVHUNjv9rOmY0IvSIRcf7zGUDTDQM8=" crossorigin="anonymous"></script>
 
 <script>
+// show imge 
+var loadFile = function(event) {
+    var output = document.getElementById('output');
+    var file = event.target.files[0];
+    var fileType = file.type;
+
+    if (fileType.startsWith('image/')) {
+        // If the uploaded file is an image
+        output.src = URL.createObjectURL(file);
+        output.style.height = '75px'; // Set your desired height for image preview
+        output.style.width = '75px'; // Set your desired width for image preview
+        output.onload = function() {
+            URL.revokeObjectURL(output.src); // Free memory
+        }
+    } else if (fileType === 'application/pdf') {
+        // If the uploaded file is a PDF
+        output.src = 'imges/pdficone.png'; // Set this to the path of your PDF icon image
+        output.style.height = '50px'; // Set desired height for PDF icon
+        output.style.width = '50px'; // Set desired width for PDF icon
+    } else {
+        // If the file is neither an image nor a PDF, you can handle this case
+        alert('Please upload an image or a PDF file.');
+        output.src = ''; // Reset output src if it's an unsupported file
+    }
+};
+
+
   function findAndInitialize() {
         // Find all searchTextField inputs and call the initialize function with their values
         document.querySelectorAll('.searchTextField').forEach(function(field) {
@@ -603,20 +631,50 @@ function checkRuanFieldsAndShow() {
                              $('#detention').val(otherDetails['Detention Loading']);
                              $('#fule').val(loadInfo['Fuel']);
 
-           // Populate stops from the response
-    let index = 1; // Reset index to match response keys
-    for (let stopKey in loadDetails) {
-        if (loadDetails.hasOwnProperty(stopKey)) {
-            if (index > stopCount) {
-                Createtrip(); // Add more stops dynamically if necessary
-            }
-            let stopDetails = loadDetails[stopKey];
+                             function formatDateToISO(dateStr) {
+    const parts = dateStr.split('/');
+    const month = parts[0];
+    const day = parts[1];
+    const year = parts[2];
+    return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
+}
+         // Populate stops from the response
+let index = 1; // Reset index to match response keys
+let firstStopArrival = null;
+let lastStopDeparture = null;
 
-            $(`#placeholder${index}`).val(stopDetails['Address']);
-            index++;
+for (let stopKey in loadDetails) {
+    if (loadDetails.hasOwnProperty(stopKey)) {
+        if (index > stopCount) {
+            Createtrip(); // Add more stops dynamically if necessary
         }
-    }
+        let stopDetails = loadDetails[stopKey];
 
+        // Populate stop details for each stop
+        $(`#placeholder${index}`).val(stopDetails['Address']);
+        $(`#customer${index}`).val(stopDetails['Name']);
+        
+        // If this is the first stop, set the start date to the arrival date
+        if (index === 1) {
+            firstStopArrival = stopDetails['Planned Arrival'];
+        }
+        
+        // Always update the last stop's departure date as we iterate
+        lastStopDeparture = stopDetails['Planned Departure'];
+
+        index++;
+    }
+}
+
+// Set start date to the first stop's arrival date
+if (firstStopArrival) {
+    $(`#startdate`).val(formatDateToISO(firstStopArrival));
+}
+
+// Set end date to the last stop's departure date
+if (lastStopDeparture) {
+    $(`#enddate`).val(formatDateToISO(lastStopDeparture));
+}
     // Ensure the number of added stops matches the response
     stopCount = Math.max(stopCount, index - 1); 
 
