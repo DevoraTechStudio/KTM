@@ -707,7 +707,7 @@ color: var(--gray-color);
 
 .sidebar .menu-bar {
   height: 100%;
-  height: calc(100% - 335px);
+  height: calc(100% - 259px);
   display: flex;
   flex-direction: column;
   overflow: auto  ;
