@@ -535,7 +535,7 @@ const  tripid = req.body.tripid
     
         const pdfBytes = await combinedPdfDoc.save();
         await fs.promises.writeFile(outputPdfPath, pdfBytes);
-        res.download(outputPdfPath, `${tripid}.pdf`, async (err) => {
+        res.download(outputPdfPath, `${tripid}.invoice.pdf`, async (err) => {
             if (err) {
                 console.error('Error sending PDF file:', err);
                 req.session.error = 'Error downloading PDF file';

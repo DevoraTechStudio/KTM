@@ -24,10 +24,10 @@ console.log(req.body);
     }else if (filter === "admin") {
         chatuser = await User.find({ roll: "superadmin" });
     } else {
-        chatuser = await Driver.find()
-            .populate('truckinfo')
-            .populate('trailerinfo')
-            .exec();
+       chatuser = await Driver.find({ _id: { $ne: driverid } })
+      .populate('truckinfo')
+      .populate('trailerinfo')
+      .exec();
     }
 
 

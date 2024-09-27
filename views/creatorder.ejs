@@ -23,10 +23,10 @@ let stopCount = 1;
         var div = document.getElementById('trucktrip');
         var num = document.getElementById('trip_id').value;
         var newdiv = document.createElement('div');
-        var divIdName = 'trucktrip' + num;
         num = parseInt(num);
         document.getElementById('trip_id').value = num + 1;
         var stopCount = num + 1;
+        var divIdName = 'trucktrip' + stopCount;
 
         newdiv.setAttribute('id', divIdName);
         newdiv.setAttribute('answerimgid', stopCount);
@@ -35,10 +35,12 @@ let stopCount = 1;
 
         var newHTML = ` 
    <div class="mt-4 form-box">    
+   <div class="d-flex justify-content-between">    
  <h6 class="mb-3 input-label">Stop ${stopCount}</h6>
-
+     <button class=" bg-white delete-btn" style="border:none;" onclick="deleteTrip('${divIdName}')"><i class="ri-delete-bin-line me-3 text-danger"></i></button>
+</div>
                             <div class="row">
-                            <div class="col-md-3">
+                            <div class="col-lg-3 col-md-6">
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/Mask group (5).png" alt="" class="input-icon">
                                     <label for="clientname" class="input-label">Stop Type<span class="text-danger"> *</span></label><br />
@@ -50,7 +52,7 @@ let stopCount = 1;
                                 </div>
                             </div>
 
-                            <div class="col-md-3">
+                            <div class="col-lg-3 col-md-6">
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/user (1) 1.png" alt="" class="input-icon">
                                     <label for="clientname" class="input-label">Customer Name<span class="text-danger"> *</span></label><br />
@@ -58,7 +60,7 @@ let stopCount = 1;
                                     placeholder="Enter  Customer Name" id="customer${stopCount}">
                                 </div>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-lg-6 col-12">
                                 <div class="form-group input-container search-container mb-4">
                                     <img src="imges/Mask group (4).png" alt="" class="input-icon pointclass">
                                     <label for="tripid" class="input-label point-label " id="${stopCount}"> Point<span class="text-danger"> *</span></label><br />
@@ -78,21 +80,21 @@ let stopCount = 1;
                         <div class="row">
 
                          
-                            <div class="col-md-3">
+                            <div class="col-lg-3 col-md-6">
                                 <div class="form-group input-container mb-4">
                                     <label for="clientname" class="input-label">Appointment Time</label><br />
                                     <input type="date"  style="padding: 15px 12px;" class="col-12 form-input"  name="appointmenttime[]" required
-                                    placeholder="Enter  Stop">
+                                    placeholder="Enter  Stop" id="appointmentdate${stopCount}">
                                 </div>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-lg-3 col-md-6">
                                 <div class="form-group input-container mb-4">
                                     <label for="clientname" class="input-label">Select Date/Time</label><br />
                                     <input type="time" style="padding: 15px 12px;" class="col-12 form-input"  name="stopdatetime[]" 
-                                    placeholder="Enter  Stop">
+                                    placeholder="Enter  Stop" >
                                 </div>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-lg-6 col-12">
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/Mask group (4).png" alt="" class="input-icon">
                                     <label for="tripid" class="input-label">Notes*<span class="text-danger"> *</span></label><br />
@@ -108,12 +110,55 @@ let stopCount = 1;
 
                     </div>
     `;
-        newdiv.innerHTML = newHTML;
-        div.appendChild(newdiv);
+    newdiv.innerHTML = newHTML;
+    div.appendChild(newdiv);
+    stopCount++;
+}
 
-        stopCount++;
+function deleteTrip(divId) {
+    var confirmDelete = confirm("Are you sure you want to delete this stop?");
+    var divToRemove = document.getElementById(divId);
+    if (divToRemove) {
+        divToRemove.remove();
+        updateStopCounts(); // Call the function to renumber stops
     }
-    $('#tripadd').on('click', Createtrip);
+}
+
+function updateStopCounts() {
+    var stops = document.querySelectorAll('#trucktrip .form-box'); // Select all stop divs
+    stopCount = 2; // Reset stop count to start from Stop 2
+
+    stops.forEach((stopDiv, index) => {
+        // Update the stop number (label in <h6>)
+        stopDiv.querySelector('h6').textContent = `Stop ${stopCount}`;
+
+         // Update the delete button's onclick function with the correct divId (trucktrip + stopCount)
+         const divIdName = `trucktrip${stopCount}`;
+        stopDiv.setAttribute('id', divIdName);
+        stopDiv.querySelector('.delete-btn').setAttribute('onclick', `deleteTrip('${divIdName}')`);
+
+        // Update IDs for input fields and labels to reflect the new stop count
+        stopDiv.querySelectorAll('input, select').forEach(input => {
+            if (input.id) {
+                const baseId = input.id.replace(/\d+$/, ''); // Remove number from the end of ID
+                input.id = baseId + stopCount;               // Update with the new stop count
+            }
+        });
+
+        stopCount++; // Increment stop count for next stop
+    });
+
+    // Update the trip_id to reflect the current stop count
+    document.getElementById('trip_id').value = stopCount - 1;
+}
+
+// Initialize the first stop when the page loads
+window.onload = function() {
+    Createtrip(); // Create the first stop by default
+}
+
+// Attach event listener to add stop button
+$('#tripadd').on('click', Createtrip);
 </script>
 <% if (message) { %>
     <div class="alert alert-success custom-alert auto-hide">
@@ -147,7 +192,7 @@ let stopCount = 1;
                     <div class="mt-4 form-box">
 
                         <div class="row">
-                            <div class="col-md-3">
+                            <div class="col-lg-3 col-md-6">
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/user (1) 1.png" alt="" class="input-icon">
                                     <label for="clientname" class="input-label">Client Name<span class="text-danger"> *</span></label><br />
@@ -161,7 +206,7 @@ let stopCount = 1;
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-lg-3 col-md-6">
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/Mask group (2).png" alt="" class="input-icon">
                                     <label for="tripid" class="input-label">Customer Trip ID<span class="text-danger"> *</span></label><br />
@@ -169,7 +214,7 @@ let stopCount = 1;
                                      value=""  >
                                 </div>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-lg-3 col-md-6">
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/Mask group (3).png" alt="" class="input-icon">
                                     <label for="productrate" class="input-label">Product Rate<span class="text-danger"> *</span></label><br />
@@ -177,7 +222,7 @@ let stopCount = 1;
                                         placeholder="Enter Product Rate" required>
                                 </div>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-lg-3 col-md-6">
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/user (1) 1.png" alt="" class="input-icon">
                                     <label for="drivername" class="input-label">Driver Name<span class="text-danger"> *</span></label><br />
@@ -189,6 +234,7 @@ let stopCount = 1;
                                     </select>
                                 </div>
                             </div>
+                        </div>
                             
                             <div class="row display" id="ruanfiled">
                                 <div class="col-md-4">
@@ -215,7 +261,7 @@ let stopCount = 1;
                             </div>
                             
                             <div class="row">
-                                <div class="col-xxl-4 col-md-6">
+                                <div class="col-md-4">
                                     <div class="form-group input-container mb-4">
                                         <img src="imges/Mask group (4).png" alt="" class="input-icon">
                                         <label for="truckinfo" class="input-label">Truck Info<span class="text-danger"> *</span></label><br />
@@ -228,7 +274,7 @@ let stopCount = 1;
                                     </div>
 
                                 </div>
-                                <div class="col-xxl-4 col-md-6">
+                                <div class="col-md-4">
                                     <div class="form-group input-container mb-4">
                                         <img src="imges/Frame 1000005506.png" alt="" class="input-icon">
                                         <label for="trailerinfo" class="input-label">Trailer Info<span class="text-danger"> *</span></label><br />
@@ -243,7 +289,7 @@ let stopCount = 1;
                             
                         
 
-                            <div class="col-xxl-4 col-md-6   d-flex position-relative">
+                            <div class="col-md-4   d-flex position-relative">
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/Mask group (7).png" alt="" class="input-icon">
                                     <label for="tripid" class="input-label"> Temperature</label><br />
@@ -281,40 +327,28 @@ let stopCount = 1;
                             </div> -->
                         </div>
 
-                        <div class="row justify-content-between">
+                        <div class="row ">
                          
 
-                         
-
-                      <div class="d-flex col-xl-4  col-md-6 col-12">
-                        <div class="col-md-10 me-2">
-                            <div class="form-group input-container mb-4">
-                                <label for="time" class="input-label">Tender Confirmation<span class="text-danger"> *</span></label><br />
-                                <input type="text" class="col-12 form-input"name="tenderconfirmation"
-                                placeholder="Type here..." required   style="    padding: 15px 12px;">
-                         
-
-                            </div>
-                        </div>
-                        <div>
-                            <div class="col-lg-1 p-0" style="margin-top: 33px;">
+                            <div class="col-lg-3 col-md-6 ">
                                 <div class="form-group input-container mb-4">
-                                    <img src="imges/upload-cloud (1) 2.png" alt="" class="input-icon" style="left: 23px; top:29%; cursor: pointer;  " id="upload-icon">
-                                    <input type="file" class="col-12 form-input form-file-input" name="tenderimg" multiple
-                                        placeholder="Enter First Name"  required id="tenderimg" onchange="loadFile(event)">
+                                    <label for="time" class="input-label">Customer Order Number</label><br />
+                                    <input type="number"  style="padding: 15px 12px;" class="col-12 form-input"name="ordernumber"
+                                    id="">
+                                  
                                 </div>
-                                <img id="output">
-                        
                             </div>
-                            <!-- <div id="uploadStatus"></div> -->
-                        </div>
+                            <div class="col-lg-3 col-md-6 ">
+                                <div class="form-group input-container mb-4">
+                                    <label for="time" class="input-label">PO Number</label><br />
+                                    <input type="number"  style="padding: 15px 12px;" class="col-12 form-input"name="ponumber"
+                                    id="">
+                                  
+                                </div>
+                            </div>
 
 
-                       
-                  
-                      </div>
-
-                            <div class="col-xl-4 col-md-6 ">
+                            <div class="col-lg-3 col-md-6 ">
                                 <div class="form-group input-container mb-4">
                                     <label for="time" class="input-label">Trip Start Date<span class="text-danger"> *</span></label><br />
                                     <input type="date"  style="padding: 15px 12px;" class="col-12 form-input"name="tripstartdate"
@@ -322,7 +356,7 @@ let stopCount = 1;
                                   
                                 </div>
                             </div>
-                            <div class="col-xl-4 col-md-6  ">
+                            <div class="col-lg-3 col-md-6  ">
                                 <div class="form-group input-container mb-4">
                                     <label for="time" class="input-label">Trip End Date<span class="text-danger"> *</span></label><br />
                                     <input type="date"  style="padding: 15px 12px;" class="col-12 form-input"name="tripenddate"
@@ -334,6 +368,39 @@ let stopCount = 1;
                         </div>
 
 
+                        <div class="d-flex col-xl-4  col-md-6 col-12">
+                            <div class="col-md-9 me-2">
+                                <div class="form-group input-container mb-4">
+                                    <label for="time" class="input-label">Tender Confirmation<span class="text-danger"> *</span></label><br />
+                                    <input type="text" class="col-12 form-input"name="tenderconfirmation"
+                                    placeholder="Type here..." required   style="    padding: 15px 12px;">
+                             
+    
+                                </div>
+                            </div>
+                            <div>
+                                <div class="col-lg-1 p-0" style="margin-top: 33px;">
+                                    <div class="form-group input-container mb-4">
+                                        <img src="imges/upload-cloud (1) 2.png" alt="" class="input-icon" style="left: 23px; top:29%; cursor: pointer;  " id="upload-icon">
+                                        <input type="file" class="col-12 form-input form-file-input" name="tenderimg" multiple
+                                            placeholder="Enter First Name"  required id="tenderimg" onchange="loadFile(event)">
+                                    </div>
+                            
+                                </div>
+
+                                <!-- <div id="uploadStatus"></div> -->
+                            </div>
+
+                            <div class="col-lg-1 p-0" style="margin-top: 33px;">
+                                
+                                <img id="output">
+                        
+                            </div>
+    
+    
+                           
+                      
+                          </div>
 
                     </div>
 
@@ -341,7 +408,7 @@ let stopCount = 1;
                     <div class="mt-4 form-box">
  <h6 class="mb-3 input-label">Stop 1</h6>
                         <div class="row">
-                            <div class="col-md-3">
+                            <div class="col-lg-3 col-md-6">
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/Mask group (5).png" alt="" class="input-icon">
                                     <label for="clientname" class="input-label">Stop Type<span class="text-danger"> *</span></label><br />
@@ -354,7 +421,7 @@ let stopCount = 1;
                             </div>
 
                    
-                            <div class="col-md-3">
+                            <div class="col-lg-3 col-md-6">
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/user (1) 1.png" alt="" class="input-icon">
                                     <label for="clientname" class="input-label">Customer Name<span class="text-danger"> *</span></label><br />
@@ -362,7 +429,7 @@ let stopCount = 1;
                                     placeholder="Enter  Customer Name" id="customer1">
                                 </div>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-6 col-12">
                                 <div class="form-group input-container search-container mb-4">
                                     <img src="imges/Mask group (4).png" alt="" class="input-icon" >
                                     <label for="tripid" class="input-label">Pick Up Point<span class="text-danger"> *</span></label><br />
@@ -379,37 +446,27 @@ let stopCount = 1;
                                 </div>
 
                             </div>
-                            <!-- <div class="form-group mt-2">
-                                <label for="Location">Location 1 :</label>
-                                <input type="text" class="form-control input" id="searchTextField1" name="stopadress[]">
-                                <div class="row mt-2">
-                                    <div class="col-md-6"><label for="Location">latitude 1 :</label>
-                                <input type="text" class="form-control input latitude_txt" id="" name=""></div>
-                                    <div class="col-md-6"> <label for="Location">longitude 1 :</label>
-                                <input type="text" class="form-control input longitude_txt" id="" name=""></div>
-                                </div>
-                    
-                            </div> -->
+                      
 
                         </div>
                         <div class="row">
 
                          
-                            <div class="col-md-3">
+                            <div class="col-lg-3 col-md-6">
                                 <div class="form-group input-container mb-4">
                                     <label for="clientname" class="input-label">Appointment Date<span class="text-danger"> *</span></label><br />
                                     <input type="date"  style="padding: 15px 12px;" class="col-12 form-input"  name="appointmenttime[]" required
-                                    placeholder="Enter  Stop">
+                                    placeholder="Enter  Stop" id="appointmentdate1">
                                 </div>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-lg-3 col-md-6">
                                 <div class="form-group input-container mb-4">
                                     <label for="clientname" class="input-label">Select Appointment Time</label><br />
                                     <input type="time" style="padding: 15px 12px;" class="col-12 form-input"  name="stopdatetime[]" 
-                                    placeholder="Enter Stop Time">
+                                    placeholder="Enter Stop Time" >
                                 </div>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-6 col-12">
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/Mask group (4).png" alt="" class="input-icon">
                                     <label for="tripid" class="input-label">Notes</label><br />
@@ -642,6 +699,7 @@ function checkRuanFieldsAndShow() {
 let index = 1; // Reset index to match response keys
 let firstStopArrival = null;
 let lastStopDeparture = null;
+let appointmentdate = null;
 
 for (let stopKey in loadDetails) {
     if (loadDetails.hasOwnProperty(stopKey)) {
@@ -649,10 +707,11 @@ for (let stopKey in loadDetails) {
             Createtrip(); // Add more stops dynamically if necessary
         }
         let stopDetails = loadDetails[stopKey];
-
+        appointmentdate = stopDetails['Planned Arrival'];
         // Populate stop details for each stop
         $(`#placeholder${index}`).val(stopDetails['Address']);
         $(`#customer${index}`).val(stopDetails['Name']);
+        $(`#appointmentdate${index}`).val(formatDateToISO(appointmentdate));
         
         // If this is the first stop, set the start date to the arrival date
         if (index === 1) {
@@ -660,7 +719,7 @@ for (let stopKey in loadDetails) {
         }
         
         // Always update the last stop's departure date as we iterate
-        lastStopDeparture = stopDetails['Planned Departure'];
+        lastStopDeparture = stopDetails['Planned Arrival'];
 
         index++;
     }

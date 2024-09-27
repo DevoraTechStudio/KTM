@@ -183,6 +183,7 @@ toggle.addEventListener("click", () => {
 $(document).ready(function(){
   $(".toggle").click(function(){
     $(".dashboard-width").toggleClass("widthdispay");
+    $(".bottom-content").toggleClass("close");
   });
 });
 

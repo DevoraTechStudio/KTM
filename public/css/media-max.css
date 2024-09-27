@@ -14,7 +14,8 @@
 @media (max-width:1800px) {
 
 .dashboard-width {
-  width: 78%;
+  width: 81%;
+  margin-left: 20px;
 }
 }
 @media (max-width:1780px) {
@@ -46,8 +47,9 @@
 @media (max-width:1600px) {
 
   .dashboard-width {
-    width: 76%;
-  }
+    width: 77%;
+    margin-left: 67px;
+}
   .invoiceadd {
     width: 105% !important;
 }
@@ -63,6 +65,7 @@
       width: 111% !important;
   }
     }
+    
 /* xl */
 @media (max-width:1399px) {
   .container {
@@ -74,9 +77,16 @@
     padding: 9px  ;
 }
 .dashboard-width {
-  width: 70%;
+  width: 73%;
+  margin-left: -10px;
 }
 
+}
+@media (max-width: 1290px) {
+  .dashboard-width {
+      width: 72%;
+      margin-left: 4px;
+  }
 }
 
 @media (min-width: 1399px) and (max-width: 1525px) {
@@ -84,13 +94,14 @@
     width: 21.666667% !important;
 }
 .dashboard-width {
-  width: 74.333333%;
+  width: 75.333333%;
+  margin-left: 14px;
 }
 }
 
 @media (min-width: 1580px) and (max-width: 2000px) {
   .widthdispay {
-    margin-left: 5rem !important;
+    margin-left: 7rem !important;
     width: 92% !important;
 }
 }
@@ -112,12 +123,27 @@
 }
 } 
 
-@media (min-width: 1526px) and (max-width: 1750px) {
+@media (min-width: 1651px) and (max-width: 1750px) {
   .dashboard-width{
-    padding-left: 35px ;
+    padding-left: 6px ;
   }
   
 }
+
+@media (min-width: 1595px) and (max-width: 1651px) {
+  .dashboard-width{
+    padding-left: 20px ;
+  }
+  
+}
+
+/* @media (min-width: 1495px) and (max-width: 1525px) {
+  .dashboard-width{
+    width: 78%;
+    margin-left:52px;
+  }
+  
+} */
 @media (max-width: 1265px) {
   .dashboard-width {
       width: 69%;
@@ -130,8 +156,8 @@
 margin-left: 5px;
    }
    .dashboard-width{
-    width: 94% !important;
-    margin-left: 0rem !important;
+    width: 95% !important;
+    margin-left: 2rem !important;
   }
   #exampleModal .modal-dialog {
     position: fixed; /* Use fixed positioning */

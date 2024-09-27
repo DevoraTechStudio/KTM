@@ -72,6 +72,8 @@ const tripSchema = new mongoose.Schema({
     truckinfo: { type: String, required: false,ref: 'Truck' },
     trailerinfo: { type: String, required: false,ref: 'Trailer' },
     drivername: { type: String, required: false, ref: 'Driver' }, 
+    ordernumber: { type: String, required: false }, 
+    ponumber: { type: String, required: false }, 
     // drivername: { type: Schema.Types.ObjectId, ref: 'Driver' },
     tripenddate: { type: String, required: true },
     tripstartdate: { type: String, required: true },
