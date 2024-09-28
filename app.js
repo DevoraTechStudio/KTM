@@ -40,7 +40,7 @@ const dbURI = 'mongodb://18.118.188.212:3005/test';
 //     useUnifiedTopology: true,
 //   });
 mongoose.connect(dbURI, {
-    // useNewUrlParser: true,
+    // useNewUrlParser: true,   
     // useUnifiedTopology: true
 })
 .then(() => {
