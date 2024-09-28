@@ -6,9 +6,9 @@ const confirmemail = async (req, res) => {
   try {
     // Extract email from the request body
     const { email } = req.body;
-
+    const emailRegex = new RegExp(`^${email}$`, 'i');
     // Check if the user exists
-    const existingUser = await Driver.findOne({ email });
+    const existingUser = await Driver.findOne({ emailRegex });
     if (!existingUser) {
       return res.status(200).json({ success: false, message: 'Email not registered. Please use a registered email.'  });
     }

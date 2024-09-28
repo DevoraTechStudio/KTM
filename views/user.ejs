@@ -82,7 +82,7 @@ left: 27%;
                 
                 <div class="col-12 text-end  d-flex justify-content-end creat-driver  mt-3 mt-sm-0 align-items-center">
                   
-                    <a href="" class="creat-order ms-3 text-capitalize  " data-bs-toggle="modal" data-bs-target="#exampleModal" type="button"> <i class="ri-add-circle-line me-3" style="  font-size: 20px;"></i>
+                    <a href="" class="creat-order ms-3 text-capitalize  " data-bs-toggle="modal" data-bs-target="#exampleModaluser" type="button"> <i class="ri-add-circle-line me-3" style="  font-size: 20px;"></i>
                        Add New <%= roll %></a>
                 </div>
             </div>
@@ -130,13 +130,26 @@ left: 27%;
 
                                         <% } %>
                                       </td>
-                                    <td class="position-relative"><i class="fa-solid fa-ellipsis-vertical actionellipsis fs-4 text-dark" actionid="<%= u._id %>"></i>
+                                    <!-- <td class="position-relative"><i class="fa-solid fa-ellipsis-vertical actionellipsis fs-4 text-dark" actionid="<%= u._id %>"></i>
                                         <div class="action-btn display" id="<%= u._id %>" style="    top: 13px;
                                             left: -168px;
                                             width: 207px;">
                                             <a href="/edittruck/<%= u._id %>" data-bs-toggle="modal" data-bs-target="#exampleModal<%= u._id %>" type="button" ><i class="ri-pencil-line me-3"></i>Edit</a><br/>
                                             <a href="/deletuser/<%= u._id %>/<%= u.roll %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
                                             <a href="/updatepass/<%= u._id %>" data-bs-toggle="modal" data-bs-target="#passModal<%= u._id %>" type="button" ><i class="ri-lock-line me-3"></i>Update Password</a><br/>
+                                        </div>
+                                    </td> -->
+
+                                    <td class="position-relative">
+                                        <div class="dropdown actionellipsis">
+                                          <button class="" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="border: none;">
+                                            <i class="fa-solid fa-ellipsis-vertical actionellipsis fs-4 text-dark" actionid="<%= u._id %>"></i>
+                                          </button>
+                                          <ul class="dropdown-menu action-btn ps-3" style="    width: 206px;">
+                                            <a href="/edittruck/<%= u._id %>" data-bs-toggle="modal" data-bs-target="#exampleModal<%= u._id %>" type="button" ><i class="ri-pencil-line me-3"></i>Edit</a><br/>
+                                            <a href="/deletuser/<%= u._id %>/<%= u.roll %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
+                                            <a href="/updatepass/<%= u._id %>" data-bs-toggle="modal" data-bs-target="#passModal<%= u._id %>" type="button" ><i class="ri-lock-line me-3"></i>Update Password</a><br/>
+                                          </ul>
                                         </div>
                                     </td>
                                     <div class="modal fade" id="passModal<%= u._id %>" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
@@ -272,7 +285,7 @@ left: 27%;
                 </div>
             </div>
             <!-- order history end  -->
-            <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal fade" id="exampleModaluser" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered  modal-xl">
                   <div class="modal-content">
                     <div class="modal-header">
@@ -287,7 +300,7 @@ left: 27%;
                                 <div class="col-md-2">
                                     <div class="form-group input-container mb-4">
                                         <img src="imges/camera 1.png" alt="" class="input-icon" style="left: 23px;">
-                                        <label for="clientname" class="input-label">Profile Image<span class="text-danger"> *</span></label><br />
+                                        <label for="firstname" class="input-label">Profile Image<span class="text-danger"> *</span></label><br />
                                         <input type="file" class="col-12 form-input form-file-input" id="firstname" name="profileimg"
                                             placeholder="Enter First Name" required>
                                     </div>

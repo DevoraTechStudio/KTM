@@ -13,7 +13,9 @@
         #Deliveries i {
             color: var(--white-color);
         }
-
+        .dropdown-item{
+            padding: 0px 10px;
+        }
         .map-details {
             background-color: transparent !important;
             box-shadow: none;
@@ -1071,7 +1073,7 @@ function generatePdfThumbnail(pdfPath, index) {
                                             <img src="${iconPath}" alt="File Icon"  style=" margin: auto;  ${iconSize}">
                                             </div>
                                             <div class="dropdown position-absolute top-0 end-0 mt-2">
-                                            <img src="imges/3dot.png" alt="" style="width: 20px; height: 20px;" class="dropdown-toggle" type="button" id="dropdownMenuButton${index}" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <img src="imges/3dot.png" alt="" style="width: 20px; height: 20px;" class="dropdown-toggle me-2"  type="button" id="dropdownMenuButton${index}" data-bs-toggle="dropdown" aria-expanded="false">
                                             <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton${index}">
                                             <li><a class="dropdown-item" target="_blank" href="uploads/${tenderimg.tenderimg}" id="tenderimglink-${index}">View</a></li>
                                             <li><a class="dropdown-item" href="uploads/${tenderimg.tenderimg}" download="">Download</a></li>
@@ -1128,7 +1130,7 @@ function generatePdfThumbnail(pdfPath, index) {
                                             <img src="${iconPath}" alt="File Icon"  style=" margin: auto;  ${iconSize}">
                                             </div>
                                             <div class="dropdown position-absolute top-0 end-0 mt-2">
-                                            <img src="imges/3dot.png" alt="" style="width: 20px; height: 20px;" class="dropdown-toggle" type="button" id="dropdownMenuButton${index}" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <img src="imges/3dot.png" alt="" style="width: 20px; height: 20px;" class="dropdown-toggle me-2"  type="button" id="dropdownMenuButton${index}" data-bs-toggle="dropdown" aria-expanded="false">
                                             <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton${index}">
                                             <li><a class="dropdown-item" target="_blank" href="uploads/${deliveryproof.deliveryproof}" id="deliveryprooflink-${index}">View</a></li>
                                             <li><a class="dropdown-item" href="uploads/${deliveryproof.deliveryproof}" download="">Download</a></li>
@@ -1189,7 +1191,7 @@ function generatePdfThumbnail(pdfPath, index) {
                                             <img src="${iconPath}" alt="File Icon"  style=" margin: auto;  ${iconSize}">
                                             </div>
                                             <div class="dropdown position-absolute top-0 end-0 mt-2">
-                                            <img src="imges/3dot.png" alt="" style="width: 20px; height: 20px;" class="dropdown-toggle" type="button" id="dropdownMenuButton${index}" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <img src="imges/3dot.png" alt="" style="width: 20px; height: 20px;" class="dropdown-toggle me-2"  type="button" id="dropdownMenuButton${index}" data-bs-toggle="dropdown" aria-expanded="false">
                                             <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton${index}">
                                             <li><a class="dropdown-item" target="_blank" href="uploads/${lumperfee.lumperfee}" id="lumperfeelink-${index}">View</a></li>
                                             <li><a class="dropdown-item" href="uploads/${lumperfee.lumperfee}" download="">Download</a></li>
@@ -1253,7 +1255,7 @@ function generatePdfThumbnail(pdfPath, index) {
                                             <img src="${iconPath}" alt="File Icon"  style=" margin: auto;  ${iconSize}">
                                             </div>
                                             <div class="dropdown position-absolute top-0 end-0 mt-2">
-                                            <img src="imges/3dot.png" alt="" style="width: 20px; height: 20px;" class="dropdown-toggle" type="button" id="dropdownMenuButton${index}" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <img src="imges/3dot.png" alt="" style="width: 20px; height: 20px;" class="dropdown-toggle me-2"  type="button" id="dropdownMenuButton${index}" data-bs-toggle="dropdown" aria-expanded="false">
                                             <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton${index}">
                                             <li><a class="dropdown-item" target="_blank" href="uploads/${extradoc.extradoc}" id="extradoclink-${index}">View</a></li>
                                             <li><a class="dropdown-item" href="uploads/${extradoc.extradoc}" download="">Download</a></li>
@@ -1311,7 +1313,7 @@ function generatePdfThumbnail(pdfPath, index) {
                                             <img src="${iconPath}" alt="File Icon"  style=" margin: auto;  ${iconSize}">
                                             </div>
                                             <div class="dropdown position-absolute top-0 end-0 mt-2">
-                                            <img src="imges/3dot.png" alt="" style="width: 20px; height: 20px;" class="dropdown-toggle" type="button" id="dropdownMenuButton${index}" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <img src="imges/3dot.png" alt="" style="width: 20px; height: 20px;" class="dropdown-toggle me-2"  type="button" id="dropdownMenuButton${index}" data-bs-toggle="dropdown" aria-expanded="false">
                                             <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton${index}">
                                             <li><a class="dropdown-item" target="_blank" data-bs-toggle="modal" data-bs-target="#exampleModal${tripexpenses._id}"  href="uploads/${tripexpenses.tripexpenses}" id="tripexpenseslink-${index}">View</a></li>
                                             <li><a class="dropdown-item" href="uploads/${tripexpenses.tripexpenses}" download="">Download</a></li>

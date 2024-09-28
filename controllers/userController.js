@@ -159,11 +159,11 @@ const updateuser = async (req, res) => {
     };
 
 
-    const existingUser = await User.findOne({ email });
-    if (existingUser) {
-      req.session.error = 'This email already exists. Please use another email.';
-      return res.redirect(`/user?role=${roll}`); // Adjust the redirection as needed
-    }
+    // const existingUser = await User.findOne({ email });
+    // if (existingUser) {
+    //   req.session.error = 'This email already exists. Please use another email.';
+    //   return res.redirect(`/user?role=${roll}`); // Adjust the redirection as needed
+    // }
       const newUser = {
         firstname,
         lastname,

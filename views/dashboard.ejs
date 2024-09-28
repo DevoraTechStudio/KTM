@@ -37,11 +37,11 @@
 <%- include('sidebar') %>
 
   
-            <div class="row align-items-center mt-3 ">
+            <div class="row align-items-center mt-3 justify-content-between ">
              
 
                 <h1 class="dashboard-title col-sm-1 d-none d-md-block text-satrt">Dashboard</h1>
-                <div class="col-xxl-8  d-flex order-xxl-1 order-2  justify-content-sm-end justify-content-center mt-4 mt-sm-0 align-items-center">
+                <div class="col-xxl-10  d-flex order-xxl-1 order-2  justify-content-sm-end justify-content-center mt-4 mt-sm-0 align-items-center">
                     <form action="dashboard" method="get" class="row align-items-center  submitform">
                         <div class="col-sm-4 ">
                             <div class="form-group input-container ">
@@ -61,11 +61,32 @@
     
                         </div>
                     </form>
-                    </div>
-             <div class="col-xxl-3 d-flex justify-content-sm-end justify-content-center align-items-center order-xxl-2 order-1 ">
-                <div class="col-xxl-5  position-relative " style="cursor: pointer;">
 
-                    <div class="filter-order mainfilter     me-3 " style="padding: 14px 8px;">
+                    <div class="  position-relative d-none d-xxl-block " style="cursor: pointer;">
+
+                        <div class="filter-order mainfilter    ms-2 me-3 " style="padding: 11px 8px;">
+                            <i class="ri-sound-module-line "></i> Filter 
+                        </div>
+                        <div class="action-btn filter-display display" id="filter1">
+                           
+                                         <div class="d-flex flex-column justify-content-center">
+                                            <a href="/dashboard?tripweek=''" class="Delivered-btn  actionfilterbtn mt-1"  style="border-radius: 0px;" > Last Week</a>
+                                          
+                                            <a href="/dashboard?tripmonth=''" class="Delivered-btn  actionfilterbtn  mt-1 "  style="border-radius: 0px;"> Last Month</a>
+                                            <a href="/dashboard?tripyear=''" class="Delivered-btn   actionfilterbtn  mt-1 " style="border-radius: 0px;" > Last Year</a>
+                                         </div>
+                        
+                                                    </div>
+                     </div>
+                    <div class="d-none d-xxl-block">
+                        <a href="/creatorder" class="creat-order    my-3 my-xxl-0     " style="padding: 8px 11px;"> <i class="ri-add-circle-line me-3" style="  font-size: 20px;"></i>
+                            Create Trip</a>
+                    </div>
+                    </div>
+             <div class="col-xxl-3 d-flex justify-content-sm-end justify-content-center align-items-center order-xxl-2 order-1  d-xxl-none d-block">
+                <div class="  position-relative " style="cursor: pointer;">
+
+                    <div class="filter-order mainfilter     me-3 " style="padding: 11px 8px;">
                         <i class="ri-sound-module-line "></i> Filter 
                     </div>
                     <div class="action-btn filter-display display" id="filter1">
@@ -79,8 +100,8 @@
                     
                                                 </div>
                  </div>
-                <div class="col-xxl-6">
-                    <a href="/creatorder" class="creat-order    my-3 my-xxl-0     " style="padding: 12px 11px;"> <i class="ri-add-circle-line me-3" style="  font-size: 20px;"></i>
+                <div class="">
+                    <a href="/creatorder" class="creat-order    my-3 my-xxl-0     " style="padding: 8px 11px;"> <i class="ri-add-circle-line me-3" style="  font-size: 20px;"></i>
                         Create Trip</a>
                 </div>
              </div>
@@ -344,11 +365,11 @@
                             <div class="d-flex chart justify-content-between align-items-center mb-">
                                 <h5>Order Status</h5>
                              
-                        <div class=" position-relative mb-2 ">
-                            <div class="filter-order chartfilter ">
+                        <div class=" position-relative dropdown mb-2 ">
+                            <div class="filter-order chartfilter   " data-bs-toggle="dropdown" aria-expanded="false">
                                 <i class="ri-sound-module-line"></i> Filter
                             </div>
-                            <div class="action-btn filter-display display" id="chartfilter">
+                            <div class="action-btn  dropdown-menu" id="chartfilter">
                                    
                                 <div class="d-flex flex-column justify-content-center">
                                    <a href="#" class="Delivered-btn   mt-1 actionfilterbtn"  id="filter-lastweek"  style="border-radius: 0px;" > Last Week</a>
@@ -359,6 +380,8 @@
                
                                            </div>
                         </div>
+
+                    
 
                             </div>
                             <div id="chart" class="my-75"></div>
@@ -441,11 +464,12 @@
                             </div>
                         </form>
                        <div class=" col-xxl-5 col-lg-6  d-flex  my-2 my-lg-0 justify-content-start justify-content-md-end">
-                        <div class="filter-order mx-0 mx-md-2 position-relative" style="padding: 9px 6px;">
-<div id="filtersearch" class="d-flex" style="cursor: pointer;">
-    <i class="ri-sound-module-line actionellipsis" ></i> Filter
+                        <div class="filter-order mx-0 mx-md-2 dropdown" style="padding: 9px 6px;">
+                            <div  data-bs-toggle="dropdown" aria-expanded="false" class="d-flex" style="cursor: pointer;">
+                                <i class="ri-sound-module-line actionellipsis" ></i> Filter
 
-</div>                            <div class="action-btn filter-display display" id="filter">
+                            </div>  
+                                         <div class="action-btn  dropdown-menu" id="filter">
     <!-- booked,panding =0 
     en-route=1
     belivered=2
@@ -466,7 +490,7 @@
 
                             </div>
                         </div>
-                     
+                    
                   
                         <div class="filter-order ms-2" style="cursor: pointer; padding: 9px 6px;">
                            <a href="/exporttriptabel" class="text-dark"> <i class="ri-download-cloud-2-line"></i> Export </a>
@@ -593,8 +617,14 @@
                                         </ul>
                                       </div>
                                     </td>
-                                    <td class="position-relative"><i class="fa-solid fa-ellipsis-vertical actionellipsis fs-4 text-dark" actionid="<%= trip._id %>"></i>
-                                        <div class="action-btn display p-3" id="<%= trip._id %>">
+                               
+
+                                    <td class="position-relative">
+                                        <div class="dropdown actionellipsis">
+                                          <button class="" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="border: none;">
+                                            <i class="fa-solid fa-ellipsis-vertical actionellipsis fs-4 text-dark" actionid="<%= trip._id %>"></i>
+                                          </button>
+                                          <ul class="dropdown-menu action-btn ps-3">
                                             <a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal<%= trip._id %>" type="button"  ><i class="ri-eye-line me-3"></i>View</a><br/>
                                             <a href="/exporttriptabel/<%= trip._id %>"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
                                             <% if (trip.tripstatus == 0) { %>
@@ -610,7 +640,7 @@
                                        <a href="/unholdtrip/<%= trip._id %>" ><i class="ri-pencil-line me-3"></i>Un Hold</a><br/>
 
                                        <% } %>
-
+                                          </ul>
                                         </div>
                                     </td>
                                     <div class="modal fade" id="Cancel<%= trip._id %>" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">

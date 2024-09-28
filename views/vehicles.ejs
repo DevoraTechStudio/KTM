@@ -131,15 +131,21 @@
                                           </td>
                                      
                                           
-                                          <td class="position-relative"><i class="fa-solid fa-ellipsis-vertical actionellipsis fs-4 text-dark" actionid="<%= trucks._id %>"></i>
-                                            <div class="action-btn display" id="<%= trucks._id %>">
-                                                <a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal<%= trucks._id %>" type="button" ><i class="ri-eye-line me-3"></i>View</a><br/>
-                                                <a href="/edittruck/<%= trucks._id %>" ><i class="ri-pencil-line me-3"></i>Edit</a><br/>
-                                                <!-- <a href="/archivetruck/<%= trucks._id %>"><i class="ri-inbox-archive-line me-3"></i>Archive</a><br/> -->
-                                                <a href="/delettruck/<%= trucks._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
-                                                <a href="/exporttruck/<%= trucks._id %>"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
-                                            </div>
-                                        </td>
+                                     
+                                        <td class="position-relative">
+                                          <div class="dropdown actionellipsis">
+                                            <button class="" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="border: none;">
+                                              <i class="fa-solid fa-ellipsis-vertical actionellipsis fs-4 text-dark" actionid="<%= trucks._id %>"></i>
+                                            </button>
+                                            <ul class="dropdown-menu action-btn ps-3">
+                                              <a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal<%= trucks._id %>" type="button" ><i class="ri-eye-line me-3"></i>View</a><br/>
+                                              <a href="/edittruck/<%= trucks._id %>" ><i class="ri-pencil-line me-3"></i>Edit</a><br/>
+                                              <!-- <a href="/archivetruck/<%= trucks._id %>"><i class="ri-inbox-archive-line me-3"></i>Archive</a><br/> -->
+                                              <a href="/delettruck/<%= trucks._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
+                                              <a href="/exporttruck/<%= trucks._id %>"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
+                                            </ul>
+                                          </div>
+                                      </td>
                                   
                                         
                                     </tr>

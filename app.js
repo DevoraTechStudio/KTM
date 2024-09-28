@@ -33,8 +33,8 @@ require("passport-local-mongoose");
 const session = require("express-session");
 const cookieParser = require("cookie-parser");
 const md5 = require('md5');
-// const dbURI = 'mongodb+srv://nikulv:nikul123@cluster0.3sauc9h.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0';
-const dbURI = 'mongodb://18.118.188.212:3005/test';
+const dbURI = 'mongodb+srv://nikulv:nikul123@cluster0.3sauc9h.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0';
+// const dbURI = 'mongodb://18.118.188.212:3005/test';
 // mongoose.connect('mongodb://18.118.188.212:3005/myDatabase', {
 //     useNewUrlParser: true,
 //     useUnifiedTopology: true,
@@ -847,8 +847,8 @@ app.get("/trailerarchive",async (req, res) => {
 app.get("/adddriver", async (req, res) => {
     if (req.session.user) {
         const user = req.session.user; 
-        const trailer = await Trailer.find({asign: 0});
-        const truck = await Truck.find({asign: 0});
+        const trailer = await Trailer.find();
+        const truck = await Truck.find();
         res.render("adddriver", { user,trailer,truck});
     } else {
         res.redirect("/"); 
