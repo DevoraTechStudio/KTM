@@ -1,7 +1,11 @@
 
 const md5 = require('md5');
+
 const nodemailer = require('nodemailer');
 const User = require('../model/User'); // Adjust the path as needed
+
+
+
 
 const checklogin = async (req, res) => {
     try {
@@ -29,48 +33,56 @@ const checklogin = async (req, res) => {
       }
 };
 
-
 const sendemail = async (req, res) => {
   try {
-      // check if the user exists
-      const {  email } = req.body;
-    // Check if the email already exists
+    // Extract email from the request body
+    const { email } = req.body;
+
+    // Check if the user exists
     const existingUser = await User.findOne({ email });
     if (!existingUser) {
-      req.session.error = 'Add Register Email.';
-      res.redirect('/forgotpassword');
+      req.session.error = 'Email not registered. Please use a registered email.';
+      return res.redirect('/forgotpassword');
     }
- 
-    // const transporter = nodemailer.createTransport(transport[, defaults]);
-    // const transporter = nodemailer.createTransport({
-    //   service: 'gmail',
-    //   auth: {
-    //     user: secure_configuration.EMAIL_USERNAME,
-    //     pass: secure_configuration.PASSWORD
-    //   }
-    // });
+    req.session.resetEmail = email;
 
-    // Define email options
-    const mailOptions = {
-      from: 'suryainfotechpc6@gmail.com', // Sender address
-      to: email, // List of recipients
-      subject: 'Password Reset Request', // Subject line
-      text: 'Please use the following link to reset your password: [RESET LINK]', // Plain text body
-      html: '<p>Please use the following link to reset your password: <a href="[RESET LINK]">Reset Password</a></p>' // HTML body
-    };
-
-    // Send email
-    await transporter.sendMail(mailOptions);
-
-    req.session.message = 'Mail Send  successfully';
+    res.redirect('/creatpassword');
+  } catch (error) {
+    console.error('Error sending email:', error);
+    req.session.error = 'Failed Try again later.';
     res.redirect('/forgotpassword');
-    } catch (error) {
-      res.status(400).json({ error });
-    }
+  }
 };
 
+const setnewpassword = async (req, res) => {
+  try {
+    // Extract email from the request body
+    const { email , confirmpassword,password } = req.body;
+
+
+
+    const hashedPassword = md5(confirmpassword);
+    const user = await User.findOneAndUpdate(
+      { email },                   // Find the user by email
+      { password: hashedPassword }, // Update the password with the hashed password
+      { new: true }                 // Optionally return the updated document
+    );
+    console.log(user);
+
+    req.session.success = 'Password updated successfully. ';
+    res.redirect('/');
+  } catch (error) {
+    console.error('Error sending email:', error);
+    req.session.error = 'Failed to update password. Try again later.';
+    res.redirect('/forgotpassword');
+  }
+};
+
+// Example function to generate a reset token (this could be a JWT or another secure token mechanism)
+
+module.exports = { sendemail };
 
 module.exports = {
   checklogin,
-  sendemail
+  sendemail,setnewpassword
 };

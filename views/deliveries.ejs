@@ -820,6 +820,21 @@
 
 
                                             </form>
+
+                                            <!-- Bootstrap Modal -->
+<div class="modal fade" id="imageModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Image </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img id="modalImg" src="" class="img-fluid" alt="Preview Image">
+        </div>
+      </div>
+    </div>
+  </div>
                                         </div>
                                     <div class="tab-pane fade" id="Invoice-tab-pane" role="tabpanel"
                                         aria-labelledby="Invoice-tab" tabindex="0">
@@ -854,6 +869,20 @@
                                     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.min.js"></script>
                                     <script>
                      
+// Manually handle closing the modal and removing the backdrop
+const imageModal = new bootstrap.Modal(document.getElementById('imageModal'));
+
+document.querySelector('.btn-close').addEventListener('click', function() {
+    imageModal.hide();  // Manually hide the modal
+});
+
+// Ensure the backdrop is fully removed when the modal is closed
+document.getElementById('imageModal').addEventListener('hidden.bs.modal', function () {
+    document.querySelectorAll('.modal-backdrop').forEach(function(el) {
+        el.remove();  // Remove any remaining backdrops
+    });
+});
+
 
                                         document.getElementById('customSearchBox').addEventListener('input', function() {
                                 let filter = this.value.toLowerCase();
@@ -1558,6 +1587,7 @@ function generatePdfThumbnail(pdfPath, index) {
                                         <script src="/socket.io/socket.io.js"></script>
 
                                         <script>
+                                              let isImageUploaded = false;      
                                             function formatChatTime(timestamp) {
                                                 const messageDate = new Date(timestamp);
                                                 const now = new Date();
@@ -1633,26 +1663,41 @@ function scrollToBottom() {
 
                                                 let base64Image = null;
                                              
-                                                
-                                                document.getElementById('attachment').addEventListener('change', (event) => {
-                                                    const selectedFile = event.target.files[0];
-                                                    
-                                                        const fileReader = new FileReader();
-                                                        console.log('fileReader:', fileReader);
-                                                     if(base64Image == ''){
-                                                        fileReader.onload = (e) => {
-                                                            base64Image = fileReader.result;
-                                                            console.log('base64:', base64Image);
-                   
-                            // Create an img element and set its src to the base64 string
-                            const imagePreview = document.getElementById('image-preview');
-            imagePreview.src = e.target.result; // Set the base64 image as the source
-            imagePreview.style.display = 'block'; // Show the image preview
-                                                        };
-                                                    }
-                                                        fileReader.readAsDataURL(selectedFile);
-                                                   
-                                                });
+                                                               
+                                     // Event listener for the file input change
+document.getElementById('attachment').addEventListener('change', (event) => {
+  
+  if (!isImageUploaded) { // Check if a file has been selected
+      const fileReader = new FileReader();
+      const selectedFile = event.target.files[0]; // Get the first selected file
+
+      // Set up the onload event handler for the FileReader
+      fileReader.onload = (e) => {
+          base64Image = e.target.result; // Store the Base64 string
+          console.log('base64:', base64Image); // Log the Base64 string
+
+          // Create an img element and set its src to the base64 string
+          const imagePreview = document.getElementById('image-preview');
+          imagePreview.src = base64Image; // Set the base64 image as the source
+          imagePreview.style.display = 'block'; // Show the image preview
+
+          // Create and append the image to the chat area
+          const imgTag = document.createElement('img'); // Create a new img element
+          imgTag.src = base64Image; // Set the Base64 image as the source for the chat area
+          imgTag.style.maxWidth = '200px'; // Optional: Set a max width for the image
+          document.getElementById('chat-area').appendChild(imgTag); // Append the image
+
+          // Set flag to true as the image has been uploaded
+
+      };
+
+      // Read the selected file as Data URL (Base64 encoded)
+      fileReader.readAsDataURL(selectedFile);
+      isImageUploaded = true;
+
+  }
+});
+
 
 
 
@@ -1697,7 +1742,8 @@ function scrollToBottom() {
                                                         // Clear the message input after sending
                                                         document.getElementById('message').value = "";
                                                         document.getElementById('attachment').value = "";
-                                                        base64Image = ""; // Clear the base64 image
+                                                        base64Image="";
+                                                        isImageUploaded = false; 
                                                           // Remove the image preview
   const imagePreview = document.getElementById('image-preview');
         imagePreview.src = ""; // Clear the image source
@@ -1751,7 +1797,16 @@ function scrollToBottom() {
                                                     } else {
                                                         chatContainer.classList.add("chat-message-left");
                                                     }
+                                                    document.addEventListener("click", function(event) {
+    if (event.target.classList.contains("chat-attachment")) {
+        const modalImg = document.getElementById("modalImg");
+        modalImg.src = event.target.src; // Set the modal image to the clicked image's source
 
+        // Show the Bootstrap modal
+        const imageModal = new bootstrap.Modal(document.getElementById('imageModal'));
+        imageModal.show();
+    }
+});
                                                     // Append the sender image, sender name, receiver name, and time to the container
                                                     // chatContainer.appendChild(senderImage);
                                                     chatContainer.appendChild(senderName);

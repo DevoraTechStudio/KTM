@@ -40,7 +40,10 @@ margin-bottom: 8px !important;
 .chat-message-time{
   margin-top: 15px;
 }
-
+.modal-backdrop {
+background-color: black;
+opacity: 0.5;
+}
 .chat-message-right .chat-message-content{
   background: rgba(1, 98, 177, 1);
 border-radius: 5px 5px 0px 5px;
@@ -78,11 +81,7 @@ color: black;
   .chat-message-right .chat-attachment {
   margin-left: auto;
 }
-.chat-attachment{
-  margin-top: 0px;
-  height: auto;
-  border: 2px solid #bebebe;
-}
+
 .senderchatimg{
   width: 40px;height: 40px;border-radius: 50%;
 }
@@ -94,6 +93,10 @@ color: black;
     margin-left: 10px;
 }
 
+.modal-backdrop {
+background-color: black;
+opacity: 0.5;
+}
 
 
 .status-indicator.online {
@@ -309,6 +312,20 @@ let unreadMessages = chats.filter(chat =>
 
 
         </form>
+<!-- Bootstrap Modal -->
+<div class="modal fade" id="imageModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Image </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <img id="modalImg" src="" class="img-fluid" alt="Preview Image">
+      </div>
+    </div>
+  </div>
+</div>
 
           <!-- Message Input
     <input id="message" autocomplete="off" />
@@ -330,7 +347,19 @@ let unreadMessages = chats.filter(chat =>
       <script>
 
 
+// Manually handle closing the modal and removing the backdrop
+const imageModal = new bootstrap.Modal(document.getElementById('imageModal'));
 
+document.querySelector('.btn-close').addEventListener('click', function() {
+    imageModal.hide();  // Manually hide the modal
+});
+
+// Ensure the backdrop is fully removed when the modal is closed
+document.getElementById('imageModal').addEventListener('hidden.bs.modal', function () {
+    document.querySelectorAll('.modal-backdrop').forEach(function(el) {
+        el.remove();  // Remove any remaining backdrops
+    });
+});
 
 // user search
 document.getElementById('customSearchBox').addEventListener('input', function() {
@@ -486,7 +515,6 @@ stutstext = "Offline"
 
 
 </script>
-        // Socket 
         <script src="/socket.io/socket.io.js"></script>
         <!-- <script>
                  const socket = io();
@@ -524,6 +552,7 @@ stutstext = "Offline"
       </script>
       <script>
 
+let isImageUploaded = false; // Flag to check if an image is uploaded
 
           let Chatbtn = document.querySelectorAll('.ktm-chat');
 
@@ -647,32 +676,40 @@ function updateUserStatus(userId, status) {
 }
 
 
-              
-              document.getElementById('attachment').addEventListener('change', (event) => {
-                  const selectedFile = event.target.files[0];
-                  
-                      const fileReader = new FileReader();
-                      console.log('fileReader:', fileReader);
-                   if(base64Image == ''){
-                      fileReader.onload = (e) => {
-                          base64Image = fileReader.result;
-                          console.log('base64:', base64Image);
-                            // Create an img element and set its src to the base64 string
-                            const imagePreview = document.getElementById('image-preview');
-            imagePreview.src = e.target.result; // Set the base64 image as the source
+// Event listener for the file input change
+document.getElementById('attachment').addEventListener('change', (event) => {
+  
+    if (!isImageUploaded) { // Check if a file has been selected
+        const fileReader = new FileReader();
+        const selectedFile = event.target.files[0]; // Get the first selected file
+
+        // Set up the onload event handler for the FileReader
+        fileReader.onload = (e) => {
+            base64Image = e.target.result; // Store the Base64 string
+            console.log('base64:', base64Image); // Log the Base64 string
+
+            // Create an img element and set its src to the base64 string
+            const imagePreview = document.getElementById('image-preview');
+            imagePreview.src = base64Image; // Set the base64 image as the source
             imagePreview.style.display = 'block'; // Show the image preview
 
-                          // Append the image to the chat area
-                          document.getElementById('chat-area').appendChild(imgTag);
+            // Create and append the image to the chat area
+            const imgTag = document.createElement('img'); // Create a new img element
+            imgTag.src = base64Image; // Set the Base64 image as the source for the chat area
+            imgTag.style.maxWidth = '200px'; // Optional: Set a max width for the image
+            document.getElementById('chat-area').appendChild(imgTag); // Append the image
 
-        
-                                };
-                  }
-                      fileReader.readAsDataURL(selectedFile);
-                 
-              });
+            // Set flag to true as the image has been uploaded
 
-  
+        };
+
+        // Read the selected file as Data URL (Base64 encoded)
+        fileReader.readAsDataURL(selectedFile);
+        isImageUploaded = true;
+
+    }
+});
+
 
 
 
@@ -703,12 +740,11 @@ function updateUserStatus(userId, status) {
     
               form.addEventListener("submit", (e) => {
                   e.preventDefault(); // Prevent the default form submission which causes page refresh
-
                   uniqueid = document.getElementById('uniqueid').value;
                   receivername = document.getElementById('receivername').value;
                   receiverid = document.getElementById('receiverid').value;
                  let attachment = document.getElementById('attachment').value;
-
+             
      // console.log("ghgh",base64Image);
                   if (message.value || base64Image) {
                       // Emit the message along with senderId, driverId, and type to identify the conversation
@@ -728,17 +764,21 @@ function updateUserStatus(userId, status) {
                       // Clear the message input after sending
                       document.getElementById('message').value = "";
                       document.getElementById('attachment').value = "";
-        
+                      base64Image = ""; // Clear the base64 image
+
+                  isImageUploaded = false; // Reset the upload flag
+                     
+                  console.log(isImageUploaded);
   // Remove the image preview
   const imagePreview = document.getElementById('image-preview');
         imagePreview.src = ""; // Clear the image source
         imagePreview.style.display = 'none'; // Hide the preview
-                      base64Image = ""; // Clear the base64 image
                   }
 
          
 
               });
+              
        
               // Handle incoming messages and display them based on their type
               if (!isFormListenerAttached) {
@@ -847,6 +887,16 @@ function displayMessage(chat) {
     senderimg.src = `uploads/${chat.senderimg}`;
     senderimg.classList.add("senderchatimg");
 
+    document.addEventListener("click", function(event) {
+    if (event.target.classList.contains("chat-attachment")) {
+        const modalImg = document.getElementById("modalImg");
+        modalImg.src = event.target.src; // Set the modal image to the clicked image's source
+
+        // Show the Bootstrap modal
+        const imageModal = new bootstrap.Modal(document.getElementById('imageModal'));
+        imageModal.show();
+    }
+});
     if (chat.senderId === senderId) {
         chatContainer.classList.add("chat-message-right");
     } else {
@@ -935,5 +985,6 @@ function displayMessage(chat) {
   }
 
 
-              
+
+
       </script>

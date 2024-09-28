@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { createUser,deletuser,updateuser ,updatpassword,blockuser,activeuser} = require('../controllers/userController');
-const { checklogin,sendemail } = require('../controllers/loginController');
+const { checklogin,sendemail ,setnewpassword} = require('../controllers/loginController');
 const { addorder,exporttriptabel,holdtrip,unholdtrip,canceltrip,edittrip,updatetrip} = require('../controllers/orderController');
 const { creattruck,delettruck,edittruck,updatetruck,archivetruck,unarchivetruck,exporttruck} = require('../controllers/truckController');
 const { creattrailer ,delettrailer,archivetrailer,unarchivetrailer,edittrailer,updatetrailer,exporttrailer} = require('../controllers/trailerController');
@@ -33,6 +33,7 @@ const {deliverydocumentdelet} = require('../api/deliverydocumentdelet');
 const {leave} = require('../api/leave');
 const {chatlist} = require('../api/chatlist');
 const {financial} = require('../api/financial');
+const {confirmemail,createnewpassword} = require('../api/createnewpassword');
 
 
 // dashboard 
@@ -42,6 +43,7 @@ router.get('/tripupdatesatus/:updatetripsatus=:status/:id', tripupdatesatus);
 
 // Route for creating a new user
 router.post('/adduser', createUser);
+router.post('/setnewpassword', setnewpassword);
 router.post('/sendemail', sendemail);
 router.post('/login', checklogin);
 router.post('/addorder', addorder);
@@ -141,6 +143,8 @@ router.post('/deliverydocumentdelet', deliverydocumentdelet);
 router.post('/leave', leave);
 router.post('/chatlist', chatlist);
 router.post('/financial', financial);
+router.post('/confirmemail', confirmemail);
+router.post('/createnewpassword', createnewpassword);
 
 
 module.exports = router;

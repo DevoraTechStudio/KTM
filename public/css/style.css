@@ -895,10 +895,11 @@ padding: 13px 0px;
 }
 
 .toggle-switch {
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: flex-start;
   margin-top: 10px;
+
 }
 
 
@@ -1681,10 +1682,11 @@ text-align: end;
   align-self: flex-start;
 }
 .chat-attachment{
-  height: 130px;
+  border: 2px solid #bebebe;
   width:100px;
   margin-top: 10px;
   border-radius: 10px;
+  height: 103px;
   object-fit: scale-down;
 }
 .chat-message-right .chat-attachment {

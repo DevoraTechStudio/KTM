@@ -667,14 +667,23 @@ app.get("/messages", async (req, res) => {
         res.redirect("/"); 
     }
 });
-app.get("/notification", (req, res) => {
-    if (req.session.user) {
-        const user = req.session.user; 
-        res.render("notification", { user });
-    } else {
-        res.redirect("/"); 
+
+app.get('/creatpassword', (req, res) => {
+    // Access the email from the session
+    const email = req.session.resetEmail;
+  
+    // If the email is not present, redirect to the forgot password page
+    if (!email) {
+      req.session.error = 'Invalid access. Please try again.';
+      return res.redirect('/forgotpassword');
     }
-});
+    const message = req.session.message;
+    const error = req.session.error;
+    // Render the password creation page and pass the email
+    res.render('creatpassword', { email,message, error, });
+  });
+
+  app.post('/setnewpassword', route);
 app.get("/vehicles",async (req, res) => {
     if (req.session.user) {
         const user = req.session.user; 
@@ -706,9 +715,9 @@ app.get("/user", async (req, res) => {
             let users;
             const roll = req.query.role; // Extract role from query parameter
             if (roll) {
-                users = await User.find({ roll: roll });
+                users = await User.find({ roll: roll, _id: { $ne: user._id } });
             } else {
-                users = await User.find();
+                users = await User.find({ _id: { $ne: user._id } });
             }
             const message = req.session.message;
             const error = req.session.error;
@@ -872,7 +881,6 @@ app.get("/editdrivers",async (req, res) => {
           
           const truck = await Truck.find({
             $or: [
-              { asign: 0 },
               { driverid: editdrivers._id }
             ]
           });
@@ -910,6 +918,8 @@ app.post('/deliverydocumentdelet', route);
 app.post('/leave', route);
 app.post('/chatlist', route);
 app.post('/financial', route);
+app.post('/confirmemail', route);
+app.post('/createnewpassword', route);
 
 
 
