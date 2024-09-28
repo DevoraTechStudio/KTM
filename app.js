@@ -153,7 +153,7 @@ io.on('connection', (socket) =>
 
         try {
             // Create mock req and res objects
-            const mockReq = { body: data };
+            const mockReq = { body: data };    
             const mockRes = {
                 status: (code) => ({
                     send: (msg) => console.log(`Response: ${code} - ${msg}`)
