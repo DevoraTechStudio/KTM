@@ -849,6 +849,7 @@ document.getElementById('submit-btn').addEventListener('click', function(event) 
             if (trailerType === 'refrigerated') {
                 temperatureCheckbox.removeAttribute('disabled');
                 temperatureCheckbox.setAttribute('required', 'required');
+                temperatureCheckbox.checked = true;
             } else {
                 temperatureCheckbox.setAttribute('disabled', 'disabled');
                 temperatureCheckbox.removeAttribute('required');

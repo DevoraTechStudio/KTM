@@ -181,7 +181,8 @@ left: 27%;
                                               <a href="/editdriver/<%= drivers._id %>" ><i class="ri-pencil-line me-3"></i>Edit</a><br/>
                                               <a href="#"  data-bs-toggle="modal" data-bs-target="#updatepassword<%= drivers._id %>" type="button" ><i class="ri-loop-left-fill me-3"></i>Update Password</a><br/>
                                               <a href="/exportdriver/<%= drivers._id %>"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
-                                              <a href="/deletdriver/<%= drivers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>  </ul>
+                                              <a href="/deletdriver/<%= drivers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
+                                                </ul>
                                           </div>
                                       </td>
                                         
@@ -324,7 +325,7 @@ left: 27%;
                                                   <a href="uploads/<%= drivers.driverimg %>"  type="button" ><i class="ri-eye-line me-3"></i>View</a><br/>
                                                   <a href="uploads/<%= drivers.driverimg %>" download="driverimg"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
 
-                                                  <a href="/deletdriver/<%= drivers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
+                                                  
                                               </div>
                                             </div>
 
@@ -355,7 +356,7 @@ left: 27%;
                                                   <a href="uploads/<%= drivers.leaseagreement %>"  type="button" ><i class="ri-eye-line me-3"></i>View</a><br/>
                                                   <a href="uploads/<%= drivers.leaseagreement %>" download="leaseagreement"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
 
-                                                  <a href="/deletdriver/<%= drivers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
+                                                  
                                               </div>
                                             </div>
                                                  <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= formatDate(drivers.leaseagreementexpiry) %></p>
@@ -390,7 +391,7 @@ left: 27%;
                                                     <a href="uploads/<%= drivers.drugtest %>"  type="button" ><i class="ri-eye-line me-3"></i>View</a><br/>
                                                     <a href="uploads/<%= drivers.drugtest %>" download="drugtest"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
 
-                                                    <a href="/deletdriver/<%= drivers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
+                                                    
                                                 </div>
                                               </div>
                                                    <p class="vehicle-doc text-dark expiry-date" >Expiration Date:  <%= formatDate(drivers.drugtestexpiry) %></p>
@@ -421,7 +422,7 @@ left: 27%;
                                                   <a href="uploads/<%= drivers.driverfrontside %>"  type="button" ><i class="ri-eye-line me-3"></i>View</a><br/>
                                                   <a href="uploads/<%= drivers.driverfrontside %>" download="driverfrontside"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
 
-                                                  <a href="/deletdriver/<%= drivers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
+                                                  
                                               </div>
                                             </div>
                                                  <p class="vehicle-doc text-dark expiry-date" >Expiration Date:<%= formatDate(drivers.driverfrontsideexpiry) %></p>
@@ -451,7 +452,7 @@ left: 27%;
                                                     <a href="uploads/<%= drivers.driverbackside %>"  type="button" ><i class="ri-eye-line me-3"></i>View</a><br/>
                                                     <a href="uploads/<%= drivers.driverbackside %>" download="driverbackside"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
 
-                                                    <a href="/deletdriver/<%= drivers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
+                                                    
                                                 </div>
                                               </div>
                                                    <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= formatDate(drivers.driverbacksideexpiry) %></p>
@@ -480,7 +481,7 @@ left: 27%;
                                                       <a href="uploads/<%= drivers.dotmedical %>"  type="button" ><i class="ri-eye-line me-3"></i>View</a><br/>
                                                       <a href="uploads/<%= drivers.dotmedical %>" download="dotmedical"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
 
-                                                      <a href="/deletdriver/<%= drivers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
+                                                      
                                                   </div>
                                                 </div>
                                                      <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= formatDate(drivers.dotmedicalexpiry) %></p>
@@ -512,7 +513,7 @@ left: 27%;
                                                       <a href="uploads/<%= drivers.substances %>"  type="button" ><i class="ri-eye-line me-3"></i>View</a><br/>
                                                       <a href="uploads/<%= drivers.substances %>" download="substances"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
 
-                                                      <a href="/deletdriver/<%= drivers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
+                                                      
                                                   </div>
                                                 </div>
                                                      <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= formatDate(drivers.substancesexpiry) %></p>
@@ -542,7 +543,7 @@ left: 27%;
                                                     <a href="uploads/<%= drivers.rulesandregulation %>"  type="button" ><i class="ri-eye-line me-3"></i>View</a><br/>
                                                     <a href="uploads/<%= drivers.rulesandregulation %>" download="rulesandregulation"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
 
-                                                    <a href="/deletdriver/<%= drivers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
+                                                    
                                                 </div>
                                               </div>
                                                    <p class="vehicle-doc text-dark expiry-date" >Expiration Date:  <%= formatDate(drivers.rulesandregulationexpiry) %></p>
@@ -571,7 +572,7 @@ left: 27%;
                                                       <a href="uploads/<%= drivers.insurance %>"  type="button" ><i class="ri-eye-line me-3"></i>View</a><br/>
                                                       <a href="uploads/<%= drivers.insurance %>" download="insurance"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
 
-                                                      <a href="/deletdriver/<%= drivers._id %>"><i class="ri-delete-bin-line me-3 text-danger"></i>Delete</a><br/>
+                                                      
                                                   </div>
                                                 </div>
                                                      <p class="vehicle-doc text-dark expiry-date" >Expiration Date: <%= formatDate(drivers.insuranceexpiry) %></p>

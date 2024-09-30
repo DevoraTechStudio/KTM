@@ -59,7 +59,7 @@ const createUser = async (req, res) => {
     const user = await User.create(newUser);
 
     // Respond with success message
-    req.session.message = `${roll} created successfully`;
+    req.session.message = `${roll} Created successfully`;
     
     res.redirect(`/user?role=${roll}`);
   });

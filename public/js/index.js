@@ -80,7 +80,7 @@ window.onload = function() {
 
 document.addEventListener('DOMContentLoaded', function() {
   const form = document.querySelector('.submitform');
-  const loader = document.getElementById('loader');
+  const loader = document.getElementById('loader'); 
   const links = document.querySelectorAll('a');
   const content = document.getElementById('content');
   let loaderTimeout;

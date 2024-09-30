@@ -634,10 +634,10 @@
                                             <i class="fa-solid fa-ellipsis-vertical actionellipsis fs-4 text-dark" actionid="<%= trip._id %>"></i>
                                           </button>
                                           <ul class="dropdown-menu action-btn ps-3">
-                                            <a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal<%= trip._id %>" type="button"  ><i class="ri-eye-line me-3"></i>View</a><br/>
+                                            <!-- <a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal<%= trip._id %>" type="button"  ><i class="ri-eye-line me-3"></i>View</a><br/> -->
                                             <a href="/exporttriptabel/<%= trip._id %>"><i class="ri-download-cloud-2-line me-3"></i>Export</a><br/>
                                             <% if (trip.tripstatus == 0) { %>
-                                            <a href="/edittruck/<%= trip._id %>" ><i class="ri-pencil-line me-3"></i>Edit</a><br/>
+                                            <!-- <a href="/edittruck/<%= trip._id %>" ><i class="ri-pencil-line me-3"></i>Edit</a><br/> -->
                                             <a href="/holdtrip/<%= trip._id %>" ><i class="ri-pencil-line me-3"></i>Hold</a><br/>
                                             <a href="#" data-bs-toggle="modal" data-bs-target="#Cancel<%= trip._id %>" type="button" ><i class="ri-close-line text-danger me-2"></i> Trip Cancel</a><br/>
 

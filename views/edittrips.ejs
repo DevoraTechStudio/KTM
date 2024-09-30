@@ -102,6 +102,12 @@
     } -->
 </script>
 
+<style>
+    .input-icon {
+    left: 10px;
+      transform: translateY(0%);
+    top: 50px;}
+</style>
 <% if (message) { %>
     <div class="alert alert-success custom-alert auto-hide">
         <%= message %>
@@ -132,7 +138,7 @@
                     <div class="mt-4 form-box">
 
                         <div class="row">
-                            <div class="col-md-4">
+                            <div class="col-lg-3 col-md-6">
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/user (1) 1.png" alt="" class="input-icon">
                                     <label for="clientname" class="input-label">Client Name<span class="text-danger"> *</span></label><br />
@@ -152,7 +158,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-md-4"> 
+                            <div class="col-lg-3 col-md-6"> 
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/Mask group (2).png" alt="" class="input-icon">
                                     <label for="tripid" class="input-label">Customer Trip ID<span class="text-danger"> *</span></label><br />
@@ -160,7 +166,7 @@
                                      value="<%= edittrip.uniquetripid %>"  disabled >
                                 </div>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-lg-3 col-md-6">
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/Mask group (3).png" alt="" class="input-icon">
                                     <label for="productrate" class="input-label">Product Rate<span class="text-danger"> *</span></label><br />
@@ -168,6 +174,20 @@
                                         placeholder="Enter Product Rate"  value="<%= edittrip.productrate %>" disabled >
                                 </div>
                             </div>
+                            <div class="col-lg-3 col-md-6 ">
+                                <div class="form-group input-container mb-4">
+                                    <img src="imges/user (1) 1.png" alt="" class="input-icon">
+                                    <label for="time" class="input-label">Driver Name<span class="text-danger"> *</span></label><br />
+                                    <select class="col-12 form-input " name="drivername"  disabled>
+                                        <option value=" Driver Name" class="input-option"> Driver Name
+                                        </option>
+                                        <% driver.forEach(drivers => { %>
+                                            <option value="<%= drivers._id %>"  <%= edittrip.drivername == drivers._id.toString() ? 'selected' : '' %>  class="input-option"><%= drivers.firstname %>&nbsp;<%= drivers.lastname %></option>
+                                            <% }) %>
+                                    </select>
+                                </div>
+                            </div>
+
                         </div>
 
                         <div class="row display" id="ruanfiled">
@@ -201,7 +221,7 @@
 
 
                         <div class="row">
-                            <div class="col-xxl-3 col-md-6  ">
+                            <div class="col-md-4  ">
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/Mask group (4).png" alt="" class="input-icon">
                                     <label for="droppointt" class="input-label">Truck Info<span class="text-danger"> *</span></label><br />
@@ -214,7 +234,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-xxl-3 col-md-6  ">
+                            <div class="col-md-4  ">
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/Frame 1000005506.png" alt="" class="input-icon">
                                     <label for="tripid" class="input-label">Trailer Info<span class="text-danger"> *</span></label><br />
@@ -229,7 +249,7 @@
                             </div>
                         
 
-                            <div class="col-xxl-3 col-md-6   d-flex position-relative">
+                            <div class="col-md-4   d-flex position-relative">
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/Mask group (7).png" alt="" class="input-icon">
                                     <label for="tripid" class="input-label"> Temperature</label><br />
@@ -239,12 +259,6 @@
                                 </div>
                                 <div class="checkboxbox d-flex">
 
-                                    <div class="checkbox-container me-3">
-                                        <label><input type="radio" name="temptype" value="celsius" class="temperature-checkbox" disabled> <span>
-                                            <sup>&deg;</sup>C
-                                        </span>
-                                        </label>
-                                        </div>
                                     <div class="checkbox-container">
     
                                         <label><input type="radio" name="temptype" value="fahrenheit" class="temperature-checkbox" disabled>
@@ -255,60 +269,41 @@
                                     </div>
                                    </div>
                             </div>
-                            
-                            <div class="col-xxl-3 col-md-6  ">
-                                <div class="form-group input-container mb-4">
-                                    <img src="imges/clock 1.png" alt="" class="input-icon">
-                                    <label for="tripid" class="input-label"> Temperture Set Time</label><br />
-                                    <input type="text" style="background-color: rgba(243, 243, 243, 1);" class="col-12 form-input temperature" name="temperaturetime"
-                                        placeholder="Enter Time" disabled value="<%= edittrip.temperaturetime %>" >
-                                </div>
-                            </div>
+                          
                         </div>
 
-                        <div class="row justify-content-between">
+                       
+                        <div class="row ">
                          
 
-                            <div class="col-xl-4 col-md-6 ">
+                            <div class="col-lg-3 col-md-6 ">
                                 <div class="form-group input-container mb-4">
-                                    <img src="imges/user (1) 1.png" alt="" class="input-icon">
-                                    <label for="time" class="input-label">Driver Name<span class="text-danger"> *</span></label><br />
-                                    <select class="col-12 form-input " name="drivername"  disabled>
-                                        <option value=" Driver Name" class="input-option"> Driver Name
-                                        </option>
-                                        <% driver.forEach(drivers => { %>
-                                            <option value="<%= drivers._id %>"  <%= edittrip.drivername == drivers._id.toString() ? 'selected' : '' %>  class="input-option"><%= drivers.firstname %>&nbsp;<%= drivers.lastname %></option>
-                                            <% }) %>
-                                    </select>
+                                    <label for="time" class="input-label">Customer Order Number</label><br />
+                                    <input type="number"  style="padding: 15px 12px;" class="col-12 form-input"name="ordernumber"
+                                    id="" value="<%= edittrip.ordernumber %>" disabled>
+                                  
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 ">
+                                <div class="form-group input-container mb-4">
+                                    <label for="time" class="input-label">PO Number</label><br />
+                                    <input type="number"  style="padding: 15px 12px;" class="col-12 form-input"name="ponumber"
+                                    id="" value="<%= edittrip.ponumber %>" disabled>
+                                  
                                 </div>
                             </div>
 
-                      <div class="d-flex col-xl-4  col-md-6 col-12">
-                        <div class="col-md-10 me-2">
-                            <div class="form-group input-container mb-4">
-                                <label for="time" class="input-label">Tender Confirmation<span class="text-danger"> *</span></label><br />
-                                <input type="text" class="col-12 form-input"name="tenderconfirmation"
-                                placeholder="Type here..."  value="<%= edittrip.tenderconfirmation %>" disabled >
-                            </div>
-                        </div>
-                        <div class="col-lg-1  p-0" style="margin-top: 33px;">
-                            <div class="form-group input-container mb-4">
-                                <img src="imges/upload-cloud (1) 2.png" alt="" class="input-icon" style="left: 23px; top:50%;">
-                                <input type="file" class="col-12 form-input form-file-input" id="firstname" name="tenderimg" multiple
-                                    placeholder="Enter First Name"  disabled>
-                            </div>
-                        </div>
-                      </div>
-                            <div class="col-xl-2 col-md-6 ">
+
+                            <div class="col-lg-3 col-md-6 ">
                                 <div class="form-group input-container mb-4">
-                                    <label for="time" class="input-label">Trip Start Date*<span class="text-danger"> *</span></label><br />
+                                    <label for="time" class="input-label">Trip Start Date<span class="text-danger"> *</span></label><br />
                                     <input type="date"  style="padding: 15px 12px;" class="col-12 form-input"name="tripstartdate"
                                     value="<%= edittrip.tripstartdate %>" disabled >
                                 </div>
                             </div>
-                            <div class="col-xl-2 col-md-6  ">
+                            <div class="col-lg-3 col-md-6  ">
                                 <div class="form-group input-container mb-4">
-                                    <label for="time" class="input-label">Trip End Date*<span class="text-danger"> *</span></label><br />
+                                    <label for="time" class="input-label">Trip End Date<span class="text-danger"> *</span></label><br />
                                     <input type="date"  style="padding: 15px 12px;" class="col-12 form-input"name="tripenddate"
                                     value="<%= edittrip.tripenddate %>" disabled >
                                 </div>
@@ -317,8 +312,47 @@
 
                         </div>
 
+                        <div class="d-flex col-xl-4  col-md-6 col-12">
+                            <div class="col-md-9 me-2">
+                                <div class="form-group input-container mb-4">
+                                    <label for="time" class="input-label">Tender Confirmation<span class="text-danger"> *</span></label><br />
+                                    <input type="text" class="col-12 form-input"name="tenderconfirmation"
+                                    placeholder="Type here..." required   style="    padding: 15px 12px;" value="<%= edittrip.tenderconfirmation %>" disabled>
+                             
+    
+                                </div>
+                            </div>
+                            <div>
+                                <div class="col-lg-1 p-0" style="margin-top: 33px;">
+                                    <div class="form-group input-container mb-4">
+                                        <img src="imges/upload-cloud (1) 2.png" alt="" class="input-icon" style="left: 23px; top:29%; cursor: pointer;  " id="upload-icon">
+                                        <input type="file" class="col-12 form-input form-file-input" name="tenderimg" multiple
+                                            placeholder="Enter First Name"  required id="tenderimg" onchange="loadFile(event)" disabled>
+                                    </div>
+                            
+                                </div>
 
+                                <!-- <div id="uploadStatus"></div> -->
+                            </div>
 
+                            <div class="col-lg-1 p-0 ms-2" style="margin-top: 33px;">
+                                <% if (edittrip.tenderimg && edittrip.tenderimg.length > 0) { %>
+                                    <% if (edittrip.tenderimg[0].tenderimg.endsWith('.pdf')) { %>
+                                        <!-- Show PDF icon -->
+                                        <img id="output" src="imges/pdficone.png" alt="PDF File" style="width:50px; height:50px;">
+                                    <% } else { %>
+                                        <!-- Show image -->
+                                        <img id="output" src="uploads/<%= edittrip.tenderimg[0].tenderimg %>" alt="Image" class="img-fluid">
+                                    <% } %>
+                                <% } else { %>
+                                    <p>No file available</p>
+                                <% } %>
+                            </div>
+    
+    
+                           
+                      
+                          </div>
                     </div>
 
 
