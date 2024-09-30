@@ -57,7 +57,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json({ limit: '1000gb' }));
 app.use(bodyParser.json({ limit: '1000gb' }));
 
-const route = require('./routes/route');
+const route = require('./routes/route');    
 const multer = require('multer');
 const Driver = require("./model/Driver");
 const moment = require('moment');
