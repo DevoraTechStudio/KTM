@@ -217,13 +217,7 @@
 
 
 </div>
-<script>
-  function formatnotificationtime(createdAt) {
-    const date = new Date(createdAt);
-    const options = { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
-    return date.toLocaleDateString('en-US', options).replace(',', '');
-}
-</script>
+
 <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
   <div class="modal-dialog headerdailog" >
     <div class="modal-content headermodal" >
@@ -232,62 +226,94 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body ms-3 ">
-<div class="overflow-auto" style="height: 70vh; scrollbar-color: rgba(1, 98, 177, 1) rgba(1, 98, 177, 0.1);
+<div  id="notification-container" class="overflow-auto" style="height: 70vh; scrollbar-color: rgba(1, 98, 177, 1) rgba(1, 98, 177, 0.1);
                 scrollbar-width: thin;">
-  <% notifications.forEach(notification => { %>
-    <div class="notification-msg">
-      <div class="d-flex mb-3 " style="border-bottom: 1px solid rgba(240, 241, 244, 1); ">
-        <div class="from-img col-1">
-          <% if (notification.fromidimg) { %>
-            <img src="uploads/<%= notification.fromidimg %>" alt="User Image" class="img-fluid icons" >
-          <% } else { %>
-            <img src="imges/b09646da213a1899981cdef1c2602dd9.png" alt="User Image" class="img-fluid icons">
-          <% } %>
-        </div>
-      <div class="ms-3" >
-      <div class="d-flex align-items-center">
-        <p class="form-message  mb-1" style="font-family: Lexend;font-size: 18px;font-weight: 500;line-height: 21.25px;text-align: left;color: rgba(0, 0, 0, 1);">
-          <%= notification.fromidname %> 
-        </p>
-        <% if (notification.read === 'false') { %> <div class="read-dot ms-2 " style=" "></div><% } %>
-      </div>
-        <p class="col-12  mb-1" style="font-family: Lexend;font-size: 15px;font-weight: 400;line-height: 18.75px;text-align: left; color: rgba(104, 119, 138, 1);">
-          <%= notification.message %>
 
-        </p>
-
-        <p class="  mb-3 " style="font-family: Lexend;font-size: 13px;font-weight: 400;line-height: 18.75px;text-align: left; color: rgba(104, 119, 138, 1);">
-          <%= formatDateToCustomString(notification.createdAt) %>
-
-        </p>
-      </div>
-      </div>
-    </div>
-<% }) %>
 </div>
 
-<!-- Pagination Controls -->
-<!-- <div class="pagination">
-  <% if (currentPage > 1) { %>
-      <a href="/notifications?page=<%= currentPage - 1 %>&limit=<%= notifications.length %>" class="btn btn-secondary">Previous</a>
-  <% } %>
 
-  <% for (let i = 1; i <= totalPages; i++) { %>
-      <a href="/notifications?page=<%= i %>&limit=<%= notifications.length %>" class="btn <%= currentPage === i ? 'btn-primary' : 'btn-light' %>">
-          <%= i %>
-      </a>
-  <% } %>
 
-  <% if (currentPage < totalPages) { %>
-      <a href="/notifications?page=<%= currentPage + 1 %>&limit=<%= notifications.length %>" class="btn btn-secondary">Next</a>
-  <% } %>
-</div> -->
+  
+</div>
+<div id="loading" style="text-align: center; display: none; font-size: 15px; color: black; font-weight: 500;" class="mb-2"> <p>Loading ...</p></div>
       </div>
     
     </div>
   </div>
-</div>
+
+
+
 <script>
+
+let skip = 0;
+const limit = 10;
+const container = document.getElementById('notification-container');
+const loading = document.getElementById('loading');
+let allFetched = false;  // Flag to indicate when all notifications are fetched
+function formatDateToCustomString(dateString) {
+    const date = new Date(dateString);
+    return `${date.toLocaleDateString()} ${date.toLocaleTimeString()}`;
+  }
+function loadNotifications() {
+  if (allFetched) return;  // If all notifications are fetched, do nothing
+
+  loading.style.display = 'block';  // Show the loader while fetching
+    fetch(`/notifications?limit=${limit}&skip=${skip}`)
+      .then(response => response.json())
+      .then(data => {
+        loading.style.display = 'none';  // Hide the loader after fetching
+        if (data.notifications.length < limit) {
+          allFetched = true;  // If less than limit, all notifications are fetched
+        }
+
+        skip += limit;  // Increase skip for the next fetch
+        
+        // Check if there are any notifications to load
+        if (data.notifications.length === 0) {
+          loading.style.display = 'none';  // Hide the loader if no notifications
+          return; // Exit if no notifications were fetched
+        }
+      
+      data.notifications.forEach(notification => {
+        const notificationHtml = `
+          <div class="notification-msg">
+            <div class="d-flex mb-3" style="border-bottom: 1px solid rgba(240, 241, 244, 1);">
+              <div class="from-img col-1">
+                <img src="${notification.fromidimg ? 'uploads/' + notification.fromidimg : 'imges/b09646da213a1899981cdef1c2602dd9.png'}" alt="User Image" class="img-fluid icons">
+              </div>
+              <div class="ms-3">
+                <div class="d-flex align-items-center">
+                  <p class="form-message mb-1" style="font-family: Lexend;font-size: 18px;font-weight: 500;">
+                    ${notification.fromidname}
+                  </p>
+                  ${notification.read === 'false' ? '<div class="read-dot ms-2"></div>' : ''}
+                </div>
+                <p class="col-12 mb-1" style="font-family: Lexend;font-size: 15px;font-weight: 400;">
+                  ${notification.message}
+                </p>
+                <p class="mb-3" style="font-family: Lexend;font-size: 13px;font-weight: 400;">
+                  ${formatDateToCustomString(notification.createdAt)}
+                </p>
+              </div>
+            </div>
+          </div>`;
+        container.innerHTML += notificationHtml;
+      });
+    });
+}
+
+// Function to detect if user scrolled to the bottom
+container.addEventListener('scroll', () => {
+  if (container.scrollTop + container.clientHeight >= container.scrollHeight) {
+    loadNotifications();  // Load more notifications if at the bottom
+  }
+});
+
+// Load initial 10 notifications
+loadNotifications();
+
+
+
 
 var exampleModal = document.getElementById('exampleModal');
   exampleModal.addEventListener('show.bs.modal', function () {

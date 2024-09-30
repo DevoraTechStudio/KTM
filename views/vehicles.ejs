@@ -12,8 +12,16 @@
 #Vehicles i {
   color: var(--white-color);
 }
+.dataTables_wrapper .dataTables_paginate .paginate_button.current{
+  color: white !important;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button.current, .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover{
+  color: white !important;
+}
+ .dataTables_wrapper .dataTables_paginate .paginate_button.disabled:hover{
+  color: white !important;
 
-
+}
 </style>
 <% if (message) { %>
     <div class="alert alert-success custom-alert auto-hide">
@@ -30,7 +38,7 @@
 
   
             <div class="row justify-content-between align-items-center  ">
-               <div class="col-lg-4">
+               <div class="col-lg-4 ms-3">
 <div class="vehical-btn row align-items-center justify-content-center">
   <div class="col-xxl-6 text-center  mt-2 mt-xxl-0"><a href="vehicles"  class="d-flex justify-content-center align-items-center"  style="background-color: white; color:  rgba(1, 98, 177, 1);
 ;"><i class="fa-solid fa-truck-fast me-3"></i>Truck Management</a></div>

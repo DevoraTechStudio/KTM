@@ -34,13 +34,83 @@
             right: 2px;
             top: 61px;
         }
-
+.inputpluse{
+    left: 50% !important;
+    top: 50% !important;
+    transform: translateY(0px) !important;
+}
         .form-file-input {
-            width: 105px;
+            width: 113px;
             height: 120px;
             padding: 12px !important;
         }
 
+        @media (max-width:1765px) {
+
+            .form-file-input {
+                width: 97px;}
+}
+@media (max-width:1669px) {
+    .form-file-input {
+        width: 86px;
+    }
+}
+@media (max-width: 1593px) {
+    .form-file-input {
+        width: 112px;
+    }
+}
+@media (max-width: 1515px) {
+    .form-file-input {
+        width: 102px;
+    }
+}
+
+@media (max-width: 1391px) {
+    .form-file-input {
+        width: 89px;
+    }
+}
+@media (max-width: 1309px) {
+    .form-file-input {
+        width: 82px;
+    }
+}
+@media (max-width: 1277px) {
+    .form-file-input {
+        width: 73px;
+    }
+}
+@media (max-width: 1217px) {
+    .form-file-input {
+        width: 65px;
+    }
+}
+@media (max-width: 1199px) {
+    .form-file-input {
+        width: 108px;
+    }
+}
+@media (max-width: 1119px) {
+    .form-file-input {
+        width: 97px;
+    }
+}
+@media (max-width: 1051px) {
+    .form-file-input {
+        width: 87px;
+    }
+}
+@media (max-width: 991px) {
+    .form-file-input {
+        width: 104px;
+    }
+}
+@media (max-width: 903px) {
+    .form-file-input {
+        width: 91px;
+    }
+}
         .input-icon {
             transform: translate(0px, 0px);
             margin: auto;
@@ -185,8 +255,7 @@
 
                                                                         <% if (index < trip.stops.length - 1) { %>
                                                                             <img src="imges/Arrow 40 (2).png" alt=""
-                                                                                style="width: 3%; height: 32px;"
-                                                                                class=" mb-1">
+                                                                            style="" class=" mb-1 routarrow">
                                                                             <% } %>
                                                                                 <% }) %>
                                                 </div>
@@ -1468,13 +1537,13 @@ function generatePdfThumbnail(pdfPath, index) {
                                                             class="form-group input-container mb-4  form-file-input " style="height: 58px;">
                                                       <label for="invoicname" style="cursor: pointer;">
                                                             <img src="imges/plus (1).png" alt=""
-                                                            class="input-icon position-absolute " style="left: 48px;  top:50%;">
+                                                            class="input-icon position-absolute inputpluse " >
                                                                             </label>
                                                             <input type="file"
                                                                 class="col-12 form-input form-file-input"
                                                                 id="invoicname" name="extradoc" multiple
                                                                 placeholder="Enter First Name" required=""
-                                                                onchange="uploadImage('form6')" style="    width: 97px;height: 58px;">
+                                                                onchange="uploadImage('form6')" style="   ;height: 58px;">
                                                         </div>
 
                                                        <input type="hidden" name="tripid" value="${tripid}">

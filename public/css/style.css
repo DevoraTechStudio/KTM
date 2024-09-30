@@ -773,7 +773,8 @@ body.dark .menu-bar .mode i.moon {
 }
 
 .sidebar.close .text {
-  opacity: 0;
+  
+  display: none !important;
 }
 .dashboard-width{
   width: 82%;
@@ -1311,7 +1312,7 @@ color: var(--dark-color);
 .vehical-btn a{
   box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.1);
   font-family: 'Lexend';
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 400;
   line-height: 21.25px;
   color: var(--dark-color);
@@ -1927,3 +1928,7 @@ color: var(--dark-color);
   padding: 15px 15px ;
   margin-bottom: 20px;
 }
+.routarrow{
+  width: 3%; height: 32px;
+}
+

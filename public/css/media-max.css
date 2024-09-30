@@ -43,6 +43,7 @@
       .doctab {
         margin-left: 40px;
     }
+ 
       }
 @media (max-width:1600px) {
 
@@ -72,7 +73,9 @@
     max-width: 1140px;
   }
 
-
+  .arrow{
+    width: 2% !important; height: 32px;
+  }
   .Delivered-btn {
     padding: 9px  ;
 }
@@ -144,6 +147,11 @@
   }
   
 } */
+@media (min-width: 991px) and (max-width: 1599px) {
+  .login-from {
+    margin-right: -35px;
+  }
+}
 @media (max-width: 1265px) {
   .dashboard-width {
       width: 69%;
@@ -207,7 +215,9 @@ margin-left: 5px;
   .doctab {
       margin-left: -23px;
   }
-
+  .routarrow {
+    width: 2%; height: 32px;
+  }
 }
 @media (max-width: 940px) {
   .doctab {

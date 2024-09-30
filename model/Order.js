@@ -27,6 +27,7 @@ const stopSchema = new Schema({
     lumperfeedes: { type: String, required: false },
     lumperfeephoto: { type: String, required: false },
     deliveryaddressid: { type: String, required: false },
+    status: { type: String, required: false },
  
 
 });

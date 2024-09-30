@@ -284,9 +284,7 @@ app.post('/upload-tender-image', (req, res) => {
 app.use(async (req, res, next) => {
     if (req.session.user) { // Check if the user is logged in
         try {
-            const page = parseInt(req.query.page) || 1; // Get the current page number from the query string
-            const limit = parseInt(req.query.limit) || 10; // Set the number of notifications per page
-            const skip = (page - 1) * limit;
+      
 
             const user = req.session.user; 
 
@@ -304,9 +302,7 @@ app.use(async (req, res, next) => {
                     { toid: 'all' }
                 ]
             })
-            .sort({ createdAt: -1 })
-            .skip(skip)
-            .limit(limit);
+            .sort({ createdAt: -1 });
 
             // Filter for unread notifications
             const unreadNotifications = notifications.filter(notification => notification.read === 'false');
@@ -314,7 +310,6 @@ app.use(async (req, res, next) => {
 
             // Get the total count of notifications
             const count = await Notification.countDocuments();
-            const totalPages = Math.ceil(count / limit);
 
             // Function to format date to custom string
             const formatDateToCustomString = (date) => {
@@ -332,23 +327,19 @@ app.use(async (req, res, next) => {
             res.locals.notifications = notifications; 
             res.locals.unreadCount = unreadCount;
             res.locals.notificationCount = notificationCount; // Set notification count as a global variable
-            res.locals.totalPages = totalPages; // Add total pages to locals for pagination
-            res.locals.currentPage = page; // Set current page to locals for pagination
 
         } catch (err) {
             console.error('Error fetching notifications:', err);
             res.locals.notificationCount = 0; // Default to 0 if there's an error
             res.locals.notifications = []; // Default to an empty array if there's an error
             res.locals.unreadCount = 0; // Default to 0 if there's an error
-            res.locals.totalPages = 0; // Default total pages to 0 if there's an error
-            res.locals.currentPage = 1; // Default to the first page
+
         }
     } else {
         res.locals.notificationCount = 0; // Default to 0 if no user is logged in
         res.locals.notifications = []; // Default to an empty array if no user is logged in
         res.locals.unreadCount = 0; // Default to 0 if no user is logged in
-        res.locals.totalPages = 0; // Default total pages to 0 if no user is logged in
-        res.locals.currentPage = 1; // Default to the first page
+
     }
     next(); // Proceed to the next middleware or route handler
 });
@@ -384,22 +375,27 @@ app.post('/notifications/read', async (req, res) => {
 
 
 
-  app.get('/notifications', (req, res) => {
-    const page = parseInt(req.query.page) || 1;
-    const limit = 10; // Number of notifications per page
-    const skip = (page - 1) * limit;
-  
-    Notification.find()
-      .skip(skip)
-      .limit(limit)
-      .then(notifications => {
+  app.get('/notifications', async (req, res) => {
+    const limit = parseInt(req.query.limit) || 10;
+    const skip = parseInt(req.query.skip) || 0;
+    const user = req.session.user;
+    try {
+ 
+            const notifications = await Notification.find({
+                $or: [
+                    { toid: user._id }, 
+                    { toid: 'all' }
+                ]
+            })
+            .sort({ createdAt: -1 })
+            .skip(skip)
+            .limit(limit);
+            
         res.json({ notifications });
-      })
-      .catch(err => {
-        res.status(500).json({ error: 'An error occurred while fetching notifications.' });
-      });
-  });
-  
+    } catch (error) {
+        res.status(500).send("Error fetching notifications");
+    }
+});
   
 
 
@@ -644,10 +640,10 @@ app.get("/messages", async (req, res) => {
         let chatuser; // Declare chatuser variable here
 
         if (type === "manager") {
-            chatuser = await User.find({ roll: "manager" });
+            chatuser = await User.find({ roll: "manager", _id: { $ne: user._id }  });
             
         }else if (type === "admin") {
-            chatuser = await User.find({ roll: "superadmin" });
+            chatuser = await User.find({ roll: "superadmin", _id: { $ne: user._id }  });
         } else {
             chatuser = await Driver.find()
                 .populate('truckinfo')

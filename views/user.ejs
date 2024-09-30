@@ -18,6 +18,16 @@
   content: 'search';
   top: 0px;
 }
+.dataTables_wrapper .dataTables_paginate .paginate_button.current{
+  color: white !important;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button.current, .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover{
+  color: white !important;
+}
+ .dataTables_wrapper .dataTables_paginate .paginate_button.disabled:hover{
+  color: white !important;
+
+}
 @media (min-width: 682px) and (max-width: 1199px) {
   .dataTables_filter {
     top: 90px;
@@ -35,7 +45,6 @@ justify-content: center !important;
     }
 
 }
-
 
 @media (min-width: 575px) and (max-width: 681px) {
     .dataTables_filter {
@@ -297,7 +306,7 @@ left: 27%;
                         <form action="adduser" method="post"  enctype="multipart/form-data" class="submitform">
 
                             <div class="row">
-                                <div class="col-md-2">
+                                <div class="col-lg-2">
                                     <div class="form-group input-container mb-4">
                                         <img src="imges/camera 1.png" alt="" class="input-icon" style="left: 23px;">
                                         <label for="firstname" class="input-label">Profile Image<span class="text-danger"> *</span></label><br />
@@ -306,7 +315,7 @@ left: 27%;
                                     </div>
                                 </div>
 
-                                <div class="col-md-3">
+                                <div class="col-lg-3">
                                     <div class="form-group input-container mb-4">
                                         <img src="imges/user (1) 1.png" alt="" class="input-icon">
                                         <label for="clientname" class="input-label">First Name<span class="text-danger"> *</span></label><br />
@@ -314,7 +323,7 @@ left: 27%;
                                             placeholder="Enter First Name" required>
                                     </div>
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-lg-3">
                                     <div class="form-group input-container mb-4">
                                         <img src="imges/user (1) 1.png" alt="" class="input-icon">
                                         <label for="tripid" class="input-label">Last Name<span class="text-danger"> *</span></label><br />
@@ -322,7 +331,7 @@ left: 27%;
                                             placeholder="Enter  Last Name" required>
                                     </div>
                                 </div>
-                                <div class="col-md-4 ">
+                                <div class="col-lg-4 ">
                                     <div class="form-group input-container mb-4">
                                         <img src="imges/image 2 (1).png" alt="" class="input-icon" style="left: 20px;">
                                          <label for="phonenumber" class="input-label" >Phone Number<span class="text-danger"> *</span></label><br />
@@ -337,7 +346,7 @@ left: 27%;
                             </div>
 
                             <div class="row">
-                                <div class="col-md-4">
+                                <div class="col-lg-4">
 
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/mail 1.png" alt="" class="input-icon">
@@ -345,7 +354,7 @@ left: 27%;
                                      <input type="email" class="col-12 form-input" id="emial" name="email" required placeholder="Enter e-mail">
                                  </div>
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-lg-4">
          
                                  <div class="form-group input-container mb-2">
                                      <img src="imges/Lock.png" alt="" class="input-icon">
@@ -356,7 +365,7 @@ left: 27%;
          
                                   </div>
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-lg-4">
                                     <div class="form-group input-container mb-4">
                                         <i class="ri-map-pin-line input-icon" style="top:67%"></i>
                                         <label for="tripid" class="input-label">Address<span class="text-danger"> *</span></label><br />

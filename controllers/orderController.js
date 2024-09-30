@@ -105,7 +105,8 @@ const addorder = async (req, res) => {
                 appointmenttime: appointmentTimes[index],
                 stopdatetime: stopDatetimes[index],
                 customername: customername[index],
-                notes: notes[index]
+                notes: notes[index],
+                status:0
             }));
 
 

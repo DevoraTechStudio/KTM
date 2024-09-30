@@ -14,7 +14,7 @@
                         <div class="offcanvas-header">
                           <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
                         </div>
-                        <div class="offcanvas-body">
+                        <div class="offcanvas-body mb-3">
                             <div class=" " style="height: 100%;">
                                 <div class=" " style="padding: 10px 14px;">
                                     <div class="dashboard-logo" style="margin-left: 0px;">
@@ -83,7 +83,12 @@
                                 </div>
                                 <div class="security mt-3 align-self-end  ">
                                     <div class="d-flex " style="padding: 40px 30px 0px 30px; ">  <div>
-                                            <img src="imges/image 13.png" alt="" class="img-fluid">
+                                        <% if (user.profileimg) { %>
+                                            <img src="uploads/<%= user.profileimg %>" alt="User Image" class="img-fluid icons" style="height: 60px; width: 60px; border-radius: 50%;">
+                                          <% } else { %>
+                                            <img src="imges/b09646da213a1899981cdef1c2602dd9.png" alt="Default Image" class="img-fluid icons" style="height: 60px; width: 60px; border-radius: 50%;">
+                                          <% } %>
+                              
                                         </div>
                                         <div class="me-3"> 
                                             <h6><%= user.firstname %></h6>
@@ -95,10 +100,14 @@
                       padding: 10px 30px 0px 30px;">
                                         <div class="d-flex log-out mb-3 pt-3 ps-2">
                                             <img src="imges/log-out (1) 1.png" alt="">
-                                            <p><a href="/logout">Log Out</a></p>
+                                            <p class="mb-0"><a href="/logout">Log Out</a></p>
                                         </div>
                                     </div>
                                 </div>
+
+
+
+
                             </div>
                         </div>
                       </div>

@@ -84,7 +84,8 @@ const proofofdelivery = async (req, res) => {
             checkouttime,
             contactname: req.body.contactname,
             conatctphone: req.body.conatctphone,
-            contactemail: req.body.contactemail
+            contactemail: req.body.contactemail,
+            status:1
         };
 
         const trips = await trip.findOne({
@@ -92,6 +93,9 @@ const proofofdelivery = async (req, res) => {
             drivername: driverid,
             'stops._id': deliveryaddressid
         });
+
+        // Check if the trip was found
+ 
         const stop = trips.stops.find(stop => stop._id.toString() === deliveryaddressid);
 
       
@@ -117,6 +121,19 @@ const proofofdelivery = async (req, res) => {
         if (!updatedTrip) {
             return res.status(200).json({ success: false, message: 'Proof not submitted' });
         }
+        if (updatedTrip) {
+            // Check if all stops have status 1
+            const allStopsCompleted = updatedTrip.stops.every(stop => stop.status == 1);
+            if (allStopsCompleted) {
+                await trip.findOneAndUpdate(
+                  { _id: updatedTrip._id }, // Match the trip by its ID
+                  { $set: { tripstatus: 2 } }, // Update tripstatus to 2
+                  { new: true } // Return the updated document
+                );
+          }
+        
+           }
+
 
         const lumperfeeData = {
             lumperfee: savedFilenames[2] || req.body.lumperfeephoto
@@ -133,7 +150,8 @@ const proofofdelivery = async (req, res) => {
             { $push: { lumperfee: lumperfeeData } }
         );
 
-      
+   
+        
     // Ensure the uploads folder exists
     const uploadsDir = path.join(__dirname, '..', 'uploads');
     if (!fs.existsSync(uploadsDir)) {
