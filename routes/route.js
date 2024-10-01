@@ -34,6 +34,7 @@ const {leave} = require('../api/leave');
 const {chatlist} = require('../api/chatlist');
 const {financial} = require('../api/financial');
 const {confirmemail,createnewpassword} = require('../api/createnewpassword');
+const {notifactionapi} = require('../api/notifactionapi');
 
 
 // dashboard 
@@ -145,6 +146,7 @@ router.post('/chatlist', chatlist);
 router.post('/financial', financial);
 router.post('/confirmemail', confirmemail);
 router.post('/createnewpassword', createnewpassword);
+router.post('/notifactionapi', notifactionapi);
 
 
 module.exports = router;

@@ -8,6 +8,7 @@ const uploadfile = require('./funcation/uploadfile');
 const jsonformate = require('./funcation/jsonformate'); 
 const pdftoimg = require('./funcation/pdftoimg'); 
 const { createZip } = require('./funcation/expportzip'); 
+const Notification = require('../model/Notifications');
 const path = require("path");
 const xlsx = require('xlsx');
 const { exit } = require('process');
@@ -18,7 +19,7 @@ const fields = [
 ];
 const destinationpath = path.join(__dirname, '../uploads');
 
-const upload = uploadfile(fields,destinationpath);
+const upload = uploadfile(fields,destinationpath); 
 
 
 //  creat trip
@@ -166,8 +167,33 @@ tripstatus:0,
             // Add other fields as needed
         });
         // Save the trailer data to the database
-        const Order = await newtrip.save();
-  
+   // Save the new trip
+const newOrder = await newtrip.save();      
+
+// Populate the necessary fields
+const populatedOrder = await trip.findById(newOrder._id) // Assuming Trip is your Mongoose model
+                                   .populate('drivername') // Populate drivername
+                                   .populate('manager') // Populate manager
+                                   .exec();
+
+// Check if the populated order exists
+if (populatedOrder) {
+    const notificationMessage = `You Have New Trip`;
+
+    // Create a new Notification
+    const notifications = new Notification({
+        fromid: populatedOrder.manager._id, 
+        fromidname: populatedOrder.manager.firstname, 
+        toid: populatedOrder.drivername._id,
+        message: notificationMessage,
+        type: 'TripCreat',
+        fromidimg: populatedOrder.drivername.driverimg,
+        read: 'false'
+    });
+
+    // Save the notification
+    await notifications.save();
+}
         // Respond with success message
         req.session.message = 'Order created successfully';
         res.redirect('/creatorder');

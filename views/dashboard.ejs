@@ -255,7 +255,7 @@
                     <div class="
                     table-responsive mt-3" style="scrollbar-color: rgba(1, 98, 177, 1) rgba(1, 98, 177, 0.1);
   scrollbar-width: thin; ">
-                        <table id="driversTable" class="table table-striped  table-bordered">
+                        <table id="" class="table table-striped  table-bordered">
                             <thead>
                                 <tr style="background: rgba(250, 250, 250, 1);
 ">
@@ -533,7 +533,7 @@
                                         <%= trip.drivername && trip.drivername.lastname ? trip.drivername.lastname : '' %>
                                       </td>
                                     <td>$<%= trip.productrate %></td>
-                                    <td >
+                                    <td>
                                         <% trip.stops.forEach((stop, index) => { %>
                                             
                                             <% if (stop.stoptype === 'pickup') { %>
@@ -559,9 +559,11 @@
                                         <% }) %>
                                     </td>
 
-                                    <td><div style="width: 200px;">
+                                    <td>
+                                        <div style="width: 200px;">
                                         <%= formatDate(trip.tripstartdate) %> - <%= formatDate(trip.tripenddate) %>
-                                    </div></td>
+                                    </div>
+                                </td>
 
                                     <!-- pending = 0
                                      En Route = 1
@@ -674,7 +676,7 @@
                                               </div>
                                             </div>
                                           </div>
-                                        </div>
+                                    </div>
                                 </tr>
                         
                                 <% }) %>

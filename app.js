@@ -916,6 +916,7 @@ app.post('/chatlist', route);
 app.post('/financial', route);
 app.post('/confirmemail', route);
 app.post('/createnewpassword', route);
+app.post('/notifactionapi', route);
 
 
 

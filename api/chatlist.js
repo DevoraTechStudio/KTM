@@ -61,7 +61,8 @@ for (let user of chatuser) {
       userId2: conversationId2,
       lastMessage: lastMessage ? lastMessage.message : "No messages",  // Last message content
       lastMessageTime: lastMessage ? lastMessage.timestamp : null,     // Last message timestamp
-      lastMessageAttachment: lastMessage ? lastMessage.attachment : null // Last message attachment
+      lastMessageAttachment: lastMessage ? lastMessage.attachment : null, // Last message attachment
+      lastMessageread: lastMessage ? lastMessage.read : null // Last message attachment
   };
 
   // Add the message details to the array

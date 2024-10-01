@@ -5,6 +5,7 @@ const moment = require('moment');
 const PDFDocument = require('pdfkit');
 const path = require("path");
 const base64Img = require('base64-img');
+const Notification = require('../model/Notifications');
 const fs = require('fs');
 const formatDate = (date) => {
     const d = new Date(date);
@@ -113,26 +114,49 @@ const proofofdelivery = async (req, res) => {
         };
 
         const updatedTrip = await trip.findOneAndUpdate(
-            { _id: tripid, drivername: driverid, 'stops._id': deliveryaddressid },
-            { $set: { 'stops.$': updatedStop } },
-            { new: true }
-        );
+            { _id: tripid, drivername: driverid, 'stops._id': deliveryaddressid }, // Match by trip ID, driver ID, and stop ID
+            { $set: { 'stops.$': updatedStop } }, // Update the specific stop
+            { new: true } // Return the updated document
+          )
+          .populate('drivername') // Populate clientname
+          .populate('manager') // Populate manager
+          .exec(); // Execute the query
+          
 
         if (!updatedTrip) {
             return res.status(200).json({ success: false, message: 'Proof not submitted' });
         }
         if (updatedTrip) {
-            // Check if all stops have status 1
-            const allStopsCompleted = updatedTrip.stops.every(stop => stop.status == 1);
-            if (allStopsCompleted) {
-                await trip.findOneAndUpdate(
-                  { _id: updatedTrip._id }, // Match the trip by its ID
-                  { $set: { tripstatus: 2 } }, // Update tripstatus to 2
-                  { new: true } // Return the updated document
-                );
+            // Filter stops to only include those with stoptype 'delivery'
+            const deliveryStops = updatedTrip.stops.filter(stop => stop.stoptype == 'delivery');
+          
+            // Check if all 'delivery' stops have status 1
+            const allDeliveryStopsCompleted = deliveryStops.every(stop => stop.status == 1);
+          
+            if (allDeliveryStopsCompleted) {
+              await trip.findOneAndUpdate(
+                { _id: updatedTrip._id }, // Match the trip by its ID
+                { $set: { tripstatus: 2 } }, // Update tripstatus to 2
+                { new: true } // Return the updated document
+              );
+            }
+
+            if(allDeliveryStopsCompleted){
+                const notificationMessage = `Trip ${updatedTrip.uniquetripid} Complete`
+    
+                const Notifications = new Notification({
+             fromid : updatedTrip.drivername._id, 
+             fromidname :updatedTrip.drivername.firstname, 
+             toid :  updatedTrip.manager._id,
+             message :notificationMessage,
+             type : 'tripcomplet',
+              fromidimg :updatedTrip.drivername.driverimg,
+              read: 'false'
+                });
+                  await Notifications.save();
+              }
+              
           }
-        
-           }
 
 
         const lumperfeeData = {
