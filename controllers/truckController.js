@@ -174,7 +174,7 @@ const updatetruck = async (req, res) => {
 
         if (truckfmsca) {
             updatedFields.truckfmsca = getFileName(req.body.existingtruckfmsca, truckfmsca);
-        }
+        } 
         if (truckiftalicense) {
             updatedFields.truckiftalicense = getFileName(req.body.existingtruckiftalicense, truckiftalicense);
         }

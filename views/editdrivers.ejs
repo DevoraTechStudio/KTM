@@ -10,9 +10,12 @@
 
 }
 #user span, #user i{ 
-  color: var(--white-color); 
+  color: var(--white-color);  
 }
-
+.input-icon {
+    left: 10px;
+      transform: translateY(0%);
+    top: 50px;}
 </style>
 <%- include('sidebar') %>
       
@@ -68,9 +71,9 @@
 
                     
                     <label for="Model" class="input-label">Email <span class="text-danger"> *</span></label><br />
-                    <input 
- type="email" class="col-12 form-input" id="VIN" name="email"
-                        placeholder="Enter Email"  value="<%= editdrivers.email %>">
+                    <input type="email" class="col-12 form-input" id="VIN" name="exemail"
+                        placeholder="<%= editdrivers.email %>"  value="">
+                        <input type="hidden" class="col-12 form-input" id="emial" name="email"  placeholder="Enter e-mail" value="<%= editdrivers.email %>" > 
                 </div>
             </div>
          

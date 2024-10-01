@@ -19,7 +19,7 @@ const fields = [
     { name: 'insurance', maxCount: 1 },
     { name: 'drugtest', maxCount: 1 },
     { name: 'driverfrontside', maxCount: 1 },
-    { name: 'driverbackside', maxCount: 1 },
+    { name: 'driverbackside', maxCount: 1 }, 
     { name: 'dotmedical', maxCount: 1 },
     { name: 'substances', maxCount: 1 },
     { name: 'driverimg', maxCount: 1 },
@@ -238,16 +238,32 @@ const updatedriver = async (req, res) => {
             }
 
             // Extract fields from req.body and req.files
-            const { firstname,lastname,countery,phonenumber,email,password,driveraddress,driverbirthdate,driverhiredate,leaseagreementexpiry,rulesandregulationexpiry,insuranceexpiry,drugtestexpiry,driverfrontsideexpiry,driverbacksideexpiry,dotmedicalexpiry,substancesexpiry,id,truckinfo,trailerinfo,existingtruckinfo,existingtrailerinfo,} = req.body;
+            const { firstname,lastname,countery,phonenumber,email,exemail,password,driveraddress,driverbirthdate,driverhiredate,leaseagreementexpiry,rulesandregulationexpiry,insuranceexpiry,drugtestexpiry,driverfrontsideexpiry,driverbacksideexpiry,dotmedicalexpiry,substancesexpiry,id,truckinfo,trailerinfo,existingtruckinfo,existingtrailerinfo,} = req.body;
             // const { trailerregistration, trailerinsurance} = req.files;
             const {leaseagreement,rulesandregulation, insurance,drugtest,driverfrontside,driverbackside,dotmedical,substances,driverimg} = req.files;
+
+            let emailToStore = email;
+
+            // Check if exemail is provided and if it's already in use by another user
+            if (exemail) {
+              const existingUser = await Driver.findOne({ email: exemail });
+              if (existingUser) {
+                // If exemail exists, show an error and prevent updating
+                req.session.error = 'This email already exists. Please use another email.';
+                return res.redirect(`/driver`); // Adjust redirection URL if needed
+              } else {
+                // If exemail does not exist, use it for the update
+                emailToStore = exemail;
+              }
+            }
+
 
             const updatedFields = {
                 firstname,
         lastname,
         countery,
         phonenumber,
-        email,
+        email:emailToStore,
         password,
         driveraddress,
         driverbirthdate,
@@ -269,7 +285,7 @@ const updatedriver = async (req, res) => {
         const getFileName = (existingFile, newFile) => {
             return newFile ? newFile[0].filename : existingFile;
         };
-
+ 
          // Update only if new file is uploaded
          if (leaseagreement) {
             updatedFields.leaseagreement = getFileName(req.body.existingleaseagreement, leaseagreement);

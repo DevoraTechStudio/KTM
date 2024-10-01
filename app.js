@@ -34,7 +34,7 @@ const session = require("express-session");
 const cookieParser = require("cookie-parser");
 const md5 = require('md5');
 // const dbURI = 'mongodb+srv://nikulv:nikul123@cluster0.3sauc9h.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0';
-const dbURI = 'mongodb://18.118.188.212:3005/test';
+const dbURI = 'mongodb://18.118.188.212:3005/ktm';
 // mongoose.connect('mongodb://18.118.188.212:3005/myDatabase', {
 //     useNewUrlParser: true,
 //     useUnifiedTopology: true,
@@ -572,7 +572,7 @@ app.get("/deliveries", async (req, res) => {
         res.render("deliveries", { user ,trips,message,error});
     } else {
         res.redirect("/"); 
-    }
+    } 
 });
 
 // deleveries
