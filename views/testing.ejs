@@ -1,1 +1,69 @@
-<embed src="uploads/tenderimg-1725621815586.pdf" type="application/pdf" width="300px" height="300px">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Thumbnails</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <style>
+        .thumbnail {
+            display: block;
+            margin-top: 10px;
+            width: 200px; /* Adjust the size as needed */
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <a class="pdf-link" href="uploads/tenderimg-1727859617878.pdf" target="_blank">
+        <img src="images/pdficone.png" alt="PDF Icon" class="me-3" style="width: 25px; height: 30px;">
+    </a>
+    <img class="thumbnail" alt="PDF Thumbnail" />
+
+    <a class="pdf-link" href="uploads/tenderimg-1727860452198.pdf" target="_blank">
+        <img src="images/pdficone.png" alt="PDF Icon" class="me-3" style="width: 25px; height: 30px;">
+    </a>
+    <img class="thumbnail" alt="PDF Thumbnail" />
+
+    <script>
+        // Function to generate PDF thumbnail
+        async function generatePdfThumbnail(pdfUrl, thumbnailElement) {
+            try {
+                // Fetch the PDF as an ArrayBuffer
+                const response = await fetch(pdfUrl);
+                const pdfData = await response.arrayBuffer();
+
+                const pdf = await pdfjsLib.getDocument({ data: pdfData }).promise; // Load the PDF
+                const page = await pdf.getPage(1); // Get the first page
+
+                const viewport = page.getViewport({ scale: 1 });
+                const canvas = document.createElement('canvas');
+                const context = canvas.getContext('2d');
+                canvas.height = viewport.height;
+                canvas.width = viewport.width;
+
+                await page.render({ canvasContext: context, viewport: viewport }).promise;
+
+                // Convert the canvas to an image blob
+                canvas.toBlob((blob) => {
+                    const url = URL.createObjectURL(blob);
+                    thumbnailElement.src = url; // Set the image source to the blob URL
+                }, 'image/png');
+            } catch (error) {
+                console.error('Error generating PDF thumbnail:', error);
+            }
+        }
+
+        // Document load event
+        document.addEventListener('DOMContentLoaded', () => {
+            const pdfLinks = document.querySelectorAll('.pdf-link'); // Get all PDF links
+
+            pdfLinks.forEach((link, index) => {
+                const pdfUrl = link.getAttribute('href'); // Get the PDF URL
+                const thumbnailElement = document.querySelectorAll('.thumbnail')[index]; // Get the corresponding thumbnail element
+                generatePdfThumbnail(pdfUrl, thumbnailElement); // Generate the thumbnail for each PDF
+            });
+        });
+    </script>
+</body>
+</html>

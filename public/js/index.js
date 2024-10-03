@@ -10,6 +10,9 @@
 // });
 
  
+// genrat pdf thumbnail
+  // Set the workerSrc for pdf.js
+
 
 
 

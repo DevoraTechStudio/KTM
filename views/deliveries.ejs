@@ -326,8 +326,9 @@
                                                                             
                                                                                                     if (ext === 'pdf') { %>
                                                                                                        <div class="d-flex align-items-center">
-                                                                                                         <a href="uploads/<%= tenderimg.tenderimg %>" target="_blank"> <img src="imges/pdficone.png" alt="PDF Icon" class="me-3" style="width: 25px; height: 30px;"></a>
+                                                                                                         <a  class="pdf-link" href="uploads/<%= tenderimg.tenderimg %>" target="_blank" > <img class="thumbnail" src="imges/pdficone.png" alt="PDF Icon" class="me-3" style=" height: 120px;     object-fit: contain;"></a>
                                                                                                          <p><%= tenderimg.tenderimg %></p>
+                                                                                                        
                                                                                                         </div>
                                                                                                     <% } else if (['jpg', 'jpeg', 'png'].includes(ext)) { %>
                                                                                                         <a href="uploads/<%= tenderimg.tenderimg %>" target="_blank"> <img src="uploads/<%= tenderimg.tenderimg %>" alt="" class="img-fluid round-icone" style=" height: 120px;     object-fit: contain;"></a>
@@ -412,7 +413,7 @@
                                                                             
                                                                                                     if (ext === 'pdf') { %>
                                                                                                        <div class="d-flex align-items-center">
-                                                                                                         <a href="uploads/<%= deliveryproof.deliveryproof %>" target="_blank"> <img src="imges/pdficone.png" alt="PDF Icon" class="me-3" style="width: 25px; height: 30px;"></a>
+                                                                                                        <a  class="pdf-link" href="uploads/<%= deliveryproof.deliveryproof %>" target="_blank" > <img class="thumbnail" src="imges/pdficone.png" alt="PDF Icon" class="me-3" style=" height: 120px;     object-fit: contain;"></a>
                                                                                                          <p><%= deliveryproof.deliveryproof %></p>
                                                                                                         </div>
                                                                                                     <% } else if (['jpg', 'jpeg', 'png'].includes(ext)) { %>
@@ -507,7 +508,7 @@
                                                                             
                                                                                                     if (ext === 'pdf') { %>
                                                                                                        <div class="d-flex align-items-center">
-                                                                                                         <a href="uploads/<%= lumperfee.lumperfee %>" target="_blank"> <img src="imges/pdficone.png" alt="PDF Icon" class="me-3" style="width: 25px; height: 30px;"></a>
+                                                                                                        <a  class="pdf-link" href="uploads/<%= lumperfee.lumperfee %>" target="_blank" > <img class="thumbnail" src="imges/pdficone.png" alt="PDF Icon" class="me-3" style=" height: 120px;     object-fit: contain;"></a>
                                                                                                          <p><%= lumperfee.lumperfee %></p>
                                                                                                         </div>
                                                                                                     <% } else if (['jpg', 'jpeg', 'png'].includes(ext)) { %>
@@ -667,7 +668,7 @@
                 scrollbar-width: thin;" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
 
                                                     <div class="mt-3">
-                                                        <h6 class="fw-bold">Tender Confirmation</h6>
+                                                        <h6 class="fw-bold ms-3">Tender Confirmation</h6>
                                                         <div class="row align-items-center ">
                                                             <div class="col-sm-2">
                                                                 <form class="uploadForm submitform" data-form-id="form1"
@@ -700,7 +701,7 @@
 
 
                                                     <div class="mt-3">
-                                                        <h6 class="fw-bold">Proof of Delivery</h6>
+                                                        <h6 class="fw-bold ms-3">Proof of Delivery</h6>
                                                         <div class="row align-items-center ">
                                                             <div class="col-sm-2">
                                                                 <form class="uploadForm submitform" data-form-id="form2"
@@ -729,7 +730,7 @@
                                                     </div>
 
                                                     <div class="mt-3">
-                                                        <h6 class="fw-bold">Lumper Fee</h6>
+                                                        <h6 class="fw-bold ms-3">Lumper Fee</h6>
                                                         <div class="row align-items-center ">
                                                             <div class="col-sm-2">
                                                                 <form class="uploadForm submitform" data-form-id="form3"
@@ -760,7 +761,7 @@
 
 
                                                     <div class="mt-3">
-                                                        <h6 class="fw-bold">Extra Documents</h6>
+                                                        <h6 class="fw-bold ms-3">Extra Documents</h6>
                                                         <div class="row align-items-center ">
                                                             <div class="col-sm-2">
                                                                 <form class="uploadForm submitform" data-form-id="form4"
@@ -937,9 +938,18 @@
                                     </html>
 
                                     <%- include('footer') %>
-                                    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.min.js"></script>
+                                  
                                     <script>
                      
+
+
+
+
+
+
+
+
+
 // Manually handle closing the modal and removing the backdrop
 const imageModal = new bootstrap.Modal(document.getElementById('imageModal'));
 
@@ -1118,28 +1128,32 @@ function generatePdfThumbnail(pdfPath, index) {
                                             let iconPath = 'uploads/' + tenderimg.tenderimg; // Default to the actual image
                                             let iconSize = ''; // Default size
                                             let invoiceicone = ''; // Default size 
-
+                                            let  iconclass ="";
+                                            let  thumbnail ="";
                                             // Set icon path and size based on file extension
                                             if (ext === 'pdf') {
-                                                iconPath = 'imges/pdficone.png';
-                                            iconSize = 'width:68px; height: 50px';
-                                            invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
+                                            iconPath = '';
+                                        iconSize = '';
+                                        iconclass = 'pdf-link';
+                                         thumbnail ="thumbnail";
+                                      invoiceicone = '';
 
-                                            // const pdfPath = 'uploads/' + tenderimg.tenderimg;
-                                            // generatePdfThumbnail(pdfPath, index); // Generate thumbnail for the PDF
                                   } else if (['doc', 'docx'].includes(ext)) {
                                             iconPath = 'imges/docicone.png';
-                                            iconSize = 'width: 68px; height: 55px;'; // Set specific size for doc icons
+                                            iconSize = 'width: 47px; height: 51px; margin: auto;'; // Set specific size for doc icons
                                             invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
                                             } else if (['xml', 'xlsx', 'xls'].includes(ext)) { 
                                             iconPath = 'imges/xmlicone.png';
-                                            iconSize = 'width: 68px; height: 55px;'; // Set specific size for XML icons
+                                            iconSize = 'width: 47px; height: 51px; margin: auto;'; // Set specific size for XML icons
                                             invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
                                             }
                                             const dropdownHtml = `
-                                            <div class=" position-relative   document-proof" style="width: 110px; height: 120px; margin-right: 40px;">
+                                            <div class=" position-relative   document-proof" style="width: 110px; height: 120px; margin-right: 30px;">
                                             <div id="tenderimg-${index}" class="row tenderimg px-0">
-                                            <img src="${iconPath}" alt="File Icon"  style=" margin: auto;  ${iconSize}">
+                                              <a class="${iconclass}" href="uploads/${tenderimg.tenderimg}" target="_blank" style="margin: auto;">
+                                                <img class="${thumbnail}" alt="PDF Thumbnail" src="${iconPath}" style="   ${iconSize}" />
+                                             </a>
+    
                                             </div>
                                             <div class="dropdown position-absolute top-0 end-0 mt-2">
                                             <img src="imges/3dot.png" alt="" style="width: 20px; height: 20px;" class="dropdown-toggle me-2"  type="button" id="dropdownMenuButton${index}" data-bs-toggle="dropdown" aria-expanded="false">
@@ -1161,10 +1175,11 @@ function generatePdfThumbnail(pdfPath, index) {
                                                                        <div class="proofbox d-flex align-items-center">
                                                                           <h6>Tender Confirmation </h6>
                                                                              <form action="" class="ms-2" >
-                                                                                <input type="checkbox" name="tenderConf${index}" class="inputcheckbox" data-image="tenderConfImg${index}" data-image-src="${iconPath}" add-form="${tenderimg.tenderimg}" tripid="${tripid}" onclick="checkboxfunaction('tenderConfImg${index}')">
+                                                                                <input type="checkbox" name="tenderConf${index}" class="inputcheckbox " data-image="tenderConfImg${index}" data-image-src="${iconPath}" add-form="${tenderimg.tenderimg}" tripid="${tripid}" onclick="checkboxfunaction('tenderConfImg${index}')">
                                                                              </form>
                                                                        </div> 
-                                                                           <a href="uploads/${tenderimg.tenderimg}" class="image-link" data-image="tenderConfImg${index}"><img src="${iconPath}"  alt=""style="${invoiceicone}"></a>  
+                                                                           <a href="uploads/${tenderimg.tenderimg}" class="image-link  ${iconclass}  pdf-link" data-image="tenderConfImg${index}">
+                                                                            <img class="${thumbnail}" src="${iconPath}"  alt=""style="${invoiceicone}"></a>  
                                                                    </div>                                                                                                              
                                               
                                                                             `;
@@ -1179,24 +1194,30 @@ function generatePdfThumbnail(pdfPath, index) {
                                             let iconPath = 'uploads/' + deliveryproof.deliveryproof; // Default to the actual image
                                             let iconSize = ''; // Default size
                                             let invoiceicone = '';
+                                            let  iconclass ="";
+                                            let  thumbnail ="";
                                             // Set icon path and size based on file extension
                                             if (ext === 'pdf') {
-                                            iconPath = 'imges/pdficone.png';
-                                            iconSize = 'width: 68px; height: 55px;';
-                                            invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
+                                             iconPath = '';
+                                        iconSize = '';
+                                        iconclass = 'pdf-link';
+                                         thumbnail ="thumbnail";
+                                      invoiceicone = '';
                                             } else if (['doc', 'docx'].includes(ext)) {
                                             iconPath = 'imges/docicone.png';
-                                            iconSize = 'width: 68px; height: 55px;'; // Set specific size for doc icons
+                                            iconSize = 'width: 47px; height: 51px; margin: auto;'; // Set specific size for doc icons
                                             invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
                                             } else if (['xml', 'xlsx', 'xls'].includes(ext)) {
                                             iconPath = 'imges/xmlicone.png';
-                                            iconSize = 'width: 68px; height: 55px;'; // Set specific size for XML icons
+                                            iconSize = 'width: 47px; height: 51px; margin: auto;'; // Set specific size for XML icons
                                             invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
                                             }
                                             const proofdropdownHtml = `
-                                            <div class="col-sm-3 position-relative   document-proof" style="width: 110px; height: 120px; margin-right: 40px;">
+                                            <div class="col-sm-3 position-relative   document-proof" style="width: 110px; height: 120px; margin-right: 30px;">
                                             <div id="tenderimg-${index}" class="row tenderimg px-0">
-                                            <img src="${iconPath}" alt="File Icon"  style=" margin: auto;  ${iconSize}">
+                                             <a class="${iconclass}" href="uploads/${deliveryproof.deliveryproof}" target="_blank" style="margin: auto;">
+                                                <img class="${thumbnail}" alt="PDF Thumbnail" src="${iconPath}" style="   ${iconSize}" />
+                                             </a>
                                             </div>
                                             <div class="dropdown position-absolute top-0 end-0 mt-2">
                                             <img src="imges/3dot.png" alt="" style="width: 20px; height: 20px;" class="dropdown-toggle me-2"  type="button" id="dropdownMenuButton${index}" data-bs-toggle="dropdown" aria-expanded="false">
@@ -1219,10 +1240,11 @@ function generatePdfThumbnail(pdfPath, index) {
                                                                        <div class="proofbox d-flex align-items-center">
                                                                           <h6>Proof Of Delivery</h6>
                                                                              <form action="" class="ms-2">
-                                                                                <input type="checkbox" name="proofdelivery${index}" class="inputcheckbox" data-image="proofdeliveryImg${index}" data-image-src="${iconPath}" add-form="${deliveryproof.deliveryproof}" tripid="${tripid}" onclick="checkboxfunaction('proofdeliveryImg${index}')">
+                                                                                <input type="checkbox" name="proofdelivery${index}" class="inputcheckbox " data-image="proofdeliveryImg${index}" data-image-src="${iconPath}" add-form="${deliveryproof.deliveryproof}" tripid="${tripid}" onclick="checkboxfunaction('proofdeliveryImg${index}')">
                                                                              </form>
                                                                        </div> 
-                                                                           <a href="uploads/${deliveryproof.deliveryproof}" class="image-link" data-image="proofdeliveryImg${index}"><img src="${iconPath}" alt="" style="${invoiceicone}"></a>  
+                                                                           <a href="uploads/${deliveryproof.deliveryproof}" class="image-link d-none  ${iconclass}" data-image="proofdeliveryImg${index}"><img  class="${thumbnail}" src="${iconPath}" alt="" style="${invoiceicone}"></a>  
+                                                                            <a href="uploads/${deliveryproof.deliveryproof}" class="image-link  ${iconclass}" data-image="proofdeliveryImg${index}"><img class="${thumbnail}" src="${iconPath}" alt="" style="${invoiceicone}"></a>  
                                                                    </div>   
                                               
                                                                            `;
@@ -1240,24 +1262,30 @@ function generatePdfThumbnail(pdfPath, index) {
                                             let iconPath = 'uploads/' + lumperfee.lumperfee; // Default to the actual image
                                             let iconSize = ''; // Default size
                                             let invoiceicone = '';
+                                            let  iconclass ="";
+                                            let  thumbnail ="";
                                             // Set icon path and size based on file extension
                                             if (ext === 'pdf') {
-                                            iconPath = 'imges/pdficone.png';
-                                            iconSize = 'width: 68px; height: 55px;';
-                                            invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
+                                             iconPath = '';
+                                        iconSize = '';
+                                        iconclass = 'pdf-link';
+                                         thumbnail ="thumbnail";
+                                      invoiceicone = '';
                                             } else if (['doc', 'docx'].includes(ext)) {
                                             iconPath = 'imges/docicone.png';
-                                            iconSize = 'width: 68px; height: 55px;'; // Set specific size for doc icons
+                                            iconSize = 'width: 47px; height: 51px; margin: auto;'; // Set specific size for doc icons
                                             invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
                                             } else if (['xml', 'xlsx', 'xls'].includes(ext)) {
                                             iconPath = 'imges/xmlicone.png';
-                                            iconSize = 'width: 68px; height: 55px;'; // Set specific size for XML icons
+                                            iconSize = 'width: 47px; height: 51px; margin: auto;'; // Set specific size for XML icons
                                             invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
                                             }
                                             const lumperfeedropdownHtml = `
-                                            <div class="col-sm-3 position-relative   document-proof" style="width: 110px; height: 120px; margin-right: 40px;">
+                                            <div class="col-sm-3 position-relative   document-proof" style="width: 110px; height: 120px; margin-right: 30px;">
                                             <div id="tenderimg-${index}" class="row tenderimg">
-                                            <img src="${iconPath}" alt="File Icon"  style=" margin: auto;  ${iconSize}">
+                                                 <a class="${iconclass}" href="uploads/${lumperfee.lumperfee}" target="_blank" style="margin: auto;">
+                                                <img class="${thumbnail}" alt="PDF Thumbnail" src="${iconPath}" style="   ${iconSize}" />
+                                             </a>
                                             </div>
                                             <div class="dropdown position-absolute top-0 end-0 mt-2">
                                             <img src="imges/3dot.png" alt="" style="width: 20px; height: 20px;" class="dropdown-toggle me-2"  type="button" id="dropdownMenuButton${index}" data-bs-toggle="dropdown" aria-expanded="false">
@@ -1282,7 +1310,7 @@ function generatePdfThumbnail(pdfPath, index) {
                                                                                 <input type="checkbox" name="lumperrfees${index}" class="inputcheckbox" data-image="lumperrfeesImg${index}" data-image-src="${iconPath}" add-form="${lumperfee.lumperfee}" tripid="${tripid}" onclick="checkboxfunaction('lumperrfeesImg${index}')">
                                                                              </form>
                                                                        </div> 
-                                                                           <a href="uploads/${lumperfee.lumperfee}" class="image-link" data-image="lumperrfeesImg${index}"><img src="${iconPath}" alt="" style="${invoiceicone}"></a>  
+                                                                           <a href="uploads/${lumperfee.lumperfee}" class="image-link  ${iconclass}" data-image="lumperrfeesImg${index}"><img src=" class="${thumbnail}" ${iconPath}" alt="" style="${invoiceicone}"></a>  
                                                                    </div>   
 
 
@@ -1304,24 +1332,30 @@ function generatePdfThumbnail(pdfPath, index) {
                                             let iconPath = 'uploads/' + extradoc.extradoc; // Default to the actual image
                                             let iconSize = ''; // Default size
                                             let invoiceicone = '';
+                                            let  iconclass ="";
+                                            let  thumbnail ="";
                                             // Set icon path and size based on file extension
                                             if (ext === 'pdf') {
-                                            iconPath = 'imges/pdficone.png';
-                                            iconSize = 'width: 68px; height: 55px;';
-                                            invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
+                                             iconPath = '';
+                                        iconSize = '';
+                                        iconclass = 'pdf-link';
+                                         thumbnail ="thumbnail";
+                                      invoiceicone = '';
                                             } else if (['doc', 'docx'].includes(ext)) {
                                             iconPath = 'imges/docicone.png';
-                                            iconSize = 'width: 68px; height: 55px;'; // Set specific size for doc icons
+                                            iconSize = 'width: 47px; height: 51px; margin: auto;'; // Set specific size for doc icons
                                             invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
                                             } else if (['xml', 'xlsx', 'xls'].includes(ext)) {
                                             iconPath = 'imges/xmlicone.png';
-                                            iconSize = 'width: 68px; height: 55px;'; // Set specific size for XML icons
+                                            iconSize = 'width: 47px; height: 51px; margin: auto;'; // Set specific size for XML icons
                                             invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
                                             }
                                             const extradocdropdownHtml = `
-                                            <div class="col-sm-3 position-relative   document-proof" style="width: 110px; height: 120px; margin-right: 40px;">
+                                            <div class="col-sm-3 position-relative   document-proof" style="width: 110px; height: 120px; margin-right: 30px;">
                                             <div id="tenderimg-${index}" class="row tenderimg">
-                                            <img src="${iconPath}" alt="File Icon"  style=" margin: auto;  ${iconSize}">
+                                              <a class="${iconclass}" href="uploads/${extradoc.extradoc}" target="_blank" style="margin: auto;">
+                                                <img class="${thumbnail}" alt="PDF Thumbnail" src="${iconPath}" style="   ${iconSize}" />
+                                             </a>
                                             </div>
                                             <div class="dropdown position-absolute top-0 end-0 mt-2">
                                             <img src="imges/3dot.png" alt="" style="width: 20px; height: 20px;" class="dropdown-toggle me-2"  type="button" id="dropdownMenuButton${index}" data-bs-toggle="dropdown" aria-expanded="false">
@@ -1345,7 +1379,7 @@ function generatePdfThumbnail(pdfPath, index) {
                                                                                 <input type="checkbox" name="extradoc${index}" class="inputcheckbox" data-image="extradocImg${index}" data-image-src="${iconPath}" add-form="${extradoc.extradoc}" tripid="${tripid}" onclick="checkboxfunaction('extradocImg${index}')">
                                                                              </form>
                                                                        </div> 
-                                                                           <a href="uploads/${extradoc.extradoc}" class="image-link" data-image="extradocImg${index}"><img src="${iconPath}" alt="" style="${invoiceicone}"></a>  
+                                                                           <a href="uploads/${extradoc.extradoc}" class="image-link  ${iconclass}" data-image="extradocImg${index}"><img class="${thumbnail}" src="${iconPath}" alt="" style="${invoiceicone}"></a>  
                                                                    </div>
                                               
                                                                            `;
@@ -1362,24 +1396,30 @@ function generatePdfThumbnail(pdfPath, index) {
                                             let iconPath = 'uploads/' + tripexpenses.tripexpenses; // Default to the actual image
                                             let iconSize = ''; // Default size
                                             let invoiceicone = '';
+                                            let  iconclass ="";
+                                            let  thumbnail ="";
                                             // Set icon path and size based on file extension
                                             if (ext === 'pdf') {
-                                            iconPath = 'imges/pdficone.png';
-                                            iconSize = 'width: 68px; height: 55px;';
-                                            invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
+                                             iconPath = '';
+                                        iconSize = '';
+                                        iconclass = 'pdf-link';
+                                         thumbnail ="thumbnail";
+                                      invoiceicone = '';
                                             } else if (['doc', 'docx'].includes(ext)) {
                                             iconPath = 'imges/docicone.png';
-                                            iconSize = 'width: 68px; height: 55px;'; // Set specific size for doc icons
+                                            iconSize = 'width: 47px; height: 51px; margin: auto;'; // Set specific size for doc icons
                                             invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
                                             } else if (['xml', 'xlsx', 'xls'].includes(ext)) {
                                             iconPath = 'imges/xmlicone.png';
-                                            iconSize = 'width: 68px; height: 55px;'; // Set specific size for XML icons
+                                            iconSize = 'width: 47px; height: 51px; margin: auto;'; // Set specific size for XML icons
                                             invoiceicone="width: 66px;height: 82px; margin: 20px 0px;"
                                             }
                                             const tripexpensesdropdownHtml = `
-                                            <div class="col-sm-3 position-relative   document-proof" style="width: 110px; height: 120px; margin-right: 40px;">
+                                            <div class="col-sm-3 position-relative   document-proof" style="width: 110px; height: 120px; margin-right: 30px;">
                                             <div id="tenderimg-${index}" class="row tenderimg">
-                                            <img src="${iconPath}" alt="File Icon"  style=" margin: auto;  ${iconSize}">
+                                               <a class="${iconclass}" href="uploads/${tripexpenses.tripexpenses}" target="_blank" style="margin: auto;">
+                                                <img class="${thumbnail}" alt="PDF Thumbnail" src="${iconPath}" style="   ${iconSize}" />
+                                             </a>
                                             </div>
                                             <div class="dropdown position-absolute top-0 end-0 mt-2">
                                             <img src="imges/3dot.png" alt="" style="width: 20px; height: 20px;" class="dropdown-toggle me-2"  type="button" id="dropdownMenuButton${index}" data-bs-toggle="dropdown" aria-expanded="false">
@@ -1434,10 +1474,10 @@ function generatePdfThumbnail(pdfPath, index) {
                                                                        <div class="proofbox d-flex align-items-center">
                                                                           <h6>Extra Expense</h6>
                                                                              <form action="" class="ms-2">
-                                                                                <input type="checkbox" name="tripexpence${index}" class="inputcheckbox" data-image="tripexpenceImg${index}" data-image-src="${iconPath}" add-form="${tripexpenses.tripexpenses}" tripid="${tripid}" onclick="checkboxfunaction('tripexpenceImg${index}')">
+                                                                                <input type="checkbox" name="tripexpence${index}" class="inputcheckbox " data-image="tripexpenceImg${index}" data-image-src="${iconPath}" add-form="${tripexpenses.tripexpenses}" tripid="${tripid}" onclick="checkboxfunaction('tripexpenceImg${index}')">
                                                                              </form>
                                                                        </div> 
-                                                                           <a href="uploads/${tripexpenses.tripexpenses}" class="image-link" data-image="tripexpenceImg${index}"><img src="${iconPath}" alt="" style="${invoiceicone}"></a>  
+                                                                           <a href="uploads/${tripexpenses.tripexpenses}" class="image-link  ${iconclass}" data-image="tripexpenceImg${index}"><img class="${thumbnail}" src="${iconPath}" alt="" style="${invoiceicone}"></a>  
                                                                    </div>
                                                                            `;
                                             });
@@ -1588,6 +1628,7 @@ function generatePdfThumbnail(pdfPath, index) {
     tripDetailsItems.forEach(item => {
         item.addEventListener('click', function () {
             handleTripData(this);
+            refreshPdfThumbnails();
         });
     });
 
@@ -1875,15 +1916,15 @@ document.getElementById('attachment').addEventListener('change', (event) => {
                                                         chatContainer.classList.add("chat-message-left");
                                                     }
                                                     document.addEventListener("click", function(event) {
-    if (event.target.classList.contains("chat-attachment")) {
-        const modalImg = document.getElementById("modalImg");
-        modalImg.src = event.target.src; // Set the modal image to the clicked image's source
+                                                            if (event.target.classList.contains("chat-attachment")) {
+                                                                const modalImg = document.getElementById("modalImg");
+                                                                modalImg.src = event.target.src; // Set the modal image to the clicked image's source
 
-        // Show the Bootstrap modal
-        const imageModal = new bootstrap.Modal(document.getElementById('imageModal'));
-        imageModal.show();
-    }
-});
+                                                                // Show the Bootstrap modal
+                                                                const imageModal = new bootstrap.Modal(document.getElementById('imageModal'));
+                                                                imageModal.show();
+                                                            }
+                                                        });
                                                     // Append the sender image, sender name, receiver name, and time to the container
                                                     // chatContainer.appendChild(senderImage);
                                                     chatContainer.appendChild(senderName);
@@ -1914,5 +1955,63 @@ document.getElementById('attachment').addEventListener('change', (event) => {
 
 
                                                  
+
+
+
+                                            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+
+// Function to generate PDF thumbnail
+async function generatePdfThumbnail(pdfUrl, thumbnailElement) {
+    try {
+        // Fetch the PDF as an ArrayBuffer
+        const response = await fetch(pdfUrl);
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const pdfData = await response.arrayBuffer();
+
+        const pdf = await pdfjsLib.getDocument({ data: pdfData }).promise; // Load the PDF
+        const page = await pdf.getPage(1); // Get the first page
+
+        const viewport = page.getViewport({ scale: 1 });
+        const canvas = document.createElement('canvas');
+        const context = canvas.getContext('2d');
+        canvas.height = viewport.height;
+        canvas.width = viewport.width;
+
+        await page.render({ canvasContext: context, viewport: viewport }).promise;
+
+        // Convert the canvas to an image blob
+        canvas.toBlob((blob) => {
+            const url = URL.createObjectURL(blob);
+            thumbnailElement.src = url; // Set the image source to the blob URL
+        }, 'image/png');
+    } catch (error) {
+        console.error('Error generating PDF thumbnail:', error);
+        thumbnailElement.alt = 'Failed to generate thumbnail'; // Optionally set alt text
+        thumbnailElement.src = 'images/error-icon.png'; // Optionally show an error icon
+    }
+}
+
+
+
+
+ // Function to refresh PDF thumbnails
+ function refreshPdfThumbnails() {
+            const pdfLinks = document.querySelectorAll('.pdf-link');
+            pdfLinks.forEach((link, index) => {
+                const pdfUrl = link.getAttribute('href');
+                const thumbnailElement = document.querySelectorAll('.thumbnail')[index];
+                generatePdfThumbnail(pdfUrl, thumbnailElement);
+            });
+        }
+
+    
+      
+// Document load event
+document.addEventListener('DOMContentLoaded', () => {
+    refreshPdfThumbnails();
+});
+
                                                 
                                         </script>
