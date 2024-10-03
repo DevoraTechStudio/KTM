@@ -639,17 +639,24 @@ app.get("/messages", async (req, res) => {
         const type = req.query.type; 
         let chatuser; // Declare chatuser variable here
 
-        if (type === "manager") {
-            chatuser = await User.find({ roll: "manager", _id: { $ne: user._id }  });
+        // if (type === "manager") {
+        //     chatuser = await User.find({ roll: "manager", _id: { $ne: user._id }  });
             
-        }else if (type === "admin") {
-            chatuser = await User.find({ roll: "superadmin", _id: { $ne: user._id }  });
-        } else {
-            chatuser = await Driver.find()
+        // }else if (type === "admin") {
+        //     chatuser = await User.find({ roll: "superadmin", _id: { $ne: user._id }  });
+        // } else {
+        //     chatuser = await Driver.find()
+        //         .populate('truckinfo')
+        //         .populate('trailerinfo')
+        //         .exec();
+        // }
+
+            chatuser = await User.find({_id: { $ne: user._id }  });
+            drivers = await Driver.find()
                 .populate('truckinfo')
                 .populate('trailerinfo')
                 .exec();
-        }
+       
 
         const message = req.session.message;
         const error = req.session.error;
@@ -658,7 +665,7 @@ app.get("/messages", async (req, res) => {
         req.session.message = null; 
         req.session.error = null; 
 
-        res.render("messages", { user, message, error, chatuser,type,chats });
+        res.render("messages", { user, message, error, chatuser,type,chats,drivers });
     } else {
         res.redirect("/"); 
     }

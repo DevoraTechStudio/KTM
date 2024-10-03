@@ -190,9 +190,10 @@
         <li class="nav-link">
           <a href="#">
             <% if (user.profileimg) { %>
-              <img src="uploads/<%= user.profileimg %>" alt="User Image" class="img-fluid icons" style="height: 60px; width: 60px; border-radius: 50%;">
+              <img src="uploads/<%= user.profileimg %>" alt="User Image" class="img-fluid icons" style="height: 60px; width: 60px; border-radius: 50%; margin-left: -9px;     margin-bottom: 20px;
+">
             <% } else { %>
-              <img src="imges/b09646da213a1899981cdef1c2602dd9.png" alt="Default Image" class="img-fluid icons" style="height: 60px; width: 60px; border-radius: 50%;">
+              <img src="imges/b09646da213a1899981cdef1c2602dd9.png" alt="Default Image" class="img-fluid icons" style="height: 60px; width: 60px; border-radius: 50%; margin-left: -9px;     margin-bottom: 20px;">
             <% } %>
 
             <span class="text nav-text ms-3 text-dark">   <h6><%= user.firstname %></h6>
@@ -203,7 +204,7 @@
             <a href="#"  >
             <i class="fa-solid fa-arrow-right-from-bracket text-danger mx-3 "></i>
 
-          <span class="mode-text text fw-bold ">Log Out
+          <span class="mode-text text fw-bold text-dark">Log Out
 
           </span>
           </a>

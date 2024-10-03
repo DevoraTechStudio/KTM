@@ -936,6 +936,7 @@
                                     </body>
 
                                     </html>
+                                    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
 
                                     <%- include('footer') %>
                                   
@@ -1174,11 +1175,11 @@ function generatePdfThumbnail(pdfPath, index) {
                                                   <div class="col-md-12 col-6  ">
                                                                        <div class="proofbox d-flex align-items-center">
                                                                           <h6>Tender Confirmation </h6>
-                                                                             <form action="" class="ms-2" >
-                                                                                <input type="checkbox" name="tenderConf${index}" class="inputcheckbox " data-image="tenderConfImg${index}" data-image-src="${iconPath}" add-form="${tenderimg.tenderimg}" tripid="${tripid}" onclick="checkboxfunaction('tenderConfImg${index}')">
+                                                                             <form action="" href="uploads/${tenderimg.tenderimg}"  class="ms-2 ${iconclass}" >
+                                                                                <input type="checkbox" name="tenderConf${index}" class="inputcheckbox ${thumbnail}" data-image="tenderConfImg${index}" src="${iconPath}" add-form="${tenderimg.tenderimg}" tripid="${tripid}" onclick="checkboxfunaction('tenderConfImg${index}')">
                                                                              </form>
                                                                        </div> 
-                                                                           <a href="uploads/${tenderimg.tenderimg}" class="image-link  ${iconclass}  pdf-link" data-image="tenderConfImg${index}">
+                                                                           <a href="uploads/${tenderimg.tenderimg}" class="image-link  ${iconclass} " data-image="tenderConfImg${index}">
                                                                             <img class="${thumbnail}" src="${iconPath}"  alt=""style="${invoiceicone}"></a>  
                                                                    </div>                                                                                                              
                                               
@@ -1239,13 +1240,14 @@ function generatePdfThumbnail(pdfPath, index) {
                                                                      <div  class="col-md-12 col-6  ">
                                                                        <div class="proofbox d-flex align-items-center">
                                                                           <h6>Proof Of Delivery</h6>
-                                                                             <form action="" class="ms-2">
-                                                                                <input type="checkbox" name="proofdelivery${index}" class="inputcheckbox " data-image="proofdeliveryImg${index}" data-image-src="${iconPath}" add-form="${deliveryproof.deliveryproof}" tripid="${tripid}" onclick="checkboxfunaction('proofdeliveryImg${index}')">
+                                                                             <form action="" class="ms-2 ${iconclass}"  href="uploads/${deliveryproof.deliveryproof}">
+                                                                                <input type="checkbox" name="proofdelivery${index}" class="inputcheckbox ${thumbnail}" data-image="proofdeliveryImg${index}" src="${iconPath}" add-form="${deliveryproof.deliveryproof}" tripid="${tripid}" onclick="checkboxfunaction('proofdeliveryImg${index}')">
                                                                              </form>
                                                                        </div> 
-                                                                           <a href="uploads/${deliveryproof.deliveryproof}" class="image-link d-none  ${iconclass}" data-image="proofdeliveryImg${index}"><img  class="${thumbnail}" src="${iconPath}" alt="" style="${invoiceicone}"></a>  
-                                                                            <a href="uploads/${deliveryproof.deliveryproof}" class="image-link  ${iconclass}" data-image="proofdeliveryImg${index}"><img class="${thumbnail}" src="${iconPath}" alt="" style="${invoiceicone}"></a>  
-                                                                   </div>   
+                                                                           <a href="uploads/${deliveryproof.deliveryproof}" class="image-link ${iconclass}" data-image="proofdeliveryImg${index}">
+                                                                            <img  class="${thumbnail}" src="${iconPath}" alt="" style="${invoiceicone}"></a>  
+                                                                              
+                                                                           </div>   
                                               
                                                                            `;
 
@@ -1306,11 +1308,12 @@ function generatePdfThumbnail(pdfPath, index) {
                                                                       <div  class="col-md-12 col-6  ">
                                                                        <div class="proofbox d-flex align-items-center">
                                                                           <h6>Lumper Fee</h6>
-                                                                             <form action="" class="ms-2">
-                                                                                <input type="checkbox" name="lumperrfees${index}" class="inputcheckbox" data-image="lumperrfeesImg${index}" data-image-src="${iconPath}" add-form="${lumperfee.lumperfee}" tripid="${tripid}" onclick="checkboxfunaction('lumperrfeesImg${index}')">
+                                                                             <form action="" class="ms-2 ${iconclass}" href="uploads/${lumperfee.lumperfee}">
+                                                                                <input type="checkbox" name="lumperrfees${index}" class="inputcheckbox  ${thumbnail}" data-image="lumperrfeesImg${index}" src="${iconPath}" add-form="${lumperfee.lumperfee}" tripid="${tripid}" onclick="checkboxfunaction('lumperrfeesImg${index}')">
                                                                              </form>
                                                                        </div> 
-                                                                           <a href="uploads/${lumperfee.lumperfee}" class="image-link  ${iconclass}" data-image="lumperrfeesImg${index}"><img src=" class="${thumbnail}" ${iconPath}" alt="" style="${invoiceicone}"></a>  
+                                                                           <a href="uploads/${lumperfee.lumperfee}" class="image-link  ${iconclass}" data-image="lumperrfeesImg${index}">
+                                                                            <img class="${thumbnail}" src="${iconPath}" alt="" style="${invoiceicone}"></a>  
                                                                    </div>   
 
 
@@ -1375,8 +1378,8 @@ function generatePdfThumbnail(pdfPath, index) {
                                                                        <div  class="col-md-12 col-6  ">
                                                                        <div class="proofbox d-flex align-items-center">
                                                                           <h6>Extra Document</h6>
-                                                                             <form action="" class="ms-2" >
-                                                                                <input type="checkbox" name="extradoc${index}" class="inputcheckbox" data-image="extradocImg${index}" data-image-src="${iconPath}" add-form="${extradoc.extradoc}" tripid="${tripid}" onclick="checkboxfunaction('extradocImg${index}')">
+                                                                             <form action="" class="ms-2 ${iconclass}" href="uploads/${extradoc.extradoc}">
+                                                                                <input type="checkbox" name="extradoc${index}" class="inputcheckbox ${thumbnail}" data-image="extradocImg${index}" src="${iconPath}" add-form="${extradoc.extradoc}" tripid="${tripid}" onclick="checkboxfunaction('extradocImg${index}')">
                                                                              </form>
                                                                        </div> 
                                                                            <a href="uploads/${extradoc.extradoc}" class="image-link  ${iconclass}" data-image="extradocImg${index}"><img class="${thumbnail}" src="${iconPath}" alt="" style="${invoiceicone}"></a>  
@@ -1473,8 +1476,8 @@ function generatePdfThumbnail(pdfPath, index) {
                                                                     <div  class="col-md-12 col-6  ">
                                                                        <div class="proofbox d-flex align-items-center">
                                                                           <h6>Extra Expense</h6>
-                                                                             <form action="" class="ms-2">
-                                                                                <input type="checkbox" name="tripexpence${index}" class="inputcheckbox " data-image="tripexpenceImg${index}" data-image-src="${iconPath}" add-form="${tripexpenses.tripexpenses}" tripid="${tripid}" onclick="checkboxfunaction('tripexpenceImg${index}')">
+                                                                             <form action="" class="ms-2 ${iconclass}" href="uploads/${tripexpenses.tripexpenses}">
+                                                                                <input type="checkbox" name="tripexpence${index}" class="inputcheckbox ${thumbnail}" data-image="tripexpenceImg${index}" src="${iconPath}" add-form="${tripexpenses.tripexpenses}" tripid="${tripid}" onclick="checkboxfunaction('tripexpenceImg${index}')">
                                                                              </form>
                                                                        </div> 
                                                                            <a href="uploads/${tripexpenses.tripexpenses}" class="image-link  ${iconclass}" data-image="tripexpenceImg${index}"><img class="${thumbnail}" src="${iconPath}" alt="" style="${invoiceicone}"></a>  
@@ -1648,7 +1651,7 @@ function generatePdfThumbnail(pdfPath, index) {
      
 
             const imageId = checkbox.getAttribute('data-image');
-        const imageSrc = checkbox.getAttribute('data-image-src');
+        const imageSrc = checkbox.getAttribute('src');
         const formValue = checkbox.getAttribute('add-form');
         const tripId = checkbox.getAttribute('tripid');
         const imageDisplay = document.getElementById(`imageDisplay${tripId}`);
@@ -1698,6 +1701,69 @@ function generatePdfThumbnail(pdfPath, index) {
 
                                                 
 };
+
+
+
+
+
+                                                 
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+
+// Function to generate PDF thumbnail
+async function generatePdfThumbnail(pdfUrl, thumbnailElement) {
+    if (!thumbnailElement) {
+        console.error('Thumbnail element is undefined.');
+        return; // Exit if the thumbnail element is not found
+    }
+
+    try {
+        // Load the PDF directly from the URL
+        const pdf = await pdfjsLib.getDocument(pdfUrl).promise; // Load the PDF
+
+        // Check if PDF loaded correctly
+        if (!pdf) {
+            throw new Error('Failed to load PDF document.');
+        }
+
+        const page = await pdf.getPage(1); // Get the first page
+
+        const viewport = page.getViewport({ scale: 1 });
+        const canvas = document.createElement('canvas');
+        const context = canvas.getContext('2d');
+        canvas.height = viewport.height;
+        canvas.width = viewport.width;
+
+        await page.render({ canvasContext: context, viewport: viewport }).promise;
+
+        // Convert the canvas to an image blob
+        canvas.toBlob((blob) => {
+            const url = URL.createObjectURL(blob);
+            thumbnailElement.src = url; // Set the image source to the blob URL
+        }, 'image/png');
+    } catch (error) {
+        console.error('Error generating PDF thumbnail:', error);
+        if (thumbnailElement) {
+            thumbnailElement.alt = 'Failed to generate thumbnail'; // Optionally set alt text
+            thumbnailElement.src = 'images/error-icon.png'; // Optionally show an error icon
+        }
+    }
+}
+
+// Function to refresh PDF thumbnails
+function refreshPdfThumbnails() {
+    const pdfLinks = document.querySelectorAll('.pdf-link');
+    pdfLinks.forEach((link, index) => {
+        const pdfUrl = link.getAttribute('href');
+        const thumbnailElement = document.querySelectorAll('.thumbnail')[index];
+        generatePdfThumbnail(pdfUrl, thumbnailElement);
+    });
+}
+
+// Document load event
+document.addEventListener('DOMContentLoaded', () => {
+    refreshPdfThumbnails();
+});
+
 
 
                                        </script>
@@ -1954,64 +2020,5 @@ document.getElementById('attachment').addEventListener('change', (event) => {
                                             }
 
 
-                                                 
-
-
-
-                                            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
-
-// Function to generate PDF thumbnail
-async function generatePdfThumbnail(pdfUrl, thumbnailElement) {
-    try {
-        // Fetch the PDF as an ArrayBuffer
-        const response = await fetch(pdfUrl);
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        const pdfData = await response.arrayBuffer();
-
-        const pdf = await pdfjsLib.getDocument({ data: pdfData }).promise; // Load the PDF
-        const page = await pdf.getPage(1); // Get the first page
-
-        const viewport = page.getViewport({ scale: 1 });
-        const canvas = document.createElement('canvas');
-        const context = canvas.getContext('2d');
-        canvas.height = viewport.height;
-        canvas.width = viewport.width;
-
-        await page.render({ canvasContext: context, viewport: viewport }).promise;
-
-        // Convert the canvas to an image blob
-        canvas.toBlob((blob) => {
-            const url = URL.createObjectURL(blob);
-            thumbnailElement.src = url; // Set the image source to the blob URL
-        }, 'image/png');
-    } catch (error) {
-        console.error('Error generating PDF thumbnail:', error);
-        thumbnailElement.alt = 'Failed to generate thumbnail'; // Optionally set alt text
-        thumbnailElement.src = 'images/error-icon.png'; // Optionally show an error icon
-    }
-}
-
-
-
-
- // Function to refresh PDF thumbnails
- function refreshPdfThumbnails() {
-            const pdfLinks = document.querySelectorAll('.pdf-link');
-            pdfLinks.forEach((link, index) => {
-                const pdfUrl = link.getAttribute('href');
-                const thumbnailElement = document.querySelectorAll('.thumbnail')[index];
-                generatePdfThumbnail(pdfUrl, thumbnailElement);
-            });
-        }
-
-    
-      
-// Document load event
-document.addEventListener('DOMContentLoaded', () => {
-    refreshPdfThumbnails();
-});
-
-                                                
+                          
                                         </script>

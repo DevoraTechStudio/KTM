@@ -874,10 +874,16 @@ padding: 13px 0px;
 
 .bottom-content {
   position: fixed;
-  bottom: 0;
-  left: 0;
+  bottom: 0px;
+  left: 0px;
   width: 295px;
   padding: 0px 16px;
+  border-top: 1px solid rgba(223, 229, 234, 1);
+  border-right: 1px solid rgba(223, 229, 234, 1);
+  margin-top: 24px;
+  background-color: white;
+  height: 176px;
+  padding-top: 28px;
 }
 
 .bottom-content.close {
@@ -1622,7 +1628,7 @@ margin: 0px 5px !important;
 #messageArea{
   padding: 13px ;
   overflow-y: auto;
-  height: 71vh;
+  height: 75vh;
    scrollbar-color: rgba(1, 98, 177, 1) rgba(1, 98, 177, 0.1);
                 scrollbar-width: thin;
 }
