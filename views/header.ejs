@@ -57,7 +57,7 @@
     background-color: var(--light-blue-color);
     border-radius: 10px;
     color: var(--white-color) !important;
-    padding-top: 4px;
+    padding-top: 2px !important;
   }
 
   #Notification.active span,
@@ -169,13 +169,16 @@
           <li class="nav-link d-flex align-items-center  justify-content-between " id="Notification" data-bs-toggle="modal" data-bs-target="#exampleModal">
             <a href="#">
               <i class="fa-regular fa-bell sidbar-icon  "></i>
-              <span class="text nav-text sidebar-list"    style="<% if (unreadCount > 0) { %> padding: 23px 13px 3px 13px !important; <% } else { %> padding: 7px 13px 3px 13px !important; <% } %>">Notification
-                 <% if (unreadCount > 0) { %>  <!-- Only display the count if it's greater than 0 -->
-                 <p class="Notification-number allnoti" id="allnotifactiom" style="margin-left: 6rem !important;">
-                     <%= unreadCount %>
-                 </p>
-             <% } %>
-                </span>
+             <div class="d-flex align-items-center">
+              <span class="text nav-text sidebar-list">Notification
+              
+              </span>
+              <% if (unreadCount > 0) { %>  <!-- Only display the count if it's greater than 0 -->
+              <p class=" mb-0 Notification-number allnoti" id="allnotifactiom" style="margin-left: 6rem !important;">
+                  <%= unreadCount %>
+              </p>
+          <% } %>
+             </div>
             </a>
           </li>
 

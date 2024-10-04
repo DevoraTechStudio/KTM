@@ -38,9 +38,10 @@ const proofofdelivery = async (req, res) => {
             return res.status(200).json({ success: false, message: 'Trip not found' });
         }
 
-
+// console.log('existingTrip',existingTrip);
 
         // Save images
+        const uniquetripid = existingTrip.uniquetripid;
         const currentDatetime = new Date().toISOString().replace(/[:.]/g, '-');
         const mimeRegex = /^data:(image\/(jpeg|jpg|png));base64,/;
 
@@ -53,7 +54,7 @@ const proofofdelivery = async (req, res) => {
                 if (!isValidImage(imgData)) {
                     return reject(new Error('Invalid image format. Only JPEG, JPG, and PNG images are valid.'));
                 }
-                const filename = `${tripid}_${currentDatetime}_img${index + 1}`;
+                const filename = `${uniquetripid}_${currentDatetime}_img${index + 1}`;
                 base64Img.img(imgData, 'uploads', filename, (err, filepath) => {
                     if (err) {
                         reject(err);
@@ -184,7 +185,7 @@ const proofofdelivery = async (req, res) => {
 
     // Generate PDF for proof of delivery
     const doc = new PDFDocument();
-    const pdfFilename = `${tripid}_${currentDatetime}_proofofdelivery.pdf`;
+    const pdfFilename = `proofofdelivery-${currentDatetime}-${uniquetripid}.pdf`;
     const pdfPath = path.join(uploadsDir, pdfFilename);
     const writeStream = fs.createWriteStream(pdfPath);
     doc.pipe(writeStream);

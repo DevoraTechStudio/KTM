@@ -63,39 +63,7 @@ const addorder = async (req, res) => {
                 tenderimg: `${file.filename}` 
             }));
 
-            const tenderjason = tenderimgs.map(file => {
-                const json = jsonformate(file.filename); // Call your jsonformate function
-                return {
-                    json: json // Add the json result (if needed)
-                };
-            });
-
-
-            // const tenderjason = await Promise.all(tenderimgs.map(async (file) => {
-            //     // Check the file extension
-            //     if (path.extname(file.filename).toLowerCase() === '.pdf') {
-            //         try {
-            //             // Call pdftoimg for PDF files
-            //             const images = await pdftoimg(file.path);
-            //             return {
-            //                 json: jsonformate(file.filename), // Call jsonformate
-            //                 images: images // Add the generated image filenames
-            //             };
-            //         } catch (error) {
-            //             console.error(`Error converting PDF ${file.filename}:`, error);
-            //             return {
-            //                 json: jsonformate(file.filename), // Call jsonformate even if conversion fails
-            //                 error: 'Conversion failed'
-            //             };
-            //         }
-            //     } else {
-            //         // Call jsonformate for non-PDF files
-            //         return {
-            //             json: jsonformate(file.filename)
-            //         };
-            //     }
-            // }));
-    
+     
             const stopsData = stopTypes.map((stopType, index) => ({
                 stoptype: stopType,
                 stopadress: stopAddresses[index],

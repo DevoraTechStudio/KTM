@@ -3,6 +3,7 @@ const path = require('path');
 const fs = require('fs');
 
 function uploadfile(fields=[], destinationpath=[]) {
+
     // Ensure uploads directory exists
     if (!fs.existsSync(destinationpath)) {
         fs.mkdirSync(destinationpath, { recursive: true });
@@ -15,7 +16,8 @@ function uploadfile(fields=[], destinationpath=[]) {
         filename: function (req, file, cb) {
             const ext = path.extname(file.originalname);
             const timestamp = Date.now(); // Get current timestamp
-            cb(null, file.fieldname + '-' + timestamp + ext); // Generate filename
+            const tripid = req.body.tripid || ''; // Get tripid from request body
+            cb(null, file.fieldname + '-' + timestamp + '-' +tripid+ ext); // Generate filename
         }
     });
 

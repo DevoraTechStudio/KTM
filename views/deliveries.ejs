@@ -8,7 +8,9 @@
             padding-top: 4px;
 
         }
-
+.mapboxgl-canvas{
+    width: 100% !important;
+}
         #Deliveries span,
         #Deliveries i {
             color: var(--white-color);
@@ -674,6 +676,7 @@
                                                                 <form class="uploadForm submitform" data-form-id="form1"
                                                                     action="/uploadtenderimg" method="post"
                                                                     enctype="multipart/form-data">
+                                                                    <div class="tripidinput"></div>
                                                                     <div
                                                                         class="form-group input-container mb-4  form-file-input ">
                                                                       
@@ -688,7 +691,7 @@
                                                                             onchange="uploadImage('form1')">
                                                                     </div>
 
-                                                                    <div class="tripidinput"></div>
+                                                                
                                                                 </form>
                                                             </div>
                                                             <div class="col-md-9 doctab  d-flex" id="parentDiv" doctab  style="  ">
@@ -707,6 +710,7 @@
                                                                 <form class="uploadForm submitform" data-form-id="form2"
                                                                     action="/uploadproof" method="post"
                                                                     enctype="multipart/form-data">
+                                                                    <div class="tripidinput"></div>
                                                                     <div
                                                                         class="form-group input-container mb-4  form-file-input ">
                                                                         <label for="profname" style="cursor: pointer;">
@@ -719,7 +723,7 @@
                                                                             onchange="uploadImage('form2')">
                                                                     </div>
 
-                                                                    <div class="tripidinput"></div>
+                                                                   
                                                                 </form>
                                                             </div>
                                                             <div class="col-md-9  doctab d-flex" id="proofparentDiv">
@@ -736,6 +740,8 @@
                                                                 <form class="uploadForm submitform" data-form-id="form3"
                                                                     action="/uploadlumper" method="post"
                                                                     enctype="multipart/form-data">
+                                                                    <div class="tripidinput"></div>
+
                                                                     <div
                                                                         class="form-group input-container mb-4  form-file-input ">
                                                                         <label for="lumpeernmae" style="cursor: pointer;">
@@ -748,7 +754,6 @@
                                                                             onchange="uploadImage('form3')">
                                                                     </div>
 
-                                                                    <div class="tripidinput"></div>
                                                                 </form>
                                                             </div>
                                                             <div class="col-md-9 doctab d-flex" id="lumperparentDiv">
@@ -767,6 +772,8 @@
                                                                 <form class="uploadForm submitform" data-form-id="form4"
                                                                     action="/uploadextradoc" method="post"
                                                                     enctype="multipart/form-data">
+                                                                    <div class="tripidinput"></div>
+
                                                                     <div
                                                                         class="form-group input-container mb-4  form-file-input ">
                                                                         <label for="extraname" style="cursor: pointer;">
@@ -779,7 +786,6 @@
                                                                             onchange="uploadImage('form4')">
                                                                     </div>
 
-                                                                    <div class="tripidinput"></div>
                                                                 </form>
                                                             </div>
                                                             <div class="col-md-10 doctab d-flex" id="extradocparentDiv">
@@ -798,6 +804,8 @@
                                                                 <form class="uploadForm submitform" data-form-id="form5"
                                                                     action="/uploadtripexpenses" method="post"
                                                                     enctype="multipart/form-data">
+                                                                    <div class="tripidinput"></div>
+
                                                                     <div
                                                                         class="form-group input-container mb-4  form-file-input ">
                                                                         <label for="expensename" style="cursor: pointer;">
@@ -810,7 +818,7 @@
                                                                             onchange="uploadImage('form5')">
                                                                     </div>
 <!-- Modal -->
-                                                            <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                                            <div class="modal fade" id="expenseModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
                                                                 <div class="modal-dialog modal-dialog-centered">
                                                                 <div class="modal-content">
                                                                     <div class="modal-header">
@@ -851,7 +859,6 @@
                                                                 </div>
                                                                 </div>
                                                             </div>
-                                                                    <div class="tripidinput"></div>
                                                                 </form>
                                                             </div>
                                                             <div class="col-md-9 doctab d-flex" id="tripexpensesparentDiv">
@@ -1025,7 +1032,7 @@ function generatePdfThumbnail(pdfPath, index) {
                                             function uploadImage(formId) {
     const form = document.querySelector(`form[data-form-id="${formId}"]`);
     if (formId === 'form5') {
-        $('#exampleModal').modal('show');
+        $('#expenseModal').modal('show');
     } else {
         form.submit();
     }
@@ -1059,19 +1066,23 @@ function generatePdfThumbnail(pdfPath, index) {
                                             const tripexpensesarry = tripData.tripexpenses;
                                             console.log(tenderimgarry); // Corrected from `tenderimg` to `tenderimgarry`
                                             const tripid = tripData._id;
+                                            const driverid = tripData.uniquetripid;
+
                                             const tenderimgElement = document.getElementById('tenderimg');
                                             const tripidinputs = document.getElementsByClassName('tripidinput');
 
-                                            for (let i = 0; i < tripidinputs.length; i++) {
-                                                tripidinputs[i].innerHTML = `<input type="hidden" name="tripid" value="${tripid}">`;
-                                            }
+                                 for (let i = 0; i < tripidinputs.length; i++) {
+    tripidinputs[i].innerHTML = `
+        <input type="hidden" name="maintripid" value="${tripid}">
+        <input type="hidden" name="tripid" value="${driverid}">
+    `;
+}
                                             const tenderimglinkElement = document.getElementById('tenderimglink');
                                             const tenderimgdeletElement = document.getElementById('tenderimgdelet');
                                             const driverName = tripData.drivername.firstname;
                                             const driverimg = tripData.drivername.driverimg;
                                             const chatdriverid = tripData.drivername._id;
                                             const driverFullName = `${tripData.drivername.firstname} ${tripData.drivername.lastname}`;
-                                            const driverid = tripData.uniquetripid;
                                             const tripstatus = tripData.tripstatus;
                                             const driverlastnameName = tripData.drivername.lastname;
                                             const driverNameElement = document.getElementById('driver-name');
