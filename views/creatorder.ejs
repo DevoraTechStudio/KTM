@@ -44,7 +44,7 @@ let stopCount = 1;
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/Mask group (5).png" alt="" class="input-icon">
                                     <label for="clientname" class="input-label">Stop Type<span class="text-danger"> *</span></label><br />
-                                    <select class="col-12 form-input stoppointtype  " name="stoptype[]" required  onclick="selectvalue(this,${stopCount},'placeholder${stopCount}')">
+                                    <select class="col-12 form-input stoppointtype  " name="stoptype[]" id="type${stopCount}" required  onclick="selectvalue(this,${stopCount},'placeholder${stopCount}')">
                                         <option value="" class="input-option"> Select Type</option>
                                         <option value="pickup" class="input-option" > Pick Up</option>
                                         <option value="delivery" class="input-option"> Delivery</option>
@@ -201,7 +201,7 @@ $('#tripadd').on('click', Createtrip);
                                         <!-- <option value="ruan" class="input-option"> Ruan</option>
                                         <option value="nepal" class="input-option"> Nepal</option> -->
                                         <% clients.forEach(client => { %>
-                                            <option value="<%= client._id %>" class="input-option" data-attribute="<%= client.invoicetemplates %>"><%= client.clientname %></option>
+                                            <option value="<%= client._id %>" class="input-option" data-name="<%= client.clientname %>" data-attribute="<%= client.invoicetemplates %>"><%= client.clientname %></option>
                                         <% }) %>
                                     </select>
                                 </div>
@@ -407,7 +407,7 @@ $('#tripadd').on('click', Createtrip);
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/Mask group (5).png" alt="" class="input-icon">
                                     <label for="clientname" class="input-label">Stop Type<span class="text-danger"> *</span></label><br />
-                                    <select class="col-12 form-input " name="stoptype[]" required>
+                                    <select class="col-12 form-input " name="stoptype[]" required id="type1">
                                         <option value="" class="input-option"> Select Type</option>
                                         <option value="pickup" class="input-option" selected> Pick Up</option>
                                         <option value="delivery" class="input-option"> Delivery</option>
@@ -675,6 +675,7 @@ function checkRuanFieldsAndShow() {
                             console.log(response.jsondata);
                             let loadInfo = response.jsondata['LOAD INFORMATION']['LOAD INFORMATION'];
                             let loadDetails = response.jsondata['LOAD DETAILS'];
+                            let loadtender = response.jsondata['Load Tender Confirmation'];
 
                              let otherDetails = loadInfo['Other'];
 
@@ -682,6 +683,16 @@ function checkRuanFieldsAndShow() {
                              $('#linerate').val(loadInfo['Line Haul']);
                              $('#detention').val(otherDetails['Detention Loading']);
                              $('#fule').val(loadInfo['Fuel']);
+                             $('#tripid').val(loadtender['ID']);
+
+                             // Select the correct client based on stopDetails['Client']
+let clientName = loadtender['Customer'];  // Or use client ID if you are matching by ID
+let $clientDropdown = $(`#clientname-select`);
+$clientDropdown.find('option').removeAttr('selected'); // Clear previous selections
+
+// Select the option with the matching data-name attribute (client name or ID)
+$clientDropdown.find(`option[data-name="${clientName}"]`).attr('selected', true);
+
 
                              function formatDateToISO(dateStr) {
     const parts = dateStr.split('/');
@@ -708,6 +719,19 @@ for (let stopKey in loadDetails) {
         $(`#customer${index}`).val(stopDetails['Name']);
         $(`#appointmentdate${index}`).val(formatDateToISO(appointmentdate));
         
+
+         // Select 'Pickup' or 'Delivery' based on stopDetails['Type']
+         let stopType = stopDetails['Type'];
+        let $typeDropdown = $(`#type${index}`);
+        $typeDropdown.find('option').removeAttr('selected'); // Clear any previous selections
+        
+        if (stopType === 'Pickup') {
+            $typeDropdown.find('option[value="pickup"]').attr('selected', true);
+        } else if (stopType === 'Delivery') {
+            $typeDropdown.find('option[value="delivery"]').attr('selected', true);
+        }
+
+
         // If this is the first stop, set the start date to the arrival date
         if (index === 1) {
             firstStopArrival = stopDetails['Planned Arrival'];
