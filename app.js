@@ -9,7 +9,7 @@ const server = http.createServer(app);
 // const io = new Server(server);
 const io = new Server(server, {
     cors: {
-        origin: "http://13.59.68.22:3004/",  // You might want to specify a domain instead of "*"
+        origin: "http://3.144.221.56:3004/",  // You might want to specify a domain instead of "*"
         methods: ["GET", "POST"],
         allowedHeaders: ["my-custom-header"],
         credentials: true
@@ -43,7 +43,7 @@ mongoose.connect(dbURI, {
     // useNewUrlParser: true,   
     // useUnifiedTopology: true
 })
-.then(() => {
+.then(() => { 
     console.log('Connected to MongoDB');
 })
 .catch((err) => {

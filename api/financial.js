@@ -27,17 +27,66 @@ const financial = async (req, res) => {
 
         // Calculate date ranges based on the filter
         const todayDate = new Date();
+
+        const startOfMonth = moment(todayDate).startOf('month').format('YYYY-MM-DD');
+        const endOfMonth = moment(todayDate).endOf('month').format('YYYY-MM-DD');
+
+        const startDayOfPrevmonth = moment(todayDate).subtract(1, 'month').startOf('month').format('YYYY-MM-DD')
+        const lastDayOfPrevmonth = moment(todayDate).subtract(1, 'month').endOf('month').format('YYYY-MM-DD')
+        
         if (filter == 'lastweek') {
             startDate = moment(todayDate).subtract(1, 'week').startOf('week').format('YYYY-MM-DD');
             endDate = moment(todayDate).subtract(1, 'week').endOf('week').format('YYYY-MM-DD');
+
+
+            const prevweekstartday = moment(startDayOfPrevWeek).subtract(1, 'week').startOf('week').format('YYYY-MM-DD')
+            const preweekendday = moment(lastDayOfPrevWeek).subtract(1, 'week').endOf('week').format('YYYY-MM-DD')
+  
+            ratioprevdata= await trip.find({
+                $or: [
+                    { tripstartdate: { $gte: prevweekstartday, $lte: preweekendday } },
+                    { tripenddate: { $gte: prevweekstartday, $lte: preweekendday } }
+                ]
+            });
+
+
+
         } else if (filter == 'lastmonth') {
             console.log("everver");
 
             startDate = moment(todayDate).subtract(1, 'month').startOf('month').format('YYYY-MM-DD');
             endDate = moment(todayDate).subtract(1, 'month').endOf('month').format('YYYY-MM-DD');
+
+            const prevweekstartday = moment(startDayOfPrevmonth).subtract(1, 'month').startOf('month').format('YYYY-MM-DD')
+            const preweekendday = moment(startDayOfPrevmonth).subtract(1, 'month').endOf('month').format('YYYY-MM-DD')
+            ratioprevdata= await trip.find({
+                $or: [
+                    { tripstartdate: { $gte: prevweekstartday, $lte: preweekendday } },
+                    { tripenddate: { $gte: prevweekstartday, $lte: preweekendday } }
+                ]
+            });
+
+
+
         } else if (filter == 'lastyear') {
             startDate = moment(todayDate).subtract(1, 'year').startOf('year').format('YYYY-MM-DD');
             endDate = moment(todayDate).subtract(1, 'year').endOf('year').format('YYYY-MM-DD');
+
+
+            const prevweekstartday = moment(startDayOfPrevyear).subtract(1, 'year').startOf('year').format('YYYY-MM-DD')
+            const preweekendday = moment(startDayOfPrevyear).subtract(1, 'year').endOf('year').format('YYYY-MM-DD')
+
+      
+            ratioprevdata= await trip.find({
+                $or: [
+                    { tripstartdate: { $gte: prevweekstartday, $lte: preweekendday } },
+                    { tripenddate: { $gte: prevweekstartday, $lte: preweekendday } }
+                ]
+            });
+
+
+
+
         }
 
         // get client income 
@@ -59,16 +108,24 @@ const financial = async (req, res) => {
         } else {
             drivertrips = await trip.find({
                 drivername: driverid,
-                tripstatus: 2
+                tripstatus: 2 
             });
         }
-
         const ktmtotleincome = drivertrips.reduce((total, trip) => {
             return total + parseFloat(trip.productrate || 0); // Adding productrate, defaulting to 0 if undefined
         }, 0);
 
 
-        // client income 
+             // Calculate total product rate
+             const totalProductRate = drivertrips.reduce((total, trip) => {
+                const productRate = parseFloat(trip.productrate) || 0; // Ensure to parse product rates
+                const commission = productRate * 0.08; // Calculate 8% commission
+                return total + (productRate - commission); // Subtract commission from product rate
+            }, 0);
+    
+    
+            const totleincome =  parseFloat(totalProductRate.toFixed(2));
+
 
         const clients = await Client.find(); // Fetch all clients
         let tripsclient = []; // Initialize an array to store trips across clients
@@ -158,6 +215,122 @@ const financial = async (req, res) => {
             }
         
         }
+
+
+
+        let totleincomeratio = [];
+if (filter == 'lastweek' || filter == 'lastmonth' || filter == 'lastyear' ) {
+  // Calculate ratios for filtered data
+  const filtergetTripRatios = (drivertrips) => {
+
+
+   const totalincome = drivertrips.reduce((total, trip) => {
+    const productRate = parseFloat(trip.productrate) || 0; // Ensure to parse product rates
+    const commission = productRate * 0.08; // Calculate 8% commission
+    return total + (productRate - commission); // Subtract commission from product rate
+}, 0);
+
+   return { totalincome};
+  };
+
+  const filtercalculateRatio = (current, previous) => {
+    return previous === 0 ? 0 : (current / previous) * 100;
+  };
+
+  const filtercompareRatios = (currentRatios, prevRatios) => {
+    const ratios = {};
+    ['totalincomeratio'].forEach(type => {
+      ratios[type] = filtercalculateRatio(currentRatios[type], prevRatios[type]);
+    });
+    return ratios;
+  };
+
+  const filtercurrentRatios = filtergetTripRatios(drivertrips);
+  const filterprevRatios = filtergetTripRatios(ratioprevdata);
+  const filtertripRatios = filtercompareRatios(filtercurrentRatios, filterprevRatios);
+
+  totleincomeratio = Object.keys(filtertripRatios).map(type => {
+    const ratio = filtertripRatios[type].toFixed(2); // Format to 2 decimal places
+    const formattedRatio = `${ratio}%`; // Format the ratio with percentage sign
+    const ratiovalue = filtercurrentRatios[type] < filterprevRatios[type] ? 'Decrease' : 'Increase'; // Determine if it's a decrease or increase
+
+    return {
+      type: type,
+      ratio: formattedRatio,
+      value: ratiovalue
+    };
+  });
+
+
+} else {
+  // Calculate ratios for monthly data
+  const currentMonthtripsratio = await trip.find({
+    drivername: driverid,
+    tripstatus: 2 ,
+    $or: [
+      { tripstartdate: { $gte: startOfMonth, $lte: endOfMonth } },
+      { tripenddate: { $gte: startOfMonth, $lte: endOfMonth } }
+    ]
+  });
+
+  const PrevtripmonthCountratio = await trip.find({
+    drivername: driverid,
+    tripstatus: 2 ,
+    $or: [
+      { tripstartdate: { $gte: startDayOfPrevmonth, $lte: lastDayOfPrevmonth } },
+      { tripenddate: { $gte: startDayOfPrevmonth, $lte: lastDayOfPrevmonth } }
+    ]
+  });
+
+  const getTripRatios = (drivertrips) => {
+  
+    const totalincome = drivertrips.reduce((total, trip) => {
+      const productRate = parseFloat(trip.productrate) || 0; // Ensure to parse product rates
+      const commission = productRate * 0.08; // Calculate 8% commission
+      return total + (productRate - commission); // Subtract commission from product rate
+  }, 0);
+    return { totalincome};
+  };
+
+ 
+  const calculateRatio = (current, previous) => {
+    return previous === 0 ? 0 : (current / previous) * 100;
+  };
+
+  const compareRatios = (currentRatios, prevRatios) => {
+    const ratios = {};
+    ['totalincomeratio'].forEach(type => {
+      ratios[type] = calculateRatio(currentRatios[type], prevRatios[type]);
+    });
+    return ratios;
+  };
+
+  const currentMonthRatios = getTripRatios(currentMonthtripsratio);
+  const prevMonthRatios = getTripRatios(PrevtripmonthCountratio);
+  console.log(currentMonthRatios);
+  console.log(currentMonthRatios);
+
+  const tripRatios = compareRatios(currentMonthRatios, prevMonthRatios);
+console.log(tripRatios);
+  totleincomeratio = Object.keys(tripRatios).map(type => {
+    const ratio = tripRatios[type].toFixed(2); // Format to 2 decimal places
+    const formattedRatio = `${ratio}%`; // Format the ratio with percentage sign
+    const ratiovalue = currentMonthRatios[type] < prevMonthRatios[type] ? 'Decrease' : 'Increase'; // Determine if it's a decrease or increase
+
+    return {
+      type: type,
+      ratio: formattedRatio,
+      value: ratiovalue
+    };
+  });
+
+
+
+
+
+}
+
+
         
         // Calculate miles after the loop
         const conversionFactor = 0.621371;
@@ -168,7 +341,9 @@ const financial = async (req, res) => {
             message: 'Successfully found trips',
             tripsclient,
             MilesDriven: totalMile,
-            AverageRate: AverageRate
+            AverageRate: AverageRate,
+            totleincome: totleincome,
+            totleincomeratio: totleincomeratio,
         });
 
 

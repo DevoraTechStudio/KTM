@@ -32,6 +32,7 @@ const DriverSchema = new mongoose.Schema({
     active: { type: Number, required: true },
     leave: { type: Number, required: true },
     verifytoken: { type: String, required: false },
+    fcmtoken: { type: String, required: false },
 });
 
 const Driver = mongoose.model('Driver', DriverSchema); 
