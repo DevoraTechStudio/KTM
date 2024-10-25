@@ -1,7 +1,7 @@
 
 const md5 = require('md5');
 const express = require('express');
-const sendNotification = require('../controllers/funcation/sendnotifications'); 
+
 const nodemailer = require('nodemailer');
 const Driver = require('../model/Driver'); // Adjust the path as needed
 const trip = require('../model/Order');
@@ -47,11 +47,7 @@ const id = driver.id;
 
 
 
-        const message = {
-            title: 'New Message',
-            body: 'You have received a new notification!',
-          };
-        await sendNotification(id, message);
+      
 
 
         if (hashedPassword === driver.password) {

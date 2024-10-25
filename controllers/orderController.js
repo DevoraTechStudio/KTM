@@ -9,6 +9,7 @@ const jsonformate = require('./funcation/jsonformate');
 const pdftoimg = require('./funcation/pdftoimg'); 
 const { createZip } = require('./funcation/expportzip'); 
 const Notification = require('../model/Notifications');
+const sendNotification = require('./funcation/sendnotifications'); 
 const path = require("path");
 const xlsx = require('xlsx');
 const { exit } = require('process');
@@ -163,11 +164,11 @@ if (populatedOrder) {
     await notifications.save();
 
     // Send a push notification to the driver
-    // const message = {
-    //     title: 'New Trip Created',
-    //     body: notificationMessage
-    // };
-    // await sendNotification(populatedOrder.drivername._id, message);
+    const message = {
+        title: 'New Trip Created',
+        body: notificationMessage
+    };
+    await sendNotification(populatedOrder.drivername._id, message);
 }
         // Respond with success message
         req.session.message = 'Order created successfully';

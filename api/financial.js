@@ -4,6 +4,7 @@ const Driver = require('../model/Driver');
 const moment = require('moment');
 const Client = require('../model/Client')
 const axios = require('axios');
+const driverfirstletlong = require('../model/Driverfirstletlong');
 
 const financial = async (req, res) => {
     try {
@@ -91,6 +92,7 @@ const financial = async (req, res) => {
 
         // get client income 
         let drivertrips;
+        let emptydrivertrips;
         if (filter && startDate && endDate) {
             // Fetch trips for the current client where tripstatus is 2 and within the date range
             drivertrips = await trip.find({
@@ -101,12 +103,25 @@ const financial = async (req, res) => {
                     { tripenddate: { $gte: startDate, $lte: endDate } }
                 ]
             });
+
+
+
+          
         } else {
             drivertrips = await trip.find({
                 drivername: driverid,
                 tripstatus: 2
             });
+
+
+            
+        
         }
+
+
+  
+
+
         const ktmtotleincome = drivertrips.reduce((total, trip) => {
             return total + parseFloat(trip.productrate || 0); // Adding productrate, defaulting to 0 if undefined
         }, 0);
@@ -165,53 +180,6 @@ const financial = async (req, res) => {
 
 
         }
-
-
-
-
-        // find mail 
-        // Function to get distance between two locations using Google Distance Matrix API
-        async function getDistanceBetweenTwoStops(origin, destination) {
-            const apiKey = 'AIzaSyBr-ImSqdhSxrsVBH9RTOdS4q2dZsWg9L8'; // Replace with your Google API Key
-            const url = `https://maps.googleapis.com/maps/api/distancematrix/json?origins=${origin.latitude},${origin.longitude}&destinations=${destination.latitude},${destination.longitude}&key=${apiKey}`;
-
-            try {
-                const response = await axios.get(url);
-
-                // Ensure the response contains valid data
-                if (response.data.rows && response.data.rows[0].elements[0].status === 'OK') {
-                    const distance = response.data.rows[0].elements[0].distance.value; // Distance in meters
-                    return distance / 1000; // Return distance in kilometers
-                } else {
-                    console.error('No valid distance data found.');
-                    return 0;
-                }
-            } catch (error) {
-                console.error('Error fetching distance from Google:', error);
-                throw error;
-            }
-        }
-
-        // Calculate total distance for all trips in kilometers
-        let totalDistanceKm = 0;
-        let totalMile = 0;
-
-        for (const trip of drivertrips) {
-            const stops = trip.stops; // Assuming 'stops' is an array of { latitude, longitude } objects
-            if (stops.length < 2) continue; // Need at least 2 stops to calculate distance
-
-            // Loop through consecutive stops and calculate distance
-            for (let i = 0; i < stops.length - 1; i++) {
-                const origin = stops[i];
-                const destination = stops[i + 1];
-
-                // Get the distance between two consecutive stops
-                const distanceKm = await getDistanceBetweenTwoStops(origin, destination);
-                totalDistanceKm += distanceKm;
-            }
-
-        }
-
 
 
         let totleincomeratio = [];
@@ -326,10 +294,172 @@ const financial = async (req, res) => {
 
 
 
+        // find mail 
+        // Function to get distance between two locations using Google Distance Matrix API
+        async function getDistanceBetweenTwoStops(origin, destination) {
+            const apiKey = 'AIzaSyBr-ImSqdhSxrsVBH9RTOdS4q2dZsWg9L8'; // Replace with your Google API Key
+            const url = `https://maps.googleapis.com/maps/api/distancematrix/json?origins=${origin.latitude},${origin.longitude}&destinations=${destination.latitude},${destination.longitude}&key=${apiKey}`;
+
+            try {
+                const response = await axios.get(url);
+
+                // Ensure the response contains valid data
+                if (response.data.rows && response.data.rows[0].elements[0].status === 'OK') {
+                    const distance = response.data.rows[0].elements[0].distance.value; // Distance in meters
+                    return distance / 1000; // Return distance in kilometers
+                } else {
+                    console.error('No valid distance data found.');
+                    return 0;
+                }
+            } catch (error) {
+                console.error('Error fetching distance from Google:', error);
+                throw error;
+            }
+        }
+        // async function getDistanceBetweenTwoStops(origin, destination) {
+        //     const google = `https://maps.googleapis.com/maps/api/js?key=AIzaSyBr-ImSqdhSxrsVBH9RTOdS4q2dZsWg9L8&libraries=places`;
+        
+        //     return new Promise((resolve, reject) => {
+        //         const script = document.createElement('script');
+        //         script.src = google + '&callback=initialize';
+        //         document.head.appendChild(script);
+        
+        //         script.onload = () => {
+        //             const service = new google.maps.DistanceMatrixService();
+        
+        //             service.getDistanceMatrix({
+        //                 origins: [new google.maps.LatLng(origin.latitude, origin.longitude)],
+        //                 destinations: [new google.maps.LatLng(destination.latitude, destination.longitude)],
+        //                 travelMode: 'DRIVING',
+        //                 unitSystem: google.maps.UnitSystem.METRIC,
+        //             }, (response, status) => {
+        //                 if (status === 'OK') {
+        //                     const distance = response.rows[0].elements[0].distance;
+        //                     const distanceInKm = distance.value / 1000;
+        //                     resolve(distanceInKm);
+        //                 } else {
+        //                     reject(new Error(`Failed to fetch distance: ${status}`));
+        //                 }
+        //             });
+        //         };
+        
+        //         script.onerror = () => {
+        //             reject(new Error('Failed to load Google Maps API script'));
+        //         };
+        //     });
+        // }
+
+ 
+
+
+        // Calculate total distance for all trips in kilometers
+        let totalDistanceKm = 0;
+        let fulltotalDistanceKm = 0;
+        let emptytotalDistanceKm = 0;
+        let totalMile = 0;
+
+        for (const trip of drivertrips) {
+            const stops = trip.stops; // Assuming 'stops' is an array of { latitude, longitude } objects
+            if (stops.length < 2) continue; // Need at least 2 stops to calculate distance
+
+            // Loop through consecutive stops and calculate distance
+            for (let i = 0; i < stops.length - 1; i++) {
+                const origin = stops[i];
+                const destination = stops[i + 1];
+
+                // Get the distance between two consecutive stops
+                const distanceKm = await getDistanceBetweenTwoStops(origin, destination);
+                
+                totalDistanceKm += distanceKm;
+
+
+            }
+
+        }
+
+
+
+    //  full count 
+
+        for (const trip of drivertrips) {
+            const stops = trip.stops; // Assuming 'stops' is an array of { latitude, longitude, stoptype } objects
+        
+            // Initialize arrays for pickup and delivery
+            const pickups = [];
+            const deliveries = [];
+            let firstPickup; // Declare with let so it can be assigned conditionally
+            let lastDelivery;
+        
+            // Loop through the stops and categorize them
+            for (let i = 0; i < stops.length; i++) {
+                const stop = stops[i];
+        
+                // Assuming stop.stoptype is defined as 'pickup' or 'delivery'
+                if (stop.stoptype === 'pickup') {
+                    pickups.push(stop);
+                } else if (stop.stoptype === 'delivery') {
+                    deliveries.push(stop);
+                }
+            }
+        
+            // Get the first pickup and the last delivery after categorizing
+            if (pickups.length > 0) {
+                firstPickup = pickups[0]; // Assign the first pickup
+            }
+            if (deliveries.length > 0) {
+                lastDelivery = deliveries[deliveries.length - 1]; // Assign the last delivery
+            }
+        
+            // Calculate the distance only if both first pickup and last delivery exist
+            if (firstPickup && lastDelivery) {
+                const distanceKm = await getDistanceBetweenTwoStops(firstPickup, lastDelivery);
+                
+                // Log the distance for this trip
+                
+                // Add this distance to the full total distance
+                fulltotalDistanceKm += distanceKm;
+            }
+        }
+        
+
+        // empty count 
+      
+        for (const trip of drivertrips) {
+        
+        
+            const emptytrip = await driverfirstletlong.find({
+                tripid: trip._id, // Use trip._id instead of drivertrips._id
+            });
+        
+            // Check if emptytrip has any results
+            if (emptytrip.length > 0) {
+                const currentTrip = emptytrip[0]; // Get the first element
+        
+                const drivercurentletlong = {
+                    latitude: currentTrip.driverlatitude, // Ensure you access the properties from currentTrip
+                    longitude: currentTrip.driverlongitude
+                };
+                const friststopletlong = {
+                    latitude: currentTrip.firststoplatitude,
+                    longitude: currentTrip.firststoplongitude
+                };
+                const distanceKm = await getDistanceBetweenTwoStops(drivercurentletlong, friststopletlong);
+                emptytotalDistanceKm += distanceKm;
+            } 
+        }
+
+
         // Calculate miles after the loop
         const conversionFactor = 0.621371;
         totalMile = totalDistanceKm * conversionFactor;
+        totalfullMile = fulltotalDistanceKm * conversionFactor;
+        totalemptyMile = emptytotalDistanceKm * conversionFactor;
         const AverageRate = ktmtotleincome / totalMile;
+
+
+        // full count 
+
+
         return res.status(200).json({
             success: true,
             message: 'Successfully found trips',
@@ -338,6 +468,8 @@ const financial = async (req, res) => {
             AverageRate: AverageRate,
             totleincome: totleincome,
             totleincomeratio: totleincomeratio,
+            totalfullMile: totalfullMile,
+            totalemptyMile: totalemptyMile,
         });
 
 

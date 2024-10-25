@@ -2,7 +2,8 @@
 const express = require('express');
 const driverlocation = require('../model/Driverlocation');
 const Driver = require('../model/Driver');
-const trip = require('../model/Order');
+const trips = require('../model/Order');
+const driverfirstletlong = require('../model/Driverfirstletlong');
 
 
 const driverlocations = async (req, res) => {
@@ -13,7 +14,7 @@ const driverlocations = async (req, res) => {
             return res.status(200).json({ success: false, message: 'All Filed Are Required' });
         }
         const driver = await Driver.findOne({ _id : driverid });
-        console.log(driver);
+        // console.log(driver);
         if (!driver) {
             return res.status(200).json({ success: false, message: 'driver not found' });
         }
@@ -34,6 +35,30 @@ const driverlocations = async (req, res) => {
 
             // Save the new driver location to the database
             const savedDriverLocation = await newDriverLocation.save();
+
+            const currenttrips = await trips.findOne({
+                _id: tripid,
+                drivername: driverid
+            });
+
+            const stoplatitude = currenttrips.stops[0].latitude;
+            const stoplongitude = currenttrips.stops[0].longitude;
+            const DriverfirstLocation = new driverfirstletlong({
+                tripid,
+                driverid,
+                driverlatitude :latitude,
+                driverlongitude :longitude,
+                firststoplatitude :stoplatitude,
+                firststoplongitude :stoplongitude,
+                updatedAt: new Date()
+            });
+
+            // Save the new driver location to the database
+            const saveDriverfirstLocation = await DriverfirstLocation.save();
+
+
+
+
 
             if (savedDriverLocation) {
                 return res.status(201).json({
