@@ -31,11 +31,13 @@ try{
 
 // find login driver trip 
 // Calculate the start of the current date and the end of the day (next day minus 1 second)
-const today = moment().startOf('day').format('YYYY-MM-DD');
+// const today = moment().startOf('day').format('YYYY-MM-DD');
+const today ='2024-10-27';
 console.log(today);
 
 // Get tomorrow's date in 'YYYY-MM-DD' format
-const tomorrow = moment().add(1, 'day').startOf('day').format('YYYY-MM-DD');
+// const tomorrow = moment().add(1, 'day').startOf('day').format('YYYY-MM-DD');
+const tomorrow ='2024-10-27';
 console.log(tomorrow);
 const drivertrips = await trip.find({
     drivername: driverid, // Find trips by driver ID

@@ -161,6 +161,13 @@ if (populatedOrder) {
 
     // Save the notification
     await notifications.save();
+
+    // Send a push notification to the driver
+    // const message = {
+    //     title: 'New Trip Created',
+    //     body: notificationMessage
+    // };
+    // await sendNotification(populatedOrder.drivername._id, message);
 }
         // Respond with success message
         req.session.message = 'Order created successfully';

@@ -33,7 +33,7 @@ async function jasonformate(file) {
         });
         return response.data;
          // Accessing data directly from response
-        console.log('Response:', response.data);
+        // console.log('Response:', response.data);
 
     } catch (error) {
         console.error('Error during file upload:', error.response ? error.response.data : error.message);
