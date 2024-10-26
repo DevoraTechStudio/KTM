@@ -1,7 +1,10 @@
 const express = require('express');
+const app = express();
+const fs = require('fs');
+const http = require('http');
+
 const router = express.Router();
 const multer = require('multer');
-const fs = require('fs');
 const trip = require('../model/Order');
 const Driver = require('../model/Driver');
 const uploadfile = require('./funcation/uploadfile'); 
@@ -169,6 +172,8 @@ if (populatedOrder) {
         body: notificationMessage
     };
     await sendNotification(populatedOrder.drivername._id, message);
+
+
 }
         // Respond with success message
         req.session.message = 'Order created successfully';

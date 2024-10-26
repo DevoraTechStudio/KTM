@@ -316,38 +316,6 @@ const financial = async (req, res) => {
                 throw error;
             }
         }
-        // async function getDistanceBetweenTwoStops(origin, destination) {
-        //     const google = `https://maps.googleapis.com/maps/api/js?key=AIzaSyBr-ImSqdhSxrsVBH9RTOdS4q2dZsWg9L8&libraries=places`;
-        
-        //     return new Promise((resolve, reject) => {
-        //         const script = document.createElement('script');
-        //         script.src = google + '&callback=initialize';
-        //         document.head.appendChild(script);
-        
-        //         script.onload = () => {
-        //             const service = new google.maps.DistanceMatrixService();
-        
-        //             service.getDistanceMatrix({
-        //                 origins: [new google.maps.LatLng(origin.latitude, origin.longitude)],
-        //                 destinations: [new google.maps.LatLng(destination.latitude, destination.longitude)],
-        //                 travelMode: 'DRIVING',
-        //                 unitSystem: google.maps.UnitSystem.METRIC,
-        //             }, (response, status) => {
-        //                 if (status === 'OK') {
-        //                     const distance = response.rows[0].elements[0].distance;
-        //                     const distanceInKm = distance.value / 1000;
-        //                     resolve(distanceInKm);
-        //                 } else {
-        //                     reject(new Error(`Failed to fetch distance: ${status}`));
-        //                 }
-        //             });
-        //         };
-        
-        //         script.onerror = () => {
-        //             reject(new Error('Failed to load Google Maps API script'));
-        //         };
-        //     });
-        // }
 
  
 

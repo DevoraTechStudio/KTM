@@ -507,7 +507,7 @@ const downloadtenderimg = async (req, res) => {
 const downloadinvoice = async (req, res) => {
     try {
         console.log(req.body);
-        const tripid = req.body.maintripid
+        const tripid = req.body.tripid
         const pdfFiles = [];
         const docFiles = [];
         const xlsFiles = [];

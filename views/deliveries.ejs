@@ -1589,7 +1589,7 @@ function generatePdfThumbnail(pdfPath, index) {
                                             <div class="col-md-3">
                                                
                                                     <div class="invoiceadd ">
-                                                          <form class="uploadForm submitform" data-form-id="form6"
+                                                          <form class="uploadForm submitform" data-form-id="form6" 
                                                         action="/uploadextradoc" method="post"
                                                         enctype="multipart/form-data">
                                                         <div
@@ -1605,7 +1605,7 @@ function generatePdfThumbnail(pdfPath, index) {
                                                                 onchange="uploadImage('form6')" style="   ;height: 58px;">
                                                         </div>
 
-                                                       <input type="hidden" name="tripid" value="${tripid}">
+                                                       <input type="hidden" name="maintripid" value="${tripid}">
                                                     </form> 
                                               <div class=" overflow-auto row" style="height:50vh;  scrollbar-color: rgba(1, 98, 177, 1) rgba(1, 98, 177, 0.1); scrollbar-width: thin; ">
                                                       ${invoicetenderImgsHTML}

@@ -496,7 +496,12 @@ $('#tripadd').on('click', Createtrip);
 
 <script src="https://code.jquery.com/jquery-3.7.1.slim.min.js" integrity="sha256-kmHvs0B+OpCW5GVHUNjv9rOmY0IvSIRcf7zGUDTDQM8=" crossorigin="anonymous"></script>
 
+<script src="/socket.io/socket.io.js"></script>
 <script>
+
+let socket = io();
+    socket.emit('updatetrip');  // Send message to the server
+
 // show imge 
 var loadFile = function(event) {
     var output = document.getElementById('output'); 

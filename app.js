@@ -15,6 +15,8 @@ const io = new Server(server, {
         credentials: true
     }
 });
+global.io = io;
+
 
 // const options = {
 //     key: fs.readFileSync('ssl/mydomain.key'),
@@ -128,6 +130,7 @@ const requireLogin = (req, res, next) => {
 const onlineUsers = new Set(); 
 io.on('connection', (socket) => 
     {
+        socket.emit('updatetrip', {});
     console.log('A user connected');
     
     const userId = socket.handshake.query.userId; // Get userId from the query
@@ -214,7 +217,6 @@ io.on('connection', (socket) =>
 
 
 
-
     socket.on('disconnect', () => {
         console.log('A user disconnected');
 
@@ -228,6 +230,12 @@ io.on('connection', (socket) =>
             // Broadcast the user's offline status to all clients
             io.emit('user status', { userId, status: 'offline' });
         }
+    });
+
+
+
+    socket.on('updatetrip', () => {
+        console.log('Received update event:');
     });
 });
 
@@ -444,6 +452,9 @@ app.get("/creatorder", async  (req, res) => {
         const trailer = await Trailer.find();
         const clients = await Client.find();
         const truck = await Truck.find();
+
+        // console.log("hello");
+   
 //         const latestTrip = await trip.find().sort({ uniquetripid: -1 }).limit(1).exec();
 // //         let tripid = 1; // Default starting tripid
 // // if (latestTrip.length > 0 && latestTrip[0].uniquetripid) {
@@ -875,18 +886,9 @@ app.get("/editdrivers",async (req, res) => {
     if (req.session.user) {
         const user = req.session.user; 
         const editdrivers= req.session.editdriver ;
-        const trailer = await Trailer.find({
-            $or: [
-              { asign: 0 },
-              { driverid: editdrivers._id }
-            ]
-          });
+        const trailer = await Trailer.find();
           
-          const truck = await Truck.find({
-            $or: [
-              { driverid: editdrivers._id }
-            ]
-          });
+          const truck = await Truck.find();
         res.render("editdrivers",{editdrivers,user,trailer,truck});
     } else {
         res.redirect("/"); 

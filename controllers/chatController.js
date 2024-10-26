@@ -7,6 +7,7 @@ const Chat = require('../model/Chat');
 const multer = require('multer');
 const base64Img = require('base64-img');
 const Notification = require('../model/Notifications');
+const sendNotification = require('./funcation/sendnotifications'); 
 function formatDate(dateString) {
   const date = new Date(dateString);
   const month = String(date.getMonth() + 1).padStart(2, '0'); // Get month and pad with zero
@@ -90,7 +91,15 @@ const chat = async (req, res) => {
           fromidimg :messageData.senderimg,
           read: 'false'
             });
-              await Notifications.save();
+            //   await Notifications.save();
+
+
+              const message = {
+                title: 'New Message',
+                body: notificationMessage
+            };
+            await sendNotification(messageData.receiverId, message);
+
           }
 
 
