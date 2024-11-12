@@ -271,6 +271,9 @@ app.post('/upload-tender-image', (req, res) => {
 
         try {
 
+         
+            
+
                 const json = await jsonformate(tenderFiles, clientname); // Process single file
             
             // Await the result of jsonformate function

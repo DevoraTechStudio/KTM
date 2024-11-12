@@ -91,9 +91,9 @@ let stopCount = 1;
                                 <div class="form-group input-container mb-4">
                                     <label for="clientname" class="input-label">Select Date/Time</label><br />
                                     <input type="time" style="padding: 15px 12px;" class="col-12 form-input"  name="stopdatetime[]" 
-                                    placeholder="Enter  Stop" >
+                                    placeholder="Enter  Stop" id="stopdatetime${stopCount}" >
                                 </div>
-                            </div>
+                            </div> 
                             <div class="col-lg-6 col-12">
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/Mask group (4).png" alt="" class="input-icon">
@@ -458,7 +458,7 @@ $('#tripadd').on('click', Createtrip);
                                 <div class="form-group input-container mb-4">
                                     <label for="clientname" class="input-label">Select Appointment Time</label><br />
                                     <input type="time" style="padding: 15px 12px;" class="col-12 form-input"  name="stopdatetime[]" 
-                                    placeholder="Enter Stop Time" >
+                                    placeholder="Enter Stop Time"  id="stopdatetime1">
                                 </div>
                             </div>
                             <div class="col-md-6 col-12">
@@ -683,6 +683,15 @@ function checkRuanFieldsAndShow() {
                             // Display the success message with the file name
                             $('#uploadStatus').text(`Image uploaded successfully! File name: ${response.files.filename}`);
                             console.log(response.jsondata);
+
+                            
+                            function formatDateToISO(dateStr) {
+                                    const parts = dateStr.split('/');
+                                    const month = parts[0];
+                                    const day = parts[1];
+                                    const year = parts[2];
+                                    return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
+                                }
                             if (clientNames.toLowerCase() === 'ruan') {
                           
                             let loadInfo = response.jsondata['LOAD INFORMATION']['LOAD INFORMATION'];
@@ -706,13 +715,6 @@ function checkRuanFieldsAndShow() {
                                 $clientDropdown.find(`option[data-name="${clientName}"]`).attr('selected', true);
 
 
-                                                            function formatDateToISO(dateStr) {
-                                    const parts = dateStr.split('/');
-                                    const month = parts[0];
-                                    const day = parts[1];
-                                    const year = parts[2];
-                                    return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
-                                }
                                         // Populate stops from the response
                                 let index = 1; // Reset index to match response keys
                                 let firstStopArrival = null;
@@ -785,26 +787,101 @@ function checkRuanFieldsAndShow() {
                                      for (var i = 0; i < deliverDetails.length; i++) {
 
 
-            var deliver = deliverDetails[i];
-            var stopIndex = i + 2; // Stop index starts from 1
-            if (stopIndex > stopCount) {
-                                            Createtrip(); // Add more stops dynamically if necessary
-                                        }
-            // Populate Pickup/Delivery Data
-            $('#type' + stopIndex).val('delivery');
-            $('#placeholder' + stopIndex).val(deliver['Address'] || '');
-        }
+                                        var deliver = deliverDetails[i];
+                                        var stopIndex = i + 2; // Stop index starts from 1
+                                        if (stopIndex > stopCount) {
+                                                                        Createtrip(); // Add more stops dynamically if necessary
+                                                                    }
+                                        // Populate Pickup/Delivery Data
+                                        $('#type' + stopIndex).val('delivery');
+                                        $('#placeholder' + stopIndex).val(deliver['Address'] || '');
+                                    }
 
-        // Populate Pickup data
-        if (pickupDetails) {
-            $('#type1').val('pickup');
-            $('#placeholder1').val(pickupDetails['ADDRESS'] || '');
-            $('#ponumber').val(pickupDetails['PO Number'] || '');
-        }
-        findAndInitialize();
+                                    // Populate Pickup data
+                                    if (pickupDetails) {
+                                        $('#type1').val('pickup');
+                                        $('#placeholder1').val(pickupDetails['ADDRESS'] || '');
+                                        $('#ponumber').val(pickupDetails['PO Number'] || '');
+                                    }
+                                    findAndInitialize();
 
                                 }
-                        },
+
+
+                                if (clientNames.toLowerCase() === 'scotlynn') {
+                                    const rateConfirmation = response.jsondata['Rate Confirmation'];
+                                    const tripID = rateConfirmation['Trip ID'];
+                                    const rate = rateConfirmation['Rate'].replace(/,/g, '');  // Remove commas for parsing
+                                    const stopDetails = rateConfirmation['Stop Details'];
+
+                                    $('#tripid').val(tripID);
+                                     $('#productrate').val(rate);
+                                     $('.stoppoint').html('Delivery Point');
+                                     let index = 1; 
+                                for (let stopKey in stopDetails) {
+                                    if (index > stopCount) {
+                                        Createtrip(); // Add more stops dynamically if necessary
+                                    }
+
+                                    // Fetch the stop data
+                                    const stop = stopDetails[stopKey]; // Access each stop in the stopDetails array
+                                    const stopType = index === 1 ? "pickup" : "delivery"; // First stop is pickup, second is delivery
+                                    const stopAddress = stop["Address"];
+                                    const customerName = stop["Name"];
+                                    const appointmentDate = stop["Appointment Time & Date"]["Date"];
+                                    
+                                    $(`#type${index}`).val(stopType);
+                                    $(`#placeholder${index}`).val(stopAddress);
+                                    $(`#customer${index}`).val(customerName);
+                                    $(`#appointmentdate${index}`).val(formatDateToISO(appointmentDate));
+                                    
+                                    index++; // Increment the index for the next stop
+                                }
+
+                                    // Populate Pickup data
+                          
+                                    findAndInitialize();
+
+                                }
+
+                                                                if (clientNames.toLowerCase() === 'tql') {
+                                    const tenderConfirmation = response.jsondata['Tender Confirmation'];
+                                    const tripID = tenderConfirmation['Trip ID'];
+                                    const customer = tenderConfirmation['Customer'];
+                                    const pickups = tenderConfirmation['Pickups'];
+                                    const drops = tenderConfirmation['Drops'];
+                                    const pickupsappointmentDate = pickups["Time"];
+                                    const dropsappointmentDate = drops["Time"];
+                                    // Update the fields with the data
+                                    $('#tripid').val(tripID);
+
+
+                                    if (pickups) {
+                                        $('#type1').val('pickup');
+                                        $('#placeholder1').val(pickups['Information'] || '');
+                                        $(`#customer1`).val(pickups['Shed']);
+                                        // $(`#stopdatetime1`).val(pickupsappointmentDate);
+                                        
+                                    }
+
+                                    if (drops) {
+                                        let index = 2;
+                                        if (index > stopCount) {
+                                        Createtrip(); // Add more stops dynamically if necessary
+                                    }
+
+                                        $('#type2').val('delivery');
+                                        $('#placeholder2').val(drops['Information'] || '');
+                                        $(`#customer2`).val(drops['Consignee']);
+                                        $('#ponumber').val(drops['PO'] || '');
+                                        // $(`#appointmentdate2`).val(dropsappointmentDate);
+                                        
+                                    }
+                                    findAndInitialize();
+}
+                        }
+                        
+                        ,
                         error: function (jqXHR, textStatus, errorThrown) {
                             $('#uploadStatus').text('Image upload failed: ' + errorThrown);
                         }
