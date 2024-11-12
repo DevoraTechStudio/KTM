@@ -63,7 +63,7 @@ let stopCount = 1;
                             <div class="col-lg-6 col-12">
                                 <div class="form-group input-container search-container mb-4">
                                     <img src="imges/Mask group (4).png" alt="" class="input-icon pointclass">
-                                    <label for="tripid" class="input-label point-label " id="${stopCount}"> Point<span class="text-danger"> *</span></label><br />
+                                    <label for="tripid" class="input-label point-label  stoppoint" id="${stopCount}"> Point<span class="text-danger"> *</span></label><br />
                                     <input type="text" class="col-12 form-input searchTextField" id="placeholder${stopCount}" name="stopadress[]" required
                                         placeholder="Enter  Point"  onkeypress="initialize(event)" >
                                     <div class="row mt-2">
@@ -97,7 +97,7 @@ let stopCount = 1;
                             <div class="col-lg-6 col-12">
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/Mask group (4).png" alt="" class="input-icon">
-                                    <label for="tripid" class="input-label">Notes*<span class="text-danger"> *</span></label><br />
+                                    <label for="tripid" class="input-label">Notes</label><br />
                                     <input type="text" class="col-12 form-input" id="tripid" name="notes[]" 
                                         placeholder="Type Here....">
                                 </div>
@@ -336,8 +336,8 @@ $('#tripadd').on('click', Createtrip);
                             <div class="col-lg-3 col-md-6 ">
                                 <div class="form-group input-container mb-4">
                                     <label for="time" class="input-label">PO Number</label><br />
-                                    <input type="number"  style="padding: 15px 12px;" class="col-12 form-input"name="ponumber"
-                                    id="">
+                                    <input type="text"  style="padding: 15px 12px;" class="col-12 form-input"name="ponumber"
+                                    id="ponumber">
                                   
                                 </div>
                             </div>
@@ -368,7 +368,7 @@ $('#tripadd').on('click', Createtrip);
                                 <div class="form-group input-container mb-4">
                                     <label for="time" class="input-label">Tender Confirmation<span class="text-danger"> *</span></label><br />
                                     <input type="text" class="col-12 form-input"name="tenderconfirmation"
-                                    placeholder="Type here..." required   style="    padding: 15px 12px;">
+                                    placeholder="Type here..." required   style="    padding: 15px 12px;" >
                              
     
                                 </div>
@@ -378,7 +378,7 @@ $('#tripadd').on('click', Createtrip);
                                     <div class="form-group input-container mb-4">
                                         <img src="imges/upload-cloud (1) 2.png" alt="" class="input-icon" style="left: 23px; top:29%; cursor: pointer;  " id="upload-icon">
                                         <input type="file" class="col-12 form-input form-file-input" name="tenderimg" multiple
-                                            placeholder="Enter First Name"  required id="tenderimg" onchange="loadFile(event)">
+                                            placeholder="Enter First Name"  required id="tenderimg" onchange="loadFile(event)" >
                                     </div>
                             
                                 </div>
@@ -662,13 +662,18 @@ function checkRuanFieldsAndShow() {
     $(document).ready(function () {
         $('#tenderimg').on('change', function () {
             const fileInput = $(this)[0]; // Get the file input element
-            const file = fileInput.files[0]; // Get the selected file
+            const files = fileInput.files; // Get the selected files
+            let selectedOption = $('#clientname-select').find(':selected');
+         let clientNames = selectedOption.data('name'); // Retrieves the value of data-name
 
-            if (file) {
+            if (files) {
                 const formData = new FormData(); // Create a FormData object
-                formData.append('tenderimg', file); // Append the file to FormData
-
-                $.ajax({
+                // formData.append('tenderimg', file); // Append the file to FormData
+                for (let i = 0; i < files.length; i++) {
+            formData.append('tenderimg', files[i]); // Append each file
+        }
+                formData.append('clientname', clientNames);
+                $.ajax({ 
                     url: '/upload-tender-image', // Your upload endpoint
                     type: 'POST',
                     data: formData,
@@ -676,8 +681,10 @@ function checkRuanFieldsAndShow() {
                     processData: false, // Prevent jQuery from processing data
                     success:  function (response) {
                             // Display the success message with the file name
-                            $('#uploadStatus').text(`Image uploaded successfully! File name: ${response.file.filename}`);
+                            $('#uploadStatus').text(`Image uploaded successfully! File name: ${response.files.filename}`);
                             console.log(response.jsondata);
+                            if (clientNames.toLowerCase() === 'ruan') {
+                          
                             let loadInfo = response.jsondata['LOAD INFORMATION']['LOAD INFORMATION'];
                             let loadDetails = response.jsondata['LOAD DETAILS'];
                             let loadtender = response.jsondata['Load Tender Confirmation'];
@@ -691,78 +698,112 @@ function checkRuanFieldsAndShow() {
                              $('#tripid').val(loadtender['ID']);
 
                              // Select the correct client based on stopDetails['Client']
-let clientName = loadtender['Customer'];  // Or use client ID if you are matching by ID
-let $clientDropdown = $(`#clientname-select`);
-$clientDropdown.find('option').removeAttr('selected'); // Clear previous selections
+                                let clientName = loadtender['Customer'];  // Or use client ID if you are matching by ID
+                                let $clientDropdown = $(`#clientname-select`);
+                                $clientDropdown.find('option').removeAttr('selected'); // Clear previous selections
 
-// Select the option with the matching data-name attribute (client name or ID)
-$clientDropdown.find(`option[data-name="${clientName}"]`).attr('selected', true);
-
-
-                             function formatDateToISO(dateStr) {
-    const parts = dateStr.split('/');
-    const month = parts[0];
-    const day = parts[1];
-    const year = parts[2];
-    return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
-}
-         // Populate stops from the response
-let index = 1; // Reset index to match response keys
-let firstStopArrival = null;
-let lastStopDeparture = null;
-let appointmentdate = null;
-
-for (let stopKey in loadDetails) {
-    if (loadDetails.hasOwnProperty(stopKey)) {
-        if (index > stopCount) {
-            Createtrip(); // Add more stops dynamically if necessary
-        }
-        let stopDetails = loadDetails[stopKey];
-        appointmentdate = stopDetails['Planned Arrival'];
-        // Populate stop details for each stop
-        $(`#placeholder${index}`).val(stopDetails['Address']);
-        $(`#customer${index}`).val(stopDetails['Name']);
-        $(`#appointmentdate${index}`).val(formatDateToISO(appointmentdate));
-        
-
-         // Select 'Pickup' or 'Delivery' based on stopDetails['Type']
-         let stopType = stopDetails['Type'];
-        let $typeDropdown = $(`#type${index}`);
-        $typeDropdown.find('option').removeAttr('selected'); // Clear any previous selections
-        
-        if (stopType === 'Pickup') {
-            $typeDropdown.find('option[value="pickup"]').attr('selected', true);
-        } else if (stopType === 'Delivery') {
-            $typeDropdown.find('option[value="delivery"]').attr('selected', true);
-        }
+                                // Select the option with the matching data-name attribute (client name or ID)
+                                $clientDropdown.find(`option[data-name="${clientName}"]`).attr('selected', true);
 
 
-        // If this is the first stop, set the start date to the arrival date
-        if (index === 1) {
-            firstStopArrival = stopDetails['Planned Arrival'];
-        }
-        
-        // Always update the last stop's departure date as we iterate
-        lastStopDeparture = stopDetails['Planned Arrival'];
+                                                            function formatDateToISO(dateStr) {
+                                    const parts = dateStr.split('/');
+                                    const month = parts[0];
+                                    const day = parts[1];
+                                    const year = parts[2];
+                                    return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
+                                }
+                                        // Populate stops from the response
+                                let index = 1; // Reset index to match response keys
+                                let firstStopArrival = null;
+                                let lastStopDeparture = null;
+                                let appointmentdate = null;
 
-        index++;
-    }
-}
+                                for (let stopKey in loadDetails) {
+                                    if (loadDetails.hasOwnProperty(stopKey)) {
+                                        if (index > stopCount) {
+                                            Createtrip(); // Add more stops dynamically if necessary
+                                        }
+                                        let stopDetails = loadDetails[stopKey];
+                                        appointmentdate = stopDetails['Planned Arrival'];
+                                        // Populate stop details for each stop
+                                        $(`#placeholder${index}`).val(stopDetails['Address']);
+                                        $(`#customer${index}`).val(stopDetails['Name']);
+                                        $(`#appointmentdate${index}`).val(formatDateToISO(appointmentdate));
+                                        
 
-// Set start date to the first stop's arrival date
-if (firstStopArrival) {
-    $(`#startdate`).val(formatDateToISO(firstStopArrival));
-}
+                                        // Select 'Pickup' or 'Delivery' based on stopDetails['Type']
+                                        let stopType = stopDetails['Type'];
+                                        let $typeDropdown = $(`#type${index}`);
+                                        $typeDropdown.find('option').removeAttr('selected'); // Clear any previous selections
+                                        
+                                        if (stopType === 'Pickup') {
+                                            $typeDropdown.find('option[value="pickup"]').attr('selected', true);
+                                        } else if (stopType === 'Delivery') {
+                                            $typeDropdown.find('option[value="delivery"]').attr('selected', true);
+                                        }
 
-// Set end date to the last stop's departure date
-if (lastStopDeparture) {
-    $(`#enddate`).val(formatDateToISO(lastStopDeparture));
-}
-    // Ensure the number of added stops matches the response
-    stopCount = Math.max(stopCount, index - 1); 
+
+                                        // If this is the first stop, set the start date to the arrival date
+                                        if (index === 1) {
+                                            firstStopArrival = stopDetails['Planned Arrival'];
+                                        }
+                                        
+                                        // Always update the last stop's departure date as we iterate
+                                        lastStopDeparture = stopDetails['Planned Arrival'];
+
+                                        index++;
+                                    }
+                                }
+
+                                    // Set start date to the first stop's arrival date
+                                    if (firstStopArrival) {
+                                        $(`#startdate`).val(formatDateToISO(firstStopArrival));
+                                    }
+
+                                    // Set end date to the last stop's departure date
+                                    if (lastStopDeparture) {
+                                        $(`#enddate`).val(formatDateToISO(lastStopDeparture));
+                                    }
+                                 // Ensure the number of added stops matches the response
+                                stopCount = Math.max(stopCount, index - 1); 
 
                              checkRuanFieldsAndShow();
                              findAndInitialize();
+                                }
+                                
+                                if (clientNames.toLowerCase() === 'trans99') {
+                                        let carrierConfirmation = response.jsondata['Carrier Confirmation']; // Access Carrier Confirmation
+                                        let carrierConfirmationID = carrierConfirmation['Carrier Confirmation ID'];
+                                        let deliverDetails = carrierConfirmation['DELIVER']; // Array of delivery details
+                                        let pickupDetails = carrierConfirmation['PICKUP']; 
+                                        let totalrate = carrierConfirmation['TOTAL RATE']; 
+
+                                    $('#tripid').val(carrierConfirmationID);
+                                     $('#productrate').val(totalrate);
+                                     $('.stoppoint').html('Delivery Point');
+                                     for (var i = 0; i < deliverDetails.length; i++) {
+
+
+            var deliver = deliverDetails[i];
+            var stopIndex = i + 2; // Stop index starts from 1
+            if (stopIndex > stopCount) {
+                                            Createtrip(); // Add more stops dynamically if necessary
+                                        }
+            // Populate Pickup/Delivery Data
+            $('#type' + stopIndex).val('delivery');
+            $('#placeholder' + stopIndex).val(deliver['Address'] || '');
+        }
+
+        // Populate Pickup data
+        if (pickupDetails) {
+            $('#type1').val('pickup');
+            $('#placeholder1').val(pickupDetails['ADDRESS'] || '');
+            $('#ponumber').val(pickupDetails['PO Number'] || '');
+        }
+        findAndInitialize();
+
+                                }
                         },
                         error: function (jqXHR, textStatus, errorThrown) {
                             $('#uploadStatus').text('Image upload failed: ' + errorThrown);

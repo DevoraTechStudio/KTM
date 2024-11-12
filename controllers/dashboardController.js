@@ -177,20 +177,20 @@ const dashboard = async (req, res) => {
    // Calculate the total product rate for trips with tripstatus == 0
    const PendingProductRate = tripss
    .filter(trip => trip.tripstatus == 0)
-   .reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
+   .reduce((total, trip) => total + parseFloat((trip.productrate || 0).replace(/,/g, '')), 0);
    
 
    
    // Calculate the total product rate for ongoing trip with tripstatus == 1
    const ongoingProductRate = tripss
    .filter(trip => trip.tripstatus == 1)
-   .reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
+   .reduce((total, trip) => total + parseFloat((trip.productrate || 0).replace(/,/g, '')), 0);
 
     
    // Calculate the total product rate for deleverd with tripstatus == 2
    const CompleteProductRate = tripss   
    .filter(trip => trip.tripstatus == 2)
-   .reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
+   .reduce((total, trip) => total + parseFloat((trip.productrate || 0).replace(/,/g, '')), 0);
 
 
    const totalProductRate  = PendingProductRate + ongoingProductRate + CompleteProductRate;
@@ -207,9 +207,9 @@ let tripData = [];
 if (tripweek || tripmonth || tripyear || tripstartdate || tripenddate ) {
     // Calculate ratios for filtered data
     const filtergetTripRatios = (trips) => {
-      const plannedTrips = trips.filter(trip => trip.tripstatus == 0).reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
-      const ongoingTrips = trips.filter(trip => trip.tripstatus == 1).reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
-      const completeTrips = trips.filter(trip => trip.tripstatus == 2).reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
+      const plannedTrips = trips.filter(trip => trip.tripstatus == 0).reduce((total, trip) => total + parseFloat((trip.productrate || 0).replace(/,/g, '')), 0);
+      const ongoingTrips = trips.filter(trip => trip.tripstatus == 1).reduce((total, trip) => total + parseFloat((trip.productrate || "0").replace(/,/g, '')), 0);
+      const completeTrips = trips.filter(trip => trip.tripstatus == 2).reduce((total, trip) => total + parseFloat((trip.productrate || 0).replace(/,/g, '')), 0);
       const totalTrips = plannedTrips + ongoingTrips + completeTrips;
       
       return { plannedTrips, ongoingTrips, completeTrips, totalTrips };
@@ -260,11 +260,11 @@ if (tripweek || tripmonth || tripyear || tripstartdate || tripenddate ) {
     });
   
     const getTripRatios = (trips) => {
-      const plannedTrips = trips.filter(trip => trip.tripstatus == 0).reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
-      const ongoingTrips = trips.filter(trip => trip.tripstatus == 1).reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
-      const completeTrips = trips.filter(trip => trip.tripstatus == 2).reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
+      const plannedTrips = trips.filter(trip => trip.tripstatus == 0).reduce((total, trip) => total + parseFloat((trip.productrate || 0).replace(/,/g, '')), 0);
+      const ongoingTrips = trips.filter(trip => trip.tripstatus == 1).reduce((total, trip) => total + parseFloat((trip.productrate || 0).replace(/,/g, '')), 0);
+      const completeTrips = trips.filter(trip => trip.tripstatus == 2).reduce((total, trip) => total + parseFloat((trip.productrate || 0).replace(/,/g, '')), 0);
       const totalTrips = plannedTrips + ongoingTrips + completeTrips;
-      
+      console.log('ongoingTrips',ongoingTrips);
       return { plannedTrips, ongoingTrips, completeTrips, totalTrips };
     };
   

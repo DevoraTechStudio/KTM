@@ -265,20 +265,24 @@ app.post('/upload-tender-image', (req, res) => {
             return res.status(400).json({ message: 'No file uploaded' });
         }
 
-        const file = req.files.tenderimg[0];
-        console.log('Uploaded file:', file);
+        // const file = req.files.tenderimg[0];
+        const tenderFiles = req.files.tenderimg;
+        const clientname = req.body.clientname; // Retrieve clientname from req.body
 
         try {
+
+                const json = await jsonformate(tenderFiles, clientname); // Process single file
+            
             // Await the result of jsonformate function
-            const json = await jsonformate(file.filename);  // Correct use of await inside async function
+            // const json = await jsonformate(file1.filename,file2.filename, clientname);  // Correct use of await inside async function
 
             console.log('json:', json);
 
             // Respond with success message and file info
             res.json({
                 message: 'Image uploaded successfully!',
-                file: file,
-                jsondata: json // Include the processed JSON data
+                files: tenderFiles,
+                jsondata: json 
             });
         } catch (error) {
             console.error('Error during JSON formatting:', error);
@@ -598,7 +602,7 @@ app.get('/deletlumper/:tripid/:lumperid', route);
 app.post('/uploadextradoc', route);
 app.get('/deletextradoc/:tripid/:extradocid', route);
 
-app.post('/uploadtripexpenses', route);
+app.post('/uploadtripexpenses', route); 
 app.get('/delettripexpenses/:tripid/:tripexpensesid', route);
 app.get('/downloadtenderimg/:id/:type/:tripid', route);
 app.post('/downloadinvoice', route);

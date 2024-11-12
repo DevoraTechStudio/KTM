@@ -219,7 +219,7 @@ const financialdashboard = async (req, res) => {
     // count compelt trip income\
    const Completeincome = tripss   
    .filter(trip => trip.tripstatus == 2)
-   .reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
+   .reduce((total, trip) => total + parseFloat((trip.productrate || 0).replace(/,/g, '')), 0);
 
    const totalExpense = tripss
    .filter(trip => trip.tripstatus == 2)
@@ -235,7 +235,7 @@ let driverdata = [];
 if (tripweek || tripmonth || tripyear || tripstartdate || tripenddate) {
   // Calculate ratios for filtered data
   const filtergetTripRatios = (trips) => {
-    const completeTrips = trips.filter(trip => trip.tripstatus == 2).reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
+    const completeTrips = trips.filter(trip => trip.tripstatus == 2).reduce((total, trip) => total + parseFloat((trip.productrate || 0).replace(/,/g, '')), 0);
    const expense = trips.filter(trip => trip.tripstatus == 2).flatMap(trip => trip.tripexpenses) .reduce((total, tripexpensess) => total + parseFloat(tripexpensess.expenseprice || 0), 0);
    const Profitrato = completeTrips - expense;
    const ktmcommissionratio = Profitrato * 8 / 100;
@@ -302,7 +302,7 @@ if (tripweek || tripmonth || tripyear || tripstartdate || tripenddate) {
   });
 
   const getTripRatios = (trips) => {
-    const completeTrips = trips.filter(trip => trip.tripstatus == 2).reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
+    const completeTrips = trips.filter(trip => trip.tripstatus == 2).reduce((total, trip) => total + parseFloat((trip.productrate || 0).replace(/,/g, '')), 0);
     const expense = trips.filter(trip => trip.tripstatus == 2).flatMap(trip => trip.tripexpenses) .reduce((total, tripexpensess) => total + parseFloat(tripexpensess.expenseprice || 0), 0);
     const Profitrato = completeTrips - expense;
     const ktmcommissionratio = Profitrato * 8 / 100;

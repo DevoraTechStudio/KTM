@@ -32,7 +32,8 @@ const id = driver.id;
         
         // Calculate total product rate
         const totalProductRate = drivertrips.reduce((total, trip) => {
-            const productRate = parseFloat(trip.productrate) || 0; // Ensure to parse product rates
+            const productRate = parseFloat(trip.productrate.replace(/,/g, '')) || 0; // Ensure to parse product rates
+           
             const commission = productRate * 0.08; // Calculate 8% commission
             return total + (productRate - commission); // Subtract commission from product rate
         }, 0);

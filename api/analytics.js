@@ -55,7 +55,7 @@ const fetchincome = async (startDate, endDate, filter) => {
         }).select('productrate') // Ensure 'productrate' field is included
           .exec();
 
-          const totalProductRate = trips.reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
+          const totalProductRate = trips.reduce((total, trip) => total + parseFloat((trip.productrate || 0).replace(/,/g, '')), 0);
 
           return totalProductRate;
         

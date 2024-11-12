@@ -68,20 +68,20 @@ const incomeTrips = (trips, filter) => {
     // Calculate the total product rate for trips with tripstatus == 0
     const PendingProductRate = trips
     .filter(trip => trip.tripstatus == 0)
-    .reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
+    .reduce((total, trip) => total + parseFloat((trip.productrate || 0).replace(/,/g, '')), 0);;
     
     
     
     // Calculate the total product rate for ongoing trip with tripstatus == 1
     const ongoingProductRate = trips
     .filter(trip => trip.tripstatus == 1)
-    .reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
+    .reduce((total, trip) => total + parseFloat((trip.productrate || 0).replace(/,/g, '')), 0);;
     
     
     // Calculate the total product rate for deleverd with tripstatus == 2
     const CompleteProductRate = trips   
     .filter(trip => trip.tripstatus == 2)
-    .reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
+    .reduce((total, trip) => total + parseFloat((trip.productrate || 0).replace(/,/g, '')), 0);;
     
     
     const totalProductRate  = PendingProductRate + ongoingProductRate + CompleteProductRate;
@@ -132,7 +132,7 @@ const formatTrips = (trips, filter,incomeformattedTrips) => {
      const start = moment(trip.tripstartdate);
         const end = moment(trip.tripenddate);
         const status = trip.tripstatus; 
-        const income = parseFloat(trip.productrate || 0); 
+        const income = parseFloat((trip.productrate || 0).replace(/,/g, '')); 
         if (filter == 'lastmonth') {
                 const dayIndex = start.date() - 1; // Get day index (0-based)
     

@@ -166,7 +166,7 @@ const financial = async (req, res) => {
 
             if (clientTrips.length > 0) { // Check if there are trips
                 // Calculate the total productRate for the client
-                const totalProductRate = clientTrips.reduce((total, trip) => total + parseFloat(trip.productrate || 0), 0);
+                const totalProductRate = clientTrips.reduce((total, trip) => total + parseFloat((trip.productrate || 0).replace(/,/g, '')), 0);
                 const totalincome = totalProductRate * 100 / ktmtotleincome;
 
                 tripsclient.push({
