@@ -38,7 +38,8 @@ async function jasonformate(files, tendersheet, clientname) {
         return;
     }
     let clientUrl;
-
+    let fileUploadComplete = false;
+    let sheetUploadComplete = false;
     // Determine URL based on client and file type
     if (clientname === 'tql') {
         // If user uploads a tender image (file)
@@ -49,22 +50,22 @@ async function jasonformate(files, tendersheet, clientname) {
                 console.log('Processing File:', destinationPath);
                 if (fs.existsSync(destinationPath)) {
                     formData.append(clientConfig.file, fs.createReadStream(destinationPath));
+                    fileUploadComplete = true;
                 } else {
-                    console.error('File does not exist:', destinationPath);
+                    fileUploadComplete = false;
                 }
             }
         }
-
-        // If user uploads a tender sheet
-        if (tendersheet.length > 0) {
+        if (tendersheet.length > 0 && !sheetUploadComplete) {
             clientUrl = clientConfig.sheetUrl;  // URL for sheets
             for (let sheet of tendersheet) {
                 const destinationPath = path.join(__dirname, '../../uploads', sheet.filename);
                 console.log('Processing Tender Sheet:', destinationPath);
                 if (fs.existsSync(destinationPath)) {
                     formData.append(clientConfig.sheet, fs.createReadStream(destinationPath));
+                    sheetUploadComplete = true;
                 } else {
-                    console.error('Tender sheet does not exist:', destinationPath);
+                    sheetUploadComplete = false;
                 }
             }
         }
@@ -99,7 +100,7 @@ async function jasonformate(files, tendersheet, clientname) {
         return;
     }
 
-
+// console.log('formData',formData);
     try {
         // Send POST request to the client's URL with all files in the FormData
         const response = await axios({

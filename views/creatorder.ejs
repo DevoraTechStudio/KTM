@@ -379,7 +379,7 @@ $('#tripadd').on('click', Createtrip);
                                
                                     <div class="form-group input-container mb-4">
                                         <img src="imges/upload-cloud (1) 2.png" alt="" class="input-icon" style="left: 23px; top:29%; cursor: pointer;  " id="upload-icon">
-                                        <input type="file" class="col-12 form-input form-file-input tenderinvoice" name="tenderimg" multiple
+                                        <input type="file" class="col-12 form-input form-file-input tenderinvoice" data-tender="tenderimg" name="tenderimg" multiple
                                             placeholder="Enter First Name"  required id="tenderimg" onchange="loadFile(event)" >
                                     </div>
                             
@@ -399,7 +399,7 @@ $('#tripadd').on('click', Createtrip);
                 <div class="form-group input-container mb-4">
                     
                     <label for="time" class="input-label">Tql Information Sheet<span class="text-danger"> (minimum select two files)</span></label><br />
-                    <input  type="file" class="col-12 form-input tenderinvoice"name="tendersheet" multiple
+                    <input  type="file" class="col-12 form-input tenderinvoice" data-tender="tendersheet" name="tendersheet" multiple
                     style="    padding: 10px 12px;"  id="tendersheet" onchange="loadFile(event)" >
                 </div>
             </div>
@@ -731,7 +731,9 @@ function checkRuanFieldsAndShow() {
     // sav tenderimge in server 
     $(document).ready(function () {
         $('.tenderinvoice').on('change', function () {
-  // const fileInput = $(this)[0]; // Get the file input element
+            
+//   const fileInput = $(this)[0]; // Get the file input element
+  var tender = $(this).data('tender'); // Get the file input element
             // const files = fileInput.files; // Get the selected files
             const tenderImgInput = $('#tenderimg')[0]; 
     const tenderSheetInput = $('#tendersheet')[0]; 
@@ -745,14 +747,19 @@ function checkRuanFieldsAndShow() {
                 const formData = new FormData(); // Create a FormData object
                 // formData.append('tenderimg', file); // Append the file to FormData
           // Append each tenderimg file to FormData
-                    for (let i = 0; i < tenderImgFiles.length; i++) {
+          if(tender == 'tenderimg'){
+            for (let i = 0; i < tenderImgFiles.length; i++) {
                         formData.append('tenderimg', tenderImgFiles[i]);
                     }
-
-                    // Append each tendersheet file to FormData
-                    for (let i = 0; i < tenderSheetFiles.length; i++) {
+          }else{
+            for (let i = 0; i < tenderSheetFiles.length; i++) {
                         formData.append('tendersheet', tenderSheetFiles[i]);
                     }
+          }
+                   
+
+                    // Append each tendersheet file to FormData
+                  
                 formData.append('clientname', clientNames);
                 $.ajax({ 
                     url: '/upload-tender-image', // Your upload endpoint
@@ -941,10 +948,10 @@ function checkRuanFieldsAndShow() {
                                 }
 
                                                                 if (clientNames.toLowerCase() === 'tql') {
+                                                           
+                                                                    if (tender == 'tendersheet') {
 
-                                                                    if (tenderSheetFiles && tenderSheetFiles.length > 0) {
-
-                                                                      
+                                                                    
                                     const tenderConfirmation = response.jsondata['Tender Confirmation'];
                                     const tripID = tenderConfirmation['Trip ID'];
                                     const customer = tenderConfirmation['Customer'];

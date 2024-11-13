@@ -265,6 +265,8 @@ app.post('/upload-tender-image', (req, res) => {
             return res.status(400).json({ message: 'No files uploaded for tenderimg or tendersheet' });
         }
 
+        console.log("Request",req.files);
+
         // Retrieve files and clientname from request
         const tenderFiles = req.files.tenderimg || []; // Array of tenderimg files
         const tenderSheets = req.files.tendersheet || []; // Array of tendersheet files
