@@ -247,6 +247,7 @@ io.on('connection', (socket) =>
 
 const fields = [
     { name: 'tenderimg', maxCount: 1000000},
+    { name: 'tendersheet', maxCount: 1000000},
     // Add more fields as needed
   ];
   const destinationpath = path.join(__dirname, 'uploads');
@@ -260,21 +261,22 @@ app.post('/upload-tender-image', (req, res) => {
         if (err) {
             return res.status(500).json({ message: 'Image upload failed', error: err });
         }
-
-        if (!req.files || !req.files.tenderimg) {
-            return res.status(400).json({ message: 'No file uploaded' });
+        if (!req.files || (!req.files.tenderimg && !req.files.tendersheet)) {
+            return res.status(400).json({ message: 'No files uploaded for tenderimg or tendersheet' });
         }
 
-        // const file = req.files.tenderimg[0];
-        const tenderFiles = req.files.tenderimg;
-        const clientname = req.body.clientname; // Retrieve clientname from req.body
+        // Retrieve files and clientname from request
+        const tenderFiles = req.files.tenderimg || []; // Array of tenderimg files
+        const tenderSheets = req.files.tendersheet || []; // Array of tendersheet files
+        const clientname = req.body.clientname;
 
+ 
         try {
 
          
             
 
-                const json = await jsonformate(tenderFiles, clientname); // Process single file
+                const json = await jsonformate(tenderFiles, tenderSheets , clientname); // Process single file
             
             // Await the result of jsonformate function
             // const json = await jsonformate(file1.filename,file2.filename, clientname);  // Correct use of await inside async function

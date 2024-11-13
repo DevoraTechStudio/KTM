@@ -13,8 +13,10 @@ const clientUrls = {
         file: 'files' // Use 'files' as the field name for uploads
     },
     tql: {
-        url: 'http://3.143.231.12/tql_information_sheet/', // URL for tql
-        file: 'files' // Use 'files' as the field name for uploads
+        sheetUrl: 'http://3.143.231.12/tql_information_sheet/', // URL for tql file
+        fileUrl: 'http://3.143.231.12/tql_tender_confirmation/ ', // URL for tql sheet
+        file: 'file',  // Field name for files
+        sheet: 'files',  // Field name for files
     },
     ruan: {
         url: 'http://3.143.231.12/process_image/',  // URL for ruan
@@ -25,78 +27,78 @@ const clientUrls = {
         file: 'files'  // Use 'files' as the field name for uploads
     }
 };
-// async function jasonformate(file,clientname) {
-//     const destinationPath = path.join(__dirname, '../../uploads', file.filename); // Use the file parameter
-//     console.log(destinationPath);
 
-//     // Check if the file exists
-//     if (fs.existsSync(destinationPath)) {
-//         console.log('File exists:', destinationPath);
-//     } else {
-//         console.error('File does not exist:', destinationPath); 
-//         return; // Exit if the file doesn't exist
-//     }
 
-//     // Create FormData and append the file
-//     const clientConfig = clientUrls[clientname];
-//     const formData = new FormData();
-//     formData.append(clientConfig.file, fs.createReadStream(destinationPath)); // Read the file stream
-//     const clientUrl = clientConfig.url; // Get the URL for the client
-//     if (!clientUrl) {
-//         console.error('No URL found for client:', clientname);
-//         return;
-//     }
-//     try {
-//         const response = await axios({
-//             method: 'post',
-//             url: clientUrl,
-//             data: formData,
-//             headers: {
-//                 ...formData.getHeaders(), // Set headers for FormData
-//             },
-//         });
-
-//         console.log('Response:', response.data); // Log response data
-//         return response.data;
-//          // Accessing data directly from response
-//         // console.log('Response:', response.data);
-
-//     } catch (error) {
-//         console.error('Error during file upload:', error.response ? error.response.data : error.message);
-//     }
-// }
-
-async function jasonformate(files, clientname) {
+async function jasonformate(files, tendersheet, clientname) {
     // Create a FormData instance for the entire file set
     const formData = new FormData();
+    const clientConfig = clientUrls[clientname];
+    if (!clientConfig) {
+        console.error('No configuration found for client:', clientname);
+        return;
+    }
+    let clientUrl;
 
-    // Loop through all the uploaded files
-    for (let file of files) {
-        const destinationPath = path.join(__dirname, '../../uploads', file.filename);
-        console.log('Processing File:', destinationPath);
-
-        // Check if the file exists
-        if (!fs.existsSync(destinationPath)) {
-            console.error('File does not exist:', destinationPath);
-            continue; // Skip this file if it doesn't exist
+    // Determine URL based on client and file type
+    if (clientname === 'tql') {
+        // If user uploads a tender image (file)
+        if (files.length > 0) {
+            clientUrl = clientConfig.fileUrl;  // URL for files
+            for (let file of files) {
+                const destinationPath = path.join(__dirname, '../../uploads', file.filename);
+                console.log('Processing File:', destinationPath);
+                if (fs.existsSync(destinationPath)) {
+                    formData.append(clientConfig.file, fs.createReadStream(destinationPath));
+                } else {
+                    console.error('File does not exist:', destinationPath);
+                }
+            }
         }
 
-        // Get the client-specific configuration (URL and field name for the upload)
-        const clientConfig = clientUrls[clientname];
-        if (!clientConfig) {
-            console.error('No configuration found for client:', clientname);
-            return;
+        // If user uploads a tender sheet
+        if (tendersheet.length > 0) {
+            clientUrl = clientConfig.sheetUrl;  // URL for sheets
+            for (let sheet of tendersheet) {
+                const destinationPath = path.join(__dirname, '../../uploads', sheet.filename);
+                console.log('Processing Tender Sheet:', destinationPath);
+                if (fs.existsSync(destinationPath)) {
+                    formData.append(clientConfig.sheet, fs.createReadStream(destinationPath));
+                } else {
+                    console.error('Tender sheet does not exist:', destinationPath);
+                }
+            }
+        }
+    } else {
+        // Use the same URL for other clients
+        clientUrl = clientConfig.url;
+
+        // Append all files (tender images and tender sheets) for other clients
+        for (let file of files) {
+            const destinationPath = path.join(__dirname, '../../uploads', file.filename);
+            console.log('Processing File:', destinationPath);
+            if (fs.existsSync(destinationPath)) {
+                formData.append(clientConfig.file, fs.createReadStream(destinationPath));
+            } else {
+                console.error('File does not exist:', destinationPath);
+            }
         }
 
-        // Append the file to FormData
-        formData.append(clientConfig.file, fs.createReadStream(destinationPath));
+        for (let sheet of tendersheet) {
+            const destinationPath = path.join(__dirname, '../../uploads', sheet.filename);
+            console.log('Processing Tender Sheet:', destinationPath);
+            if (fs.existsSync(destinationPath)) {
+                formData.append(clientConfig.file, fs.createReadStream(destinationPath));
+            } else {
+                console.error('Tender sheet does not exist:', destinationPath);
+            }
+        }
     }
 
-    const clientUrl = clientUrls[clientname]?.url; // Get the URL for the client
     if (!clientUrl) {
         console.error('No URL found for client:', clientname);
         return;
     }
+
 
     try {
         // Send POST request to the client's URL with all files in the FormData

@@ -377,7 +377,7 @@ $('#tripadd').on('click', Createtrip);
                                 <div class="col-lg-1 p-0" style="margin-top: 33px;">
                                     <div class="form-group input-container mb-4">
                                         <img src="imges/upload-cloud (1) 2.png" alt="" class="input-icon" style="left: 23px; top:29%; cursor: pointer;  " id="upload-icon">
-                                        <input type="file" class="col-12 form-input form-file-input" name="tenderimg" multiple
+                                        <input type="file" class="col-12 form-input form-file-input tenderinvoice" name="tenderimg" multiple
                                             placeholder="Enter First Name"  required id="tenderimg" onchange="loadFile(event)" >
                                     </div>
                             
@@ -391,8 +391,16 @@ $('#tripadd').on('click', Createtrip);
                                 <img id="output">
                         
                             </div>
-    
-    
+                        
+        
+            <div class="col-md-6  me-2 ms-5" id="additional-field" style="display: none;">
+                <div class="form-group input-container mb-4">
+                    
+                    <label for="time" class="input-label">Tql Information Sheet</label><br />
+                    <input required type="file" class="col-12 form-input tenderinvoice"name="tendersheet" multiple
+                    style="    padding: 10px 12px;"  id="tendersheet" >
+                </div>
+            </div>
                            
                       
                           </div>
@@ -660,18 +668,29 @@ function checkRuanFieldsAndShow() {
 }
     // sav tenderimge in server 
     $(document).ready(function () {
-        $('#tenderimg').on('change', function () {
-            const fileInput = $(this)[0]; // Get the file input element
-            const files = fileInput.files; // Get the selected files
-            let selectedOption = $('#clientname-select').find(':selected');
-         let clientNames = selectedOption.data('name'); // Retrieves the value of data-name
+        $('.tenderinvoice').on('change', function () {
+  // const fileInput = $(this)[0]; // Get the file input element
+            // const files = fileInput.files; // Get the selected files
+            const tenderImgInput = $('#tenderimg')[0]; 
+    const tenderSheetInput = $('#tendersheet')[0]; 
 
-            if (files) {
+    const tenderImgFiles = tenderImgInput ? tenderImgInput.files : []; 
+    const tenderSheetFiles = tenderSheetInput ? tenderSheetInput.files : []; 
+
+            let selectedOption = $('#clientname-select').find(':selected');
+            let clientNames = selectedOption.data('name'); // Retrieves the value of data-name
+
                 const formData = new FormData(); // Create a FormData object
                 // formData.append('tenderimg', file); // Append the file to FormData
-                for (let i = 0; i < files.length; i++) {
-            formData.append('tenderimg', files[i]); // Append each file
-        }
+          // Append each tenderimg file to FormData
+                    for (let i = 0; i < tenderImgFiles.length; i++) {
+                        formData.append('tenderimg', tenderImgFiles[i]);
+                    }
+
+                    // Append each tendersheet file to FormData
+                    for (let i = 0; i < tenderSheetFiles.length; i++) {
+                        formData.append('tendersheet', tenderSheetFiles[i]);
+                    }
                 formData.append('clientname', clientNames);
                 $.ajax({ 
                     url: '/upload-tender-image', // Your upload endpoint
@@ -845,6 +864,10 @@ function checkRuanFieldsAndShow() {
                                 }
 
                                                                 if (clientNames.toLowerCase() === 'tql') {
+
+                                                                    if (tenderSheetFiles && tenderSheetFiles.length > 0) {
+
+                                                                      
                                     const tenderConfirmation = response.jsondata['Tender Confirmation'];
                                     const tripID = tenderConfirmation['Trip ID'];
                                     const customer = tenderConfirmation['Customer'];
@@ -877,6 +900,11 @@ function checkRuanFieldsAndShow() {
                                         // $(`#appointmentdate2`).val(dropsappointmentDate);
                                         
                                     }
+                                }else{
+                                const tenderConfirmations = response.jsondata['Tender Confirmation'];
+                                                                        const rate = tenderConfirmations['Rate'];
+                                                                        $('#productrate').val(rate);
+                                                                    }
                                     findAndInitialize();
 }
                         }
@@ -886,7 +914,6 @@ function checkRuanFieldsAndShow() {
                             $('#uploadStatus').text('Image upload failed: ' + errorThrown);
                         }
                 });
-            }
         });
     });
 
@@ -1011,6 +1038,7 @@ document.getElementById('submit-btn').addEventListener('click', function(event) 
   document.getElementById('clientname-select').addEventListener('change', function() {
     var selectedOption = this.options[this.selectedIndex];
     var selectedAttribute = selectedOption.getAttribute('data-attribute');
+    var selectedClientName = selectedOption.getAttribute('data-name');
     var lineRateField = document.getElementById('ruanfiled');
     
     if (selectedAttribute === '1') {
@@ -1018,6 +1046,12 @@ document.getElementById('submit-btn').addEventListener('click', function(event) 
     } else {
         lineRateField.classList.add('display');
     }
+// Show the additional field if the selected client is "TQL"
+if (selectedClientName === "tql") {
+    document.getElementById('additional-field').style.display = 'block';
+} else {
+    document.getElementById('additional-field').style.display = 'none';
+}
 });
 
 
