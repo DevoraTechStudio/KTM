@@ -19,10 +19,11 @@ const { exit } = require('process');
 
 const fields = [
   { name: 'tenderimg', maxCount: 1000000},
+  { name: 'tendersheet', maxCount: 1000000},
   // Add more fields as needed
 ];
 const destinationpath = path.join(__dirname, '../uploads');
-
+ 
 const upload = uploadfile(fields,destinationpath); 
 
 
@@ -36,7 +37,7 @@ const addorder = async (req, res) => {
             console.log(err);
             if (err) {
                 req.session.error = 'Error uploading files: ' + err.message;
-                return res.redirect('/vehicles');
+                return res.redirect('/creatorder');
             }
             // const getNexttripId = async () => {
             //     const lastorder = await trip.findOne().sort({ uniquetripid: -1 }).exec();
@@ -60,12 +61,18 @@ const addorder = async (req, res) => {
             const customername = req.body.customername;
             const notes = req.body.notes;
             const tenderimgs = req.files['tenderimg']; // Array of uploaded files
+            const tendersheets = req.files['tendersheet']; // Array of uploaded files
 
          
             // Create an array of file paths or data
-            const tenderimgData = tenderimgs.map(file => ({
-                tenderimg: `${file.filename}` 
-            }));
+            const tenderimgData = tenderimgs ? tenderimgs.map(file => ({
+                tenderimg: `${file.filename}`
+            })) : [];
+            
+            // Create an array of file paths or data for tendersheet if it exists
+            const tendersheetData = tendersheets ? tendersheets.map(file => ({
+                tendersheet: `${file.filename}`
+            })) : [];
 
      
             const stopsData = stopTypes.map((stopType, index) => ({
@@ -134,6 +141,7 @@ const addorder = async (req, res) => {
             manager, 
             stops: stopsData,
             tenderimg: tenderimgData,
+            tendersheet: tendersheetData,
 tripstatus:0,
             uniquetripid:tripid
             // Add other fields as needed

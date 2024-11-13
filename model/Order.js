@@ -29,13 +29,15 @@ const stopSchema = new Schema({
     deliveryaddressid: { type: String, required: false },
     status: { type: String, required: false },
  
-
+ 
 });
 
 const tenderimgSchema = new Schema({
     tenderimg: { type: String, required: false }
 });
-
+const tendersheetSchema = new Schema({
+    tendersheet: { type: String, required: false }
+});
 const deliveryproofSchema = new Schema({
     deliveryproof: { type: String, required: false }
 });
@@ -65,6 +67,7 @@ const tripSchema = new mongoose.Schema({
     temperaturetime: { type: String, required: false },
     tenderconfirmation: { type: String, required: true },
     tenderimg: [tenderimgSchema],
+    tendersheet: [tendersheetSchema],
     deliveryproof: [deliveryproofSchema],
     lumperfee: [lumperfeeSchema],
     extradoc: [extradocSchema],

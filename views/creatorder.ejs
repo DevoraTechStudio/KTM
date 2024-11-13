@@ -82,7 +82,7 @@ let stopCount = 1;
                          
                             <div class="col-lg-3 col-md-6">
                                 <div class="form-group input-container mb-4">
-                                    <label for="clientname" class="input-label">Appointment Time<span class="text-danger"> *</span></label><br />
+                                    <label for="clientname" class="input-label">Appointment Date<span class="text-danger"> *</span></label><br />
                                     <input type="date"  style="padding: 15px 12px;" class="col-12 form-input"  name="appointmenttime[]" required
                                     placeholder="Enter  Stop" id="appointmentdate${stopCount}">
                                 </div>
@@ -366,7 +366,7 @@ $('#tripadd').on('click', Createtrip);
                         <div class="d-flex col-xl-4  col-md-6 col-12">
                             <div class="col-md-9 me-2">
                                 <div class="form-group input-container mb-4">
-                                    <label for="time" class="input-label">Tender Confirmation<span class="text-danger"> *</span></label><br />
+                                    <label for="time" class="input-label">Tender Confirmation<span class="text-danger"> *</span>      <span class="text-danger " id="selecttext" style="display: none;"> (minimum select two files)</span></label><br />
                                     <input type="text" class="col-12 form-input"name="tenderconfirmation"
                                     placeholder="Type here..." required   style="    padding: 15px 12px;" >
                              
@@ -374,7 +374,9 @@ $('#tripadd').on('click', Createtrip);
                                 </div>
                             </div>
                             <div>
+                          
                                 <div class="col-lg-1 p-0" style="margin-top: 33px;">
+                               
                                     <div class="form-group input-container mb-4">
                                         <img src="imges/upload-cloud (1) 2.png" alt="" class="input-icon" style="left: 23px; top:29%; cursor: pointer;  " id="upload-icon">
                                         <input type="file" class="col-12 form-input form-file-input tenderinvoice" name="tenderimg" multiple
@@ -393,13 +395,18 @@ $('#tripadd').on('click', Createtrip);
                             </div>
                         
         
-            <div class="col-md-6  me-2 ms-5" id="additional-field" style="display: none;">
+            <div class="col-md-9  me-2 ms-5" id="additional-field" style="display: none;">
                 <div class="form-group input-container mb-4">
                     
-                    <label for="time" class="input-label">Tql Information Sheet</label><br />
-                    <input required type="file" class="col-12 form-input tenderinvoice"name="tendersheet" multiple
-                    style="    padding: 10px 12px;"  id="tendersheet" >
+                    <label for="time" class="input-label">Tql Information Sheet<span class="text-danger"> (minimum select two files)</span></label><br />
+                    <input  type="file" class="col-12 form-input tenderinvoice"name="tendersheet" multiple
+                    style="    padding: 10px 12px;"  id="tendersheet" onchange="loadFile(event)" >
                 </div>
+            </div>
+            <div class="col-lg-1 p-0" style="margin-top: 33px;">
+                                
+                <img id="outputsheet">
+        
             </div>
                            
                       
@@ -511,21 +518,53 @@ let socket = io();
     socket.emit('updatetrip');  // Send message to the server
 
 // show imge 
+// var loadFile = function(event) {
+//     var output = document.getElementById('output'); 
+//     var outputsheet = document.getElementById('outputsheet'); 
+//     var file = event.target.files[0];
+//     var fileType = file.type;
+
+//     if (fileType.startsWith('image/')) {
+//         // If the uploaded file is an image
+//         output.src = URL.createObjectURL(file);
+//         output.style.height = '75px'; // Set your desired height for image preview
+//         output.style.width = '75px'; // Set your desired width for image preview
+//         output.onload = function() {
+//             URL.revokeObjectURL(output.src); // Free memory
+//         }
+
+        
+//     } else if (fileType === 'application/pdf') {
+//         // If the uploaded file is a PDF
+//         output.src = 'imges/pdficone.png'; // Set this to the path of your PDF icon image
+//         output.style.height = '50px'; // Set desired height for PDF icon
+//         output.style.width = '50px'; // Set desired width for PDF icon
+//     } else {
+//         // If the file is neither an image nor a PDF, you can handle this case
+//         alert('Please upload an image or a PDF file.');
+//         output.src = ''; // Reset output src if it's an unsupported file
+//     }
+// };
+
 var loadFile = function(event) {
-    var output = document.getElementById('output'); 
     var file = event.target.files[0];
     var fileType = file.type;
 
-    if (fileType.startsWith('image/')) {
-        // If the uploaded file is an image
-        output.src = URL.createObjectURL(file);
-        output.style.height = '75px'; // Set your desired height for image preview
-        output.style.width = '75px'; // Set your desired width for image preview
-        output.onload = function() {
-            URL.revokeObjectURL(output.src); // Free memory
-        }
-    } else if (fileType === 'application/pdf') {
-        // If the uploaded file is a PDF
+    // Check which input field triggered the event
+    if (event.target.id === 'tenderimg') {
+        var output = document.getElementById('output'); // Image preview element
+
+        if (fileType.startsWith('image/')) {
+            // If the uploaded file is an image
+            output.src = URL.createObjectURL(file);
+            output.style.height = '75px'; // Desired height for image preview
+            output.style.width = '75px'; // Desired width for image preview
+            output.style.display = 'block'; // Show image preview element
+            output.onload = function() {
+                URL.revokeObjectURL(output.src); // Free memory
+            };
+        }    else if (fileType === 'application/pdf') {
+//         // If the uploaded file is a PDF
         output.src = 'imges/pdficone.png'; // Set this to the path of your PDF icon image
         output.style.height = '50px'; // Set desired height for PDF icon
         output.style.width = '50px'; // Set desired width for PDF icon
@@ -534,8 +573,31 @@ var loadFile = function(event) {
         alert('Please upload an image or a PDF file.');
         output.src = ''; // Reset output src if it's an unsupported file
     }
-};
 
+    } else if (event.target.id === 'tendersheet') {
+        var outputsheet = document.getElementById('outputsheet'); // PDF preview element
+
+        if (fileType.startsWith('image/')) {
+            // If the uploaded file is an image
+            outputsheet.src = URL.createObjectURL(file);
+            outputsheet.style.height = '75px'; // Desired height for image preview
+            outputsheet.style.width = '75px'; // Desired width for image preview
+            outputsheet.style.display = 'block'; // Show image preview element
+            outputsheet.onload = function() {
+                URL.revokeObjectURL(outputsheet.src); // Free memory
+            };
+        }    else if (fileType === 'application/pdf') {
+//         // If the uploaded file is a PDF
+        outputsheet.src = 'imges/pdficone.png'; // Set this to the path of your PDF icon image
+        outputsheet.style.height = '50px'; // Set desired height for PDF icon
+        outputsheet.style.width = '50px'; // Set desired width for PDF icon
+    } else {
+        // If the file is neither an image nor a PDF, you can handle this case
+        alert('Please upload an image or a PDF file.');
+        outputsheet.src = ''; // Reset output src if it's an unsupported file
+    }
+    }
+};
 
   function findAndInitialize() {
         // Find all searchTextField inputs and call the initialize function with their values
@@ -830,7 +892,7 @@ function checkRuanFieldsAndShow() {
                                 if (clientNames.toLowerCase() === 'scotlynn') {
                                     const rateConfirmation = response.jsondata['Rate Confirmation'];
                                     const tripID = rateConfirmation['Trip ID'];
-                                    const rate = rateConfirmation['Rate'].replace(/,/g, '');  // Remove commas for parsing
+                                    const rate = rateConfirmation['Rate'];  // Remove commas for parsing
                                     const stopDetails = rateConfirmation['Stop Details'];
 
                                     $('#tripid').val(tripID);
@@ -853,11 +915,26 @@ function checkRuanFieldsAndShow() {
                                     $(`#placeholder${index}`).val(stopAddress);
                                     $(`#customer${index}`).val(customerName);
                                     $(`#appointmentdate${index}`).val(formatDateToISO(appointmentDate));
+                                                 // If this is the first stop, set the start date to the arrival date
+                                                 if (index === 1) {
+                                            firstStopArrival = stop["Appointment Time & Date"]["Date"];
+                                        }
+                                        
+                                        // Always update the last stop's departure date as we iterate
+                                        lastStopDeparture = stop["Appointment Time & Date"]["And"];
                                     
                                     index++; // Increment the index for the next stop
                                 }
 
-                                    // Populate Pickup data
+                                // Set start date to the first stop's arrival date
+                                    if (firstStopArrival) {
+                                        $(`#startdate`).val(formatDateToISO(firstStopArrival));
+                                    }
+
+                                    // Set end date to the last stop's departure date
+                                    if (lastStopDeparture) {
+                                        $(`#enddate`).val(formatDateToISO(lastStopDeparture));
+                                    }
                           
                                     findAndInitialize();
 
@@ -1046,12 +1123,19 @@ document.getElementById('submit-btn').addEventListener('click', function(event) 
     } else {
         lineRateField.classList.add('display');
     }
-// Show the additional field if the selected client is "TQL"
+
+
 if (selectedClientName === "tql") {
-    document.getElementById('additional-field').style.display = 'block';
-} else {
-    document.getElementById('additional-field').style.display = 'none';
-}
+        document.getElementById('additional-field').style.display = 'block';
+        document.getElementById('selecttext').style.display = 'none';
+    } else if (selectedClientName === "ruan") {
+        document.getElementById('additional-field').style.display = 'none';
+        document.getElementById('selecttext').style.display = 'none';
+    } else {
+        document.getElementById('additional-field').style.display = 'none';
+        document.getElementById('selecttext').style.display = 'inline-block';
+    }
+
 });
 
 
