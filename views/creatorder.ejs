@@ -1124,7 +1124,7 @@ document.getElementById('submit-btn').addEventListener('click', function(event) 
     var selectedAttribute = selectedOption.getAttribute('data-attribute');
     var selectedClientName = selectedOption.getAttribute('data-name');
     var lineRateField = document.getElementById('ruanfiled');
-    
+    const tenderimgInput = document.getElementById('tenderimg'); 
     if (selectedAttribute === '1') {
         lineRateField.classList.remove('display');
     } else {
@@ -1133,6 +1133,7 @@ document.getElementById('submit-btn').addEventListener('click', function(event) 
 
 
 if (selectedClientName === "tql") {
+    tenderimgInput.removeAttribute('required'); 
         document.getElementById('additional-field').style.display = 'block';
         document.getElementById('selecttext').style.display = 'none';
     } else if (selectedClientName === "ruan") {

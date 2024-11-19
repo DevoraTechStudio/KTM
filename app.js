@@ -62,6 +62,7 @@ app.use(bodyParser.json({ limit: '1000gb' }));
 const route = require('./routes/route');    
 const multer = require('multer');
 const Driver = require("./model/Driver");
+const Driverleaves = require("./model/Driverleave");
 const moment = require('moment');
 const User = require("./model/User");
 const Truck = require("./model/Truck");
@@ -459,7 +460,29 @@ app.get("/creatorder", async  (req, res) => {
         const error = req.session.error; 
         req.session.message = null; 
         req.session.error = null; 
-        const driver = await Driver.find({ leave: 0 , active :0 }).populate('trailerinfo');
+        // const driver = await Driver.find({ leave: 0 , active :0 }).populate('trailerinfo');
+// Step 2: Get driver IDs with active leaves
+const currentDate = new Date();
+console.log(currentDate);  // Log current date for debugging
+
+const allLeaves = await Driverleaves.find({});
+
+const driversOnLeave = allLeaves.filter(leave => {
+  const startDate = new Date(leave.startdate);
+  const endDate = new Date(leave.endtime);
+  return startDate <= currentDate && endDate >= currentDate;
+});
+
+  
+  // Extract driver IDs from the driversOnLeave documents
+  const driverIdsOnLeave = driversOnLeave.map(leave => leave.driverid); // Assuming 'driverId' is the field storing the driver's reference
+  
+  // Step 2: Get drivers not on leave
+  const driver = await Driver.find({
+    _id: { $nin: driverIdsOnLeave } // Exclude drivers with active leaves
+  }).populate('trailerinfo'); // Populate trailer info
+  
+        
         const trailer = await Trailer.find();
         const clients = await Client.find();
         const truck = await Truck.find();

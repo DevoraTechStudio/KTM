@@ -402,7 +402,7 @@ if (startDates.length === 0 || endDates.length === 0) {
 }
 
 // Calculate the smallest start date (current date - 3 days)
-const currentDate = new Date();
+const currentDate = new Date(); 
 const minStartDate = new Date(currentDate.setDate(currentDate.getDate() - 3));
 
 // Reset the current date for maxEndDate calculation (reset to today)

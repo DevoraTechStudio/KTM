@@ -37,8 +37,8 @@ const leave = async (req, res) => {
       driverid, // Associate leave with the driver
       startdate,
       starttime,
-      endtime,
       enddate,
+      endtime,
       reason,
     });
 
