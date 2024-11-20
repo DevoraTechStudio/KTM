@@ -960,6 +960,7 @@ app.post('/financial', route);
 app.post('/confirmemail', route);
 app.post('/createnewpassword', route);
 app.post('/notifactionapi', route);
+app.post('/updateapi', route);
 
 
 
