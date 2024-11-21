@@ -192,7 +192,7 @@ $('#tripadd').on('click', Createtrip);
                     <div class="mt-4 form-box">
 
                         <div class="row">
-                            <div class="col-lg-3 col-md-6">
+                            <div class="col-md-4">
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/user (1) 1.png" alt="" class="input-icon">
                                     <label for="clientname" class="input-label">Client Name<span class="text-danger"> *</span></label><br />
@@ -206,7 +206,7 @@ $('#tripadd').on('click', Createtrip);
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-lg-3 col-md-6">
+                            <div class="col-md-4">
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/Mask group (2).png" alt="" class="input-icon">
                                     <label for="tripid" class="input-label">Customer Trip ID<span class="text-danger"> *</span></label><br />
@@ -214,7 +214,7 @@ $('#tripadd').on('click', Createtrip);
                                      value=""  required >
                                 </div>
                             </div>
-                            <div class="col-lg-3 col-md-6">
+                            <div class="col-md-4">
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/Mask group (3).png" alt="" class="input-icon">
                                     <label for="productrate" class="input-label">Product Rate<span class="text-danger"> *</span></label><br />
@@ -222,18 +222,7 @@ $('#tripadd').on('click', Createtrip);
                                         placeholder="Enter Product Rate" required>
                                 </div>
                             </div>
-                            <div class="col-lg-3 col-md-6">
-                                <div class="form-group input-container mb-4">
-                                    <img src="imges/user (1) 1.png" alt="" class="input-icon">
-                                    <label for="drivername" class="input-label">Driver Name<span class="text-danger"> *</span></label><br />
-                                    <select class="col-12 form-input" name="drivername" id="drivername" required>
-                                        <option value="">Driver Name</option>
-                                        <% driver.forEach(drivers => { %>
-                                            <option value="<%= drivers._id %>" data-truck="<%= drivers.truckinfo %>" data-trailer="<%= drivers.trailerinfo._id %>" trailer_type="<%= drivers.trailerinfo.trailertype %>"><%= drivers.firstname %>&nbsp;<%= drivers.lastname %></option>
-                                        <% }) %>
-                                    </select>
-                                </div>
-                            </div>
+                        
                         </div>
                             
                             <div class="row display" id="ruanfiled">
@@ -263,6 +252,18 @@ $('#tripadd').on('click', Createtrip);
                             <div class="row">
                                 <div class="col-md-4">
                                     <div class="form-group input-container mb-4">
+                                        <img src="imges/user (1) 1.png" alt="" class="input-icon">
+                                        <label for="drivername" class="input-label">Driver Name<span class="text-danger"> *</span></label><br />
+                                        <select class="col-12 form-input" name="drivername" id="drivername" required>
+                                            <option value="">Driver Name</option>
+                                            <% driver.forEach(drivers => { %>
+                                                <option value="<%= drivers._id %>" data-truck="<%= drivers.truckinfo %>" data-trailer="<%= drivers.trailerinfo._id %>" trailer_type="<%= drivers.trailerinfo.trailertype %>"><%= drivers.firstname %>&nbsp;<%= drivers.lastname %></option>
+                                            <% }) %>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group input-container mb-4">
                                         <img src="imges/Mask group (4).png" alt="" class="input-icon">
                                         <label for="truckinfo" class="input-label">Truck Info<span class="text-danger"> *</span></label><br />
                                         <select class="col-12 form-input" name="truckinfo" id="truckinfo" required>
@@ -289,6 +290,27 @@ $('#tripadd').on('click', Createtrip);
                             
                         
 
+                        
+
+                        <div class="row ">
+                         
+<!-- 
+                            <div class="col-lg-3 col-md-6 ">
+                                <div class="form-group input-container mb-4">
+                                    <label for="time" class="input-label">Customer Order Number</label><br />
+                                    <input type="number"  style="padding: 15px 12px;" class="col-12 form-input"name="ordernumber"
+                                    id="">
+                                  
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 ">
+                                <div class="form-group input-container mb-4">
+                                    <label for="time" class="input-label">PO Number</label><br />
+                                    <input type="text"  style="padding: 15px 12px;" class="col-12 form-input"name="ponumber"
+                                    id="ponumber">
+                                  
+                                </div>
+                            </div> -->
                             <div class="col-md-4   d-flex position-relative">
                                 <div class="form-group input-container mb-4">
                                     <img src="imges/Mask group (7).png" alt="" class="input-icon">
@@ -320,30 +342,9 @@ $('#tripadd').on('click', Createtrip);
                                         placeholder="Enter Time" disabled>
                                 </div>
                             </div> -->
-                        </div>
+                       
 
-                        <div class="row ">
-                         
-
-                            <div class="col-lg-3 col-md-6 ">
-                                <div class="form-group input-container mb-4">
-                                    <label for="time" class="input-label">Customer Order Number</label><br />
-                                    <input type="number"  style="padding: 15px 12px;" class="col-12 form-input"name="ordernumber"
-                                    id="">
-                                  
-                                </div>
-                            </div>
-                            <div class="col-lg-3 col-md-6 ">
-                                <div class="form-group input-container mb-4">
-                                    <label for="time" class="input-label">PO Number</label><br />
-                                    <input type="text"  style="padding: 15px 12px;" class="col-12 form-input"name="ponumber"
-                                    id="ponumber">
-                                  
-                                </div>
-                            </div>
-
-
-                            <div class="col-lg-3 col-md-6 ">
+                            <div class="col-md-4 ">
                                 <div class="form-group input-container mb-4">
                                     <label for="time" class="input-label">Trip Start Date<span class="text-danger"> *</span></label><br />
                                     <input type="date"  style="padding: 15px 12px;" class="col-12 form-input"name="tripstartdate"
@@ -351,7 +352,7 @@ $('#tripadd').on('click', Createtrip);
                                   
                                 </div>
                             </div>
-                            <div class="col-lg-3 col-md-6  ">
+                            <div class="col-md-4  ">
                                 <div class="form-group input-container mb-4">
                                     <label for="time" class="input-label">Trip End Date<span class="text-danger"> *</span></label><br />
                                     <input type="date"  style="padding: 15px 12px;" class="col-12 form-input"name="tripenddate"
@@ -666,6 +667,10 @@ function updateFields(place, searchField) {
         var city = '';
         var state = '';
 
+        var latitude = place.geometry?.location?.lat() ?? 27.7172; // Default latitude (e.g., Kathmandu)
+var longitude = place.geometry?.location?.lng() ?? 85.3240;
+
+
         place.address_components.forEach(function(component) {
             if (component.types.includes('locality')) {
                 city = component.long_name;
@@ -689,6 +694,12 @@ function updateFields(place, searchField) {
         if (longitudeInput) longitudeInput.value = longitude;
         if (cityInput) cityInput.value = city;
         if (stateInput) stateInput.value = state;
+
+//         if (latitudeInput) latitudeInput.value = latitude || "27.7172"; // Default latitude for Kathmandu
+// if (longitudeInput) longitudeInput.value = longitude || "85.3240"; // Default longitude for Kathmandu
+// if (cityInput) cityInput.value = city || "Kathmandu";
+// if (stateInput) stateInput.value = state || "Bagmati";
+
 
         // Optionally, create a marker on the map
         if (typeof map !== 'undefined') { // Ensure you have a Google Maps instance available
@@ -889,7 +900,7 @@ function checkRuanFieldsAndShow() {
                                     if (pickupDetails) {
                                         $('#type1').val('pickup');
                                         $('#placeholder1').val(pickupDetails['ADDRESS'] || '');
-                                        $('#ponumber').val(pickupDetails['PO Number'] || '');
+                                        // $('#ponumber').val(pickupDetails['PO Number'] || '');
                                     }
                                     findAndInitialize();
 
@@ -980,7 +991,7 @@ function checkRuanFieldsAndShow() {
                                         $('#type2').val('delivery');
                                         $('#placeholder2').val(drops['Information'] || '');
                                         $(`#customer2`).val(drops['Consignee']);
-                                        $('#ponumber').val(drops['PO'] || '');
+                                        // $('#ponumber').val(drops['PO'] || '');
                                         // $(`#appointmentdate2`).val(dropsappointmentDate);
                                         
                                     }
@@ -1136,7 +1147,7 @@ if (selectedClientName === "tql") {
     tenderimgInput.removeAttribute('required'); 
         document.getElementById('additional-field').style.display = 'block';
         document.getElementById('selecttext').style.display = 'none';
-    } else if (selectedClientName === "ruan") {
+    } else if (selectedClientName === "ruan" || selectedClientName === "Scotlynn") {
         document.getElementById('additional-field').style.display = 'none';
         document.getElementById('selecttext').style.display = 'none';
     } else {

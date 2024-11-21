@@ -52,10 +52,16 @@ const addorder = async (req, res) => {
             const stopTypes = req.body.stoptype;
          
             const stopAddresses = req.body.stopadress;
-            const latitude = req.body.latitude;
-            const longitude = req.body.longitude;
-            const city = req.body.city;
-            const state = req.body.state;
+            // const latitude = req.body.latitude;
+            // const longitude = req.body.longitude;
+            // const city = req.body.city;
+            // const state = req.body.state;
+
+            const latitude = req.body.latitude ;
+            const longitude = req.body.longitude ;
+            const city = req.body.city ;
+            const state = req.body.state ;
+
             const appointmentTimes = req.body.appointmenttime;
             const stopDatetimes = req.body.stopdatetime;
             const customername = req.body.customername;
@@ -75,20 +81,44 @@ const addorder = async (req, res) => {
             })) : [];
 
      
+            // const stopsData = stopTypes.map((stopType, index) => ({
+                
+            //     stoptype: stopType,
+            //     stopadress: stopAddresses[index],
+            //     // latitude: latitude[index] ?? "21.2312248" ,
+            //     // longitude: longitude[index] ?? "72.8675254",
+            //     // city: city[index] ??"surat",
+            //     // state: state[index] ?? "Gujrat" ,
+
+            //     latitude: latitude[index]?.trim() || "21.2312248",
+            //     longitude: longitude[index]?.trim() || "72.8675254",
+            //     city: city[index]?.trim() || "Surat",
+            //     state: state[index]?.trim() || "Gujarat",
+
+            //     appointmenttime: appointmentTimes[index],
+            //     stopdatetime: stopDatetimes[index],
+            //     customername: customername[index],
+            //     notes: notes[index],
+            //     status:0
+            // }));
+
+
             const stopsData = stopTypes.map((stopType, index) => ({
                 stoptype: stopType,
-                stopadress: stopAddresses[index],
-                latitude: latitude[index],
-                longitude: longitude[index],
-                city: city[index],
-                state: state[index],
-                appointmenttime: appointmentTimes[index],
-                stopdatetime: stopDatetimes[index],
-                customername: customername[index],
-                notes: notes[index],
-                status:0
+                stopadress: stopAddresses[index] || "Default Address", // Default address if not provided
+                latitude:
+                    stopType === "pickup" ? latitude[index]?.trim() || "21.2312248 " : stopType === "delivery" ? latitude[index]?.trim() || "21.2416256" : latitude[index]?.trim() || "00000" , // Default latitude
+                longitude:
+                stopType === "pickup" ? longitude[index]?.trim() || "72.8675254" : stopType === "delivery" ? longitude[index]?.trim() || "72.8777254" :longitude[index]?.trim() || "000000" , // Default latitude
+                
+                city: city[index]?.trim() || "Surat",
+                state: state[index]?.trim() || "Gujarat",
+                appointmenttime: appointmentTimes[index] || "Default Time",
+                stopdatetime: stopDatetimes[index] || new Date().toISOString(), // Default to current datetime
+                customername: customername[index]?.trim() || "Default Customer",
+                notes: notes[index]?.trim() || "No Notes",
+                status: 0, // Default status
             }));
-
 
         const {    
             clientname,
@@ -413,10 +443,17 @@ const updatetrip = async (req, res) => {
 
             const stopTypes = req.body.stoptype || [];
             const stopAddresses = req.body.stopadress || [];
-            const latitude = req.body.latitude || [];
-            const longitude = req.body.longitude || [];
-            const city = req.body.city || [];
-            const state = req.body.state || [];
+            // const latitude = req.body.latitude || [];
+            // const longitude = req.body.longitude || [];
+            // const city = req.body.city || [];
+            // const state = req.body.state || [];
+
+            const latitude = req.body.latitude || "21.2312248";
+            const longitude = req.body.longitude || "72.8675254";
+            const city = req.body.city ||"surat";
+            const state = req.body.state || "Gujrat";
+
+
             const appointmentTimes = req.body.appointmenttime || [];
             const stopDatetimes = req.body.stopdatetime || [];
             const customername = req.body.customername || [];
