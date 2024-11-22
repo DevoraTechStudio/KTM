@@ -195,12 +195,19 @@ const proofofdelivery = async (req, res) => {
         doc.moveDown(0.5); // Add a little space before the image
     
         if (fs.existsSync(imagePath)) {
-            // Add a margin around the image to prevent overlap
-            doc.image(imagePath, {
-                fit: [100, 100], // Adjust size to fit the page
-                align: 'center',
-                valign: 'center'
+            doc.addPage();
+
+            // Get the dimensions of the new page
+            const pageWidth = doc.page.width;
+            const pageHeight = doc.page.height;
+        
+            // Draw the image to fill the full width and height of the page
+            doc.image(imagePath, 0, 0, {
+                width: pageWidth,
+                height: pageHeight
             });
+        
+
             doc.moveDown(8); // Add space after the image
         } else {
             doc.text('Image not found', { color: 'red' });
