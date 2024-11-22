@@ -15,6 +15,26 @@
     left: 10px;
       transform: translateY(0%);
     top: 50px;}
+
+    .loading {
+  height: 0;
+  width: 0;
+  padding: 10px;
+    border: 4px solid #ccc;
+
+  border-right-color: #888;
+  border-radius: 22px;
+  -webkit-animation: rotate 1s infinite linear;
+
+}
+
+@-webkit-keyframes rotate {
+  /* 100% keyframe for  clockwise. 
+     use 0% instead for anticlockwise */
+  100% {
+    -webkit-transform: rotate(360deg);
+  }
+}
     </style>
 <script>
 let stopCount = 1; 
@@ -389,11 +409,11 @@ $('#tripadd').on('click', Createtrip);
                                 <!-- <div id="uploadStatus"></div> -->
                             </div>
 
-                            <div class="col-lg-1 p-0" style="margin-top: 33px;">
+                            <div class="col-lg-1 p-0 " style="margin-top: 33px;">
                                 
                                 <img id="output">
-                        
                             </div>
+                        
                         
         
             <div class="col-md-9  me-2 ms-5" id="additional-field" style="display: none;">
@@ -408,6 +428,11 @@ $('#tripadd').on('click', Createtrip);
                                 
                 <img id="outputsheet">
         
+            </div>
+
+            <div class="col-lg-1 p-0 " id="loadingloader"  style="margin-top: 33px; display: none;">
+                                
+                <div class="loading ms-5"   ></div>
             </div>
                            
                       
@@ -550,12 +575,13 @@ let socket = io();
 var loadFile = function(event) {
     var file = event.target.files[0];
     var fileType = file.type;
-
+    document.getElementById('loadingloader').style.display = 'block';
     // Check which input field triggered the event
     if (event.target.id === 'tenderimg') {
         var output = document.getElementById('output'); // Image preview element
-
+     
         if (fileType.startsWith('image/')) {
+      
             // If the uploaded file is an image
             output.src = URL.createObjectURL(file);
             output.style.height = '75px'; // Desired height for image preview
@@ -564,7 +590,12 @@ var loadFile = function(event) {
             output.onload = function() {
                 URL.revokeObjectURL(output.src); // Free memory
             };
+
+           
+
+
         }    else if (fileType === 'application/pdf') {
+            loading.style.display = 'block'; 
 //         // If the uploaded file is a PDF
         output.src = 'imges/pdficone.png'; // Set this to the path of your PDF icon image
         output.style.height = '50px'; // Set desired height for PDF icon
@@ -781,7 +812,7 @@ function checkRuanFieldsAndShow() {
                     success:  function (response) {
                             // Display the success message with the file name
                             $('#uploadStatus').text(`Image uploaded successfully! File name: ${response.files.filename}`);
-                            console.log(response.jsondata);
+                            document.getElementById('loadingloader').style.display = 'none';
 
                             
                             function formatDateToISO(dateStr) {
