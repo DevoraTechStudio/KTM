@@ -49,7 +49,7 @@ mongoose.connect(dbURI, {
     console.log('Connected to MongoDB');
 })
 .catch((err) => {
-    console.error('Error connecting to MongoDB:', err);
+    console.error('Error connecting to MongoDB:', err); 
 });
 
 

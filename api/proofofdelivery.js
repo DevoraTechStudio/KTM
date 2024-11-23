@@ -216,23 +216,21 @@ const proofofdelivery = async (req, res) => {
     // };
 
 // Function to add an image that fills the page and adds text to the right
-function addImageWithText(doc, title, imagePath) {
+function addImageWithText(title, imagePath) {
     const pageWidth = doc.page.width;
     const pageHeight = doc.page.height;
+    const marginTop = 20; // Space below text before the image
 
     if (fs.existsSync(imagePath)) {
-        // Draw the image to fill the page width and height
-        doc.image(imagePath, 0, 0, {
-            width: pageWidth,
-            height: pageHeight,
+        // Add the image after some margin below the text
+        const imageY = doc.y + marginTop; // Current vertical position of the text
+        doc.image(imagePath, 50, imageY, {
+            width: pageWidth - 100, // Fit within the page width, leaving margin
+            height: pageHeight / 2, // Make the height half the page height
         });
-
-        // Optionally add a title or label on top of the image
-        doc.fillColor('black').fontSize(12).text(title, 10, 10);
-        doc.fillColor('black'); // Reset to black text
     } else {
-        doc.fillColor('red').text('Image not found', 50, 50);
-        doc.fillColor('black'); // Reset to black text
+        // If the image doesn't exist, display error text
+        doc.text(`Image for ${title} not found`, { color: 'red' });
     }
 }
 
@@ -256,17 +254,18 @@ const lumperFeePhotoPath = path.join(uploadsDir, savedFilenames[2]);
     doc.text(`Check-in Time: ${checkintime}`);
     doc.text(`Check-out Date: ${checkoutdate}`);
     doc.text(`Check-out Time: ${checkouttime}`);
-    doc.addPage();
-    doc.text(`Trailer Open Description: ${traileropenphotodes}`, { align: 'left', continued: false });
-    addImageWithText(doc, 'Trailer Open Photo', trailerOpenPhotoPath);
+    doc.addPage(); // Start new page
+    doc.text(`Trailer Open Description: ${traileropenphotodes}`, 50, 50); // Text at top of page
+    addImageWithText('Trailer Open Photo', trailerOpenPhotoPath); // Image below text
     
-    doc.addPage();
-    doc.text(`Bill of Lading Description: ${billandingdes}`, { align: 'left', continued: false });
-    addImageWithText(doc, 'Bill of Lading Photo', billLandingPhotoPath);
+    doc.addPage(); // Start new page
+    doc.text(`Bill of Lading Description: ${billandingdes}`, 50, 50); // Text at top of page
+    addImageWithText('Bill of Lading Photo', billLandingPhotoPath); // Image below text
     
-    doc.addPage();
-    doc.text(`Lumper Fee Description: ${lumperfeedes}`, { align: 'left', continued: false });
-    addImageWithText(doc, 'Lumper Fee Photo', lumperFeePhotoPath);
+    doc.addPage(); // Start new page
+    doc.text(`Lumper Fee Description: ${lumperfeedes}`, 50, 50); // Text at top of page
+    addImageWithText('Lumper Fee Photo', lumperFeePhotoPath); // Image below text
+    
     
 
 
@@ -283,7 +282,7 @@ const lumperFeePhotoPath = path.join(uploadsDir, savedFilenames[2]);
         // Update the trip document with the PDF filename
         const proofdataData = {
             deliveryproof: pdfFilename
-        };
+        }; 
 
         await trip.updateOne(
             { _id: tripid },
