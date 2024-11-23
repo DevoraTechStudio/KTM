@@ -190,30 +190,51 @@ const proofofdelivery = async (req, res) => {
     const writeStream = fs.createWriteStream(pdfPath);
     doc.pipe(writeStream);
 
-    const addImageToPDF = (description, imagePath) => {
-        doc.fontSize(12).text(description);
-        doc.moveDown(0.5); // Add a little space before the image
+    // const addImageToPDF = (description, imagePath) => {
+    //     doc.fontSize(12).text(description);
+    //     doc.moveDown(0.5); // Add a little space before the image
     
-        if (fs.existsSync(imagePath)) {
-            doc.addPage();
+    //     if (fs.existsSync(imagePath)) {
+    //         doc.addPage();
 
-            // Get the dimensions of the new page
-            const pageWidth = doc.page.width;
-            const pageHeight = doc.page.height;
+    //         // Get the dimensions of the new page
+    //         const pageWidth = doc.page.width;
+    //         const pageHeight = doc.page.height;
         
-            // Draw the image to fill the full width and height of the page
-            doc.image(imagePath, 0, 0, {
-                width: pageWidth,
-                height: pageHeight
-            });
+    //         // Draw the image to fill the full width and height of the page
+    //         doc.image(imagePath, 0, 0, {
+    //             width: pageWidth,
+    //             height: pageHeight
+    //         });
         
 
-            doc.moveDown(8); // Add space after the image
-        } else {
-            doc.text('Image not found', { color: 'red' });
-            doc.moveDown();
-        }
-    };
+    //         doc.moveDown(8); // Add space after the image
+    //     } else {
+    //         doc.text('Image not found', { color: 'red' });
+    //         doc.moveDown();
+    //     }
+    // };
+
+// Function to add an image that fills the page and adds text to the right
+function addImageWithText(doc, title, imagePath) {
+    const pageWidth = doc.page.width;
+    const pageHeight = doc.page.height;
+
+    if (fs.existsSync(imagePath)) {
+        // Draw the image to fill the page width and height
+        doc.image(imagePath, 0, 0, {
+            width: pageWidth,
+            height: pageHeight,
+        });
+
+        // Optionally add a title or label on top of the image
+        doc.fillColor('black').fontSize(12).text(title, 10, 10);
+        doc.fillColor('black'); // Reset to black text
+    } else {
+        doc.fillColor('red').text('Image not found', 50, 50);
+        doc.fillColor('black'); // Reset to black text
+    }
+}
 
 // Define paths to images
 const trailerOpenPhotoPath = path.join(uploadsDir, savedFilenames[0]);
@@ -235,19 +256,24 @@ const lumperFeePhotoPath = path.join(uploadsDir, savedFilenames[2]);
     doc.text(`Check-in Time: ${checkintime}`);
     doc.text(`Check-out Date: ${checkoutdate}`);
     doc.text(`Check-out Time: ${checkouttime}`);
-    doc.moveDown();
-    doc.text(`Trailer Open Description: ${traileropenphotodes}`);
-    addImageToPDF('Trailer Open Photo' , trailerOpenPhotoPath );
-    doc.moveDown(2);
-    doc.text(`Bill of Lading Description: ${billandingdes}`);
-     addImageToPDF('Bill of Lading Photo' ,billLandingPhotoPath);
-     doc.moveDown(2);
-    doc.text(`Lumper Fee Description: ${lumperfeedes}`);
-    addImageToPDF('Lumper Fee Photo' ,lumperFeePhotoPath);
-    doc.moveDown(4);
+    doc.addPage();
+    doc.text(`Trailer Open Description: ${traileropenphotodes}`, { align: 'left', continued: false });
+    addImageWithText(doc, 'Trailer Open Photo', trailerOpenPhotoPath);
+    
+    doc.addPage();
+    doc.text(`Bill of Lading Description: ${billandingdes}`, { align: 'left', continued: false });
+    addImageWithText(doc, 'Bill of Lading Photo', billLandingPhotoPath);
+    
+    doc.addPage();
+    doc.text(`Lumper Fee Description: ${lumperfeedes}`, { align: 'left', continued: false });
+    addImageWithText(doc, 'Lumper Fee Photo', lumperFeePhotoPath);
+    
+
 
  
 
+    
+    
 
 
     // Finalize PDF file
