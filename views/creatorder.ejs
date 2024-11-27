@@ -231,7 +231,7 @@ $('#tripadd').on('click', Createtrip);
                                     <img src="imges/Mask group (2).png" alt="" class="input-icon">
                                     <label for="tripid" class="input-label">Customer Trip ID<span class="text-danger"> *</span></label><br />
                                     <input type="text" class="col-12 form-input" id="tripid" name="tripid" 
-                                     value=""  required >
+                                     value=""  required oninput="updateTenderConfirmation(); " >
                                 </div>
                             </div>
                             <div class="col-md-4">
@@ -388,8 +388,8 @@ $('#tripadd').on('click', Createtrip);
                             <div class="col-md-9 me-2">
                                 <div class="form-group input-container mb-4">
                                     <label for="time" class="input-label">Tender Confirmation  </label><br />
-                                    <input type="text" class="col-12 form-input"name="tenderconfirmation"
-                                    placeholder="Type here..."    style="    padding: 15px 12px;" >
+                                    <input type="text" class="col-12 form-input" id="tenderconfirmation" name="tenderconfirmation"
+                                    placeholder="Type here..." value=""    style="    padding: 15px 12px;" >
                              
     
                                 </div>
@@ -835,6 +835,9 @@ function checkRuanFieldsAndShow() {
                              $('#detention').val(otherDetails['Detention Loading']);
                              $('#fule').val(loadInfo['Fuel']);
                              $('#tripid').val(loadtender['ID']);
+                             let selectedOption = $('#clientname-select').find(':selected');
+                             let clientNames = selectedOption.data('name'); // Retrieves the value of data-name
+                             $('#tenderconfirmation').val(clientNames +' - '+loadtender['ID']);
 
                              // Select the correct client based on stopDetails['Client']
                                 let clientName = loadtender['Customer'];  // Or use client ID if you are matching by ID
@@ -912,6 +915,10 @@ function checkRuanFieldsAndShow() {
                                         let totalrate = carrierConfirmation['TOTAL RATE']; 
 
                                     $('#tripid').val(carrierConfirmationID);
+
+                                    let selectedOption = $('#clientname-select').find(':selected');
+                             let clientNames = selectedOption.data('name'); // Retrieves the value of data-name
+                             $('#tenderconfirmation').val(clientNames +' - '+carrierConfirmationID);
                                      $('#productrate').val(totalrate);
                                      $('.stoppoint').html('Delivery Point');
                                      for (var i = 0; i < deliverDetails.length; i++) {
@@ -945,6 +952,12 @@ function checkRuanFieldsAndShow() {
                                     const stopDetails = rateConfirmation['Stop Details'];
 
                                     $('#tripid').val(tripID);
+
+                                    let selectedOption = $('#clientname-select').find(':selected');
+                             let clientNames = selectedOption.data('name'); // Retrieves the value of data-name
+                             $('#tenderconfirmation').val(clientNames +' - '+tripID);
+
+
                                      $('#productrate').val(rate);
                                      $('.stoppoint').html('Delivery Point');
                                      let index = 1; 
@@ -1003,7 +1016,9 @@ function checkRuanFieldsAndShow() {
                                     const dropsappointmentDate = drops["Time"];
                                     // Update the fields with the data
                                     $('#tripid').val(tripID);
-
+                                    let selectedOption = $('#clientname-select').find(':selected');
+                             let clientNames = selectedOption.data('name'); // Retrieves the value of data-name
+                             $('#tenderconfirmation').val(clientNames +' - '+tripID);
 
                                     if (pickups) {
                                         $('#type1').val('pickup');
@@ -1244,7 +1259,6 @@ document.addEventListener('DOMContentLoaded', function() {
         console.error('Element with ID ' + labelId + ' or ' + placeholderId + ' not found.');
     }
 }
-
 
 
 
