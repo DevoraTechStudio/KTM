@@ -12,7 +12,6 @@
     "express-session": "^1.18.0",
     "firebase-admin": "^12.7.0",
     "fs": "^0.0.1-security",
-    "fs-extra": "^11.2.0",
     "json2csv": "^6.0.0-alpha.2",
     "jszip": "^3.10.1",
     "md5": "^2.3.0",
