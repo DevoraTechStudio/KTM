@@ -78,6 +78,7 @@ const { chat } = require('./controllers/chatController');
 const uploadfile = require('./controllers/funcation/uploadfile'); 
 const jsonformate = require('./controllers/funcation/jsonformate');
 const { fetchchat } = require('./controllers/chatController');
+const pdfpoppler = require('pdf-poppler');
 app.use(require("express-session")({
     secret: "Rusty is a dog",
     resave: false,
@@ -260,8 +261,95 @@ const fields = [
 
 // Endpoint to upload tender image
 // Endpoint to upload tender image
+// app.post('/upload-tender-image', (req, res) => {
+//     upload(req, res, async function (err) {  // Mark this function as async
+//         if (err) {
+//             return res.status(500).json({ message: 'Image upload failed', error: err });
+//         }
+//         if (!req.files || (!req.files.tenderimg && !req.files.tendersheet)) {
+//             return res.status(400).json({ message: 'No files uploaded for tenderimg or tendersheet' });
+//         }
+
+//         console.log("Request",req.files);
+
+//         // Retrieve files and clientname from request
+//         const tenderFiles = req.files.tenderimg || []; // Array of tenderimg files
+//         const tenderSheets = req.files.tendersheet || []; // Array of tendersheet files
+//         const clientname = req.body.clientname;
+
+ 
+//         try {
+
+         
+            
+
+//                 const json = await jsonformate(tenderFiles, tenderSheets , clientname); // Process single file
+            
+//             // Await the result of jsonformate function
+//             // const json = await jsonformate(file1.filename,file2.filename, clientname);  // Correct use of await inside async function
+
+//             console.log('json:', json);
+
+//             // Respond with success message and file info
+//             res.json({
+//                 message: 'Image uploaded successfully!',
+//                 files: tenderFiles,
+//                 jsondata: json 
+//             });
+//         } catch (error) {
+//             console.error('Error during JSON formatting:', error);
+//             res.status(500).json({ message: 'Error processing the image', error: error.message });
+//         }
+//     });
+// });
+
+const convertPdfToJpg = async (pdfPath, outputDir) => {
+    return new Promise((resolve, reject) => {
+        if (!pdfPath) {
+            console.error('PDF Path is undefined:', pdfPath); // Debugging line
+            reject(new Error('PDF Path is undefined'));
+            return;
+        }
+
+        // Ensure output directory exists
+        if (!fs.existsSync(outputDir)) {
+            console.log('Output directory does not exist. Creating:', outputDir);
+            fs.mkdirSync(outputDir, { recursive: true });
+        }
+
+        const outputPrefix = 'outputddddddd'; // Prefix for the converted files
+        const options = {
+            format: 'jpeg', // Convert to JPEG
+            out_dir: outputDir, // Save files in the uploads folder
+            out_prefix: outputPrefix, // Prefix for the output files
+            page: null, // Convert all pages
+        };
+
+        console.log('Converting PDF to JPG. PDF Path:', pdfPath, 'Output Directory:', outputDir);
+
+        // Convert the PDF
+        pdfpoppler
+            .convert(pdfPath, options)
+            .then(() => {
+                // Construct the output file path for the first page
+                const jpgPath = path.join(outputDir, `${outputPrefix}-1.jpg`); // -1.jpg is the default suffix for page 1
+                const fileName = path.basename(jpgPath); // Extract file name from full path
+                
+                console.log('Conversion successful. JPG saved as:', fileName);
+
+                // Resolve with the file name
+                resolve(fileName);
+            })
+            .catch((err) => {
+                console.error('Error during PDF conversion:', err);
+                reject(err);
+            });
+    });
+};
+
+// Updated route
 app.post('/upload-tender-image', (req, res) => {
-    upload(req, res, async function (err) {  // Mark this function as async
+    upload(req, res, async function (err) {
         if (err) {
             return res.status(500).json({ message: 'Image upload failed', error: err });
         }
@@ -269,41 +357,53 @@ app.post('/upload-tender-image', (req, res) => {
             return res.status(400).json({ message: 'No files uploaded for tenderimg or tendersheet' });
         }
 
-        console.log("Request",req.files);
+        console.log("Request", req.files);
 
-        // Retrieve files and clientname from request
-        const tenderFiles = req.files.tenderimg || []; // Array of tenderimg files
-        const tenderSheets = req.files.tendersheet || []; // Array of tendersheet files
+        const tenderFiles = req.files.tenderimg || [];
+        const tenderSheets = req.files.tendersheet || [];
         const clientname = req.body.clientname;
 
- 
         try {
+            let tenderImagePaths = [];
+            for (const file of tenderFiles) {
+                if (file.mimetype === 'application/pdf') {
+                    const outputDir = path.resolve(__dirname, 'uploads'); // Folder to store the image
+                    const jpgPath = await convertPdfToJpg(file.path, outputDir);
+                    tenderImagePaths.push(jpgPath);
+                } else {
+                    tenderImagePaths.push(file.filename); // If it's an image, just store the path
+                }
+            }
 
-         
-            
 
-                const json = await jsonformate(tenderFiles, tenderSheets , clientname); // Process single file
-            
-            // Await the result of jsonformate function
-            // const json = await jsonformate(file1.filename,file2.filename, clientname);  // Correct use of await inside async function
+            let tendersheetPaths = [];
+            for (const file of tenderSheets) {
+                if (file.mimetype === 'application/pdf') {
+                    const outputDir = path.resolve(__dirname, 'uploads'); // Folder to store the image
+                    const jpgPath = await convertPdfToJpg(file.path, outputDir);
+                    tendersheetPaths.push(jpgPath);
+                } else {
+                    tendersheetPaths.push(file.filename); // If it's an image, just store the path
+                }
+            }
+
+
+            // Simulate formatting JSON data
+            const json = await jsonformate(tenderImagePaths, tendersheetPaths, clientname);
 
             console.log('json:', json);
 
-            // Respond with success message and file info
             res.json({
-                message: 'Image uploaded successfully!',
-                files: tenderFiles,
-                jsondata: json 
+                message: 'Files uploaded and processed successfully!',
+                tenderImages: tenderImagePaths,
+                jsondata: json
             });
         } catch (error) {
-            console.error('Error during JSON formatting:', error);
-            res.status(500).json({ message: 'Error processing the image', error: error.message });
+            console.error('Error during file processing:', error);
+            res.status(500).json({ message: 'Error processing the files', error: error.message });
         }
     });
 });
-
-
-
 app.use(async (req, res, next) => {
     if (req.session.user) { // Check if the user is logged in
         try {

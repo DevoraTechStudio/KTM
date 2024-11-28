@@ -810,8 +810,8 @@ function checkRuanFieldsAndShow() {
                     contentType: false, // Prevent jQuery from setting content type
                     processData: false, // Prevent jQuery from processing data
                     success:  function (response) {
-                            // Display the success message with the file name
-                            $('#uploadStatus').text(`Image uploaded successfully! File name: ${response.files.filename}`);
+                            // Display the success message with the file name   
+                            console.log(response);
                             document.getElementById('loadingloader').style.display = 'none';
 
                             
@@ -1182,6 +1182,8 @@ document.getElementById('submit-btn').addEventListener('click', function(event) 
     var selectedClientName = selectedOption.getAttribute('data-name');
     var lineRateField = document.getElementById('ruanfiled');
     const tenderimgInput = document.getElementById('tenderimg'); 
+
+    
     if (selectedAttribute === '1') {
         lineRateField.classList.remove('display');
     } else {
@@ -1262,8 +1264,26 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
 
+function updateTenderConfirmation() {
+    // Get values from form fields using jQuery
+    const selectedClient = $('#clientname-select option:selected').data('name');
+const tripId = $('#tripid').val();
+
+// Concatenate selectedClient and tripId with a hyphen
+let marge = selectedClient + '-' + tripId;
+
+// Update the tender confirmation with the concatenated margin value
+$('#tenderconfirmation').val(marge);
 
 
+}
+$(document).ready(function() {
+    // When the client name dropdown value changes
+    $('#clientname-select').on('change', updateTenderConfirmation);
+
+    // When the trip ID input value changes
+    $('#tripid').on('input', updateTenderConfirmation);
+});
 </script>
 
 <%- include('footer') %>
