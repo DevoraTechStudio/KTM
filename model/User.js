@@ -11,7 +11,8 @@ const userSchema = new mongoose.Schema({
     profileimg: { type: String, required: true },
     active: { type: Number, required: true },
 
-    roll: { type: String, required: false }
+    roll: { type: String, required: false },
+    emailotp: { type: String, required: false }
 });
 
 const User = mongoose.model('User', userSchema);

@@ -45,14 +45,49 @@ const sendemail = async (req, res) => {
       return res.redirect('/forgotpassword');
     }
     req.session.resetEmail = email;
-
-    res.redirect('/creatpassword');
+ 
+    await User.updateOne(
+      { _id: existingUser._id },  // Find the driver by ID
+      { $set: { emailotp: 5252 } }  // Set the OTP value
+    );
+    res.redirect('/otp');
   } catch (error) {
     console.error('Error sending email:', error);
     req.session.error = 'Failed Try again later.';
     res.redirect('/forgotpassword');
   }
 };
+
+
+const verfywebotp = async (req, res) => {
+  try {
+    const { email , otp} = req.body;
+    // Extract email, password, and confirm password from the request body
+    const user = await User.findOne({ email: email });
+        if (user) {
+          //check if password matches
+          if (user.emailotp !== otp) {
+            req.session.user = user;
+            req.session.resetEmail = email; 
+            req.session.error = 'Incorrect OTP. Please try again.';
+            return res.redirect('/otp'); // Redirect to the OTP page if OTP is incorrect
+          }
+      
+          // If OTP matches, save the user session and redirect to create password page
+          req.session.user = user;
+          req.session.resetEmail = email;  // Save email for resetting password
+          return res.redirect('/creatpassword');  // Redirect to the create password page
+      
+        } else {
+           req.session.error = 'Incorrect User';
+        res.redirect('/');
+
+        }
+      } catch (error) {
+        res.status(400).json({ error });
+      }
+};
+
 
 const setnewpassword = async (req, res) => {
   try {
@@ -84,5 +119,6 @@ module.exports = { sendemail };
 
 module.exports = {
   checklogin,
-  sendemail,setnewpassword
+  sendemail,setnewpassword,
+  verfywebotp
 };

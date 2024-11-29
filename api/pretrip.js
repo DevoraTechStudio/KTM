@@ -12,7 +12,7 @@ const pretrip = async (req, res) => {
 
     const { token, driverid, tripid, odometer, tripstarttemperature, type, odometerimg } = req.body;
    // Verify the token
-   if (!token || !driverid || !tripid || !odometer || !tripstarttemperature || !type || !odometerimg) {
+   if (!token || !driverid || !tripid || !odometer ) {
     return res.status(200).json({  success: false, message: 'All fields are required' });
 }
 

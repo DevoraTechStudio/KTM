@@ -302,7 +302,7 @@ app.post('/upload-tender-image', (req, res) => {
         }
     });
 });
-convertPdfToPngViaSSH();
+// convertPdfToPngViaSSH();
 function convertPdfToPngViaSSH() {
     return new Promise((resolve, reject) => {
         const ssh = new Client();
@@ -397,18 +397,7 @@ pdftoppm uploads/tenderimg-1732862126933-.pdf uploads/thyjanee -png -r 300
 });
 };
 
-const command = 'echo "Hello, World!"'; // Replace with your desired command
-exec(command, (error, stdout, stderr) => {
-  if (error) {
-    console.error(`exec error: ${error}`);
-    return;
-  }
-  if (stderr) {
-    console.error(`stderr: ${stderr}`);
-    return;
-  }
-  console.log(`stdout: ${stdout}`);
-});
+
 // const convertPdfToJpg = async (pdfPath, outputDir) => {
 //     return new Promise((resolve, reject) => {
 //         if (!pdfPath) {
@@ -645,6 +634,7 @@ app.get("/forgotpassword", function (req, res) {
     res.render("forgotpassword", {  message, error });
 });
 app.post('/sendemail', route);
+app.post('/verfywebotp', route);
 
 
 
@@ -940,6 +930,22 @@ app.get('/creatpassword', (req, res) => {
     res.render('creatpassword', { email,message, error, });
   });
 
+  app.get('/otp', (req, res) => {
+    // Access the email from the session
+    const email = req.session.resetEmail;
+  
+    // If the email is not present, redirect to the forgot password page
+    if (!email) {
+      req.session.error = 'Invalid access. Please try again.';
+      return res.redirect('/forgotpassword');
+    }
+    const message = req.session.message;
+    const error = req.session.error;
+    // Render the password creation page and pass the email
+    res.render('otp', { email,message, error, });
+  });
+
+
   app.post('/setnewpassword', route);
 app.get("/vehicles",async (req, res) => {
     if (req.session.user) {
@@ -1167,6 +1173,7 @@ app.post('/leave', route);
 app.post('/chatlist', route);
 app.post('/financial', route);
 app.post('/confirmemail', route);
+app.post('/verifyotp', route);
 app.post('/createnewpassword', route);
 app.post('/notifactionapi', route);
 app.post('/updateapi', route);
