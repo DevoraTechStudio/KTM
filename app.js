@@ -290,7 +290,7 @@ app.post('/upload-tender-image', (req, res) => {
 
             
             // Await the result of jsonformate function
-            const json = await jsonformate(convertedFiles,file2.filename, clientname);  // Correct use of await inside async function
+            const json = await jsonformate(convertedFiles,[], clientname);  // Correct use of await inside async function
 
             console.log('json:', json);
 
