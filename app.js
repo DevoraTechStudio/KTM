@@ -367,7 +367,7 @@ function convertPdfToPngViaSSH() {
             cd /var/www/html/ktm && \
             pwd && \
             echo "Current directory and files listed" && \
-           "/uploads/tenderimg-1732862126933-.pdf" "/uploads/havethyja" -png -r 300
+           "uploads/tenderimg-1732862126933-.pdf" "uploads/havethyja" -png -r 300
         `;
             
             ssh.exec(command, (err, stream) => {
