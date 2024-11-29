@@ -285,19 +285,12 @@ app.post('/upload-tender-image', (req, res) => {
          
   const destinationpaths = path.join(__dirname, 'uploads');
   const tenderFilePaths = tenderFiles.map(file => file.filename);
+  const convertedFiles = await convertPdfToPngViaSSH(tenderFilePaths, destinationpaths);
+  console.log('Converted files:', convertedFiles); // List of converted file paths
 
-  convertPdfToPngViaSSH(tenderFilePaths, 'uploads')
-  .then((convertedFiles) => {
-      console.log('Converted files:', convertedFiles);  // List of converted file paths
-      // You can use these filenames in the response or further processing
-  })
-  .catch((err) => {
-      console.error('Error during PDF to PNG conversion:', err);
-  });
-                const json = await jsonformate(tenderFiles, tenderSheets , clientname); // Process single file
             
             // Await the result of jsonformate function
-            // const json = await jsonformate(file1.filename,file2.filename, clientname);  // Correct use of await inside async function
+            const json = await jsonformate(convertedFiles,file2.filename, clientname);  // Correct use of await inside async function
 
             console.log('json:', json);
 
@@ -324,8 +317,7 @@ function convertPdfToPngViaSSH(filePaths, outputFolderPath) {
         const username = 'ubuntu';
         const privateKey = fs.readFileSync(privateKeypath); // Reading the private key file
 
-        // Array to store the converted file names
-        const convertedFileNames = [];
+        const convertedFileNames = []; // Array to store the converted file names
 
         // Establish the SSH connection
         ssh.connect({
@@ -338,43 +330,48 @@ function convertPdfToPngViaSSH(filePaths, outputFolderPath) {
         ssh.on('ready', () => {
             console.log('SSH Connection established');
 
-            filePaths.forEach(pdfFilePath => {
-                // Get the file name (without extension) to create the PNG file names
-                // Command to convert each PDF to PNG using pdftoppm
-                const convertPdfToPngCommand = `pdftoppm "/var/www/html/ktm/uploads/proofofdelivery-2024-11-22T11-37-10-054Z-0925718.pdf" "/var/www/html/ktm/uploads/goodoutput" -png -r 300
-`;
+            const conversionPromises = filePaths.map(pdfFilePath => {
+                return new Promise((resolveConversion, rejectConversion) => {
+                    const pdfFileName = path.basename(pdfFilePath, '.pdf');
+                    const convertPdfToPngCommand = `pdftoppm ${outputFolderPath}/${pdfFilePath} ${outputFolderPath}/goodoutput_image -png -r 300`;
 
-               console.log('Running command:', convertPdfToPngCommand);
+                    console.log('Running command:', convertPdfToPngCommand);
 
-        ssh.exec(convertPdfToPngCommand, (err, stream) => {
-            if (err) {
-                console.error('Error executing command:', err);
-                reject(err);
-                return;
-            }
+                    ssh.exec(convertPdfToPngCommand, (err, stream) => {
+                        if (err) {
+                            console.error('Error executing command:', err);
+                            rejectConversion(err);
+                            return;
+                        }
 
-                    stream.on('close', (code, signal) => {
-                        console.log(`Command finished with exit code: ${code}`);
-                    }).on('data', (data) => {
-                        console.log('STDOUT: ' + data);
-                    }).on('stderr', (data) => {
-                        console.log('STDERR: ' + data);
+                        stream.on('close', (code, signal) => {
+                            console.log(`Command finished with exit code: ${code}`);
+                            // Assuming the conversion outputs multiple images, add each one to the result
+                            for (let i = 1; i <= 100; i++) { // Adjust the number if needed
+                                const fileName = `${outputFolderPath}/${pdfFileName}_image-${i}.png`;
+                                convertedFileNames.push(fileName);
+                            }
+                            resolveConversion(); // Resolve the conversion promise
+                        }).on('data', (data) => {
+                            console.log('STDOUT: ' + data);
+                        }).on('stderr', (data) => {
+                            console.log('STDERR: ' + data);
+                        });
                     });
-
-                    // Store the output file names (assuming the images are generated with a sequence like image-01.png, image-02.png, etc.)
-                    // Note: Adjust the filename pattern if needed
-                    for (let i = 1; i <= 100; i++) { // Adjust the number if needed
-                        const fileName = `${outputFolderPath}${pdfFileName}_image-${i}.png`;
-                        convertedFileNames.push(fileName);
-                    }
                 });
             });
 
-            // Close SSH connection after command execution
-            ssh.end();
-
-            // Return the list of converted file names after execution
-            resolve(convertedFileNames);
+            // Wait for all PDF to PNG conversions to finish
+            Promise.all(conversionPromises)
+                .then(() => {
+                    ssh.end(); // Close SSH connection after all conversions
+                    resolve(convertedFileNames); // Return the list of converted file names
+                })
+                .catch((err) => {
+                    console.error('Error during conversion:', err);
+                    ssh.end();
+                    reject(err); // Reject if any conversion fails
+                });
         }).on('error', (err) => {
             console.error('SSH Connection error:', err);
             reject(err); // Reject the promise if the SSH connection fails
@@ -382,7 +379,7 @@ function convertPdfToPngViaSSH(filePaths, outputFolderPath) {
             console.log('SSH Connection closed');
         });
     });
-}
+};
 
 const command = 'echo "Hello, World!"'; // Replace with your desired command
 exec(command, (error, stdout, stderr) => {

@@ -35,6 +35,7 @@ const clientUrls = {
 
 async function jasonformate(files, tendersheet, clientname) {
     // Create a FormData instance for the entire file set
+    console.log(files);
     console.log("files",files);
     const formData = new FormData();
     const clientConfig = clientUrls[clientname];
