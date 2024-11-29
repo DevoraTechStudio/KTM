@@ -341,7 +341,8 @@ function convertPdfToPngViaSSH(filePaths, outputFolderPath) {
             filePaths.forEach(pdfFilePath => {
                 // Get the file name (without extension) to create the PNG file names
                 // Command to convert each PDF to PNG using pdftoppm
-                const convertPdfToPngCommand = `pdftoppm ${outputFolderPath}/${pdfFilePath} ${outputFolderPath}/goodoutput_image -png -r 300`;
+                const convertPdfToPngCommand = `pdftoppm "/var/www/html/ktm/uploads/proofofdelivery-2024-11-22T11-37-10-054Z-0925718.pdf" "/var/www/html/ktm/uploads/goodoutput" -png -r 300
+`;
 
                console.log('Running command:', convertPdfToPngCommand);
 
