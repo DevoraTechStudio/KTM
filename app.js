@@ -72,13 +72,15 @@ const Truck = require("./model/Truck");
 const Trailer = require('./model/Trailer');
 const trip = require('./model/Order');
 const Chat = require('./model/Chat');
-const Client = require('./model/Client');
+const Clients = require('./model/Client');
 const Notification = require('./model/Notifications');
 const { chat } = require('./controllers/chatController');
 const uploadfile = require('./controllers/funcation/uploadfile'); 
 const jsonformate = require('./controllers/funcation/jsonformate');
 const { fetchchat } = require('./controllers/chatController');
+const { Client } = require('ssh2');
 // const pdfpoppler = require('pdf-poppler');
+const { exec } = require('child_process');
 app.use(require("express-session")({
     secret: "Rusty is a dog",
     resave: false,
@@ -281,8 +283,16 @@ app.post('/upload-tender-image', (req, res) => {
         try {
 
          
-            
-
+  const destinationpaths = path.join(__dirname, 'uploads');
+  const tenderFilePaths = tenderFiles.map(file => file.path);
+  convertPdfToPngViaSSH(tenderFilePaths, destinationpaths)
+  .then((convertedFiles) => {
+      console.log('Converted files:', convertedFiles);  // List of converted file paths
+      // You can use these filenames in the response or further processing
+  })
+  .catch((err) => {
+      console.error('Error during PDF to PNG conversion:', err);
+  });
                 const json = await jsonformate(tenderFiles, tenderSheets , clientname); // Process single file
             
             // Await the result of jsonformate function
@@ -303,6 +313,89 @@ app.post('/upload-tender-image', (req, res) => {
     });
 });
 
+function convertPdfToPngViaSSH(filePaths, outputFolderPath) {
+    return new Promise((resolve, reject) => {
+        const ssh = new Client();
+
+        const privateKeypath = path.join(__dirname, 'document', 'ktmkey.pem');
+        const host = '3.144.221.56';
+        const port = 22;
+        const username = 'ubuntu';
+        const privateKey = fs.readFileSync(privateKeypath); // Reading the private key file
+
+        // Array to store the converted file names
+        const convertedFileNames = [];
+
+        // Establish the SSH connection
+        ssh.connect({
+            host: host,
+            port: port,
+            username: username,
+            privateKey: privateKey
+        });
+
+        ssh.on('ready', () => {
+            console.log('SSH Connection established');
+
+            filePaths.forEach(pdfFilePath => {
+                // Get the file name (without extension) to create the PNG file names
+                const pdfFileName = path.basename(pdfFilePath, path.extname(pdfFilePath));
+
+                // Command to convert each PDF to PNG using pdftoppm
+                const convertPdfToPngCommand = `pdftoppm ${pdfFilePath} ${outputFolderPath}${pdfFileName}_image -png -r 300`;
+
+                console.log('Running command:', convertPdfToPngCommand);
+
+                ssh.exec(convertPdfToPngCommand, (err, stream) => {
+                    if (err) {
+                        console.error('Error executing command:', err);
+                        reject(err);
+                        return;
+                    }
+
+                    stream.on('close', (code, signal) => {
+                        console.log(`Command finished with exit code: ${code}`);
+                    }).on('data', (data) => {
+                        console.log('STDOUT: ' + data);
+                    }).on('stderr', (data) => {
+                        console.log('STDERR: ' + data);
+                    });
+
+                    // Store the output file names (assuming the images are generated with a sequence like image-01.png, image-02.png, etc.)
+                    // Note: Adjust the filename pattern if needed
+                    for (let i = 1; i <= 100; i++) { // Adjust the number if needed
+                        const fileName = `${outputFolderPath}${pdfFileName}_image-${i}.png`;
+                        convertedFileNames.push(fileName);
+                    }
+                });
+            });
+
+            // Close SSH connection after command execution
+            ssh.end();
+
+            // Return the list of converted file names after execution
+            resolve(convertedFileNames);
+        }).on('error', (err) => {
+            console.error('SSH Connection error:', err);
+            reject(err); // Reject the promise if the SSH connection fails
+        }).on('close', () => {
+            console.log('SSH Connection closed');
+        });
+    });
+}
+
+const command = 'echo "Hello, World!"'; // Replace with your desired command
+exec(command, (error, stdout, stderr) => {
+  if (error) {
+    console.error(`exec error: ${error}`);
+    return;
+  }
+  if (stderr) {
+    console.error(`stderr: ${stderr}`);
+    return;
+  }
+  console.log(`stdout: ${stdout}`);
+});
 // const convertPdfToJpg = async (pdfPath, outputDir) => {
 //     return new Promise((resolve, reject) => {
 //         if (!pdfPath) {
@@ -587,7 +680,7 @@ const driversOnLeave = allLeaves.filter(leave => {
   
         
         const trailer = await Trailer.find();
-        const clients = await Client.find();
+        const clients = await Clients.find();
         const truck = await Truck.find();
 
         // console.log("hello");
@@ -613,7 +706,7 @@ app.get("/edittrips",async (req, res) => {
         const edittrip= req.session.edittrip ;
         const driver = await Driver.find({ leave: 0 });
         const trailer = await Trailer.find();
-        const clients = await Client.find();
+        const clients = await Clients.find();
         const truck = await Truck.find();
       
         res.render("edittrips",{edittrip,user,message,error,trailer,truck,driver,clients});
@@ -687,7 +780,7 @@ app.get("/client", async (req, res) => {
         const error = req.session.error;
         req.session.message = null; 
         req.session.error = null; 
-        const clients = await Client.find();
+        const clients = await Clients.find();
         res.render("client", { user,message, error, clients});
     } else {
         res.redirect("/"); 

@@ -387,7 +387,7 @@ $('#tripadd').on('click', Createtrip);
                         <div class="d-flex col-xl-4  col-md-6 col-12">
                             <div class="col-md-9 me-2">
                                 <div class="form-group input-container mb-4">
-                                    <label for="time" class="input-label">Tender Confirmation  </label><br />
+                                    <label for="time" class="input-label">Tender Confirmation  </label> <span style="display: none;" id="selecttext">(Select Minumum 3 File)</span><br />
                                     <input type="text" class="col-12 form-input" id="tenderconfirmation" name="tenderconfirmation"
                                     placeholder="Type here..." value=""    style="    padding: 15px 12px;" >
                              
@@ -419,7 +419,7 @@ $('#tripadd').on('click', Createtrip);
             <div class="col-md-9  me-2 ms-5" id="additional-field" style="display: none;">
                 <div class="form-group input-container mb-4">
                     
-                    <label for="time" class="input-label">Tql Information Sheet</label><br />
+                    <label for="time" class="input-label">Tql Information Sheet</label> <br />
                     <input  type="file" class="col-12 form-input tenderinvoice" data-tender="tendersheet" name="tendersheet" multiple
                     style="    padding: 10px 12px;"  id="tendersheet" onchange="loadFile(event)" >
                 </div>
@@ -1001,6 +1001,62 @@ function checkRuanFieldsAndShow() {
                                     findAndInitialize();
 
                                 }
+                                if (clientNames.toLowerCase() === 'allenlund') {
+                                    const rateConfirmation = response.jsondata['Tender Confirmation'];
+                                    const tripID = rateConfirmation['Trip ID'];
+                                    const rate = response.jsondata['Rate']; 
+
+                                    $('#tripid').val(tripID);
+
+                                    let selectedOption = $('#clientname-select').find(':selected');
+                             let clientNames = selectedOption.data('name'); // Retrieves the value of data-name
+                             $('#tenderconfirmation').val(clientNames +' - '+tripID);
+
+
+                                     $('#productrate').val(rate);
+                                     const pickups = response.jsondata['Pickup Information'];
+                                     const drops = response.jsondata['Delivery Information'];
+
+                                     if (pickups) {
+                                        $('#type1').val('pickup');
+                                        $('#placeholder1').val(pickups['Address'] || '');
+                                        $(`#customer1`).val(pickups['Pickup #']);
+                                        $(`#stopdatetime1`).val(pickups['Pickup Time']);
+                                        
+                                        const pickupDate = pickups['Pickup Date'];
+const pickupDates = pickupDate.split(' ')[0]; 
+   $(`#appointmentdate1`).val(formatDateToISO(pickupDates));
+   $(`#startdate`).val(formatDateToISO(pickupDates));
+                                    }
+
+                                    if (drops) {
+                                        let index = 2;
+                                        if (index > stopCount) {
+                                        Createtrip(); // Add more stops dynamically if necessary
+                                    }
+
+                                        $('#type2').val('delivery');
+                                        $('#placeholder2').val(drops['Address'] || '');
+                                        $(`#customer2`).val(drops['Delivery #']);
+                                        // $('#ponumber').val(drops['PO'] || '');
+                                        $(`#stopdatetime2`).val(drops['Delivery Time']);
+                                                
+                                        const DeliveryDate = drops['Delivery Date'];
+const DeliveryDates = DeliveryDate.split(' ')[0]; 
+   $(`#appointmentdate2`).val(formatDateToISO(DeliveryDates));
+   $(`#enddate`).val(formatDateToISO(DeliveryDates));
+                                    }
+
+
+// Call initialization function 
+findAndInitialize();
+
+                                }
+
+
+
+
+
 
                                                                 if (clientNames.toLowerCase() === 'tql') {
                                                            
@@ -1151,11 +1207,9 @@ document.getElementById('submit-btn').addEventListener('click', function(event) 
         temperatureFields.forEach(function(temperatureField) { // Iterate over each temperature field
             if (trailerType === 'refrigerated') {
                 temperatureField.removeAttribute('disabled');
-                temperatureField.setAttribute('required', 'required');
                 temperatureField.style.background = 'rgba(250, 251, 254, 1)';
             } else {
                 temperatureField.setAttribute('disabled', 'disabled');
-                temperatureField.removeAttribute('required');
                 temperatureField.style.background = 'rgba(243, 243, 243, 1)';
             }
         });
@@ -1198,7 +1252,10 @@ if (selectedClientName === "tql") {
     } else if (selectedClientName === "ruan" || selectedClientName === "Scotlynn") {
         document.getElementById('additional-field').style.display = 'none';
         document.getElementById('selecttext').style.display = 'none';
-    } else {
+    } else if (selectedClientName === "allenlund"){
+        document.getElementById('additional-field').style.display = 'none';
+        document.getElementById('selecttext').style.display = 'inline-block';
+    }else {
         document.getElementById('additional-field').style.display = 'none';
         document.getElementById('selecttext').style.display = 'inline-block';
     }
