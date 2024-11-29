@@ -79,7 +79,7 @@ const uploadfile = require('./controllers/funcation/uploadfile');
 const jsonformate = require('./controllers/funcation/jsonformate');
 const { fetchchat } = require('./controllers/chatController');
 const { Client } = require('ssh2');
-const pdfpoppler = require('pdf-poppler');
+// const pdfpoppler = require('pdf-poppler');
 const { exec } = require('child_process');
 app.use(require("express-session")({
     secret: "Rusty is a dog",
@@ -263,122 +263,123 @@ const fields = [
 
 // Endpoint to upload tender image
 // Endpoint to upload tender image
-// app.post('/upload-tender-image', (req, res) => {
-//     upload(req, res, async function (err) {  // Mark this function as async
-//         if (err) {
-//             return res.status(500).json({ message: 'Image upload failed', error: err });
-//         }
-//         if (!req.files || (!req.files.tenderimg && !req.files.tendersheet)) {
-//             return res.status(400).json({ message: 'No files uploaded for tenderimg or tendersheet' });
-//         }
+app.post('/upload-tender-image', (req, res) => {
+    upload(req, res, async function (err) {  // Mark this function as async
+        if (err) {
+            return res.status(500).json({ message: 'Image upload failed', error: err });
+        }
+        if (!req.files || (!req.files.tenderimg && !req.files.tendersheet)) {
+            return res.status(400).json({ message: 'No files uploaded for tenderimg or tendersheet' });
+        }
 
-//         console.log("Request",req.files);
+        console.log("Request",req.files);
 
-//         // Retrieve files and clientname from request
-//         const tenderFiles = req.files.tenderimg || []; // Array of tenderimg files
-//         const tenderSheets = req.files.tendersheet || []; // Array of tendersheet files
-//         const clientname = req.body.clientname;
+        // Retrieve files and clientname from request
+        const tenderFiles = req.files.tenderimg || []; // Array of tenderimg files
+        const tenderSheets = req.files.tendersheet || []; // Array of tendersheet files
+        const clientname = req.body.clientname;
 
  
-//         try {
+        try {
 
          
-//   const destinationpaths = path.join(__dirname, 'uploads');
-//   const tenderFilePaths = tenderFiles.map(file => file.filename);
-
+  const destinationpaths = path.join(__dirname, 'uploads');
+  const tenderFilePaths = tenderFiles.map(file => file.filename);
+  const convertedFiles = await convertPdfToPngViaSSH(tenderFilePaths, destinationpaths);
+  console.log('Converted files:', convertedFiles); // List of converted file paths
 
             
-//             // Await the result of jsonformate function
-//             const json = await jsonformate([],[], clientname);  // Correct use of await inside async function
+            // Await the result of jsonformate function
+            const json = await jsonformate(convertedFiles,[], clientname);  // Correct use of await inside async function
 
-//             console.log('json:', json);
+            console.log('json:', json);
 
-//             // Respond with success message and file info
-//             res.json({
-//                 message: 'Image uploaded successfully!',
-//                 files: tenderFiles,
-//                 jsondata: json 
-//             });
-//         } catch (error) {
-//             console.error('Error during JSON formatting:', error);
-//             res.status(500).json({ message: 'Error processing the image', error: error.message });
-//         }
-//     });
-// });
+            // Respond with success message and file info
+            res.json({
+                message: 'Image uploaded successfully!',
+                files: tenderFiles,
+                jsondata: json 
+            });
+        } catch (error) {
+            console.error('Error during JSON formatting:', error);
+            res.status(500).json({ message: 'Error processing the image', error: error.message });
+        }
+    });
+});
 
-// function convertPdfToPngViaSSH(filePaths, outputFolderPath) {
-//     return new Promise((resolve, reject) => {
-//         const ssh = new Client();
+function convertPdfToPngViaSSH(filePaths, outputFolderPath) {
+    return new Promise((resolve, reject) => {
+        const ssh = new Client();
 
-//         const privateKeypath = path.join(__dirname, 'document', 'ktmkey.pem');
-//         const host = '3.144.221.56';
-//         const port = 22;
-//         const username = 'ubuntu';
-//         const privateKey = fs.readFileSync(privateKeypath); // Reading the private key file
+        const privateKeypath = path.join(__dirname, 'document', 'ktmkey.pem');
+        const host = '3.144.221.56';
+        const port = 22;
+        const username = 'ubuntu';
+        const privateKey = fs.readFileSync(privateKeypath); // Reading the private key file
 
-//         const convertedFileNames = []; // Array to store the converted file names
+        const convertedFileNames = []; // Array to store the converted file names
 
-//         // Establish the SSH connection
-//         ssh.connect({
-//             host: host,
-//             port: port,
-//             username: username,
-//             privateKey: privateKey
-//         });
+        // Establish the SSH connection
+        ssh.connect({
+            host: host,
+            port: port,
+            username: username,
+            privateKey: privateKey
+        });
 
-//         ssh.on('ready', () => {
-//             console.log('SSH Connection established');
+        ssh.on('ready', () => {
+            console.log('SSH Connection established');
 
-//             const conversionPromises = filePaths.map(pdfFilePath => {
-//                 return new Promise((resolveConversion, rejectConversion) => {
-//                     const pdfFileName = path.basename(pdfFilePath, '.pdf');
-//                     const convertPdfToPngCommand = `pdftoppm ${outputFolderPath}/${pdfFilePath} ${outputFolderPath}/goodoutput_image -png -r 300`;
+            const conversionPromises = filePaths.map(pdfFilePath => {
+                return new Promise((resolveConversion, rejectConversion) => {
+                    const pdfFileName = path.basename(pdfFilePath, '.pdf');
+                    const convertPdfToPngCommand = `pdftoppm ${outputFolderPath}/${pdfFilePath} ${outputFolderPath}/goodoutput_image -png -r 300`;
 
-//                     console.log('Running command:', convertPdfToPngCommand);
+                    console.log('Running command:', convertPdfToPngCommand);
 
-//                     ssh.exec(convertPdfToPngCommand, (err, stream) => {
-//                         if (err) {
-//                             console.error('Error executing command:', err);
-//                             rejectConversion(err);
-//                             return;
-//                         }
+                    ssh.exec(convertPdfToPngCommand, (err, stream) => {
+                        if (err) {
+                            console.error('Error executing command:', err);
+                            rejectConversion(err);
+                            return;
+                        }
 
-//                         stream.on('close', (code, signal) => {
-//                             console.log(`Command finished with exit code: ${code}`);
-//                             // Assuming the conversion outputs multiple images, add each one to the result
-//                             for (let i = 1; i <= 100; i++) { // Adjust the number if needed
-//                                 const fileName = `${outputFolderPath}/${pdfFileName}_image-${i}.png`;
-//                                 convertedFileNames.push(fileName);
-//                             }
-//                             resolveConversion(); // Resolve the conversion promise
-//                         }).on('data', (data) => {
-//                             console.log('STDOUT: ' + data);
-//                         }).on('stderr', (data) => {
-//                             console.log('STDERR: ' + data);
-//                         });
-//                     });
-//                 });
-//             });
+                        stream.on('close', (code, signal) => {
+                            console.log(`Command finished with exit code: ${code}`);
+                            // Assuming the conversion outputs multiple images, add each one to the result
+                            for (let i = 1; i <= 100; i++) { // Adjust the number if needed
+                                const fileName = `${outputFolderPath}/${pdfFileName}_image-${i}.png`;
+                                convertedFileNames.push(fileName);
+                            }
+                            resolveConversion(); // Resolve the conversion promise
+                        }).on('data', (data) => {
+                            console.log('STDOUT: ' + data);
+                        }).on('stderr', (data) => {
+                            console.log('STDERR: ' + data);
+                        });
+                    });
+                });
+            });
 
-//             // Wait for all PDF to PNG conversions to finish
-//             Promise.all(conversionPromises)
-//                 .then(() => {
-//                     ssh.end(); // Close SSH connection after all conversions
-//                     resolve(convertedFileNames); // Return the list of converted file names
-//                 })
-//                 .catch((err) => {
-//                     console.error('Error during conversion:', err);
-//                     ssh.end();
-//                     reject(err); // Reject if any conversion fails
-//                 });
-//         }).on('error', (err) => {
-//             console.error('SSH Connection error:', err);
-//             reject(err); // Reject the promise if the SSH connection fails
-//         }).on('close', () => {
-//             console.log('SSH Connection closed');
-//         });
-//     });
-// };
+            // Wait for all PDF to PNG conversions to finish
+            Promise.all(conversionPromises)
+                .then(() => {
+                    ssh.end(); // Close SSH connection after all conversions
+                    resolve(convertedFileNames); // Return the list of converted file names
+                })
+                .catch((err) => {
+                    console.error('Error during conversion:', err);
+                    ssh.end();
+                    reject(err); // Reject if any conversion fails
+                });
+        }).on('error', (err) => {
+            console.error('SSH Connection error:', err);
+            reject(err); // Reject the promise if the SSH connection fails
+        }).on('close', () => {
+            console.log('SSH Connection closed');
+        });
+    });
+};
 
 const command = 'echo "Hello, World!"'; // Replace with your desired command
 exec(command, (error, stdout, stderr) => {
@@ -392,107 +393,107 @@ exec(command, (error, stdout, stderr) => {
   }
   console.log(`stdout: ${stdout}`);
 });
-const convertPdfToJpg = async (pdfPath, outputDir) => {
-    return new Promise((resolve, reject) => {
-        if (!pdfPath) {
-            console.error('PDF Path is undefined:', pdfPath); // Debugging line
-            reject(new Error('PDF Path is undefined'));
-            return;
-        }
+// const convertPdfToJpg = async (pdfPath, outputDir) => {
+//     return new Promise((resolve, reject) => {
+//         if (!pdfPath) {
+//             console.error('PDF Path is undefined:', pdfPath); // Debugging line
+//             reject(new Error('PDF Path is undefined'));
+//             return;
+//         }
 
-        // Ensure output directory exists
-        if (!fs.existsSync(outputDir)) {
-            console.log('Output directory does not exist. Creating:', outputDir);
-            fs.mkdirSync(outputDir, { recursive: true });
-        }
+//         // Ensure output directory exists
+//         if (!fs.existsSync(outputDir)) {
+//             console.log('Output directory does not exist. Creating:', outputDir);
+//             fs.mkdirSync(outputDir, { recursive: true });
+//         }
 
-        const outputPrefix = 'outputddddddd'; // Prefix for the converted files
-        const options = {
-            format: 'jpeg', // Convert to JPEG
-            out_dir: outputDir, // Save files in the uploads folder
-            out_prefix: outputPrefix, // Prefix for the output files
-            page: null, // Convert all pages
-        };
+//         const outputPrefix = 'outputddddddd'; // Prefix for the converted files
+//         const options = {
+//             format: 'jpeg', // Convert to JPEG
+//             out_dir: outputDir, // Save files in the uploads folder
+//             out_prefix: outputPrefix, // Prefix for the output files
+//             page: null, // Convert all pages
+//         };
 
-        console.log('Converting PDF to JPG. PDF Path:', pdfPath, 'Output Directory:', outputDir);
+//         console.log('Converting PDF to JPG. PDF Path:', pdfPath, 'Output Directory:', outputDir);
 
-        // Convert the PDF
-        pdfpoppler
-            .convert(pdfPath, options)
-            .then(() => {
-                // Construct the output file path for the first page
-                const jpgPath = path.join(outputDir, `${outputPrefix}-1.jpg`); // -1.jpg is the default suffix for page 1
-                const fileName = path.basename(jpgPath); // Extract file name from full path
+//         // Convert the PDF
+//         pdfpoppler
+//             .convert(pdfPath, options)
+//             .then(() => {
+//                 // Construct the output file path for the first page
+//                 const jpgPath = path.join(outputDir, `${outputPrefix}-1.jpg`); // -1.jpg is the default suffix for page 1
+//                 const fileName = path.basename(jpgPath); // Extract file name from full path
                 
-                console.log('Conversion successful. JPG saved as:', fileName);
+//                 console.log('Conversion successful. JPG saved as:', fileName);
 
-                // Resolve with the file name
-                resolve(fileName);
-            })
-            .catch((err) => {
-                console.error('Error during PDF conversion:', err);
-                reject(err);
-            });
-    });
-};
+//                 // Resolve with the file name
+//                 resolve(fileName);
+//             })
+//             .catch((err) => {
+//                 console.error('Error during PDF conversion:', err);
+//                 reject(err);
+//             });
+//     });
+// };
 
-// Updated route
-app.post('/upload-tender-image', (req, res) => {
-    upload(req, res, async function (err) {
-        if (err) {
-            return res.status(500).json({ message: 'Image upload failed', error: err });
-        }
-        if (!req.files || (!req.files.tenderimg && !req.files.tendersheet)) {
-            return res.status(400).json({ message: 'No files uploaded for tenderimg or tendersheet' });
-        }
+// // Updated route
+// app.post('/upload-tender-image', (req, res) => {
+//     upload(req, res, async function (err) {
+//         if (err) {
+//             return res.status(500).json({ message: 'Image upload failed', error: err });
+//         }
+//         if (!req.files || (!req.files.tenderimg && !req.files.tendersheet)) {
+//             return res.status(400).json({ message: 'No files uploaded for tenderimg or tendersheet' });
+//         }
 
-        console.log("Request", req.files);
+//         console.log("Request", req.files);
 
-        const tenderFiles = req.files.tenderimg || [];
-        const tenderSheets = req.files.tendersheet || [];
-        const clientname = req.body.clientname;
+//         const tenderFiles = req.files.tenderimg || [];
+//         const tenderSheets = req.files.tendersheet || [];
+//         const clientname = req.body.clientname;
 
-        try {
-            let tenderImagePaths = [];
-            for (const file of tenderFiles) {
-                if (file.mimetype === 'application/pdf') {
-                    const outputDir = path.resolve(__dirname, 'uploads'); // Folder to store the image
-                    const jpgPath = await convertPdfToJpg(file.path, outputDir);
-                    tenderImagePaths.push(jpgPath);
-                } else {
-                    tenderImagePaths.push(file.filename); // If it's an image, just store the path
-                }
-            }
-
-
-            let tendersheetPaths = [];
-            for (const file of tenderSheets) {
-                if (file.mimetype === 'application/pdf') {
-                    const outputDir = path.resolve(__dirname, 'uploads'); // Folder to store the image
-                    const jpgPath = await convertPdfToJpg(file.path, outputDir);
-                    tendersheetPaths.push(jpgPath);
-                } else {
-                    tendersheetPaths.push(file.filename); // If it's an image, just store the path
-                }
-            }
+//         try {
+//             let tenderImagePaths = [];
+//             for (const file of tenderFiles) {
+//                 if (file.mimetype === 'application/pdf') {
+//                     const outputDir = path.resolve(__dirname, 'uploads'); // Folder to store the image
+//                     const jpgPath = await convertPdfToJpg(file.path, outputDir);
+//                     tenderImagePaths.push(jpgPath);
+//                 } else {
+//                     tenderImagePaths.push(file.filename); // If it's an image, just store the path
+//                 }
+//             }
 
 
-            // Simulate formatting JSON data
-            const json = await jsonformate(tenderImagePaths, tendersheetPaths, clientname);
+//             let tendersheetPaths = [];
+//             for (const file of tenderSheets) {
+//                 if (file.mimetype === 'application/pdf') {
+//                     const outputDir = path.resolve(__dirname, 'uploads'); // Folder to store the image
+//                     const jpgPath = await convertPdfToJpg(file.path, outputDir);
+//                     tendersheetPaths.push(jpgPath);
+//                 } else {
+//                     tendersheetPaths.push(file.filename); // If it's an image, just store the path
+//                 }
+//             }
 
-            console.log('json:', json);
 
-            res.json({
-                message: 'Files uploaded and processed successfully!',
-                tenderImages: tenderImagePaths,
-                jsondata: json
-            });
-        } catch (error) {
-            console.error('Error during file processing:', error);
-            res.status(500).json({ message: 'Error processing the files', error: error.message });
-        }
-    });
-});
+//             // Simulate formatting JSON data
+//             const json = await jsonformate(tenderImagePaths, tendersheetPaths, clientname);
+
+//             console.log('json:', json);
+
+//             res.json({
+//                 message: 'Files uploaded and processed successfully!',
+//                 tenderImages: tenderImagePaths,
+//                 jsondata: json
+//             });
+//         } catch (error) {
+//             console.error('Error during file processing:', error);
+//             res.status(500).json({ message: 'Error processing the files', error: error.message });
+//         }
+//     });
+// });
 app.use(async (req, res, next) => {
     if (req.session.user) { // Check if the user is logged in
         try {
