@@ -80,7 +80,7 @@ const jsonformate = require('./controllers/funcation/jsonformate');
 const { fetchchat } = require('./controllers/chatController');
 const { Client } = require('ssh2');
 // const pdfpoppler = require('pdf-poppler');
-const { exec } = require('child_process');
+const exec = require('child_process').exec;
 app.use(require("express-session")({
     secret: "Rusty is a dog",
     resave: false,
@@ -283,14 +283,10 @@ app.post('/upload-tender-image', (req, res) => {
         try {
 
          
-  const destinationpaths = path.join(__dirname, 'uploads');
-  const tenderFilePaths = tenderFiles.map(file => file.filename);
-  const convertedFiles = await convertPdfToPngViaSSH(tenderFilePaths, destinationpaths);
-  console.log('Converted files:', convertedFiles); // List of converted file paths
 
             
             // Await the result of jsonformate function
-            const json = await jsonformate(convertedFiles,[], clientname);  // Correct use of await inside async function
+            const json = await jsonformate(tenderFiles,tenderSheets, clientname);  // Correct use of await inside async function
 
             console.log('json:', json);
 
@@ -364,11 +360,13 @@ function convertPdfToPngViaSSH() {
             //     });
             // });
             const command = `
-            cd /var/www/html/ktm && \
-            pwd && \
-            echo "Current directory and files listed" && \
-           "uploads/tenderimg-1732862126933-.pdf" "uploads/havethyja" -png -r 300
-        `;
+    cd /var/www/html/ktm/ && \
+    pwd && \
+    ls -la && \
+    echo "Current directory and files listed" && \
+pdftoppm uploads/tenderimg-1732862126933-.pdf uploads/thyjanee -png -r 300
+
+`;
             
             ssh.exec(command, (err, stream) => {
                 if (err) {

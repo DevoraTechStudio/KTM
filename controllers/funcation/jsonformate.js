@@ -51,7 +51,7 @@ async function jasonformate(files, tendersheet, clientname) {
         if (files.length > 0) {
             clientUrl = clientConfig.fileUrl;  // URL for files
             for (let file of files) {
-                const destinationPath = path.join(__dirname, '../../uploads', file);
+                const destinationPath = path.join(__dirname, '../../uploads', file.filename);
                 console.log('Processing File:', destinationPath);
                 if (fs.existsSync(destinationPath)) {
                     formData.append(clientConfig.file, fs.createReadStream(destinationPath));
@@ -82,7 +82,7 @@ async function jasonformate(files, tendersheet, clientname) {
         for (let file of files) {
             console.log('Processing File:',  file);
 
-            const destinationPath = path.join(__dirname, '../../uploads', file);
+            const destinationPath = path.join(__dirname, '../../uploads', file.filename);
             if (fs.existsSync(destinationPath)) {
                 formData.append(clientConfig.file, fs.createReadStream(destinationPath));
             } else {
