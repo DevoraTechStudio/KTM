@@ -284,8 +284,9 @@ app.post('/upload-tender-image', (req, res) => {
 
          
   const destinationpaths = path.join(__dirname, 'uploads');
-  const tenderFilePaths = tenderFiles.map(file => file.path);
-  convertPdfToPngViaSSH(tenderFilePaths, destinationpaths)
+  const tenderFilePaths = tenderFiles.map(file => file.filename);
+
+  convertPdfToPngViaSSH(tenderFilePaths, 'uploads')
   .then((convertedFiles) => {
       console.log('Converted files:', convertedFiles);  // List of converted file paths
       // You can use these filenames in the response or further processing
@@ -339,19 +340,17 @@ function convertPdfToPngViaSSH(filePaths, outputFolderPath) {
 
             filePaths.forEach(pdfFilePath => {
                 // Get the file name (without extension) to create the PNG file names
-                const pdfFileName = path.basename(pdfFilePath, path.extname(pdfFilePath));
-
                 // Command to convert each PDF to PNG using pdftoppm
-                const convertPdfToPngCommand = `pdftoppm ${pdfFilePath} ${outputFolderPath}${pdfFileName}_image -png -r 300`;
+                const convertPdfToPngCommand = `pdftoppm ${outputFolderPath}/${pdfFilePath} ${outputFolderPath}/goodoutput_image -png -r 300`;
 
-                console.log('Running command:', convertPdfToPngCommand);
+               console.log('Running command:', convertPdfToPngCommand);
 
-                ssh.exec(convertPdfToPngCommand, (err, stream) => {
-                    if (err) {
-                        console.error('Error executing command:', err);
-                        reject(err);
-                        return;
-                    }
+        ssh.exec(convertPdfToPngCommand, (err, stream) => {
+            if (err) {
+                console.error('Error executing command:', err);
+                reject(err);
+                return;
+            }
 
                     stream.on('close', (code, signal) => {
                         console.log(`Command finished with exit code: ${code}`);
