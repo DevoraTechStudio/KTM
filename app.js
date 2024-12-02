@@ -387,7 +387,7 @@ function convertPdfToPngViaSSH(filePaths) {
                         // Check if files were generated
                         if (files.length > 0) {
                             // Loop through all the generated files and push to the array
-                            files.slice(0, 1).forEach(file => {
+                            files.slice(0, 2).forEach(file => {
                                 convertedFileNames.push(file);
                             });
                         } else {
