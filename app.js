@@ -294,7 +294,7 @@ try {
     if (pdfFiles.length > 0 || sheetpdfFiles.length > 0) {
         // Call the function to convert PDF files to PNG
         const pdftoimg = await convertPdfToPngViaSSH(pdfFiles);
-        const sheetpdftoimg = await convertPdfToPngViaSSH(pdfFiles);
+        const sheetpdftoimg = await convertPdfToPngViaSSH(sheetpdfFiles);
          json = await jsonformate(pdftoimg,sheetpdftoimg, clientname);  // Correct use of await inside async function
          
 
@@ -346,7 +346,7 @@ function convertPdfToPngViaSSH(filePaths) {
             const conversionPromises = filePaths.map(pdfFilePath => {
                 return new Promise((resolveConversion, rejectConversion) => {
                     const pdfFileName = path.basename(pdfFilePath, '.pdf');
-                    const outputFilePath = `${pdfFileName}-.jpeg`;
+                    const outputFilePath = `trans99pdf-.jpeg`;
 
                     console.log(`Running command for: ${pdfFilePath}`);
                     console.log(`outputpath: ${outputFilePath}`);
@@ -381,7 +381,7 @@ function convertPdfToPngViaSSH(filePaths) {
                        
                         // Get the list of files in the 'uploads' directory and filter them
                         const files = fs.readdirSync(uploadsDir).filter(file => 
-                            file.startsWith(`${pdfFileName}-`) && file.endsWith('.jpeg')
+                            file.startsWith(`${pdfFilePath}-`) && file.endsWith('.jpeg')
                         );
                         console.log("Generated files:", files);  
                         // Check if files were generated
@@ -391,7 +391,7 @@ function convertPdfToPngViaSSH(filePaths) {
                                 convertedFileNames.push(file);
                             });
 
-                            
+
                         } else {
                             console.error('No output files found!');
                             rejectConversion(new Error('No output files found.'));
