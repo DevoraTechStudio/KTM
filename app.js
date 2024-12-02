@@ -302,98 +302,140 @@ app.post('/upload-tender-image', (req, res) => {
         }
     });
 });
-// convertPdfToPngViaSSH();
+convertPdfToPngViaSSH();
 function convertPdfToPngViaSSH() {
     return new Promise((resolve, reject) => {
         const ssh = new Client();
-
-        const privateKeypath = path.join(__dirname, 'document', 'ktmkey.pem');
-        const host = '3.144.221.56';
-        const port = 22;
-        const username = 'ubuntu';
-        const privateKey = fs.readFileSync(privateKeypath); // Reading the private key file
+ // Reading the private key file
 
         const convertedFileNames = []; // Array to store the converted file names
 
         // Establish the SSH connection
-        ssh.connect({
-            host: host,
-            port: port,
-            username: username,
-            privateKey: privateKey
-        });
+        // ssh.connect({
+        //     host: host,
+        //     port: port,
+        //     username: username,
+        //     privateKey: privateKey
+        // });
 
-        ssh.on('ready', () => {
-            console.log('SSH Connection established');
+//         ssh.on('ready', () => {
+//             console.log('SSH Connection established');
 
-            // const conversionPromises = filePaths.map(pdfFilePath => {
-            //     return new Promise((resolveConversion, rejectConversion) => {
-            //         const pdfFileName = path.basename(pdfFilePath, '.pdf');
-            //         const convertPdfToPngCommand = `pdftoppm ${outputFolderPath}/${pdfFilePath} ${outputFolderPath}/goodoutput_image -png -r 300`;
+//             // const conversionPromises = filePaths.map(pdfFilePath => {
+//             //     return new Promise((resolveConversion, rejectConversion) => {
+//             //         const pdfFileName = path.basename(pdfFilePath, '.pdf');
+//             //         const convertPdfToPngCommand = `pdftoppm ${outputFolderPath}/${pdfFilePath} ${outputFolderPath}/goodoutput_image -png -r 300`;
 
-            //         console.log('Running command:', convertPdfToPngCommand);
+//             //         console.log('Running command:', convertPdfToPngCommand);
 
-            //         // ssh.exec(convertPdfToPngCommand, (err, stream) => {
-            //         //     if (err) {
-            //         //         console.error('Error executing command:', err);
-            //         //         rejectConversion(err);
-            //         //         return;
-            //         //     }
+//             //         // ssh.exec(convertPdfToPngCommand, (err, stream) => {
+//             //         //     if (err) {
+//             //         //         console.error('Error executing command:', err);
+//             //         //         rejectConversion(err);
+//             //         //         return;
+//             //         //     }
 
-            //         //     stream.on('close', (code, signal) => {
-            //         //         console.log(`Command finished with exit code: ${code}`);
-            //         //         // Assuming the conversion outputs multiple images, add each one to the result
-            //         //         for (let i = 1; i <= 100; i++) { // Adjust the number if needed
-            //         //             const fileName = `${outputFolderPath}/${pdfFileName}_image-${i}.png`;
-            //         //             convertedFileNames.push(fileName);
-            //         //         }
-            //         //         resolveConversion(); // Resolve the conversion promise
-            //         //     }).on('data', (data) => {
-            //         //         console.log('STDOUT: ' + data);
-            //         //     }).on('stderr', (data) => {
-            //         //         console.log('STDERR: ' + data);
-            //         //     });
-            //         // });
+//             //         //     stream.on('close', (code, signal) => {
+//             //         //         console.log(`Command finished with exit code: ${code}`);
+//             //         //         // Assuming the conversion outputs multiple images, add each one to the result
+//             //         //         for (let i = 1; i <= 100; i++) { // Adjust the number if needed
+//             //         //             const fileName = `${outputFolderPath}/${pdfFileName}_image-${i}.png`;
+//             //         //             convertedFileNames.push(fileName);
+//             //         //         }
+//             //         //         resolveConversion(); // Resolve the conversion promise
+//             //         //     }).on('data', (data) => {
+//             //         //         console.log('STDOUT: ' + data);
+//             //         //     }).on('stderr', (data) => {
+//             //         //         console.log('STDERR: ' + data);
+//             //         //     });
+//             //         // });
 
                   
                     
-            //     });
-            // });
-            const command = `
-    cd /var/www/html/ktm/ && \
-    pwd && \
-    ls -la && \
-    echo "Current directory and files listed" && \
-pdftoppm uploads/tenderimg-1732862126933-.pdf uploads/thyjanee -png -r 300
+//             //     });
+//             // });
+//             const command = `
+//     cd /var/www/html/ktm/uploads && \
+//     echo "Current directory and files listed" && \
 
-`;
+// convert -density 150 tenderimg-1732862126933-.pdf -quality 90 thygayunee.png
+// `;
             
-            ssh.exec(command, (err, stream) => {
-                if (err) {
-                    console.error('Error executing command:', err);
-                    return;
+//             ssh.exec(command, (err, stream) => {
+//                 if (err) {
+//                     console.error('Error executing command:', err);
+//                     return;
+//                 }
+            
+//                 stream
+//                     .on('data', (data) => {
+//                         console.log('STDOUT:', data.toString());
+//                     })
+//                     .on('stderr', (data) => {
+//                         console.error('STDERR:', data.toString());
+//                     })
+//                     .on('close', (code) => {
+//                         if (code === 0) {
+//                             console.log('Command executed successfully.');
+//                         } else {
+//                             console.error(`Command failed with exit code: ${code}`);
+//                         }
+//                     });
+//             });
+
+
+
+
+//     });
+const privateKeyPath = path.join(__dirname, 'document', 'ktmkey.pem');
+ssh.on('ready', () => {
+    console.log('SSH connection established.');
+
+    const command = `
+    cd /var/www/html/ktm/uploads && \
+    echo "Current directory: $(pwd)" && \
+    echo "Files in directory:" && \
+    convert -density 150 tenderimg-1732862126933-.pdf -quality 90 thygayunee.png
+    `;
+
+    ssh.exec(command, (err, stream) => {
+        if (err) {
+            console.error('Error executing command:', err);
+            return;
+        }
+
+        let stdout = '';
+        let stderr = '';
+
+        stream
+            .on('data', (data) => {
+                stdout += data.toString();
+            })
+            .on('stderr', (data) => {
+                stderr += data.toString();
+            })
+            .on('close', (code) => {
+                console.log('STDOUT:', stdout);
+                console.error('STDERR:', stderr);
+                if (code === 0) {
+                    console.log('Command executed successfully.');
+                } else {
+                    console.error(`Command failed with exit code: ${code}`);
                 }
-            
-                stream
-                    .on('data', (data) => {
-                        console.log('STDOUT:', data.toString());
-                    })
-                    .on('stderr', (data) => {
-                        console.error('STDERR:', data.toString());
-                    })
-                    .on('close', (code) => {
-                        if (code === 0) {
-                            console.log('Command executed successfully.');
-                        } else {
-                            console.error(`Command failed with exit code: ${code}`);
-                        }
-                    });
+                ssh.end();
             });
-
-
-
-
     });
+}).connect({
+
+     host : '3.144.221.56',
+     port : 22,
+     username : 'ubuntu',
+     privateKey : fs.readFileSync(privateKeyPath),
+});
+
+
+
+
 });
 };
 
