@@ -394,7 +394,7 @@ function convertPdfToPngViaSSH(filePaths) {
                             console.error('No output files found!');
                             rejectConversion(new Error('No output files found.'));
                         }
-
+        
                         resolveConversion();
                     } else {
                         console.error(`Command failed with exit code: ${code}`);
