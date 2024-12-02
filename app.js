@@ -388,7 +388,7 @@ function convertPdfToPngViaSSH(filePaths ,clientname) {
                         // Check if files were generated
                         if (files.length > 0) {
                             // Loop through all the generated files and push to the array
-                            if (clientname.toLowerCase() === "tql") {
+                            if (clientname.toLowerCase() === "tql" || clientname.toLowerCase() === "ruan") {
                                 files.slice(0, 1).forEach(file => {
                                     convertedFileNames.push(file); // Push only one file for 'tql'
                                 });
