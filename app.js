@@ -291,17 +291,18 @@ try {
     const sheetpdfFiles = tenderSheetNames.filter(file => file.endsWith('.pdf'));
     let json;
     // Check if there are any PDF files to convert
-    if (pdfFiles.length > 0 ) {
+    if (pdfFiles.length > 0 || sheetpdfFiles.length > 0) {
         // Call the function to convert PDF files to PNG
         const pdftoimg = await convertPdfToPngViaSSH(pdfFiles);
-         json = await jsonformate(pdftoimg,[], clientname);  // Correct use of await inside async function
+        const sheetpdftoimg = await convertPdfToPngViaSSH(pdfFiles);
+         json = await jsonformate(pdftoimg,sheetpdftoimg, clientname);  // Correct use of await inside async function
          
 
     // Log the converted file names
     console.log("Converted Image Names:", pdftoimg);
     }else{
             // Await the result of jsonformate function
-             json = await jsonformate(tenderFileNames,tenderSheets, clientname);  // Correct use of await inside async function
+             json = await jsonformate(tenderFileNames,tenderSheetNames, clientname);  // Correct use of await inside async function
     }
           
 console.log('jason',json)
@@ -386,7 +387,7 @@ function convertPdfToPngViaSSH(filePaths) {
                         // Check if files were generated
                         if (files.length > 0) {
                             // Loop through all the generated files and push to the array
-                            files.slice(0, 2).forEach(file => {
+                            files.slice(0, 1).forEach(file => {
                                 convertedFileNames.push(file);
                             });
                         } else {
