@@ -291,10 +291,9 @@ try {
     const sheetpdfFiles = tenderSheetNames.filter(file => file.endsWith('.pdf'));
     let json;
     // Check if there are any PDF files to convert
-    if (pdfFiles.length > 0 && sheetpdfFiles.length > 0) {
+    if (pdfFiles.length > 0 ) {
         // Call the function to convert PDF files to PNG
         const pdftoimg = await convertPdfToPngViaSSH(pdfFiles);
-        const sheetpdftoimg = await convertPdfToPngViaSSH(sheetpdfFiles);
          json = await jsonformate(pdftoimg,sheetpdftoimg, clientname);  // Correct use of await inside async function
          
 
