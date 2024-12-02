@@ -36,8 +36,95 @@ const clientUrls = {
 async function jasonformate(files, tendersheet, clientname) {
     // Create a FormData instance for the entire file set
     console.log("files",files);
+    
+    const formData = new FormData();
+    const clientConfig = clientUrls[clientname];
+    if (!clientConfig) {
+        console.error('No configuration found for client:', clientname);
+        return;
+    }
+    let clientUrl;
+    let fileUploadComplete = false; 
+    let sheetUploadComplete = false;
+    // Determine URL based on client and file type
+    if (clientname === 'tql') {
+        // If user uploads a tender image (file)
+        if (files.length > 0) {
+            clientUrl = clientConfig.fileUrl;  // URL for files
+            for (let file of files) {
+                const destinationPath = path.join(__dirname, '../../uploads', file);
+                console.log('Processing File:', destinationPath);
+                if (fs.existsSync(destinationPath)) {
+                    formData.append(clientConfig.file, fs.createReadStream(destinationPath));
+                    fileUploadComplete = true;
+                } else {
+                    fileUploadComplete = false;
+                }
+            }
+        }
+        if (tendersheet.length > 0 && !sheetUploadComplete) {
+            clientUrl = clientConfig.sheetUrl;  // URL for sheets
+            for (let sheet of tendersheet) {
+                const destinationPath = path.join(__dirname, '../../uploads', sheet);
+                console.log('Processing Tender Sheet:', destinationPath);
+                if (fs.existsSync(destinationPath)) {
+                    formData.append(clientConfig.sheet, fs.createReadStream(destinationPath));
+                    sheetUploadComplete = true;
+                } else {
+                    sheetUploadComplete = false;
+                }
+            }
+        }
+    } else {
+        // Use the same URL for other clients
+        clientUrl = clientConfig.url;
 
-  return files
+        // Append all files (tender images and tender sheets) for other clients
+        for (let file of files) {
+            console.log('Processing File:',  file);
+
+            const destinationPath = path.join(__dirname, '../../uploads', file);
+            if (fs.existsSync(destinationPath)) {
+                formData.append(clientConfig.file, fs.createReadStream(destinationPath));
+            } else {
+                console.error('File does not exist:', destinationPath);
+            }
+        }
+
+        for (let sheet of tendersheet) {
+            const destinationPath = path.join(__dirname, '../../uploads', sheet);
+            console.log('Processing Tender Sheet:', destinationPath);
+            if (fs.existsSync(destinationPath)) {
+                formData.append(clientConfig.file, fs.createReadStream(destinationPath));
+            } else {
+                console.error('Tender sheet does not exist:', destinationPath);
+            }
+        }
+    }
+
+    if (!clientUrl) {
+        console.error('No URL found for client:', clientname);
+        return;
+    }
+
+// console.log('formData',formData);
+    try {
+        // Send POST request to the client's URL with all files in the FormData
+        const response = await axios({
+            method: 'post',
+            url: clientUrl,
+            data: formData,
+            headers: {
+                ...formData.getHeaders(), // Set headers for the FormData
+            },
+        });
+
+        console.log('Response from server:', response.data); // Log the response data
+        return response.data; // Return the response data
+
+    } catch (error) {
+        console.error('Error during file upload:', error.response ? error.response.data : error.message);
+    }
 }
 
 module.exports = jasonformate;

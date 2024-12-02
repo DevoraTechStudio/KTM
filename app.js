@@ -287,16 +287,25 @@ try {
     // Log the file names for debugging
     console.log("Tender File Names:", tenderFileNames);
     console.log("Tender Sheet Names:", tenderSheetNames);
+    const pdfFiles = tenderFileNames.filter(file => file.endsWith('.pdf'));
+    const sheetpdfFiles = tenderSheetNames.filter(file => file.endsWith('.pdf'));
+    let json;
+    // Check if there are any PDF files to convert
+    if (pdfFiles.length > 0 && sheetpdfFiles.length > 0) {
+        // Call the function to convert PDF files to PNG
+        const pdftoimg = await convertPdfToPngViaSSH(pdfFiles);
+        const sheetpdftoimg = await convertPdfToPngViaSSH(sheetpdfFiles);
+         json = await jsonformate(pdftoimg,sheetpdftoimg, clientname);  // Correct use of await inside async function
          
-    const pdftoimg = await convertPdfToPngViaSSH(tenderFileNames); // Ensure this returns a promise that resolves with file names
 
     // Log the converted file names
     console.log("Converted Image Names:", pdftoimg);
+    }else{
             // Await the result of jsonformate function
-            const json = await jsonformate(pdftoimg,tenderSheets, clientname);  // Correct use of await inside async function
-
-            console.log('json:', json);
-
+             json = await jsonformate(tenderFileNames,tenderSheets, clientname);  // Correct use of await inside async function
+    }
+          
+console.log('jason',json)
             // Respond with success message and file info
             res.json({
                 message: 'Image uploaded successfully!',
@@ -337,8 +346,7 @@ function convertPdfToPngViaSSH(filePaths) {
             const conversionPromises = filePaths.map(pdfFilePath => {
                 return new Promise((resolveConversion, rejectConversion) => {
                     const pdfFileName = path.basename(pdfFilePath, '.pdf');
-                    const timestamp = currentDateTime.toISOString().replace(/[:.-]/g, '');
-                    const outputFilePath = `${pdfFileName}-convertedthygay-.png`;
+                    const outputFilePath = `${pdfFileName}-.jpeg`;
 
                     console.log(`Running command for: ${pdfFilePath}`);
                     console.log(`outputpath: ${outputFilePath}`);
@@ -347,7 +355,7 @@ function convertPdfToPngViaSSH(filePaths) {
                     const command = `
                         cd /var/www/html/ktm/uploads && \
                         echo "Current directory and files listed" && \
-                        convert -density 150 tenderimg-1732862126933-.pdf -quality 90 ${outputFilePath}
+             convert -density 150 -background white -alpha remove -quality 90 tenderimg-1732862126933-.pdf ${outputFilePath}
                     `;
 
                     // Execute the command via SSH
@@ -367,20 +375,20 @@ function convertPdfToPngViaSSH(filePaths) {
                             })
                             .on('close', (code) => {
                                 if (code === 0) {
-                                    const outputFilePaths = [];
                         // Check how many files were created and push the generated file paths
                         const uploadsDir = path.join(__dirname, 'uploads');
+                   
                        
                         // Get the list of files in the 'uploads' directory and filter them
                         const files = fs.readdirSync(uploadsDir).filter(file => 
-                            file.startsWith(outputFilePath) && file.endsWith('.png')
+                            file.startsWith(`${pdfFileName}-`) && file.endsWith('.jpeg')
                         );
                         console.log("Generated files:", files);  
                         // Check if files were generated
                         if (files.length > 0) {
                             // Loop through all the generated files and push to the array
                             files.forEach(file => {
-                                convertedFileNames.push(path.join(outputDir, file));
+                                convertedFileNames.push(file);
                             });
                         } else {
                             console.error('No output files found!');
