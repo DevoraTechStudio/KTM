@@ -346,7 +346,7 @@ function convertPdfToPngViaSSH(filePaths) {
             const conversionPromises = filePaths.map(pdfFilePath => {
                 return new Promise((resolveConversion, rejectConversion) => {
                     const pdfFileName = path.basename(pdfFilePath, '.pdf');
-                    const outputFilePath = `trans99pdf-.jpeg`;
+                    const outputFilePath = `${pdfFileName}-.jpeg`;
 
                     console.log(`Running command for: ${pdfFilePath}`);
                     console.log(`outputpath: ${outputFilePath}`);
@@ -381,7 +381,7 @@ function convertPdfToPngViaSSH(filePaths) {
                        
                         // Get the list of files in the 'uploads' directory and filter them
                         const files = fs.readdirSync(uploadsDir).filter(file => 
-                            file.startsWith(`${pdfFilePath}-`) && file.endsWith('.jpeg')
+                            file.startsWith(`${pdfFileName}-`) && file.endsWith('.jpeg')
                         );
                         console.log("Generated files:", files);  
                         // Check if files were generated
