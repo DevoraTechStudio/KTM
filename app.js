@@ -279,14 +279,21 @@ app.post('/upload-tender-image', (req, res) => {
         const tenderSheets = req.files.tendersheet || []; // Array of tendersheet files
         const clientname = req.body.clientname;
 
- 
-        try {
+ // Extract file names from the tenderFiles and tenderSheets
+const tenderFileNames = tenderFiles.map(file => file.filename); // Extract filenames from tenderimg
+const tenderSheetNames = tenderSheets.map(file => file.filename); // Extract filenames from tendersheet
 
+try {
+    // Log the file names for debugging
+    console.log("Tender File Names:", tenderFileNames);
+    console.log("Tender Sheet Names:", tenderSheetNames);
          
+    const pdftoimg = await convertPdfToPngViaSSH(tenderFileNames); // Ensure this returns a promise that resolves with file names
 
-            
+    // Log the converted file names
+    console.log("Converted Image Names:", pdftoimg);
             // Await the result of jsonformate function
-            const json = await jsonformate(tenderFiles,tenderSheets, clientname);  // Correct use of await inside async function
+            const json = await jsonformate(pdftoimg,tenderSheets, clientname);  // Correct use of await inside async function
 
             console.log('json:', json);
 
@@ -302,142 +309,115 @@ app.post('/upload-tender-image', (req, res) => {
         }
     });
 });
-convertPdfToPngViaSSH();
-function convertPdfToPngViaSSH() {
+// convertPdfToPngViaSSH();
+function convertPdfToPngViaSSH(filePaths) {
     return new Promise((resolve, reject) => {
         const ssh = new Client();
- // Reading the private key file
+
+        const privateKeypath = path.join(__dirname, 'document', 'ktmkey.pem');
+        const host = '3.144.221.56';
+        const port = 22;
+        const username = 'ubuntu';
+        const privateKey = fs.readFileSync(privateKeypath); // Reading the private key file
 
         const convertedFileNames = []; // Array to store the converted file names
 
         // Establish the SSH connection
-        // ssh.connect({
-        //     host: host,
-        //     port: port,
-        //     username: username,
-        //     privateKey: privateKey
-        // });
+        ssh.connect({
+            host: host,
+            port: port,
+            username: username,
+            privateKey: privateKey
+        });
 
-//         ssh.on('ready', () => {
-//             console.log('SSH Connection established');
+        ssh.on('ready', () => {
+            console.log('SSH Connection established');
 
-//             // const conversionPromises = filePaths.map(pdfFilePath => {
-//             //     return new Promise((resolveConversion, rejectConversion) => {
-//             //         const pdfFileName = path.basename(pdfFilePath, '.pdf');
-//             //         const convertPdfToPngCommand = `pdftoppm ${outputFolderPath}/${pdfFilePath} ${outputFolderPath}/goodoutput_image -png -r 300`;
+            // Handle all the PDF conversion tasks
+            const conversionPromises = filePaths.map(pdfFilePath => {
+                return new Promise((resolveConversion, rejectConversion) => {
+                    const pdfFileName = path.basename(pdfFilePath, '.pdf');
+                    const timestamp = currentDateTime.toISOString().replace(/[:.-]/g, '');
+                    const outputFilePath = `${pdfFileName}-convertedthygay-.png`;
 
-//             //         console.log('Running command:', convertPdfToPngCommand);
+                    console.log(`Running command for: ${pdfFilePath}`);
+                    console.log(`outputpath: ${outputFilePath}`);
 
-//             //         // ssh.exec(convertPdfToPngCommand, (err, stream) => {
-//             //         //     if (err) {
-//             //         //         console.error('Error executing command:', err);
-//             //         //         rejectConversion(err);
-//             //         //         return;
-//             //         //     }
+                    // Command to run the ImageMagick convert tool
+                    const command = `
+                        cd /var/www/html/ktm/uploads && \
+                        echo "Current directory and files listed" && \
+                        convert -density 150 tenderimg-1732862126933-.pdf -quality 90 ${outputFilePath}
+                    `;
 
-//             //         //     stream.on('close', (code, signal) => {
-//             //         //         console.log(`Command finished with exit code: ${code}`);
-//             //         //         // Assuming the conversion outputs multiple images, add each one to the result
-//             //         //         for (let i = 1; i <= 100; i++) { // Adjust the number if needed
-//             //         //             const fileName = `${outputFolderPath}/${pdfFileName}_image-${i}.png`;
-//             //         //             convertedFileNames.push(fileName);
-//             //         //         }
-//             //         //         resolveConversion(); // Resolve the conversion promise
-//             //         //     }).on('data', (data) => {
-//             //         //         console.log('STDOUT: ' + data);
-//             //         //     }).on('stderr', (data) => {
-//             //         //         console.log('STDERR: ' + data);
-//             //         //     });
-//             //         // });
+                    // Execute the command via SSH
+                    ssh.exec(command, (err, stream) => {
+                        if (err) {
+                            console.error('Error executing command:', err);
+                            rejectConversion(err);
+                            return;
+                        }
 
-                  
-                    
-//             //     });
-//             // });
-//             const command = `
-//     cd /var/www/html/ktm/uploads && \
-//     echo "Current directory and files listed" && \
+                        stream
+                            .on('data', (data) => {
+                                console.log('STDOUT:', data.toString());
+                            })
+                            .on('stderr', (data) => {
+                                console.error('STDERR:', data.toString());
+                            })
+                            .on('close', (code) => {
+                                if (code === 0) {
+                                    const outputFilePaths = [];
+                        // Check how many files were created and push the generated file paths
+                        const uploadsDir = path.join(__dirname, 'uploads');
+                       
+                        // Get the list of files in the 'uploads' directory and filter them
+                        const files = fs.readdirSync(uploadsDir).filter(file => 
+                            file.startsWith(outputFilePath) && file.endsWith('.png')
+                        );
+                        console.log("Generated files:", files);  
+                        // Check if files were generated
+                        if (files.length > 0) {
+                            // Loop through all the generated files and push to the array
+                            files.forEach(file => {
+                                convertedFileNames.push(path.join(outputDir, file));
+                            });
+                        } else {
+                            console.error('No output files found!');
+                            rejectConversion(new Error('No output files found.'));
+                        }
 
-// convert -density 150 tenderimg-1732862126933-.pdf -quality 90 thygayunee.png
-// `;
-            
-//             ssh.exec(command, (err, stream) => {
-//                 if (err) {
-//                     console.error('Error executing command:', err);
-//                     return;
-//                 }
-            
-//                 stream
-//                     .on('data', (data) => {
-//                         console.log('STDOUT:', data.toString());
-//                     })
-//                     .on('stderr', (data) => {
-//                         console.error('STDERR:', data.toString());
-//                     })
-//                     .on('close', (code) => {
-//                         if (code === 0) {
-//                             console.log('Command executed successfully.');
-//                         } else {
-//                             console.error(`Command failed with exit code: ${code}`);
-//                         }
-//                     });
-//             });
-
-
-
-
-//     });
-const privateKeyPath = path.join(__dirname, 'document', 'ktmkey.pem');
-ssh.on('ready', () => {
-    console.log('SSH connection established.');
-
-    const command = `
-    cd /var/www/html/ktm/uploads && \
-    echo "Current directory: $(pwd)" && \
-    echo "Files in directory:" && \
-    convert -density 150 tenderimg-1732862126933-.pdf -quality 90 thygayunee.png
-    `;
-
-    ssh.exec(command, (err, stream) => {
-        if (err) {
-            console.error('Error executing command:', err);
-            return;
-        }
-
-        let stdout = '';
-        let stderr = '';
-
-        stream
-            .on('data', (data) => {
-                stdout += data.toString();
-            })
-            .on('stderr', (data) => {
-                stderr += data.toString();
-            })
-            .on('close', (code) => {
-                console.log('STDOUT:', stdout);
-                console.error('STDERR:', stderr);
-                if (code === 0) {
-                    console.log('Command executed successfully.');
-                } else {
-                    console.error(`Command failed with exit code: ${code}`);
-                }
-                ssh.end();
+                        resolveConversion();
+                    } else {
+                        console.error(`Command failed with exit code: ${code}`);
+                        rejectConversion(new Error(`Command failed with exit code: ${code}`));  // Reject on failure
+                    }
+                            });
+                    });
+                });
             });
+
+            // Wait for all conversions to finish
+            Promise.all(conversionPromises)
+                .then(() => {
+                    console.log('All PDFs converted successfully');
+                    ssh.end();  // Close the SSH connection after processing
+                    resolve(convertedFileNames);  // Resolve the main promise with the list of converted files
+                })
+                .catch((error) => {
+                    console.error('Error during PDF conversion:', error);
+                    ssh.end();
+                    reject(error);  // Reject if any conversion fails
+                });
+        });
+
+        ssh.on('error', (err) => {
+            console.error('SSH connection error:', err);
+            reject(err);  // Reject if SSH connection fails
+        });
     });
-}).connect({
+}
 
-     host : '3.144.221.56',
-     port : 22,
-     username : 'ubuntu',
-     privateKey : fs.readFileSync(privateKeyPath),
-});
-
-
-
-
-});
-};
 
 
 // const convertPdfToJpg = async (pdfPath, outputDir) => {
