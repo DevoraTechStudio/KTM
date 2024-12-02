@@ -210,16 +210,63 @@
                                                                             <% } %>
                                                             </a>
                                                             <% } %>
-                                                                <% if (trip.tripstatus==1) { %>
-                                                                    <a href="" class="Delivered-btn ongoing-btn "> En
-                                                                        Route</a>
+                                                            
 
-                                                                    <% } %>
-                                                                        <% if (trip.tripstatus==2) { %>
-                                                                            <a href=""
-                                                                                class="Delivered-btn Delivere-btn ">
-                                                                                Delivered</a>
-                                                                            <% } %>
+                                                                            <div class="dropdown">
+                                                                                <% if (trip.tripstatus == 0) { %>
+                                                                                    <a class="Delivered-btn <% if ( user.roll == 'superadmin') { %> dropdown-toggle<% } %>" 
+                                                                                        <% if ( user.roll == 'superadmin') { %> type="button" data-bs-toggle="dropdown" aria-expanded="false"<% } %> style="background: rgba(0, 0, 255, 0.1);
+                                                                                    color: rgba(0, 0, 255, 1);
+                                                                                     " >
+                                                                                        Booked
+                                                                                </a>
+                                        
+                                                                                <!-- <a href="#" class="Delivered-btn  dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"style="background: rgba(0, 0, 255, 0.1);
+                                                                                color: rgba(0, 0, 255, 1);
+                                                                                 " > Booked</a> -->
+                                                                                <% } %>
+                                                                                <% if (trip.tripstatus == 1) { %>
+                                                                                    <a href="" class="Delivered-btn ongoing-btn<% if ( user.roll == 'superadmin') { %> dropdown-toggle<% } %>" 
+                                                                                        <% if ( user.roll == 'superadmin') { %> type="button" data-bs-toggle="dropdown" aria-expanded="false"<% } %> >
+                                                                                        EnRoute
+                                                                                     </a>
+                                                                               <% } %>
+                                                                               <% if (trip.tripstatus == 2) { %>
+                                                                                <a href="" class="Delivered-btn Delivere-btn <% if ( user.roll == 'superadmin') { %> dropdown-toggle<% } %>" 
+                                                                                        <% if ( user.roll == 'superadmin') { %> type="button" data-bs-toggle="dropdown" aria-expanded="false"<% } %> > Delivered</a>
+                                                                               <% } %>
+                                                                               <% if (trip.tripstatus == 3) { %>
+                                                                               <a href="" class="Delivered-btn  <% if ( user.roll == 'superadmin') { %> dropdown-toggle<% } %>" 
+                                                                                        <% if ( user.roll == 'superadmin') { %> type="button" data-bs-toggle="dropdown" aria-expanded="false"<% } %>  style="background: rgba(219, 185, 0, 0.1); color: rgba(219, 185, 0, 1);"> Invoiced</a>
+                                                                               <% } %>
+                                                                               <% if (trip.tripstatus == 4) { %>
+                                                                               <a href="" class="Delivered-btn <% if ( user.roll == 'superadmin') { %> dropdown-toggle<% } %>" 
+                                                                                        <% if ( user.roll == 'superadmin') { %> type="button" data-bs-toggle="dropdown" aria-expanded="false"<% } %> style="background: rgba(0, 206, 209, 0.1); color: rgba(0, 206, 209, 1); "  > Paid</a>
+                                                                               <% } %>
+                                                                               <% if (trip.tripstatus == 5) { %>
+                                                                               <a href="" class="Delivered-btn <% if ( user.roll == 'superadmin') { %> dropdown-toggle<% } %>" 
+                                                                                        <% if ( user.roll == 'superadmin') { %> type="button" data-bs-toggle="dropdown" aria-expanded="false"<% } %> style="background: rgba(255, 69, 0, 0.1);color: rgba(255, 69, 0, 1); " > On Hold</a>
+                                                                               <% } %>
+                                                                               <% if (trip.tripstatus == 6) { %>
+                                                                               <a href="" class="Delivered-btn <% if ( user.roll == 'superadmin') { %> dropdown-toggle<% } %>" 
+                                                                                        <% if ( user.roll == 'superadmin') { %> type="button" data-bs-toggle="dropdown" aria-expanded="false"<% } %> style="background: rgba(255, 0, 0, 0.1); color: rgba(255, 0, 0, 1); " > Canceled</a>
+                                                                               <% } %>
+                                        
+                                                                        
+                                                                            
+                                                                                <ul class="dropdown-menu  ">
+                                                                                    <div class="d-flex flex-column justify-content-center">
+                                                                                        <a href="/tripupdatesatus/updatetripsatus=0/<%= trip._id %>" class="Delivered-btn text-dark booked  mt-1"  style="border-radius: 0px;" > Booked</a>
+                                                                                      
+                                                                                        <a href="/tripupdatesatus/updatetripsatus=1/<%= trip._id %>" class="Delivered-btn text-dark  en-route mt-1 "  style="border-radius: 0px;"> En Route</a>
+                                                                                        <a href="/tripupdatesatus/updatetripsatus=2/<%= trip._id %>" class="Delivered-btn  text-dark delivered-btn mt-1 " style="border-radius: 0px;" > Delivered</a>
+                                                                                        <a href="/tripupdatesatus/updatetripsatus=3/<%= trip._id %>" class="Delivered-btn text-dark  invoiced  mt-1 " style="border-radius: 0px;" >Invoiced</a>
+                                                                                        <a href="/tripupdatesatus/updatetripsatus=4/<%= trip._id %>" class="Delivered-btn text-dark paid mt-1 " style="border-radius: 0px;">Paid</a>
+                                                                                        <a href="/tripupdatesatus/updatetripsatus=5/<%= trip._id %>" class="Delivered-btn text-dark onhold mt-1 "style="border-radius: 0px;" > On Hold</a>
+                                                                                        <a href="/tripupdatesatus/updatetripsatus=6/<%= trip._id %>" class="Delivered-btn text-dark cancelled  mt-1 " style="border-radius: 0px;" > Cancelled</a>
+                                                                                     </div>
+                                                                                </ul>
+                                                                              </div>
 
                                                     </div>
                                                 </div>
@@ -1564,7 +1611,7 @@ function generatePdfThumbnail(pdfPath, index) {
                                             <div class="d-flex stopdetails my-3">
                                             <div class="col-12">
                                             <p>Notes</p>
-                                            <h6>${stop.notes}</h6>
+                                            <h6>${stop.notes}</h6> 
                                             </div>
                                             </div>
                                             </div>
