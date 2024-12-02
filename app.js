@@ -293,8 +293,8 @@ try {
     // Check if there are any PDF files to convert
     if (pdfFiles.length > 0 || sheetpdfFiles.length > 0) {
         // Call the function to convert PDF files to PNG
-        const pdftoimg = await convertPdfToPngViaSSH(pdfFiles);
-        const sheetpdftoimg = await convertPdfToPngViaSSH(sheetpdfFiles);
+        const pdftoimg = await convertPdfToPngViaSSH(pdfFiles , clientname);
+        const sheetpdftoimg = await convertPdfToPngViaSSH(sheetpdfFiles , []);
          json = await jsonformate(pdftoimg,sheetpdftoimg, clientname);  // Correct use of await inside async function
          
 
@@ -319,7 +319,7 @@ console.log('jason',json)
     });
 });
 // convertPdfToPngViaSSH();
-function convertPdfToPngViaSSH(filePaths) {
+function convertPdfToPngViaSSH(filePaths ,clientname) {
     return new Promise((resolve, reject) => {
         const ssh = new Client();
 
@@ -346,7 +346,8 @@ function convertPdfToPngViaSSH(filePaths) {
             const conversionPromises = filePaths.map(pdfFilePath => {
                 return new Promise((resolveConversion, rejectConversion) => {
                     const pdfFileName = path.basename(pdfFilePath, '.pdf');
-                    const outputFilePath = `${pdfFileName}-.jpeg`;
+                    const fileExtension = clientname.toLowerCase() === "tql" ? ".jpg" : ".jpeg";
+                    const outputFilePath = `${pdfFileName}-${fileExtension}`;
 
                     console.log(`Running command for: ${pdfFilePath}`);
                     console.log(`outputpath: ${outputFilePath}`);
@@ -381,16 +382,21 @@ function convertPdfToPngViaSSH(filePaths) {
                        
                         // Get the list of files in the 'uploads' directory and filter them
                         const files = fs.readdirSync(uploadsDir).filter(file => 
-                            file.startsWith(`${pdfFileName}-`) && file.endsWith('.jpeg')
+                            file.startsWith(`${pdfFileName}-`) && file.endsWith(fileExtension)
                         );
                         console.log("Generated files:", files);  
                         // Check if files were generated
                         if (files.length > 0) {
                             // Loop through all the generated files and push to the array
-                            files.slice(0, 2).forEach(file => {
-                                convertedFileNames.push(file);
-                            });
-
+                            if (clientname.toLowerCase() === "tql") {
+                                files.slice(0, 1).forEach(file => {
+                                    convertedFileNames.push(file); // Push only one file for 'tql'
+                                });
+                            } else {
+                                files.slice(0, 2).forEach(file => {
+                                    convertedFileNames.push(file); // Push two files for other clients
+                                });
+                            }
 
                         } else {
                             console.error('No output files found!');
