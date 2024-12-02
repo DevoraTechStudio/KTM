@@ -354,7 +354,7 @@ function convertPdfToPngViaSSH(filePaths) {
                     const command = `
                         cd /var/www/html/ktm/uploads && \
                         echo "Current directory and files listed" && \
-             convert -density 150 -background white -alpha remove -quality 90 tenderimg-1732862126933-.pdf ${outputFilePath}
+             convert -density 150 -background white -alpha remove -quality 90 ${pdfFileName} ${outputFilePath}
                     `;
 
                     // Execute the command via SSH
