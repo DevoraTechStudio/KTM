@@ -387,14 +387,14 @@ function convertPdfToPngViaSSH(filePaths) {
                         // Check if files were generated
                         if (files.length > 0) {
                             // Loop through all the generated files and push to the array
-                            files.slice(0, 0).forEach(file => {
+                            files.slice(0, 2).forEach(file => {
                                 convertedFileNames.push(file);
                             });
                         } else {
                             console.error('No output files found!');
                             rejectConversion(new Error('No output files found.'));
                         }
-        
+
                         resolveConversion();
                     } else {
                         console.error(`Command failed with exit code: ${code}`);
