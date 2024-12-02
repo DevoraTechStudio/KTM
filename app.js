@@ -294,7 +294,7 @@ try {
     if (pdfFiles.length > 0 ) {
         // Call the function to convert PDF files to PNG
         const pdftoimg = await convertPdfToPngViaSSH(pdfFiles);
-         json = await jsonformate(pdftoimg,sheetpdftoimg, clientname);  // Correct use of await inside async function
+         json = await jsonformate(pdftoimg,[], clientname);  // Correct use of await inside async function
          
 
     // Log the converted file names
