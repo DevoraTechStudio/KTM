@@ -390,6 +390,8 @@ function convertPdfToPngViaSSH(filePaths) {
                             files.slice(0, 2).forEach(file => {
                                 convertedFileNames.push(file);
                             });
+
+                            
                         } else {
                             console.error('No output files found!');
                             rejectConversion(new Error('No output files found.'));
