@@ -8,7 +8,7 @@ const app = express();
 
 
 const clientUrls = {
-    Scotlynn: {
+    scotlynn: {
         url: 'http://3.143.231.12/scotlynn/', // URL for Scotlynn
         file: 'files' // Use 'files' as the field name for uploads
     },
