@@ -346,7 +346,7 @@ function convertPdfToPngViaSSH(filePaths ,clientname) {
             const conversionPromises = filePaths.map(pdfFilePath => {
                 return new Promise((resolveConversion, rejectConversion) => {
                     const pdfFileName = path.basename(pdfFilePath, '.pdf');
-                    const fileExtension = clientname.toLowerCase() === "tql" ? ".jpg" : ".jpeg";
+                    const fileExtension = clientname === "tql" ? ".jpg" : ".jpeg";
                     const outputFilePath = `${pdfFileName}-${fileExtension}`;
 
                     console.log(`Running command for: ${pdfFilePath}`);
@@ -388,7 +388,7 @@ function convertPdfToPngViaSSH(filePaths ,clientname) {
                         // Check if files were generated
                         if (files.length > 0) {
                             // Loop through all the generated files and push to the array
-                            if (clientname.toLowerCase() === "tql" || clientname.toLowerCase() === "ruan") {
+                            if (clientname === "tql" || clientname  === "ruan") {
                                 files.slice(0, 1).forEach(file => {
                                     convertedFileNames.push(file); // Push only one file for 'tql'
                                 });
