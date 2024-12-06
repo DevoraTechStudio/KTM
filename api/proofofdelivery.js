@@ -21,7 +21,7 @@ const formatDate = (date) => {
 
 const proofofdelivery = async (req, res) => {
     try {
-        const { token, driverid, deliveryaddressid, tripid, traileropenphoto, billandingphoto, lumperfeephoto, appointmenttime, chekindate, checkintime, checkoutdate, checkouttime, traileropenphotodes, billandingdes, lumperfeedes,contactemail,conatctphone,contactname } = req.body;
+        const { token, driverid, deliveryaddressid, tripid, traileropenphoto, billandingphoto, lumperfeephoto,  chekindate, checkintime, checkoutdate, checkouttime, traileropenphotodes, billandingdes, lumperfeedes } = req.body;
 
         // Verify the token
         const driver = await Driver.findOne({ _id: driverid });
@@ -79,14 +79,11 @@ const proofofdelivery = async (req, res) => {
             billandingphoto: savedFilenames[1] || billandingphoto,
             lumperfeedes,
             lumperfeephoto: savedFilenames[2] || lumperfeephoto,
-            appointmenttime,
+          
             chekindate,
             checkintime,
             checkoutdate,
             checkouttime,
-            contactname: req.body.contactname,
-            conatctphone: req.body.conatctphone,
-            contactemail: req.body.contactemail,
             status:1
         };
 
@@ -257,10 +254,6 @@ const lumperFeePhotoPath = path.join(uploadsDir, savedFilenames[2]);
     doc.moveDown();;
     doc.text(`Delivery Address : ${stop.stopadress}`);
     
-    doc.text(`Appointment Time: ${appointmenttime}`);
-    doc.text(`Contact Name: ${contactname}`);
-    doc.text(`Contact Phone: ${conatctphone}`);
-    doc.text(`Contact Email: ${contactemail}`);
     doc.text(`Check-in Date: ${chekindate}`);
     doc.text(`Check-in Time: ${checkintime}`);
     doc.text(`Check-out Date: ${checkoutdate}`);
