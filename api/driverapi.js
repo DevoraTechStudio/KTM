@@ -28,14 +28,33 @@ const driverproofupload = async (req, res) => {
 
                 const currentDatetime = new Date().toISOString().replace(/[:.]/g, '-'); // Filesystem-friendly datetime
                 const filename = `${fieldName}_${currentDatetime}`; // Unique filename for each field
-                const mimeRegex = /^data:(image\/(jpeg|jpg|png));base64,/;
+                const mimeRegex = /^data:(.*);base64,/;
+
+                // Extract MIME type from base64 string
                 const matches = base64Image.match(mimeRegex);
-
-                // Validate image format
                 if (!matches) {
-                    return reject(`Invalid image format for ${fieldName}. Only JPEG, PNG, JPG are allowed.`);
+                    return reject(`Invalid format for ${fieldName}. Only JPEG, PNG, JPG, PDF, DOC, DOCX, XLS, and XLSX are allowed.`);
                 }
-
+                
+                const mimeType = matches[1]; // Extract the MIME type
+                
+                // Define MIME types and their corresponding extensions
+                const mimeTypes = {
+                    'image/jpeg': 'jpeg',
+                    'image/png': 'png',
+                    'image/jpg': 'jpg',
+                    'application/pdf': 'pdf',
+                    'application/msword': 'doc',
+                    'application/vnd.ms-excel': 'xls',
+                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx',
+                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'xlsx'
+                };
+                
+                // Validate MIME type
+                if (!mimeTypes[mimeType]) {
+                    return reject(`Unsupported file type for ${fieldName}. Allowed types are JPEG, PNG, JPG, PDF, DOC, DOCX, XLS, and XLSX.`);
+                }
+                
                 // Save the image using base64Img
                 base64Img.img(base64Image, 'uploads', filename, (err, filepath) => {
                     if (err) {
