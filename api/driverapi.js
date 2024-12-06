@@ -1,13 +1,12 @@
-
 const md5 = require('md5');
 const express = require('express');
 const base64Img = require('base64-img');
-const nodemailer = require('nodemailer');
+const fs = require('fs');
+const path = require('path');
 const Driver = require('../model/Driver'); 
 
 const driverproofupload = async (req, res) => {
     try {
-
         const { driverid, leaseagreement, rulesandregulation, insurance, drugtest, driverfrontside, driverbackside, dotmedical, substances } = req.body;
 
         // Find driver by ID
@@ -19,25 +18,25 @@ const driverproofupload = async (req, res) => {
         // Prepare an object to store the filenames for each field
         const uploadedFiles = {};
 
-        // Helper function to handle image upload
-        const uploadFile = (base64Image, fieldName) => {
+        // Helper function to handle file upload
+        const uploadFile = (base64Data, fieldName) => {
             return new Promise((resolve, reject) => {
-                if (!base64Image) {
-                    return resolve(); // If there's no image data, just resolve without uploading
+                if (!base64Data) {
+                    return resolve(); // Skip if no data
                 }
 
                 const currentDatetime = new Date().toISOString().replace(/[:.]/g, '-'); // Filesystem-friendly datetime
-                const filename = `${fieldName}_${currentDatetime}`; // Unique filename for each field
+                const filename = `${fieldName}_${currentDatetime}`; // Unique filename
                 const mimeRegex = /^data:(.*);base64,/;
 
                 // Extract MIME type from base64 string
-                const matches = base64Image.match(mimeRegex);
+                const matches = base64Data.match(mimeRegex);
                 if (!matches) {
                     return reject(`Invalid format for ${fieldName}. Only JPEG, PNG, JPG, PDF, DOC, DOCX, XLS, and XLSX are allowed.`);
                 }
-                
+
                 const mimeType = matches[1]; // Extract the MIME type
-                
+
                 // Define MIME types and their corresponding extensions
                 const mimeTypes = {
                     'image/jpeg': 'jpeg',
@@ -49,21 +48,23 @@ const driverproofupload = async (req, res) => {
                     'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx',
                     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'xlsx'
                 };
-                
+
                 // Validate MIME type
-                if (!mimeTypes[mimeType]) {
+                const extension = mimeTypes[mimeType];
+                if (!extension) {
                     return reject(`Unsupported file type for ${fieldName}. Allowed types are JPEG, PNG, JPG, PDF, DOC, DOCX, XLS, and XLSX.`);
                 }
-                
-                // Save the image using base64Img
-                base64Img.img(base64Image, 'uploads', filename, (err, filepath) => {
+
+                // Decode base64 data and save to file
+                const base64Content = base64Data.replace(mimeRegex, ''); // Remove the MIME type prefix
+                const filePath = path.join(__dirname, '../uploads', `${filename}.${extension}`); // Save path
+
+                fs.writeFile(filePath, base64Content, 'base64', (err) => {
                     if (err) {
-                        return reject(`Error saving image for ${fieldName}: ${err}`);
+                        return reject(`Error saving file for ${fieldName}: ${err.message}`);
                     }
 
-                    // Extract filename and resolve the promise with the filename
-                    const extractedFilename = filepath.split(/[/\\]/).pop();
-                    uploadedFiles[fieldName] = extractedFilename;
+                    uploadedFiles[fieldName] = path.basename(filePath); // Store filename in uploadedFiles
                     resolve();
                 });
             });
@@ -81,12 +82,10 @@ const driverproofupload = async (req, res) => {
             { file: substances, field: 'substances' }
         ];
 
-        // Upload each file if it exists
-        await Promise.all(filesToUpload.map(({ file, field }) => {
-            return uploadFile(file, field);
-        }));
+        // Upload each file
+        await Promise.all(filesToUpload.map(({ file, field }) => uploadFile(file, field)));
 
-        // Now update the driver's document only with the fields that were updated
+        // Update the driver document only with the fields that were updated
         if (uploadedFiles.leaseagreement) driver.leaseagreement = uploadedFiles.leaseagreement;
         if (uploadedFiles.rulesandregulation) driver.rulesandregulation = uploadedFiles.rulesandregulation;
         if (uploadedFiles.insurance) driver.insurance = uploadedFiles.insurance;
@@ -96,7 +95,7 @@ const driverproofupload = async (req, res) => {
         if (uploadedFiles.dotmedical) driver.dotmedical = uploadedFiles.dotmedical;
         if (uploadedFiles.substances) driver.substances = uploadedFiles.substances;
 
-        // Save the driver document with the updated file paths (filenames)
+        // Save the driver document with updated file paths
         await driver.save();
 
         return res.status(200).json({ success: true, message: 'Files uploaded and driver updated successfully', uploadedFiles });
@@ -109,5 +108,3 @@ const driverproofupload = async (req, res) => {
 module.exports = {
     driverproofupload,
 };
-
-
