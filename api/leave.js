@@ -17,7 +17,7 @@ const leave = async (req, res) => {
     const { token, driverid, startdate, starttime, endtime, enddate, reason } = req.body;
 
     // Check if all required fields are present
-    if (!token || !driverid || !startdate || !starttime || !endtime || !enddate || !reason) {
+    if (!token || !driverid || !startdate  || !enddate || !reason) {
       return res.status(400).json({ success: false, message: 'All fields are required' });
     }
 

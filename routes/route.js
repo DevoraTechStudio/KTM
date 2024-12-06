@@ -36,6 +36,7 @@ const {financial} = require('../api/financial');
 const {confirmemail,createnewpassword,verifyotp} = require('../api/createnewpassword');
 const {notifactionapi} = require('../api/notifactionapi');
 const {updateapi} = require('../api/updateapi');
+const {driverproofupload} = require('../api/driverapi');
 
 
 // dashboard 
@@ -151,6 +152,7 @@ router.post('/verifyotp', verifyotp);
 router.post('/createnewpassword', createnewpassword);
 router.post('/notifactionapi', notifactionapi);
 router.post('/updateapi', updateapi);
+router.post('/driverproofupload', driverproofupload);
 
 
 module.exports = router;

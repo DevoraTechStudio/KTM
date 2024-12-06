@@ -758,20 +758,20 @@ document.querySelectorAll('.searchTextField').forEach(function(field) {
 
 <script>
 
-function checkRuanFieldsAndShow() {
-    let linerate = $('#linerate').val();
-    let detention = $('#detention').val();
-    let fule = $('#fule').val();
+// function checkRuanFieldsAndShow() {
+//     let linerate = $('#linerate').val();
+//     let detention = $('#detention').val();
+//     let fule = $('#fule').val();
 
-    // Check if all fields have values
-    if (linerate && detention && fule) {
-        // If all fields have values, show the 'ruanfiled' div
-        $('#ruanfiled').removeClass('display');
-    } else {
-        // If any field is empty, hide the 'ruanfiled' div
-        $('#ruanfiled').addClass('display')
-    }
-}
+//     // Check if all fields have values
+//     if (linerate && detention && fule) {
+//         // If all fields have values, show the 'ruanfiled' div
+//         $('#ruanfiled').removeClass('display');
+//     } else {
+//         // If any field is empty, hide the 'ruanfiled' div
+//         $('#ruanfiled').addClass('display')
+//     }
+// }
     // sav tenderimge in server 
     $(document).ready(function () {
         $('.tenderinvoice').on('change', function () {
@@ -787,7 +787,7 @@ function checkRuanFieldsAndShow() {
 
             let selectedOption = $('#clientname-select').find(':selected');
             let clientNames = selectedOption.data('name'); // Retrieves the value of data-name
-
+            clientNames = clientNames.toLowerCase(); // Convert the name to lowercase
                 const formData = new FormData(); // Create a FormData object
                 // formData.append('tenderimg', file); // Append the file to FormData
           // Append each tenderimg file to FormData
@@ -905,7 +905,7 @@ function checkRuanFieldsAndShow() {
                                  // Ensure the number of added stops matches the response
                                 stopCount = Math.max(stopCount, index - 1); 
 
-                             checkRuanFieldsAndShow();
+                            //  checkRuanFieldsAndShow();
                              findAndInitialize();
                                 }
                                 
@@ -1219,11 +1219,9 @@ document.getElementById('submit-btn').addEventListener('click', function(event) 
         temperatureCheckboxes.forEach(function(temperatureCheckbox) {
             if (trailerType === 'refrigerated') {
                 temperatureCheckbox.removeAttribute('disabled');
-                temperatureCheckbox.setAttribute('required', 'required');
                 temperatureCheckbox.checked = true;
             } else {
                 temperatureCheckbox.setAttribute('disabled', 'disabled');
-                temperatureCheckbox.removeAttribute('required');
             }
         });
     });

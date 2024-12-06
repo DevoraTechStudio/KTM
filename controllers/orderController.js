@@ -12,7 +12,7 @@ const jsonformate = require('./funcation/jsonformate');
 const pdftoimg = require('./funcation/pdftoimg'); 
 const { createZip } = require('./funcation/expportzip'); 
 const Notification = require('../model/Notifications');
-const sendNotification = require('./funcation/sendnotifications'); 
+const sendNotification = require('./funcation/sendnotifications');  
 const path = require("path");
 const xlsx = require('xlsx');
 const { exit } = require('process');
@@ -242,6 +242,10 @@ const exporttriptabel = async (req, res) => {
         .populate({
             path: 'trailerinfo', // Assuming 'trailerinfo' references the trailer
             select: 'trailermodel' // Adjust the fields to include as needed
+        })
+        .populate({
+            path: 'clientname', // Assuming 'trailerinfo' references the trailer
+            select: 'clientname' // Adjust the fields to include as needed
         });
 
         if (!exportrip) {
@@ -264,12 +268,15 @@ const exporttriptabel = async (req, res) => {
       console.log('filteredTrips', filteredTrips);
         const dynamicText = filteredTrips.map(trip => {
             let stopsText = '';
+            const   totallummperFees = trip.stops.reduce((total, stop) => total + parseFloat((stop.lumperfeedes || 0).toString().replace(/,/g, '')), 0);
             trip.stops.forEach(stop => {
-                if (stop.stoptype === 'pickup') {
-                    stopsText += `pickup point: ${stop.stopadress}, `;
-                } else if (stop.stoptype === 'delivery') {
-                    stopsText += `delivery point: ${stop.stopadress}, `;
-                }
+                // if (stop.stoptype === 'pickup') {
+                //     stopsText += `pickup point: ${stop.stopadress}, `;
+                // } else if (stop.stoptype === 'delivery') {
+                //     stopsText += `delivery point: ${stop.stopadress}, `;
+                // }
+
+                // stopsText += stop.lumperfeedes;
             });
             stopsText = stopsText.trim().replace(/,\s*$/, '');
 
@@ -302,16 +309,16 @@ const exporttriptabel = async (req, res) => {
 
             return {
                 TripID: trip.uniquetripid,
-                ClientName: trip.clientname,
+                ClientName: trip.clientname ? `${trip.clientname.clientname}` : 'N/A',
                 TruckModel: trip.truckinfo.truckmodel,
                 TrailerName: trip.trailerinfo.trailermodel,
                 DriverName: trip.drivername ? `${trip.drivername.firstname} ${trip.drivername.lastname}` : 'N/A', // Concatenate first and last names
                 Rate: trip.productrate,
                 LineRate: trip.linerate || '',
                 Detention: trip.detention || '',
-                Fule: trip.fule || '',
-                TenderInformation: trip.tenderconfirmation,
-                Route: stopsText,
+                Fule: trip.fule || 'Not Fule',
+                // TenderInformation: trip.tenderconfirmation,
+                LumperFee: totallummperFees,
                 TripStatus: tripStatusText,
                 TripStartDate: trip.tripstartdate,
                 TripEndDate: trip.tripenddate
@@ -319,7 +326,31 @@ const exporttriptabel = async (req, res) => {
         });
 
        
-        const outputZipPath = path.join(__dirname, '../Zip', 'sample.zip');
+        const zipFolderPath = path.join(__dirname, '../Zip');
+        const outputZipPath = path.join(zipFolderPath, 'sample.zip');
+        
+        // Ensure the folder exists
+        if (!fs.existsSync(zipFolderPath)) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            
+          fs.mkdirSync(zipFolderPath, { recursive: true }); // Create folder if it doesn't exist
+        }
+        
 
         // Call the createZip function to generate the ZIP file
         await new Promise((resolve, reject) => {

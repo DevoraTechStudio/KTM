@@ -700,7 +700,6 @@ app.get("/creatorder", async  (req, res) => {
         // const driver = await Driver.find({ leave: 0 , active :0 }).populate('trailerinfo');
 // Step 2: Get driver IDs with active leaves
 const currentDate = new Date();
-console.log(currentDate);  // Log current date for debugging
 
 const allLeaves = await Driverleaves.find({});
 
@@ -717,11 +716,20 @@ const driversOnLeave = allLeaves.filter(leave => {
   // Step 2: Get drivers not on leave
   const driver = await Driver.find({
     _id: { $nin: driverIdsOnLeave } // Exclude drivers with active leaves
-  }).populate('trailerinfo'); // Populate trailer info
+  }).populate('trailerinfo')
+  .sort({ drivername: 1 }); // Populate trailer info
   
-        
         const trailer = await Trailer.find();
-        const clients = await Clients.find();
+        const clients = await Clients.aggregate([
+            {
+              $addFields: {
+                lowerName: { $toLower: "$clientname" }, // Convert name to lowercase for sorting
+              },
+            },
+            {
+              $sort: { lowerName: 1 }, // Sort by lowercase name (A-Z)
+            },
+          ]);
         const truck = await Truck.find();
 
         // console.log("hello");
@@ -1215,6 +1223,7 @@ app.post('/verifyotp', route);
 app.post('/createnewpassword', route);
 app.post('/notifactionapi', route);
 app.post('/updateapi', route);
+app.post('/driverproofupload', route);
 
 
 

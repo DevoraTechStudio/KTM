@@ -69,7 +69,6 @@ const driverlocations = async (req, res) => {
             }
         } else {
             // If t
-               console.log("hello");
 
 
                 // Define the update fields
