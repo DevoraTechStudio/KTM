@@ -1702,14 +1702,18 @@ function generatePdfThumbnail(pdfPath, index) {
                                                         <div class="col-12 d-flex justify-content-between  align-items-center">
                                                             <p class="me-1">Check In Date & Time</p>
                                                             <!-- <p class="text-dark fw-bold">#0711-24</p> -->
-                                                            <p class="text-dark">  ${stop.chekindate ? stop.chekindate : ''}</p>
+                                                            <p class="text-dark">
+  ${stop.chekindate ? `${new Date(stop.chekindate).getMonth() + 1}/${new Date(stop.chekindate).getDate()}/${new Date(stop.chekindate).getFullYear()}  at  ${new Date(stop.chekindate).getHours()}:${new Date(stop.chekindate).getMinutes()}` : ''}
+</p>
                                                         </div>
      <div class="doted-line   "></div>
                                                            <div class="row px-3 ">
                                                         <div class="col-12 d-flex justify-content-between  align-items-center">
                                                             <p class="me-1">Check Out Date & Time</p>
                                                             <!-- <p class="text-dark fw-bold">#0711-24</p> -->
-                                                            <p style="margin-right: -1.5rem !important;" class="text-dark">   ${stop.checkoutdate ? stop.checkoutdate : ''}</p>
+                                                            <p style="margin-right: -1.5rem !important;" class="text-dark">  
+                                                                ${stop.checkoutdate ? `${new Date(stop.checkoutdate).getMonth() + 1}/${new Date(stop.checkoutdate).getDate()}/${new Date(stop.checkoutdate).getFullYear()}  at  ${new Date(stop.checkoutdate).getHours()}:${new Date(stop.checkoutdate).getMinutes()}` : ''}
+                                                                </p>
                                                         </div>
                                                         </div>
                                             </div>
