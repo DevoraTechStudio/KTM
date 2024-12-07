@@ -971,7 +971,7 @@
                                         aria-labelledby="Stop-tab" tabindex="0">
                                         
 
-</div>
+                                        </div>
                                     
                                     
                                     </div>
@@ -1552,71 +1552,167 @@ function generatePdfThumbnail(pdfPath, index) {
 
                                             <div class="stopbox" >
                                             ${stpoarry.map((stop, index) => `
+
+                                            
+                                  
                                             <div class="ps-3">
-                                            <div class="d-flex">
-                                            <div>
-                                            ${stop.stoptype === 'pickup' 
-                                            ? '<img src="imges/pickuppoint.png" alt="" class="img-fluid round-icone" style="width: 20px; height: 20px;">' 
-                                            : '<img src="imges//Group 1000005614.png" alt="" class="img-fluid round-icone" style="width: 20px; height: 20px;">'}
-                                            </div>
-                                            <div>
-                                            <h6 class="ms-1 mt-0">${stop.stopadress}</h6>
-                                            </div>
-                                            </div>
-                                            <div class="d-flex">
-                                            <div style="display: flex; align-items: stretch;">
-                                            <div style="width: 2px; border-left: 2px dashed rgba(1, 98, 177, 1);     margin-left: 10px; margin-bottom:10px;"></div>
-                                            </div>
-                                            <div class="col-10 ms-5">
-                                            <div class="d-flex stopdetails my-3">
-                                            <div class="col-6">
-                                            <p>Name</p>
-                                            <h6>${stop.customername}</h6>
-                                            </div>
-                                            <div class="col-6 text-start">
-                                            <p>Address</p>
-                                            <h6>${stop.stopadress}</h6>
+                                            <div >
+                                            <div class="d-flex mt-5">
+                                   ${stop.stoptype === 'pickup' 
+    ? `<img src="imges/flagimage 439.png" alt="" class="img-fluid round-icone" style="width: 20px; height: 20px;">  
+       <h6 class="ms-3 mt-0">Pickup - ${index + 1}</h6>`  
+    : `<img src="imges/flagimage 439.png" alt="" class="img-fluid round-icone" style="width: 20px; height: 20px;">
+       <h6 class="ms-3 mt-0">Delivery - ${index + 1}</h6>`
+}
+
                                             </div>
                                             </div>
-                                            <div class="d-flex stopdetails my-3">
-                                            <div class="col-6">
-                                            <p>Contact Name</p>
-                                            <h6>${stop.contactname}</h6>
+
+ <div class="order-item mt-4 "  style="background-color: rgba(250, 251, 254, 1);">
+                                                <div class="ktm-trip tripdetails" >
+                                                <div class="d-flex justify-content-between align-items-center  px-3  pt-3">
+                                                    <div>
+                                                        <p style="color: #68778A;
+" class="my-0  clientname">
+                                                            Client Name
+                                                        </p>
+                                                        <h6 class="  "style="color: rgba(1, 98, 177, 1);">${stop.customername}
+                                                        </h6>
+                                                    </div>                       
+                                                </div>
                                             </div>
-                                            <div class="col-6 text-start">
-                                            <p>Contact Phone</p>
-                                            <h6>${stop.conatctphone}</h6>
+                                                <div class="mt-2" style="background-color: white; border-radius: 0px 0px 10px 10px; border-top:  1px solid rgba(223, 229, 234, 1)">
+                                                    <div class="px-3 ">
+                                                        <div class="col-12 d-flex justify-content-between ">
+                                                            <p class="me-1">Address</p>
+                                                            <p class="text-dark fw-bold">${stop.stopadress}</p>
+         </div>
+                                                    </div>
+                                                    <div class="doted-line   "></div>
+                                                    <div class="row px-3 ">
+                                                        <div class="col-12 d-flex justify-content-between  align-items-center">
+                                                            <p class="me-1">Trailer Open Photo.</p>
+                                                            <div class="d-flex">
+                                                                <a href="#" data-bs-toggle="modal" data-bs-target="#Trailer${stop._id}">
+                                                                            <img src="imges/Group 1000006219 .png" alt="" style="width: 30px; height: 30px;" class="me-2">
+                                                                </a>
+                                                                <!-- Modal -->
+                                                                <div class="modal fade   " id="Trailer${stop._id}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                                                                    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+                                                                        <div class="modal-content">
+                                                                            <div class="modal-header">
+                                                                                <h1 class="modal-title fs-5" id="staticBackdropLabel">Trailer Open Photo</h1>
+                                                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                                            </div>
+                                                                            <div class="modal-body">
+                                                                                        <h6 class="mt-2">Trailer Open Photo     </h6>
+                                                                                        <div class="d-flex">
+                                                                                            <div class="ms-3">
+                                                                                                       <div class="d-flex align-items-center">
+                                                                                                         <a class="pdf-link" href="uploads/${stop.traileropenphoto}" target="_blank"> <img class="thumbnail" src="uploads/${stop.traileropenphoto}" alt="Failed to generate thumbnail" style=" height: 120px;     object-fit: contain;"></a>
+                                                                                                         <p>${stop.traileropenphoto}</p>
+                                                                                                        </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <a href="downloadtenderimg/6752eed3fee61d498805f3f6/tender/R5862346">
+                                                                    <img src="imges/Download Button.png" alt="" style="width: 30px; height: 30px;">
+                                                                </a>
+                                                            </div>
+                                                        </div>
+                                                             <div class="doted-line   "></div>
+                                                        <div class="col-12 d-flex justify-content-between align-items-center ">
+                                                            <p class="me-1">Bill of Landing Photo:</p>
+                                                            <div class="d-flex">
+                                                                <a href="#" data-bs-toggle="modal" data-bs-target="#Bill${stop._id}">
+                                                                            <img src="imges/Group 1000006219 .png" alt="" style="width: 30px; height: 30px;" class="me-2">
+                                                                </a>
+                                                                <!-- Modal -->
+                                                                <div class="modal fade   " id="Bill${stop._id}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                                                                    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+                                                                        <div class="modal-content">
+                                                                            <div class="modal-header">
+                                                                                <h1 class="modal-title fs-5" id="staticBackdropLabel">Bill of Landing Photo</h1>
+                                                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                                            </div>
+                                                                            <div class="modal-body">
+                                                                                        <h6 class="mt-2">Bill of Landing Photo </h6>
+                                                                                        <div class="d-flex">
+                                                                                            <div class="ms-3">
+                                                                                                       <div class="d-flex align-items-center">
+                                                                                                        <a class="pdf-link" href="uploads/${stop.billandingphoto}" target="_blank"> <img class="thumbnail" src="uploads/${stop.billandingphoto}" alt="Failed to generate thumbnail" style=" height: 120px;     object-fit: contain;"></a>
+                                                                                                         <p>${stop.billandingphoto}</p>
+                                                                                                        </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <a href="downloadtenderimg/6752eed3fee61d498805f3f6/proof/R5862346">
+                                                                <img src="imges/Download Button.png" alt="" style="width: 30px; height: 30px;">
+                                                            </a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="doted-line  "></div>
+                                                    <div class="row px-3 ">
+                                                        <div class="col-12 d-flex justify-content-between align-items-center ">
+                                                            <p class="me-1">Lumper Fees Proof</p>
+                                                            <div class="d-flex">
+                                                                <a href="#" data-bs-toggle="modal" data-bs-target="#Lumper${stop._id}">
+                                                                            <img src="imges/Group 1000006219 .png" alt="" style="width: 30px; height: 30px;" class="me-2">
+                                                                </a>
+                                                                <!-- Modal -->
+                                                                <div class="modal fade   " id="Lumper${stop._id}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                                                                    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+                                                                        <div class="modal-content">
+                                                                            <div class="modal-header">
+                                                                                <h1 class="modal-title fs-5" id="staticBackdropLabel">Lumper Fees
+                                                                                </h1>
+                                                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                                            </div>                                                             
+                                                                            <div class="modal-body">
+                                                                                        <h6 class="mt-2">Lumper Fees </h6>
+                                                                                        <div class="d-flex">
+                                                                                            <div class="ms-3">
+                                                                                                        <a href="uploads/${stop.lumperfeephoto}" target="_blank"> <img src="uploads/${stop.lumperfeephoto}" alt="" class="img-fluid round-icone" style=" height: 120px;     object-fit: contain;"></a>
+                                                                                            </div>
+                                                                                        </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <a href="uploads/${stop.lumperfeephoto}" download>
+                                                                    <img src="imges/Download Button.png" alt="" style="width: 30px; height: 30px;">
+                                                                </a>
+                                                            </div>
+                                                    </div>
+                                                </div>
+                                                 <div class="doted-line   "></div>
+                                                  <div class="row px-3 ">
+                                                        <div class="col-12 d-flex justify-content-between  align-items-center">
+                                                            <p class="me-1">Check In Date & Time</p>
+                                                            <!-- <p class="text-dark fw-bold">#0711-24</p> -->
+                                                            <p class="text-dark"> ${stop.chekindate}</p>
+                                                        </div>
+     <div class="doted-line   "></div>
+                                                           <div class="row px-3 ">
+                                                        <div class="col-12 d-flex justify-content-between  align-items-center">
+                                                            <p class="me-1">Check Out Date & Time</p>
+                                                            <!-- <p class="text-dark fw-bold">#0711-24</p> -->
+                                                            <p style="margin-right: -1.5rem !important;" class="text-dark"> ${stop.checkoutdate}</p>
+                                                        </div>
+                                                        </div>
                                             </div>
                                             </div>
-                                            <div class="d-flex stopdetails my-3">
-                                            <div class="col-6">
-                                            <p>Contact Email</p>
-                                            <h6>${stop.contactemail}</h6>
-                                            </div>
-                                            <div class="col-6 text-start">
-                                            <p>Appointment Date & Time</p>
-                                            <h6>${stop.appointmenttime}${stop.stopdatetime}</h6>
                                             </div>
                                             </div>
-                                            <div class="d-flex stopdetails my-3">
-                                            <div class="col-6">
-                                            <p>Check In Date & Time</p>
-                                            <h6>${stop.chekindate}</h6>
-                                            </div>
-                                            <div class="col-6 text-start">
-                                            <p>Check Out Date & Time</p>
-                                            <h6>${stop.checkoutdate}</h6>
-                                            </div>
-                                            </div>
-                                            <div class="d-flex stopdetails my-3">
-                                            <div class="col-12">
-                                            <p>Notes</p>
-                                            <h6>${stop.notes}</h6> 
-                                            </div>
-                                            </div>
-                                            </div>
-                                            </div>
-                                            </div>
+                                      
+                                
                                             `).join('')}
                                             </div>
                                             </div>
