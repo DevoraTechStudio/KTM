@@ -185,7 +185,7 @@ const addorder = async (req, res) => {
     //     console.error(`Error saving trip ${i + 1}:`, error);
     // }
 // }   
-
+const newOrder = await newtrip.save();
 // Populate the necessary fields
 const populatedOrder = await trip.findById(newOrder._id) // Assuming Trip is your Mongoose model
                                    .populate('drivername') // Populate drivername
