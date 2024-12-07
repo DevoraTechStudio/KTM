@@ -28,8 +28,8 @@ const stopSchema = new Schema({
     lumperfeephoto: { type: String, required: false },
     deliveryaddressid: { type: String, required: false },
     status: { type: String, required: false },
- 
- 
+    tripstarttemperature:{ type: String, required: false },
+    type:{ type: String, required: false },
 });
 
 const tenderimgSchema = new Schema({
@@ -88,10 +88,10 @@ const tripSchema = new mongoose.Schema({
 
     odometer:{ type: String, required: false },
 
-    tripstarttemperature:{ type: String, required: false },
+    
     tripsettime:{ type: String, required: false },
 
-    type:{ type: String, required: false },
+ 
     manager:{ type: String, required: false ,ref: 'User'},
     odometerimg:{ type: String, required: false },
 

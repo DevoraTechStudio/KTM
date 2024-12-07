@@ -21,7 +21,7 @@ const formatDate = (date) => {
 
 const proofofdelivery = async (req, res) => {
     try {
-        const { token, driverid, deliveryaddressid, tripid, traileropenphoto, billandingphoto, lumperfeephoto,  chekindate, checkintime, checkoutdate, checkouttime, traileropenphotodes, billandingdes, lumperfeedes } = req.body;
+        const { token, driverid, deliveryaddressid, tripid, traileropenphoto,tripstarttemperature,type, billandingphoto, lumperfeephoto,  chekindate, checkintime, checkoutdate, checkouttime, traileropenphotodes, billandingdes, lumperfeedes } = req.body;
 
         // Verify the token
         const driver = await Driver.findOne({ _id: driverid });
@@ -84,6 +84,8 @@ const proofofdelivery = async (req, res) => {
             checkintime,
             checkoutdate,
             checkouttime,
+            tripstarttemperature,
+            type,
             status:1
         };
 
@@ -258,6 +260,8 @@ const lumperFeePhotoPath = path.join(uploadsDir, savedFilenames[2]);
     doc.text(`Check-in Time: ${checkintime}`);
     doc.text(`Check-out Date: ${checkoutdate}`);
     doc.text(`Check-out Time: ${checkouttime}`);
+    doc.text(`Type: ${type}`);
+    doc.text(`Trip Temperature: ${tripstarttemperature}`);
     doc.addPage(); // Start new page
     doc.text(`Trailer Open Description: ${traileropenphotodes}`, 50, 50); // Text at top of page
     addImageWithText('Trailer Open Photo', trailerOpenPhotoPath); // Image below text

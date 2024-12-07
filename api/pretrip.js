@@ -9,7 +9,7 @@ const Driver = require('../model/Driver');
 
 
 const pretrip = async (req, res) => {
-    const { token, driverid, tripid, odometer, tripstarttemperature, type, odometerimg } = req.body;
+    const { token, driverid, tripid, odometer, odometerimg } = req.body;
 
     // Verify required fields
     if (!token || !driverid || !tripid || !odometer) {
@@ -33,9 +33,7 @@ const pretrip = async (req, res) => {
     // Prepare trip update fields
     const updatetripfiled = {
         odometer,
-        tripstarttemperature,
         tripsettime: currentTime,
-        type,
         tripstatus: 1 // Trip start status
     };
 
