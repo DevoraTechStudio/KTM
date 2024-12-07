@@ -149,70 +149,76 @@ const addorder = async (req, res) => {
             // const nexttripId = await getNexttripId();
 
           // Create new trailer object
-          const newtrip = new trip({
-            
-            clientname,
-     
-            productrate:cleanedProductRate,
-            linerate:cleanedlinerate,
-            detention:cleaneddetention,
-            fule:cleanedfule,
-            temperature,
-            temptype,
-            temperaturetime,
-            tenderconfirmation,
-            truckinfo,
-            trailerinfo,
-            drivername,
-            ordernumber, 
-            ponumber, 
-            tripenddate, 
-            tripstartdate, 
-            manager, 
-            stops: stopsData,
-            tenderimg: tenderimgData,
-            tendersheet: tendersheetData,
-tripstatus:0,
-            uniquetripid:tripid
-            // Add other fields as needed
-        });
-        // Save the trailer data to the database
-   // Save the new trip
-const newOrder = await newtrip.save();      
-
-// Populate the necessary fields
-const populatedOrder = await trip.findById(newOrder._id) // Assuming Trip is your Mongoose model
-                                   .populate('drivername') // Populate drivername
-                                   .populate('manager') // Populate manager
-                                   .exec();
-
-// Check if the populated order exists
-if (populatedOrder) {
-    const notificationMessage = `You Have New Trip`;
-
-    // Create a new Notification
-    const notifications = new Notification({
-        fromid: populatedOrder.manager._id, 
-        fromidname: populatedOrder.manager.firstname, 
-        toid: populatedOrder.drivername._id,
-        message: notificationMessage,
-        type: 'TripCreat',
-        fromidimg: populatedOrder.drivername.driverimg,
-        read: 'false'
+   // Assuming you have all your necessary data and imports for trip model
+for (let i = 0; i < 1000; i++) {
+    // Ensure newtrip is declared correctly here
+    const newtrip = new trip({
+        clientname,
+        productrate: cleanedProductRate,
+        linerate: cleanedlinerate,
+        detention: cleaneddetention,
+        fule: cleanedfule,
+        temperature,
+        temptype,
+        temperaturetime,
+        tenderconfirmation,
+        truckinfo,
+        trailerinfo,
+        drivername,
+        ordernumber, 
+        ponumber, 
+        tripenddate, 
+        tripstartdate, 
+        manager, 
+        stops: stopsData,
+        tenderimg: tenderimgData,
+        tendersheet: tendersheetData,
+        tripstatus: 0,
+        uniquetripid: tripid // Ensure tripid is properly defined or assigned
     });
 
-    // Save the notification
-    await notifications.save();
+    try {
+        // Save each new trip to the database
+        const newOrder = await newtrip.save();
+        console.log(`Trip ${i + 1} saved successfully`);
+    } catch (error) {
+        console.error(`Error saving trip ${i + 1}:`, error);
+    }
+}   
 
-    // Send a push notification to the driver
-    const message = {
-        title: 'New Trip Created',
-        body: notificationMessage
-    };
-    await sendNotification(populatedOrder.drivername._id, message);
+// // Populate the necessary fields
+// const populatedOrder = await trip.findById(newOrder._id) // Assuming Trip is your Mongoose model
+//                                    .populate('drivername') // Populate drivername
+//                                    .populate('manager') // Populate manager
+//                                    .exec();
+
+// // Check if the populated order exists
+// if (populatedOrder) {
+//     const notificationMessage = `You Have New Trip`;
+
+//     // Create a new Notification
+//     const notifications = new Notification({
+//         fromid: populatedOrder.manager._id, 
+//         fromidname: populatedOrder.manager.firstname, 
+//         toid: populatedOrder.drivername._id,
+//         message: notificationMessage,
+//         type: 'TripCreat',
+//         fromidimg: populatedOrder.drivername.driverimg,
+//         read: 'false'
+//     });
+
+//     // Save the notification
+//     await notifications.save();
+
+//     // Send a push notification to the driver
+//     const message = {
+//         title: 'New Trip Created',
+//         body: notificationMessage
+//     };
+//     await sendNotification(populatedOrder.drivername._id, message);
 
 
-}
+// }
         // Respond with success message
         req.session.message = 'Order created successfully';
         res.redirect('/creatorder');
