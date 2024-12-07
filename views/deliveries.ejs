@@ -1594,8 +1594,9 @@ function generatePdfThumbnail(pdfPath, index) {
                                                             <p class="me-1">Trailer Open Photo.</p>
                                                             <div class="d-flex">
                                                                 <a href="#" data-bs-toggle="modal" data-bs-target="#Trailer${stop._id}">
-                                                                            <img src="imges/Group 1000006219 .png" alt="" style="width: 30px; height: 30px;" class="me-2">
+                        <img src="imges/${stop.traileropenphoto !== '' && /\.(jpg|jpeg|png|pdf)$/i.test(stop.traileropenphoto) ? 'Group 1000006219 .png' : 'noteye.png'}" alt="" style="width: 30px; height: 30px;" class="me-2">
                                                                 </a>
+                                                                   
                                                                 <!-- Modal -->
                                                                 <div class="modal fade   " id="Trailer${stop._id}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
                                                                     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
@@ -1618,9 +1619,11 @@ function generatePdfThumbnail(pdfPath, index) {
                                                                         </div>
                                                                     </div>
                                                                 </div>
-                                                                <a href="downloadtenderimg/6752eed3fee61d498805f3f6/tender/R5862346">
-                                                                    <img src="imges/Download Button.png" alt="" style="width: 30px; height: 30px;">
-                                                                </a>
+                                                                              <a href="${stop.traileropenphoto !== '' && /\.(jpg|jpeg|png|pdf)$/i.test(stop.traileropenphoto) ? 'uploads/' + stop.traileropenphoto : '#'}" download>
+    <img src="imges/${stop.traileropenphoto !== '' && /\.(jpg|jpeg|png|pdf)$/i.test(stop.traileropenphoto) ? 'Download Button.png' : 'notdownload.png'}" alt="" style="width: 30px; height: 30px;">
+</a>
+
+                                                          
                                                             </div>
                                                         </div>
                                                              <div class="doted-line   "></div>
@@ -1628,7 +1631,7 @@ function generatePdfThumbnail(pdfPath, index) {
                                                             <p class="me-1">Bill of Landing Photo:</p>
                                                             <div class="d-flex">
                                                                 <a href="#" data-bs-toggle="modal" data-bs-target="#Bill${stop._id}">
-                                                                            <img src="imges/Group 1000006219 .png" alt="" style="width: 30px; height: 30px;" class="me-2">
+                                                                                                   <img src="imges/${stop.billandingphoto !== '' && /\.(jpg|jpeg|png|pdf)$/i.test(stop.billandingphoto) ? 'Group 1000006219 .png' : 'noteye.png'}" alt="" style="width: 30px; height: 30px;" class="me-2">
                                                                 </a>
                                                                 <!-- Modal -->
                                                                 <div class="modal fade   " id="Bill${stop._id}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
@@ -1652,9 +1655,9 @@ function generatePdfThumbnail(pdfPath, index) {
                                                                         </div>
                                                                     </div>
                                                                 </div>
-                                                                <a href="downloadtenderimg/6752eed3fee61d498805f3f6/proof/R5862346">
-                                                                <img src="imges/Download Button.png" alt="" style="width: 30px; height: 30px;">
-                                                            </a>
+                                                                                 <a href="${stop.billandingphoto !== '' && /\.(jpg|jpeg|png|pdf)$/i.test(stop.billandingphoto) ? 'uploads/' + stop.billandingphoto : '#'}" download>
+    <img src="imges/${stop.billandingphoto !== '' && /\.(jpg|jpeg|png|pdf)$/i.test(stop.billandingphoto) ? 'Download Button.png' : 'notdownload.png'}" alt="" style="width: 30px; height: 30px;">
+</a>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -1664,7 +1667,7 @@ function generatePdfThumbnail(pdfPath, index) {
                                                             <p class="me-1">Lumper Fees Proof</p>
                                                             <div class="d-flex">
                                                                 <a href="#" data-bs-toggle="modal" data-bs-target="#Lumper${stop._id}">
-                                                                            <img src="imges/Group 1000006219 .png" alt="" style="width: 30px; height: 30px;" class="me-2">
+                                                                        <img src="imges/${stop.lumperfeephoto !== '' && /\.(jpg|jpeg|png|pdf)$/i.test(stop.lumperfeephoto) ? 'Group 1000006219 .png' : 'noteye.png'}" alt="" style="width: 30px; height: 30px;" class="me-2">
                                                                 </a>
                                                                 <!-- Modal -->
                                                                 <div class="modal fade   " id="Lumper${stop._id}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
@@ -1686,25 +1689,27 @@ function generatePdfThumbnail(pdfPath, index) {
                                                                         </div>
                                                                     </div>
                                                                 </div>
-                                                                <a href="uploads/${stop.lumperfeephoto}" download>
-                                                                    <img src="imges/Download Button.png" alt="" style="width: 30px; height: 30px;">
-                                                                </a>
+                             <a href="${stop.lumperfeephoto !== '' && /\.(jpg|jpeg|png|pdf)$/i.test(stop.lumperfeephoto) ? 'uploads/' + stop.lumperfeephoto : '#'}" download>
+    <img src="imges/${stop.lumperfeephoto !== '' && /\.(jpg|jpeg|png|pdf)$/i.test(stop.lumperfeephoto) ? 'Download Button.png' : 'notdownload.png'}" alt="" style="width: 30px; height: 30px;">
+</a>
+
+                                                             
                                                             </div>
                                                     </div>
-                                                </div>
+                                                </div> 
                                                  <div class="doted-line   "></div>
                                                   <div class="row px-3 ">
                                                         <div class="col-12 d-flex justify-content-between  align-items-center">
                                                             <p class="me-1">Check In Date & Time</p>
                                                             <!-- <p class="text-dark fw-bold">#0711-24</p> -->
-                                                            <p class="text-dark"> ${stop.chekindate}</p>
+                                                            <p class="text-dark">  ${stop.chekindate ? stop.chekindate : ''}</p>
                                                         </div>
      <div class="doted-line   "></div>
                                                            <div class="row px-3 ">
                                                         <div class="col-12 d-flex justify-content-between  align-items-center">
                                                             <p class="me-1">Check Out Date & Time</p>
                                                             <!-- <p class="text-dark fw-bold">#0711-24</p> -->
-                                                            <p style="margin-right: -1.5rem !important;" class="text-dark"> ${stop.checkoutdate}</p>
+                                                            <p style="margin-right: -1.5rem !important;" class="text-dark">   ${stop.checkoutdate ? stop.checkoutdate : ''}</p>
                                                         </div>
                                                         </div>
                                             </div>
