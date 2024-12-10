@@ -1212,6 +1212,7 @@ app.post('/chat', route);
 app.post('/drivercurrenttrip', route);
 app.post('/drivercompletetrip', route);
 app.post('/proofofdelivery', route);
+app.post('/cancelstop', route);
 app.post('/expense', route);
 app.post('/deliverydocument', route);
 app.post('/deliverydocumentdelet', route);

@@ -118,6 +118,7 @@ const addorder = async (req, res) => {
                 customername: customername[index]?.trim() || "Default Customer",
                 notes: notes[index]?.trim() || "No Notes",
                 status: 0, // Default status
+                cancle: 0, // Default status
             }));
 
         const {    

@@ -321,7 +321,68 @@ const lumperFeePhotoPath = path.join(uploadsDir, savedFilenames[2]);
 };
 
 
+const cancelstop = async (req, res) => {
+    try {
+        const { token, driverid, deliveryaddressid, tripid, canclereason } = req.body;
+
+        // Verify if the driver exists
+        const driver = await Driver.findOne({ _id: driverid });
+        if (!driver) {
+            return res.status(200).json({ success: false, message: 'Driver not found' });
+        }
+
+        // Check if the token matches
+        if (token !== driver.verifytoken) {
+            return res.status(200).json({ success: false, message: 'Unauthorized: Invalid token' });
+        }
+
+        // Check if the trip exists
+        const existingTrip = await trip.findOne({ _id: tripid, drivername: driverid });
+        if (!existingTrip) {
+            return res.status(200).json({ success: false, message: 'Trip not found' });
+        }
+
+        // Find the specific stop within the trip
+        const currentStop = existingTrip.stops.find(
+            (stop) => stop._id.toString() === deliveryaddressid
+        );
+
+        if (!currentStop) {
+            return res.status(200).json({ success: false, message: 'Stop not found in the trip' });
+        }
+
+        // Update the stop fields
+        currentStop.canclereason = canclereason;
+        currentStop.cancle = 1;
+
+        // Save the updated trip
+        const updatedTrip = await trip
+            .findOneAndUpdate(
+                { _id: tripid, drivername: driverid, 'stops._id': deliveryaddressid },
+                { $set: { 'stops.$': currentStop } }, // Update the specific stop
+                { new: true } // Return the updated document
+            )
+            .populate('drivername') // Populate driver details
+            .populate('manager'); // Populate manager details
+
+        // If the trip update failed
+        if (!updatedTrip) {
+            return res.status(200).json({ success: false, message: 'Failed to cancel the stop' });
+        }
+
+        // Respond with success
+        return res.status(200).json({
+            success: true,
+            message: 'Stop successfully canceled',
+            updatedTrip,
+        });
+    } catch (error) {
+        console.error(error);
+        return res.status(200).json({ success: false, message: 'Internal server error', error });
+    }
+};
 
 module.exports = { 
     proofofdelivery,
+    cancelstop
 };

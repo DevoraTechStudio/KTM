@@ -159,7 +159,7 @@ const dashboard = async (req, res) => {
             .populate('truckinfo')
             .populate('trailerinfo')
             .populate('clientname')
-            .sort({ tripstartdate: -1 }) // Newest to Oldest
+            .sort({ createdAt: -1 })  // Sort by createdAt (newest to oldest)
             .exec();
         }
         booktrips = await trip.find().populate('drivername').populate('truckinfo')

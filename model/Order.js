@@ -30,6 +30,8 @@ const stopSchema = new Schema({
     status: { type: String, required: false },
     tripstarttemperature:{ type: String, required: false },
     type:{ type: String, required: false },
+    cancle:{ type: String, required: false },
+    canclereason:{ type: String, required: false },
 });
 
 const tenderimgSchema = new Schema({
