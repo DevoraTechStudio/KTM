@@ -354,6 +354,7 @@ const cancelstop = async (req, res) => {
         // Update the stop fields
         currentStop.canclereason = canclereason;
         currentStop.cancle = 1;
+        currentStop.status = 1;
 
         // Save the updated trip
         const updatedTrip = await trip
