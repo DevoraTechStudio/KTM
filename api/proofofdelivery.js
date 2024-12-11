@@ -38,56 +38,127 @@ const proofofdelivery = async (req, res) => {
             return res.status(200).json({ success: false, message: 'Trip not found' });
         }
 
-// console.log('existingTrip',existingTrip);
+    // Save images
+const uniquetripid = existingTrip.uniquetripid;
+const currentDatetime = new Date().toISOString().replace(/[:.]/g, '-');
+const mimeRegex = /^data:(image\/(jpeg|jpg|png));base64,/;
 
-        // Save images
-        const uniquetripid = existingTrip.uniquetripid;
-        const currentDatetime = new Date().toISOString().replace(/[:.]/g, '-');
-        const mimeRegex = /^data:(image\/(jpeg|jpg|png));base64,/;
+// Validate image format only if an image is provided
+const isValidImage = (imgData) => imgData && mimeRegex.test(imgData);
 
-        const isValidImage = (imgData) => mimeRegex.test(imgData);
-        const images = [traileropenphoto, billandingphoto, lumperfeephoto];
-        const savedFilenames = [];
+// Check if file is a PDF or invalid format
+const isInvalidFile = (fileData) => fileData && !mimeRegex.test(fileData);
 
-        const saveImage = (imgData, index) => {
-            return new Promise((resolve, reject) => {
-                if (!isValidImage(imgData)) {
-                    return reject(new Error('Invalid image format. Only JPEG, JPG, and PNG images are valid.'));
-                }
-                const filename = `${uniquetripid}_${currentDatetime}_img${index + 1}`;
-                base64Img.img(imgData, 'uploads', filename, (err, filepath) => {
-                    if (err) {
-                        reject(err);
-                    } else {
-                        const extractedFilename = filepath.split(/[/\\]/).pop();
-                        savedFilenames[index] = extractedFilename;
-                        resolve();
-                    }
-                });
-            });
-        };
+// Array holding multiple images for each category
+const images = {
+    traileropenphoto: [],  // Multiple images for traileropenphoto
+    billandingphoto: [],                      // Multiple images for billandingphoto
+    lumperfeephoto: []       // Multiple images for lumperfeephoto
+};
 
-        const saveImagePromises = images.map((imgData, index) => saveImage(imgData, index));
-        await Promise.all(saveImagePromises);
+// Store the images from req.body in the images array
+if (traileropenphoto && Array.isArray(traileropenphoto)) {
+  images.traileropenphoto = traileropenphoto;  // Assuming traileropenphoto is an array
+} else if (traileropenphoto) {
+  images.traileropenphoto = [traileropenphoto];  // If it's a single image, convert it to an array
+}
+
+if (billandingphoto && Array.isArray(billandingphoto)) {
+  images.billandingphoto = billandingphoto;  // Assuming billandingphoto is an array
+} else if (billandingphoto) {
+  images.billandingphoto = [billandingphoto];  // If it's a single image, convert it to an array
+}
+
+if (lumperfeephoto && Array.isArray(lumperfeephoto)) {
+  images.lumperfeephoto = lumperfeephoto;  // Assuming lumperfeephoto is an array
+} else if (lumperfeephoto) {
+  images.lumperfeephoto = [lumperfeephoto];  // If it's a single image, convert it to an array
+}
+
+// console.log("billandingphoto",billandingphoto);
+
+const savedFilenames = {
+  traileropenphoto: [],
+  billandingphoto: [],
+  lumperfeephoto: []
+};
+
+// Save image function
+const saveImage = (imgData, index, category) => {
+  return new Promise((resolve, reject) => {
+    if (!imgData) {
+      // If no image data, save null for this index in the category
+      savedFilenames[category][index] = null;
+      return resolve();
+    }
+    const saveDirectory = path.join(__dirname, '../uploads');
+
+    const mimeRegex = /^data:image\/(jpeg|jpg|png);base64,/;
+    if (!mimeRegex.test(imgData)) {
+      return res.status(200).json({
+        success: true,
+        message: 'Invalid image format. Only JPEG, JPG, and PNG are allowed. ',
+     
+    });
+    }
+
+    // Generate the filename
+    const filename = `${uniquetripid}_${currentDatetime}_${category}_img${index + 1}.jpg`;
+    const base64Data = imgData.replace(mimeRegex, ""); // Remove base64 prefix
+    const filepath = path.join(saveDirectory, `${filename}`);
+
+    // Save the image file
+    require("fs").writeFile(filepath, base64Data, "base64", (err) => {
+      if (err) {
+        return reject(err);
+      }
+
+      // Save the filename in the corresponding category array
+      savedFilenames[category][index] = filename;
+      resolve();
+    });
+  });
+};
+
+// Process and save images for each category
+const saveImagePromises = Object.keys(images).map((category) => {
+  const imageArray = images[category];
+
+  // Save all images in this category
+  return Promise.all(
+    imageArray.map((imgData, index) => saveImage(imgData, index, category))
+  );
+});
+
+  await Promise.all(saveImagePromises);
+
+  // After all promises resolve, log the saved filenames
+  console.log("Saved filenames:", savedFilenames);
 
 
-        
+        // If some images were not uploaded, use existing ones or set to null
         const updatedFields = {
-            traileropenphotodes,
-            traileropenphoto: savedFilenames[0] || traileropenphoto,
-            billandingdes,
-            billandingphoto: savedFilenames[1] || billandingphoto,
-            lumperfeedes,
-            lumperfeephoto: savedFilenames[2] || lumperfeephoto,
-          
-            chekindate,
-            checkintime,
-            checkoutdate,
-            checkouttime,
-            tripstarttemperature,
-            type,
-            status:1
+          traileropenphoto: savedFilenames.traileropenphoto.length > 0 
+            ? savedFilenames.traileropenphoto 
+            : traileropenphoto, // Use new filenames or fallback to existing
+          billandingphoto: savedFilenames.billandingphoto.length > 0 
+            ? savedFilenames.billandingphoto 
+            : billandingphoto,
+          lumperfeephoto: savedFilenames.lumperfeephoto.length > 0 
+            ? savedFilenames.lumperfeephoto 
+            : lumperfeephoto,
+          traileropenphotodes,  // Assume these are passed from the request body or elsewhere
+          billandingdes,
+          lumperfeedes,
+          chekindate,
+          checkintime,
+          checkoutdate,
+          checkouttime,
+          tripstarttemperature,
+          type,
+          status: 1 // Assuming status is always 1 when submitting proof
         };
+        
 
         const trips = await trip.findOne({
             _id: tripid,
@@ -169,24 +240,32 @@ if (allStopsCompleted) {
               
           }
 
-
-        const lumperfeeData = {
-            lumperfee: savedFilenames[2] || req.body.lumperfeephoto
+          if (savedFilenames.lumperfeephoto.length > 0 ) {
+          const lumperfeephotos = {
+            lumperfee: savedFilenames.lumperfeephoto.length > 0 
+            ? savedFilenames.lumperfeephoto 
+            : lumperfeephoto, // Ensure it matches the schema
         };
-
-        await trip.updateOne(
-            { _id: tripid },
-            { $setOnInsert: { lumperfee: [] } },
-            { upsert: true }
-        );
-
-        await trip.updateOne(
-            { _id: tripid },
-            { $push: { lumperfee: lumperfeeData } }
-        );
-
-   
+       
+          const lumperfeeArray = lumperfeephotos.lumperfee;
         
+          // Map the array of strings to an array of objects
+          const lumperfeeData = lumperfeeArray.map(photo => ({ lumperfee: photo }));
+        
+          // Ensure `lumperfee` exists in the document (initialize as an empty array if it doesn't exist)
+          await trip.updateOne(
+            { _id: tripid },
+            { $setOnInsert: { lumperfee: [] } }, // Initialize as an empty array if it doesn't exist
+            { upsert: true }
+          );
+        
+          // Push the mapped objects into the `lumperfee` field
+          await trip.updateOne(
+            { _id: tripid },
+            { $push: { lumperfee: { $each: lumperfeeData } } } // Use $each to insert multiple objects
+          );
+        }
+
     // Ensure the uploads folder exists
     const uploadsDir = path.join(__dirname, '..', 'uploads');
     if (!fs.existsSync(uploadsDir)) {
@@ -200,111 +279,82 @@ if (allStopsCompleted) {
     const writeStream = fs.createWriteStream(pdfPath);
     doc.pipe(writeStream);
 
-    // const addImageToPDF = (description, imagePath) => {
-    //     doc.fontSize(12).text(description);
-    //     doc.moveDown(0.5); // Add a little space before the image
-    
-    //     if (fs.existsSync(imagePath)) {
-    //         doc.addPage();
 
-    //         // Get the dimensions of the new page
-    //         const pageWidth = doc.page.width;
-    //         const pageHeight = doc.page.height;
-        
-    //         // Draw the image to fill the full width and height of the page
-    //         doc.image(imagePath, 0, 0, {
-    //             width: pageWidth,
-    //             height: pageHeight
-    //         });
-        
-
-    //         doc.moveDown(8); // Add space after the image
-    //     } else {
-    //         doc.text('Image not found', { color: 'red' });
-    //         doc.moveDown();
-    //     }
-    // };
 
 // Function to add an image that fills the page and adds text to the right
 function addImageWithText(title, imagePath) {
-    const pageWidth = doc.page.width;
-    const pageHeight = doc.page.height;
-    const marginTop = 20; // Space below text before the image
+  const pageWidth = doc.page.width;
+  const pageHeight = doc.page.height;
+  const marginTop = 20; // Space below text before the image
 
-    if (fs.existsSync(imagePath)) {
-        // Add the image after some margin below the text
-        const imageY = doc.y + marginTop; // Current vertical position of the text
-        doc.image(imagePath, 50, imageY, {
-            width: pageWidth - 100, // Fit within the page width, leaving margin
-            height: pageHeight / 2, // Make the height half the page height
-        });
-    } else {
-        // If the image doesn't exist, display error text
-        doc.text(`Image for ${title} not found`, { color: 'red' });
+  if (fs.existsSync(imagePath)) {
+      // Add the image after some margin below the text
+      const imageY = doc.y + marginTop; // Current vertical position of the text
+      doc.image(imagePath, 50, imageY, {
+          width: pageWidth - 100, // Fit within the page width, leaving margin
+          height: pageHeight / 2, // Make the height half the page height
+      });
+  } else {
+      // If the image doesn't exist, skip it without error
+      doc.text(`Image for ${title} not found`, { color: 'red' });
+  }
+}
+const imagePaths = [
+  savedFilenames[0] ? path.join(uploadsDir, savedFilenames[0]) : null,
+  savedFilenames[1] ? path.join(uploadsDir, savedFilenames[1]) : null,
+  savedFilenames[2] ? path.join(uploadsDir, savedFilenames[2]) : null
+];
+
+// Add content to the PDF
+doc.fontSize(20).text('Proof of Delivery', { align: 'center' });
+doc.moveDown();
+doc.text(`Delivery Address : ${stop.stopadress}`);
+doc.text(`Check-in Date: ${chekindate}`);
+doc.text(`Check-in Time: ${checkintime}`);
+doc.text(`Check-out Date: ${checkoutdate}`);
+doc.text(`Check-out Time: ${checkouttime}`);
+doc.text(`Type: ${type}`);
+doc.text(`Trip Temperature: ${tripstarttemperature}`);
+doc.addPage(); // Start new page
+
+// Add images and descriptions for each
+for (let i = 0; i < imagePaths.length; i++) {
+  const description = [traileropenphotodes, billandingdes, lumperfeedes][i];
+  const title = ['Trailer Open Photo', 'Bill of Lading Photo', 'Lumper Fee Photo'][i];
+  
+  // Skip processing if the image path is null
+  if (imagePaths[i]) {
+    doc.text(`${title}`, 50, 50); // Text at top of page
+    addImageWithText(title, imagePaths[i]); // Image below text
+
+    if (i < imagePaths.length - 1) {
+        doc.addPage(); // Start new page for the next image/description
     }
+  } else {
+  }
 }
 
-// Define paths to images
-const trailerOpenPhotoPath = path.join(uploadsDir, savedFilenames[0]);
-const billLandingPhotoPath = path.join(uploadsDir, savedFilenames[1]);
-const lumperFeePhotoPath = path.join(uploadsDir, savedFilenames[2]);
+// Finalize PDF file
+doc.end();
 
+// Wait for the PDF to be fully written to disk
+writeStream.on('finish', async () => {
+  // Update the trip document with the PDF filename
+  const proofdataData = {
+      deliveryproof: pdfFilename
+  }; 
 
+  await trip.updateOne(
+      { _id: tripid },
+      { $setOnInsert: { deliveryproof: [] } },
+      { upsert: true }
+  );
 
-    // Add content to the PDF
-    doc.fontSize(20).text('Proof of Delivery', { align: 'center' });
-    doc.moveDown();;
-    doc.text(`Delivery Address : ${stop.stopadress}`);
-    
-    doc.text(`Check-in Date: ${chekindate}`);
-    doc.text(`Check-in Time: ${checkintime}`);
-    doc.text(`Check-out Date: ${checkoutdate}`);
-    doc.text(`Check-out Time: ${checkouttime}`);
-    doc.text(`Type: ${type}`);
-    doc.text(`Trip Temperature: ${tripstarttemperature}`);
-    doc.addPage(); // Start new page
-    doc.text(`Trailer Open Description: ${traileropenphotodes}`, 50, 50); // Text at top of page
-    addImageWithText('Trailer Open Photo', trailerOpenPhotoPath); // Image below text
-    
-    doc.addPage(); // Start new page
-    doc.text(`Bill of Lading Description: ${billandingdes}`, 50, 50); // Text at top of page
-    addImageWithText('Bill of Lading Photo', billLandingPhotoPath); // Image below text
-    
-    doc.addPage(); // Start new page
-    doc.text(`Lumper Fee Description: ${lumperfeedes}`, 50, 50); // Text at top of page
-    addImageWithText('Lumper Fee Photo', lumperFeePhotoPath); // Image below text
-    
-    
-
-
- 
-
-    
-    
-
-
-    // Finalize PDF file
-    doc.end();
- // Wait for the PDF to be fully written to disk
-    writeStream.on('finish', async () => {
-        // Update the trip document with the PDF filename
-        const proofdataData = {
-            deliveryproof: pdfFilename
-        }; 
-
-        await trip.updateOne(
-            { _id: tripid },
-            { $setOnInsert: { deliveryproof: [] } },
-            { upsert: true }
-        );
-
-        await trip.updateOne(
-            { _id: tripid },
-            { $push: { deliveryproof: proofdataData } }
-        );
-
-    
-    });
+  await trip.updateOne(
+      { _id: tripid },
+      { $push: { deliveryproof: proofdataData } }
+  );
+});
 
 
             // Respond with success

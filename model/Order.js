@@ -20,12 +20,11 @@ const stopSchema = new Schema({
     checkintime: { type: String, required: false },
     checkouttime: { type: String, required: false },
     checkoutdate: { type: String, required: false },
-    traileropenphotodes: { type: String, required: false },
-    traileropenphoto: { type: String, required: false },
+    traileropenphoto: { type: [String], required: false }, // Changed to array
     billandingdes: { type: String, required: false },
-    billandingphoto: { type: String, required: false },
+    billandingphoto: { type: [String], required: false }, // Changed to array
     lumperfeedes: { type: String, required: false },
-    lumperfeephoto: { type: String, required: false },
+    lumperfeephoto: { type: [String], required: false }, // Changed to array
     deliveryaddressid: { type: String, required: false },
     status: { type: String, required: false },
     tripstarttemperature:{ type: String, required: false },
