@@ -96,7 +96,7 @@ const saveImage = (imgData, index, category) => {
     const mimeRegex = /^data:image\/(jpeg|jpg|png);base64,/;
     if (!mimeRegex.test(imgData)) {
       return res.status(200).json({
-        success: true,
+        success: false,
         message: 'Invalid image format. Only JPEG, JPG, and PNG are allowed. ',
      
     });
@@ -300,11 +300,11 @@ function addImageWithText(title, imagePath) {
   }
 }
 const imagePaths = [
-  savedFilenames[0] ? path.join(uploadsDir, savedFilenames[0]) : null,
-  savedFilenames[1] ? path.join(uploadsDir, savedFilenames[1]) : null,
-  savedFilenames[2] ? path.join(uploadsDir, savedFilenames[2]) : null
-];
-
+  savedFilenames.traileropenphoto.length > 0 ? savedFilenames.traileropenphoto : traileropenphoto,
+  savedFilenames.billandingphoto.length > 0 ? savedFilenames.billandingphoto : billandingphoto,
+  savedFilenames.lumperfeephoto.length > 0 ? savedFilenames.lumperfeephoto : lumperfeephoto,
+]
+ console.log(imagePaths);
 // Add content to the PDF
 doc.fontSize(20).text('Proof of Delivery', { align: 'center' });
 doc.moveDown();
@@ -318,19 +318,44 @@ doc.text(`Trip Temperature: ${tripstarttemperature}`);
 doc.addPage(); // Start new page
 
 // Add images and descriptions for each
+// Iterate over imagePaths array
 for (let i = 0; i < imagePaths.length; i++) {
-  const description = [traileropenphotodes, billandingdes, lumperfeedes][i];
-  const title = ['Trailer Open Photo', 'Bill of Lading Photo', 'Lumper Fee Photo'][i];
-  
-  // Skip processing if the image path is null
-  if (imagePaths[i]) {
-    doc.text(`${title}`, 50, 50); // Text at top of page
-    addImageWithText(title, imagePaths[i]); // Image below text
+  // Skip undefined values
+  if (!imagePaths[i]) {
+    continue;
+  }
 
-    if (i < imagePaths.length - 1) {
-        doc.addPage(); // Start new page for the next image/description
+  // For each image array, add each image and its title
+  const description = [
+    'Trailer Open Photo',
+    'Bill of Lading Photo',
+    'Lumper Fee Photo'
+  ][i];
+
+  // Handle multiple images in a single array
+  const imageArray = imagePaths[i];
+  for (let j = 0; j < imageArray.length; j++) {
+    const imagePath = imageArray[j];
+    const saveDirectory = path.join(__dirname, '../uploads');
+ 
+    // Define the full path to the image (assuming images are stored in the 'uploads' directory)
+    const fullImagePath = path.join(saveDirectory, imagePath);
+    
+    // Title text with image index
+    doc.text(`${description} ${j + 1}`, 50, 50); 
+
+    // Add image with description
+    addImageWithText(description, fullImagePath);
+
+    // Add a new page after each image, except for the last image in the array
+    if (j < imageArray.length - 1) {
+      doc.addPage(); // Start new page for next image/description
     }
-  } else {
+  }
+
+  // Add a new page for the next main entry (if more images exist)
+  if (i < imagePaths.length - 1) {
+    doc.addPage();
   }
 }
 
