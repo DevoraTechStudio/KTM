@@ -1195,8 +1195,19 @@ app.get("/logout", (req, res) => {
     res.redirect("/");
 });
 
+app.get("/support", (req, res) => {
+    const currentYear = new Date().getFullYear();
+    res.render("support", { year: currentYear });
+});
+app.get("/marketing", (req, res) => {
+    const currentYear = new Date().getFullYear();
+    res.render("marketing", { year: currentYear });
+});
 
-
+app.get("/privacypolicy", (req, res) => {
+    const currentYear = new Date().getFullYear();
+    res.render("privacypolicy", { year: currentYear });
+});
 
 // api 
 app.get('/tripdata/:filter?', route);

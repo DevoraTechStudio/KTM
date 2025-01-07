@@ -1939,3 +1939,33 @@ color: var(--dark-color);
   width: 3%; height: 32px;
 }
 
+
+/* supoort bg  */
+
+/* login screen  */
+.support-bg{
+  background-image: url(../imges/image\ 375.png);
+  background-position:  center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  width: 100%;
+  height: auto;
+  position: relative;
+  font-family: 'Lexend';
+  padding:40px;
+
+}
+.support-card{
+  margin: auto;
+  width: 80%;
+  height: auto;
+  border: 1px solid #8e97eb5c;
+  border-radius: 30px;
+  background-color:#cbcbcbe3;
+}
+.support-title{
+  font-size: 55px;
+}
+.support-text{
+  font-size: 19px;
+}
