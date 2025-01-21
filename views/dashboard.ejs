@@ -119,9 +119,7 @@
             <!-- Order start -->
             <% 
             let displayText;
-            if (twoDaysAgo) {
-                displayText = `Compared to ${twoDaysAgo} Days`;
-            } else if (pastyear) {
+           if (pastyear) {
                 displayText = 'Compared to Past Year';
             } else if (pastmonth) {
                 displayText = 'Compared to Past Month';
@@ -243,44 +241,37 @@
                 
             <!-- order end -->
 
-            <!-- driver schedule -->
-             <div class="my-5 driver-tabel ">
-                <div class="d-flex justify-content-between align-items-center">
-                    <div class=" driver-text">
-                        <h5>Driver Schedule</h5>
-                    </div>
-                   
-                    </div>
-
-                    <div class="
-                    table-responsive mt-3" style="scrollbar-color: rgba(1, 98, 177, 1) rgba(1, 98, 177, 0.1);
-  scrollbar-width: thin; ">
-                        <table id="" class="table table-striped  table-bordered">
-                            <thead>
-                                <tr style="background: rgba(250, 250, 250, 1);
-">
-                                    <th scope="col" class="history-th ">Driver Name</th>
-                                    <% 
-                                    // Output each date as a table header cell
-                                    dateArray.forEach(date => { %>
-                                        <th scope="col" class="history-th"><%= formatDate(date) %></th>
-                                <% }); %>
-                                </tr>
-                            </thead>
-                            <tbody class="history-td">
+          <!-- driver schedule -->
+          <div class="my-5 driver-table">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="driver-text">
+                    <h5>Driver Schedule</h5>
+                </div>
+            </div>
+        
+            <div class="table-responsive mt-3" style="scrollbar-color: rgba(1, 98, 177, 1) rgba(1, 98, 177, 0.1); scrollbar-width: thin;">
+                <table id="driverScheduleTable" class="table table-striped table-bordered">
+                    <thead>
+                        <tr style="background: rgba(250, 250, 250, 1);">
+                            <th scope="col" class="history-th">Driver Name</th>
+                            <% dateArray.forEach(date => { %>
+                                <th scope="col" class="history-th"><%= formatDate(date) %></th>
+                            <% }); %>
+                        </tr>
+                    </thead>
+                    <tbody class="history-td">
+                        <% Object.keys(driverData).forEach(driverId => {
+                            const driver = driverData[driverId];
+                        %>
+                            <tr>
+                                <td class="highlighted"><%= driver.name %></td>
                                 <% 
-                                Object.keys(driverData).forEach(driverId => {
-                                    const driver = driverData[driverId];
-                            %>
-                                <tr>
-                                    <td class="highlighted"><%= driver.name %></td>
-                                    <% 
                                     let i = 0;
                                     while (i < dateArray.length) {
                                         const dateString = new Date(dateArray[i]).toISOString().split('T')[0];
                                         const events = driver.events[dateString] || [];
                                         const hasEvents = events.length > 0;
-                            
+        
                                         if (hasEvents) {
                                             let eventText = '';
                                             let startcity = '';
@@ -288,28 +279,23 @@
                                             let lastcity = '';
                                             let laststate = '';
                                             let cellStyle = '';
-                                            let color = '';
                                             let currentColspan = 0;
-                            
+        
                                             events.forEach(event => {
-                                                // Calculate days span for this event
                                                 const eventStartDate = new Date(event.startDate);
                                                 const eventEndDate = new Date(event.endDate);
                                                 const daysCount = Math.ceil((eventEndDate - eventStartDate) / (1000 * 60 * 60 * 24)) + 1;
                                                 
-                                                // Adjust colspan and iterate through dates
                                                 currentColspan = daysCount;
+        
                                                 if (event.type === 'Leave') {
                                                     eventText = 'Vacations';
                                                     const currentDate = new Date();
                                                     if (currentDate > eventEndDate) {
-                                                        // If the leave has finished, set background to gray
                                                         cellStyle = 'background-color: gray;';
                                                     } else {
-                                                        // If the leave is ongoing, set background to black
                                                         cellStyle = 'background-color: black !important;';
                                                     }
-                                                    
                                                 } else {
                                                     eventText = `${event.clientName}`;
                                                     startcity = `${event.startcity}`;
@@ -317,55 +303,34 @@
                                                     lastcity = `${event.lastcity}`;
                                                     laststate = `${event.laststate}`;
                                                     const color = event.color ? `background-color: ${event.color};` : '';
-        cellStyle = color;
+                                                    cellStyle = color;
                                                 }
-                            
-                                    
-                            
-                            
-                                        
                                             });
-                            
-                                    %>
-                                        <td    colspan="<%= currentColspan %>">
-                               <p
-                                             class="centered mb-0  d-flex justify-content-between"  
-                                            style="<%= cellStyle %> border-radius: 5px;color:white; font-size:18px; padding: 6px;
-    height: 37px;"
-                                          
-                                        >
-                                           <span>
-                                            <%= startcity %>  <%= startstate %>
-                                           </span>
-                                          <span>
-                                            <%= eventText %>
-                                          </span>
-
-                                           <span>
-                                            <%= lastcity %>  <%= laststate %>
-                                           </span>
-                               </p>
-                                        </td>
-                                    <% 
-                                        // Skip columns based on colspan
-                                        i += currentColspan;
-                                    } else {
-                                    %>
-                                        <td class="no-events"></td>
-                                    <% 
-                                        i++;
+                                        %>
+                                            <td colspan="<%= currentColspan %>">
+                                                <p class="centered mb-0 d-flex justify-content-between" style="<%= cellStyle %> border-radius: 5px; color: white; font-size: 18px; padding: 6px; height: 37px;">
+                                                    <span><%= startcity %> <%= startstate %></span>
+                                                    <span><%= eventText %></span>
+                                                    <span><%= lastcity %> <%= laststate %></span>
+                                                </p>
+                                            </td>
+                                        <% 
+                                            i += currentColspan;
+                                        } else {
+                                        %>
+                                            <td class="no-events"></td>
+                                        <% 
+                                            i++;
+                                        }
                                     }
-                                    } 
-                                    %>
-                                </tr>
-                            <% }); %>
-                                
-                            </tbody>
-                        </table>
-                        
-
-                    </div>
-                </div>
+                                %>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
             <!-- progress start  -->
             <div class="row mt-5">
                 <div class="col-xxl-7">
@@ -403,56 +368,12 @@
                             <h4 class="my-1 fw-bold">Booked Trip  <span>(<%= plannedTripCount %>)</span></h4>
                          
                         </div>
-                        <div class="overflow-auto mt-3 booked-orderscroll" style="height: 93%; scrollbar-color: rgba(1, 98, 177, 1) rgba(1, 98, 177, 0.1); scrollbar-width: thin; border-radius: 7px;">
-                            <% let hasTrips = false; %> <!-- To track if there are valid trips -->
-                            <% booktrips.forEach(trip => { %>
-                                <% if (trip.tripstatus == 0) { %>
-                                    <% hasTrips = true; %> <!-- Mark as true when at least one trip is found -->
-                                    <div class="order-item mt-2 item" style="padding: 0px; background: rgba(250, 251, 254, 1);">
-                                        <div class="mt-3">
-                                            <h5 class="ps-4 mt-1 mb-0" style="color: rgba(1, 98, 177, 1);">#KTM<%= trip.uniquetripid %></h5>
-                                            <div class="d-flex mb-3 px-4">
-                                                <div class="me-5">
-                                                    <p class="mb-1 mt-2">Client</p>
-                                                    <h6><%= trip.clientname.clientname %></h6>
-                                                </div>
-                                                <div class="ms-5">
-                                                    <p class="mb-1 mt-2">Trip Date</p>
-                                                    <h6><%= formatDate(trip.tripstartdate) %> to <%= formatDate(trip.tripenddate) %></h6>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="order-location px-4 pt-3 pb-2" style="background-color: white !important; border-radius: 0px 0px 10px 10px; border-top: 1px solid rgba(223, 229, 234, 1);">
-                                            <% trip.stops.forEach((stop, index) => { %>
-                                                <% if (stop.stoptype === 'pickup') { %>
-                                                    <div class="stop-item d-flex align-items-center">
-                                                        <img src="imges/pickuppoint.png" alt="" class="img-fluid round-icone">
-                                                        <h6 class="ms-3 mt-0"><%= stop.stopadress %></h6>
-                                                    </div>
-                                                <% } %>
-                                                <% if (stop.stoptype === 'delivery') { %>
-                                                    <div class="delivery-item d-flex align-items-center">
-                                                        <img src="imges//Group 1000005614.png" alt="" class="">
-                                                        <h6 class="ms-3 mt-0"><%= stop.stopadress %></h6>
-                                                    </div>
-                                                <% } %>
-                                                <% if (index < trip.stops.length - 1) { %>
-                                                    <img src="imges/Arrow 40 (2).png" alt="" class="arrow mb-1">
-                                                <% } %>
-                                            <% }) %>
-                                        </div>
-                                    </div>
-                                <% } %>
-                            <% }) %>
-                        
-                            <!-- If no valid trips are found, show the message -->
-                            <% if (!hasTrips) { %>
-                                <div class="text-center mt-5">
-                                  <img src="imges/Group 1000006501 (1).png" alt="" style="width: 245px;height: 180px; margin: auto;">
-                                </div>
-                            <% } %>
-                        </div>
-                        
+                        <div class="overflow-auto mt-3 booked-orderscroll" id="scrollable-container" style="height: 93%; scrollbar-color: rgba(1, 98, 177, 1) rgba(1, 98, 177, 0.1); scrollbar-width: thin; border-radius: 7px;">
+                            <div id="trips-container">
+                              <!-- Trips will be dynamically appended here -->
+                            </div>
+                            <div id="loading-indicator" style="display: none; text-align: center; padding: 10px;">Loading more trips...</div>
+                          </div>
 
                 </div>
                 </div>
@@ -507,8 +428,7 @@
                        </div>
                     </div>
                     
-                    <div class="
-                    table-responsive mt-3">
+                    <div class="table-responsive mt-3">
                         <table id="driversTable" class="table table-striped  table-bordered">
                             <thead>
                                 <tr style="background: rgba(250, 250, 250, 1);
@@ -684,7 +604,7 @@
                              
                             </tbody>
                         </table>
-                        
+ 
 
                     </div>
                 </div>
@@ -697,7 +617,113 @@
 </html>
 <%- include('footer') %>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+<script>
+    let page = 1; // Start with the first page
+let isLoading = false; // Prevent multiple requests while loading
 
+// Function to fetch trips from the server
+const loadTrips = async () => {
+  if (isLoading) return; // Prevent multiple simultaneous requests
+  isLoading = true;
+
+  // Show loading indicator
+  const loadingIndicator = document.getElementById('loading-indicator');
+  loadingIndicator.style.display = 'block';
+
+  try {
+    // Replace this with your actual API endpoint
+    const response = await fetch(`/getbookTrips?page=${page}`);
+    const data = await response.json();
+
+    // Append trips to the container
+    if (data.trips && data.trips.length > 0) {
+      const tripsContainer = document.getElementById('trips-container');
+
+      data.trips.forEach((trip) => {
+        const tripElement = document.createElement('div');
+        tripElement.classList.add('trip-item');
+
+        // Example trip content (customize as per your requirements)
+        tripElement.innerHTML = `
+           <div class="order-item mt-2 item" style="padding: 0px; background: rgba(250, 251, 254, 1);" >
+                                        <div class="mt-3">
+                                            <h5 class="ps-4 mt-1 mb-0" style="color: rgba(1, 98, 177, 1);">#KTM${trip.uniquetripid}</h5>
+                                            <div class="d-flex mb-3 px-4">
+                                                <div class="me-5">
+                                                    <p class="mb-1 mt-2">Client</p>
+                                                    <h6>${trip.clientname.clientname}</h6>
+                                                </div>
+                                                <div class="ms-5">
+                                                    <p class="mb-1 mt-2">Trip Date</p>
+                                                    <h6>${new Date(trip.tripstartdate).toLocaleDateString()} to ${new Date(trip.tripenddate).toLocaleDateString()}</h6>
+                                                </div>
+                                            </div>
+                                        </div>
+                                           <div class="order-location px-4 pt-3 pb-2" style="background-color: white !important; border-radius: 0px 0px 10px 10px; border-top: 1px solid rgba(223, 229, 234, 1);">
+                 ${trip.stops.map((stop, index) => {
+                  if (stop.stoptype === 'pickup') {
+                    return `
+                      <div class="stop-item d-flex align-items-center">
+                        <img src="imges/pickuppoint.png" alt="" class="img-fluid round-icone">
+                        <h6 class="ms-3 mt-0">${stop.stopadress}</h6>
+                      </div>
+                    `;
+                  }
+                  if (stop.stoptype === 'delivery') {
+                    return `
+                      <div class="delivery-item d-flex align-items-center">
+                        <img src="imges/Group 1000005614.png" alt="" class="">
+                        <h6 class="ms-3 mt-0">${stop.stopadress}</h6>
+                      </div>
+                    `;
+                  }
+                  if (index < trip.stops.length - 1) {
+                    return `<img src="imges/Arrow 40 (2).png" alt="" class="arrow mb-1">`;
+                  }
+                  return '';
+                }).join('')}
+              </div>
+         
+        `;
+
+        tripsContainer.appendChild(tripElement);
+      });
+
+      // Increment the page number for the next request
+      page++;
+    } else {
+      // No more trips to load
+      const noMoreTripsMessage = document.createElement('p');
+      noMoreTripsMessage.textContent = 'No more trips to load.';
+      noMoreTripsMessage.style.textAlign = 'center';
+      noMoreTripsMessage.style.color = '#888';
+      document.getElementById('trips-container').appendChild(noMoreTripsMessage);
+    }
+  } catch (error) {
+    console.error('Error loading trips:', error);
+  } finally {
+    // Hide loading indicator and reset the loading flag
+    loadingIndicator.style.display = 'none';
+    isLoading = false;
+  }
+};
+
+// Event listener for scroll
+const scrollableContainer = document.getElementById('scrollable-container');
+scrollableContainer.addEventListener('scroll', () => {
+  if (
+    scrollableContainer.scrollTop + scrollableContainer.clientHeight >=
+    scrollableContainer.scrollHeight - 50
+  ) {
+    // Load more trips when near the bottom of the container
+    if (!isLoading) loadTrips();
+  }
+});
+
+// Initial load
+document.addEventListener('DOMContentLoaded', loadTrips);
+
+</script>
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         const chartElement = document.querySelector("#chart");
@@ -822,4 +848,3 @@ if (chart) {
         updateChart('');
     });
 </script>
-    

@@ -16,54 +16,6 @@
 
 
 
-
-    function truncateString(str, maxLength, keepStart = 5, keepEnd =6) {
-    if (str.length <= maxLength) {
-        return str;
-    }
-    
-    const start = str.slice(0, keepStart);
-    const end = str.slice(-keepEnd);
-    return `${start}...${end}`;
-
-  
-}
-
-
-
-
-
-
-// const attachmentIcon = document.querySelector('.input-icon');
-// const fileInput = document.querySelector('.form-file-input');
-
-// // Add an event listener to the attachment icon
-// attachmentIcon.addEventListener('click', function () {
-//     // Trigger a click on the file input element
-//     fileInput.click();
-// });
-
-// $(".toggle-password").click(function() {
-//   $(this).toggleClass("ri-eye-off-line");
-//   input = $(this).parent().find("input");
-//   if (input.attr("type") == "password") {
-//       input.attr("type", "text");
-//   } else {
-//       input.attr("type", "password");
-//   }
-// });
-
-// script.js
-// document.addEventListener("DOMContentLoaded", function() {
-//   // Simulate data loading with a timeout
-//   setTimeout(function() {
-//       // // Hide loader and show content
-//       document.getElementById('loader').style.display = 'none';
-//       // document.getElementById('content').style.display = 'block';
-//   }, 3000); // Adjust this timeout according to your data loading time
-// });
-
-
 window.onload = function() {
   // Function to hide the loader and show the content
   function hideLoaderAndShowContent() {

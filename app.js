@@ -5,6 +5,7 @@ const { Server } = require('socket.io');
 const path = require('path');
 const app = express();
 const fs = require('fs');
+const cache = require('memory-cache');
 const server = http.createServer(app);
 // const io = new Server(server);
 const io = new Server(server, {
@@ -436,107 +437,7 @@ function convertPdfToPngViaSSH(filePaths ,clientname) {
 
 
 
-// const convertPdfToJpg = async (pdfPath, outputDir) => {
-//     return new Promise((resolve, reject) => {
-//         if (!pdfPath) {
-//             console.error('PDF Path is undefined:', pdfPath); // Debugging line
-//             reject(new Error('PDF Path is undefined'));
-//             return;
-//         }
 
-//         // Ensure output directory exists
-//         if (!fs.existsSync(outputDir)) {
-//             console.log('Output directory does not exist. Creating:', outputDir);
-//             fs.mkdirSync(outputDir, { recursive: true });
-//         }
-
-//         const outputPrefix = 'outputddddddd'; // Prefix for the converted files
-//         const options = {
-//             format: 'jpeg', // Convert to JPEG
-//             out_dir: outputDir, // Save files in the uploads folder
-//             out_prefix: outputPrefix, // Prefix for the output files
-//             page: null, // Convert all pages
-//         };
-
-//         console.log('Converting PDF to JPG. PDF Path:', pdfPath, 'Output Directory:', outputDir);
-
-//         // Convert the PDF
-//         pdfpoppler
-//             .convert(pdfPath, options)
-//             .then(() => {
-//                 // Construct the output file path for the first page
-//                 const jpgPath = path.join(outputDir, `${outputPrefix}-1.jpg`); // -1.jpg is the default suffix for page 1
-//                 const fileName = path.basename(jpgPath); // Extract file name from full path
-                
-//                 console.log('Conversion successful. JPG saved as:', fileName);
-
-//                 // Resolve with the file name
-//                 resolve(fileName);
-//             })
-//             .catch((err) => {
-//                 console.error('Error during PDF conversion:', err);
-//                 reject(err);
-//             });
-//     });
-// };
-
-// // Updated route
-// app.post('/upload-tender-image', (req, res) => {
-//     upload(req, res, async function (err) {
-//         if (err) {
-//             return res.status(500).json({ message: 'Image upload failed', error: err });
-//         }
-//         if (!req.files || (!req.files.tenderimg && !req.files.tendersheet)) {
-//             return res.status(400).json({ message: 'No files uploaded for tenderimg or tendersheet' });
-//         }
-
-//         console.log("Request", req.files);
-
-//         const tenderFiles = req.files.tenderimg || [];
-//         const tenderSheets = req.files.tendersheet || [];
-//         const clientname = req.body.clientname;
-
-//         try {
-//             let tenderImagePaths = [];
-//             for (const file of tenderFiles) {
-//                 if (file.mimetype === 'application/pdf') {
-//                     const outputDir = path.resolve(__dirname, 'uploads'); // Folder to store the image
-//                     const jpgPath = await convertPdfToJpg(file.path, outputDir);
-//                     tenderImagePaths.push(jpgPath);
-//                 } else {
-//                     tenderImagePaths.push(file.filename); // If it's an image, just store the path
-//                 }
-//             }
-
-
-//             let tendersheetPaths = [];
-//             for (const file of tenderSheets) {
-//                 if (file.mimetype === 'application/pdf') {
-//                     const outputDir = path.resolve(__dirname, 'uploads'); // Folder to store the image
-//                     const jpgPath = await convertPdfToJpg(file.path, outputDir);
-//                     tendersheetPaths.push(jpgPath);
-//                 } else {
-//                     tendersheetPaths.push(file.filename); // If it's an image, just store the path
-//                 }
-//             }
-
-
-//             // Simulate formatting JSON data
-//             const json = await jsonformate(tenderImagePaths, tendersheetPaths, clientname);
-
-//             console.log('json:', json);
-
-//             res.json({
-//                 message: 'Files uploaded and processed successfully!',
-//                 tenderImages: tenderImagePaths,
-//                 jsondata: json
-//             });
-//         } catch (error) {
-//             console.error('Error during file processing:', error);
-//             res.status(500).json({ message: 'Error processing the files', error: error.message });
-//         }
-//     });
-// });
 app.use(async (req, res, next) => {
     if (req.session.user) { // Check if the user is logged in
         try {
@@ -600,8 +501,27 @@ app.use(async (req, res, next) => {
     next(); // Proceed to the next middleware or route handler
 });
 
-
-app.post('/notifications/read', async (req, res) => {
+// Cache middleware
+const cacheMiddleware = (duration) => {
+    return (req, res, next) => {
+      const key = `__express__${req.originalUrl || req.url}`;
+      const cachedBody = cache.get(key);
+      if (cachedBody) {
+        // If the response is cached, send it directly
+        res.send(cachedBody);
+      } else {
+        // If not cached, intercept the response
+        res.sendResponse = res.send;
+        res.send = (body) => {
+          // Cache the response body
+          cache.put(key, body, duration * 1000);
+          res.sendResponse(body);
+        };
+        next();
+      }
+    };
+  }; 
+app.post('/notifications/read',cacheMiddleware(30), async (req, res) => {
     try {
       // Assuming req.session.user holds the logged-in user's data
       const user = req.session.user;
@@ -631,7 +551,7 @@ app.post('/notifications/read', async (req, res) => {
 
 
 
-  app.get('/notifications', async (req, res) => {
+  app.get('/notifications',cacheMiddleware(30), async (req, res) => {
     const limit = parseInt(req.query.limit) || 10;
     const skip = parseInt(req.query.skip) || 0;
     const user = req.session.user;
@@ -654,9 +574,25 @@ app.post('/notifications/read', async (req, res) => {
 });
   
 
-
+app.get('/getbookTrips', async (req, res) => {
+    try {
+      const page = parseInt(req.query.page) || 1; // Default to page 1
+      const limit = 10; // Number of trips per page
+      const skip = (page - 1) * limit;
+  
+      trips = await trip.find({ tripstatus: '0' }).populate('drivername').populate('truckinfo')
+        .populate('trailerinfo').populate('clientname').sort({ tripstartdate: -1 }).skip(skip)
+        .limit(limit)
+        .exec();
+  
+      res.json({ trips });
+    } catch (error) {
+      console.error('Error fetching trips:', error);
+      res.status(500).send('Error fetching trips');
+    }
+  });
 // Route to render register.ejs
-app.get("/", (req, res) => {
+app.get("/",cacheMiddleware(30), (req, res) => {
     const message = req.session.message; 
     const error = req.session.error;
     req.session.message = null; 
@@ -664,7 +600,7 @@ app.get("/", (req, res) => {
     res.render("login", {  message, error });
 });
 // Showing register form
-app.get("/forgotpassword", function (req, res) {
+app.get("/forgotpassword",cacheMiddleware(30), function (req, res) {
     const message = req.session.message; 
     const error = req.session.error;
     req.session.message = null; 
@@ -676,21 +612,21 @@ app.post('/verfywebotp', route);
 
 
 
-app.post('/login', route);
+app.post('/login', cacheMiddleware(30),route);
 const formatDate = (date) => {
     const options = { day: 'numeric', month: 'numeric', year: 'numeric' };
     return new Intl.DateTimeFormat('en-GB', options).format(new Date(date));
 };
 
 
-app.get('/dashboard/:id?', route);
-app.get('/tripupdatesatus/:updatetripsatus=:status/:id', route);
+app.get('/dashboard/:id?',cacheMiddleware(30), route);
+app.get('/tripupdatesatus/:updatetripsatus=:status/:id',cacheMiddleware(30), route);
 
-app.get('/exporttriptabel/:id?', route);
-app.get('/holdtrip/:id?', route);
-app.get('/unholdtrip/:id?', route);
-app.get('/canceltrip/:id?', route);
-app.get("/creatorder", async  (req, res) => {
+app.get('/exporttriptabel/:id?',cacheMiddleware(30), route);
+app.get('/holdtrip/:id?', cacheMiddleware(30),route);
+app.get('/unholdtrip/:id?', cacheMiddleware(30),route);
+app.get('/canceltrip/:id?', cacheMiddleware(30),route);
+app.get("/creatorder",cacheMiddleware(30), async  (req, res) => {
     if (req.session.user) {
         const user = req.session.user; 
         const message = req.session.message;
@@ -764,6 +700,7 @@ app.get("/edittrips",async (req, res) => {
     }
 });   
 app.post('/updatetrip', route);
+
 
 
 app.get("/map", async (req, res) => {
