@@ -151,7 +151,7 @@ const addorder = async (req, res) => {
 
           // Create new trailer object
    // Assuming you have all your necessary data and imports for trip model
-for (let i = 0; i < 500; i++) {
+// for (let i = 0; i < 7000; i++) {
     // Ensure newtrip is declared correctly here
     const newtrip = new trip({
         clientname,
@@ -174,18 +174,18 @@ for (let i = 0; i < 500; i++) {
         stops: stopsData,
         tenderimg: tenderimgData,
         tendersheet: tendersheetData,
-        tripstatus: 2,
+        tripstatus: 0,
         uniquetripid: tripid // Ensure tripid is properly defined or assigned
     });
 
-    try {
-        // Save each new trip to the database
-        const newOrder = await newtrip.save();
-        console.log(`Trip ${i + 1} saved successfully`);
-    } catch (error) {
-        console.error(`Error saving trip ${i + 1}:`, error);
-    }
-}   
+//     try {
+//         // Save each new trip to the database
+//         const newOrder = await newtrip.save();
+//         console.log(`Trip ${i + 1} saved successfully`);
+//     } catch (error) {
+//         console.error(`Error saving trip ${i + 1}:`, error);
+//     }
+// }   
 const newOrder = await newtrip.save();
 // Populate the necessary fields
 const populatedOrder = await trip.findById(newOrder._id) // Assuming Trip is your Mongoose model
