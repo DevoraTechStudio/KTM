@@ -174,7 +174,7 @@ const addorder = async (req, res) => {
         stops: stopsData,
         tenderimg: tenderimgData,
         tendersheet: tendersheetData,
-        tripstatus:2,
+        tripstatus:0,
         uniquetripid: tripid // Ensure tripid is properly defined or assigned
     });
 
