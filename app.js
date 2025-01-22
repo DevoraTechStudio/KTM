@@ -594,7 +594,7 @@ app.get('/getbookTrips', async (req, res) => {
           .populate('truckinfo')
           .populate('trailerinfo')
           .populate('clientname')
-          .sort({ tripstartdate: -1 })
+          .sort({ createdAt: -1 })
           .skip(skip)
           .limit(limit)
           .exec();

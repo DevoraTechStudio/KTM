@@ -85,6 +85,19 @@
 }
 
 }
+
+
+@media (max-width:1343px) {
+
+  .order-item h6 {
+    font-size: 12px;
+  }
+  .order-item p {
+    font-size:13px;
+  }
+
+}
+
 @media (max-width: 1290px) {
   .dashboard-width {
       width: 72%;
@@ -154,7 +167,10 @@
 }
 @media (max-width: 1265px) {
   .dashboard-width {
-      width: 69%;
+      width:72%;
+  }
+  .map-details p {
+    font-size: 12px;
   }
 }
 @media (max-width:1199px) {

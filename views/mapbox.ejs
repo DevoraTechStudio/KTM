@@ -269,7 +269,6 @@ const map = new mapboxgl.Map({
                     'line-opacity': 0.75
                 }
             });
-        console.log('hello');
 
         }
 
@@ -282,17 +281,25 @@ const map = new mapboxgl.Map({
     }
 }
     
-   // Event listener for normal button
-   document.getElementById('normal-btn').addEventListener('click', async () => {
-   map.setStyle('mapbox://styles/mapbox/streets-v11');
-        getRoute();
+ // Event listener for normal button
+document.getElementById('normal-btn').addEventListener('click', () => {
+    map.setStyle('mapbox://styles/mapbox/streets-v11');
 
+    // Re-add route after the style is fully loaded
+    map.once('style.load', () => {
+        getRoute(); // Add the route immediately after the new style loads
+    });
 });
 
+// Event listener for satellite button
 document.getElementById('satellite-btn').addEventListener('click', () => {
-        map.setStyle('mapbox://styles/mapbox/satellite-streets-v11');
-        getRoute();
+    map.setStyle('mapbox://styles/mapbox/satellite-streets-v11');
+
+    // Re-add route after the style is fully loaded
+    map.once('style.load', () => {
+        getRoute(); // Add the route immediately after the new style loads
     });
+});
           // Event listener for satellite button
       
           function displayTravelTime(duration) {
