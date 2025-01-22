@@ -3,7 +3,7 @@ const Driver = require('../../model/Driver');
 const Trip = require('../../model/Order');
 const DriverLeave = require('../../model/Driverleave');
 // const DriverLeave = require('../../model/Driverleave');
-
+const moment = require('moment');
 const getDriversTripsAndLeaves = async () => {
     try {
         const drivers = await Driver.find();
@@ -11,10 +11,14 @@ const getDriversTripsAndLeaves = async () => {
         const allLeaves = [];
 
         for (const driver of drivers) {
-            const trips = await Trip.find({
-                drivername: driver._id,
-                tripstatus: { $in: ['0', '1'] }
-            }).populate('clientname').exec();
+          const startOfWeek = moment().startOf('week').toISOString();
+const endOfWeek = moment().endOf('week').toISOString();
+
+const trips = await Trip.find({
+  drivername: driver._id,
+  tripstatus: { $in: ['0', '1'] },
+  createdAt: { $gte: startOfWeek, $lte: endOfWeek }
+}).populate('clientname').exec();
 
             for (const trip of trips) {
                 const driverName = `${driver.firstname} ${driver.lastname}`;

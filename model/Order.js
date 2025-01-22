@@ -97,7 +97,7 @@ const tripSchema = new mongoose.Schema({
     odometerimg:{ type: String, required: false },
 
 
-});
+}, { timestamps: true });
 
 const Trip = mongoose.model('Trip', tripSchema);
 module.exports = Trip;

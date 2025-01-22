@@ -151,7 +151,7 @@ const addorder = async (req, res) => {
 
           // Create new trailer object
    // Assuming you have all your necessary data and imports for trip model
-// for (let i = 0; i < 7000; i++) {
+// for (let i = 0; i < 150; i++) {
     // Ensure newtrip is declared correctly here
     const newtrip = new trip({
         clientname,
@@ -174,7 +174,7 @@ const addorder = async (req, res) => {
         stops: stopsData,
         tenderimg: tenderimgData,
         tendersheet: tendersheetData,
-        tripstatus: 0,
+        tripstatus:2,
         uniquetripid: tripid // Ensure tripid is properly defined or assigned
     });
 

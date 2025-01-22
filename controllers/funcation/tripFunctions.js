@@ -78,7 +78,13 @@ const getTripData = async (todayDate, tripstartdate, tripenddate, tripweek, trip
       ]
     });
   } else {
-    tripss = await trip.find();
+    tripss = await trip.find({
+        createdAt: {
+          $gte: moment(dateRanges.currentMonth.start).startOf('day').toISOString(),
+          $lte: moment(dateRanges.currentMonth.end).endOf('day').toISOString()
+        }
+      });
+      
   }
 
   // Calculate trip counts
@@ -114,26 +120,21 @@ const getTripData = async (todayDate, tripstartdate, tripenddate, tripweek, trip
     const currentMonthtripsratio = await trip.find({
 
         $or: [
-            { tripstartdate: { $gte: moment(dateRanges.currentMonth.start).toISOString(), $lte: moment(dateRanges.currentMonth.end).toISOString() } },
-            { tripenddate: { $gte: moment(dateRanges.currentMonth.start).toISOString(), $lte: moment(dateRanges.currentMonth.end).toISOString() } }
-          
+            { createdAt: { $gte: moment(dateRanges.currentMonth.start).toISOString(), $lte: moment(dateRanges.currentMonth.end).toISOString() } } // Include createdAt in the range
       ]
     });
     console.log(dateRanges.currentMonth.start);
 
     const PrevtripmonthCountratio = await trip.find({
         $or: [
-            { tripstartdate: { $gte: moment(dateRanges.prevMonth.start).toISOString(), $lte: moment(dateRanges.prevMonth.end).toISOString() } },
-            { tripenddate: { $gte: moment(dateRanges.prevMonth.start).toISOString(), $lte: moment(dateRanges.prevMonth.end).toISOString() } }
+            { createdAt: { $gte: moment(dateRanges.prevMonth.start).toISOString(), $lte: moment(dateRanges.prevMonth.end).toISOString() } } // Include createdAt in the range
           
       ]
 
     });
 
     const currentMonthRatios = getTripRatios(currentMonthtripsratio);
-    console.log(currentMonthRatios);
     const prevMonthRatios = getTripRatios(PrevtripmonthCountratio);
-    console.log(prevMonthRatios);
 
     const tripRatios = compareRatios(currentMonthRatios, prevMonthRatios);
 

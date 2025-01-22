@@ -425,6 +425,11 @@
                         <div class="filter-order ms-2" style="cursor: pointer; padding: 9px 6px;">
                            <a href="/exporttriptabel" class="text-dark"> <i class="ri-download-cloud-2-line"></i> Export </a>
                         </div>
+
+                           
+                        <div class="filter-order ms-2" style="cursor: pointer; padding: 9px 6px;">
+                            <a href="/dashboard?viewall=all" class="text-dark"> View All </a>
+                         </div>
                        </div>
                     </div>
                     
@@ -617,6 +622,38 @@
 </html>
 <%- include('footer') %>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+<script>
+     $(document).ready(function() {
+    // Fetch dashboard data via AJAX when the page loads
+    function fetchDashboardData() {
+      $.ajax({
+        url: '/api/dashboard', // API endpoint to fetch dashboard data
+        method: 'GET',
+        data: {
+          tripstatus: '1', // Example: Passing query params like tripstatus, tripweek, etc.
+          tripweek: 'this-week',
+          tripmonth: 'this-month',
+          tripyear: '2025',
+        },
+        success: function(data) {
+          // Render the fetched data into your dashboard elements
+          $('#trip-data').html(data.tripData); // Update the trip data section
+          $('#driver-data').html(data.driverData); // Update the driver data section
+          $('#trip-counts').html(`
+            Planned: ${data.plannedTripCount}, Ongoing: ${data.ongoingTripCount}, Completed: ${data.CompleteTripCount}
+          `); // Update trip counts
+          // Add more data rendering logic as needed
+        },
+        error: function(xhr, status, error) {
+          console.error('Error fetching dashboard data:', error);
+        }
+      });
+    }
+
+    // Fetch dashboard data when page loads
+    fetchDashboardData();
+  });
+</script>
 <script>
     let page = 1; // Start with the first page
 let isLoading = false; // Prevent multiple requests while loading

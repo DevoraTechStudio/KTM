@@ -33,25 +33,47 @@ const dashboard = async (req, res) => {
         const tripstatus = req.query.tripstatus; 
         const todayDate = new Date()
 
-        const { tripstartdate, tripenddate ,tripweek,tripmonth,tripyear} = req.query;
+        const { tripstartdate, tripenddate ,tripweek,tripmonth,tripyear,viewall} = req.query;
         let pastweek = tripweek ;
         let pastmonth = tripmonth;
         let pastyear = tripyear;
 
 
+        const startOfMonth = moment().startOf('month').toISOString();
+        const endOfMonth = moment().endOf('month').toISOString();
+
+        
         
         if (tripstatus) {
-            trips = await trip.find({ tripstatus: tripstatus }).populate('drivername').populate('truckinfo').populate('clientname')
-            .populate('trailerinfo').sort({ tripstartdate: -1 }).exec();
-        }else {
-           trips = await trip
-          .find()
-          .populate('drivername')
-          .populate('truckinfo')
-          .populate('trailerinfo')
-          .populate('clientname')
-          .sort({ tripstartdate: -1 }) // Sort by tripstartdate in descending order
-          .exec();
+            trips = await trip.find({
+                tripstatus: tripstatus,
+                createdAt: { $gte: startOfMonth, $lte: endOfMonth }
+            })
+            .populate('drivername')
+            .populate('truckinfo')
+            .populate('clientname')
+            .populate('trailerinfo')
+            .sort({ tripstartdate: -1 })
+            .exec();
+        } else if (viewall) {
+            trips = await trip.find()
+            .populate('drivername')
+            .populate('truckinfo')
+            .populate('clientname')
+            .populate('trailerinfo')
+            .sort({ tripstartdate: -1 })
+            .exec();
+        } else {
+            trips = await trip
+            .find({
+                createdAt: { $gte: startOfMonth, $lte: endOfMonth }
+            })
+            .populate('drivername')
+            .populate('truckinfo')
+            .populate('trailerinfo')
+            .populate('clientname')
+            .sort({ tripstartdate: -1 }) // Sort by tripstartdate in descending order
+            .exec();
         }
 
 

@@ -79,6 +79,8 @@ const { chat } = require('./controllers/chatController');
 const uploadfile = require('./controllers/funcation/uploadfile'); 
 const jsonformate = require('./controllers/funcation/jsonformate');
 const { fetchchat } = require('./controllers/chatController');
+
+const compression = require('compression');
 const { Client } = require('ssh2');
 // const pdfpoppler = require('pdf-poppler');
 const exec = require('child_process').exec;
@@ -102,7 +104,7 @@ app.use(session({
 // Serve static files
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
-
+app.use(compression());
 // Set view engine to EJS
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
@@ -573,6 +575,8 @@ app.post('/notifications/read',cacheMiddleware(30), async (req, res) => {
     }
 });
   
+const currentMonthStart = moment().startOf('month').toISOString();
+const currentMonthEnd = moment().endOf('month').toISOString();
 
 app.get('/getbookTrips', async (req, res) => {
     try {
@@ -580,10 +584,20 @@ app.get('/getbookTrips', async (req, res) => {
       const limit = 10; // Number of trips per page
       const skip = (page - 1) * limit;
   
-      trips = await trip.find({ tripstatus: '0' }).populate('drivername').populate('truckinfo')
-        .populate('trailerinfo').populate('clientname').sort({ tripstartdate: -1 }).skip(skip)
-        .limit(limit)
-        .exec();
+      
+      trips = await trip
+          .find({
+              tripstatus: '0',
+              createdAt: { $gte: currentMonthStart, $lte: currentMonthEnd } // Filter by current month's createdAt date
+          })
+          .populate('drivername')
+          .populate('truckinfo')
+          .populate('trailerinfo')
+          .populate('clientname')
+          .sort({ tripstartdate: -1 })
+          .skip(skip)
+          .limit(limit)
+          .exec();
   
       res.json({ trips });
     } catch (error) {
@@ -620,6 +634,10 @@ const formatDate = (date) => {
 
 
 app.get('/dashboard/:id?',cacheMiddleware(30), route);
+
+
+
+  
 app.get('/tripupdatesatus/:updatetripsatus=:status/:id',cacheMiddleware(30), route);
 
 app.get('/exporttriptabel/:id?',cacheMiddleware(30), route);
@@ -784,18 +802,29 @@ app.get("/creatclient", (req, res) => {
     }
 });
 
-app.get("/deliveries", async (req, res) => {
+ app.get("/deliveries/:id?", async (req, res) => {
     if (req.session.user) {
         const user = req.session.user; 
         const message = req.session.message;
         const error = req.session.error; 
         req.session.message = null; 
         req.session.error = null; 
-        const trips = await trip.find({ tripstatus: { $in: [1, 2] } })
-        .populate('drivername').populate('clientname').sort({ tripstartdate: -1 })
+        const { viewall} = req.query;
+        const query = viewall
+        ? {} // If viewall is true, fetch all trips without any filters
+        : {
+            tripstatus: { $in: [1, 2] }, // Filter by tripstatus values 1 and 2
+            createdAt: { $gte: currentMonthStart, $lte: currentMonthEnd }, // Filter by createdAt within the current month
+          };
+      
+      // Fetch trips based on the query
+      const trips = await trip
+        .find(query)
+        .populate('drivername')
+        .populate('clientname')
+        .sort({ tripstartdate: -1 }) // Sort by tripstartdate in descending order
         .exec();
- 
-
+        console.log(`Total trips count: ${trips.length}`);
         res.render("deliveries", { user ,trips,message,error});
     } else {
         res.redirect("/"); 
