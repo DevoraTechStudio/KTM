@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express');
 const http = require('http');
 // const https = require('https');
@@ -39,16 +40,8 @@ require("passport-local-mongoose");
 const session = require("express-session");
 const cookieParser = require("cookie-parser");
 const md5 = require('md5');
-// const dbURI = 'mongodb+srv://nikulv:nikul123@cluster0.3sauc9h.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0';
-const dbURI = 'mongodb://3.144.221.56:3005/ktm';   
-// mongoose.connect('mongodb://18.118.188.212:3005/myDatabase', {
-//     useNewUrlParser: true,
-//     useUnifiedTopology: true,
-//   });
-mongoose.connect(dbURI, {      
-    // useNewUrlParser: true,   
-    // useUnifiedTopology: true
-})
+const dbURI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/ktm';   
+mongoose.connect(dbURI)
 .then(() => { 
     console.log('Connected to MongoDB');
 })
@@ -1207,6 +1200,7 @@ app.post('/driverproofupload', route);
 
 // const serverip = https.createServer(options, app);
 
-server.listen(3004, () => {
-    console.log('Server running on port 3004');
+const PORT = process.env.PORT || 3004;
+server.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
 });
