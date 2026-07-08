@@ -1,6 +1,9 @@
-
 const trip = require('../model/Order');
 const Driver = require('../model/Driver');
+const Truck = require('../model/Truck');
+const Trailer = require('../model/Trailer');
+const Client = require('../model/Client');
+const User = require('../model/User');
 
 const drivertrip = async (req, res) => {
 try{

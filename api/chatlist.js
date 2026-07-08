@@ -1,7 +1,8 @@
-
 const Driver = require('../model/Driver');
 const User = require("../model/User");
 const Chat = require("../model/Chat");
+const Truck = require('../model/Truck');
+const Trailer = require('../model/Trailer');
 // Leave function to handle driver leave submission
 const chatlist = async (req, res) => {
   try {

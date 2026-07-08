@@ -1,9 +1,10 @@
-
 const md5 = require('md5');
 const express = require('express');
 
 const nodemailer = require('nodemailer');
 const Driver = require('../model/Driver'); 
+const Truck = require('../model/Truck');
+const Trailer = require('../model/Trailer');
 
 const updateapi = async (req, res) => {
     try {

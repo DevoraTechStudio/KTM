@@ -4,6 +4,8 @@ const base64Img = require('base64-img');
 const fs = require('fs');
 const path = require('path');
 const Driver = require('../model/Driver'); 
+const Truck = require('../model/Truck');
+const Trailer = require('../model/Trailer');
 
 const driverproofupload = async (req, res) => {
     try {

@@ -1,6 +1,6 @@
-
 const trip = require('../model/Order');
 const Driver = require('../model/Driver');
+const User = require('../model/User');
 const moment = require('moment');
 const PDFDocument = require('pdfkit');
 const path = require("path");

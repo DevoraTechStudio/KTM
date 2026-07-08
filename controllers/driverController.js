@@ -264,7 +264,6 @@ const updatedriver = async (req, res) => {
         countery,
         phonenumber,
         email:emailToStore,
-        password,
         driveraddress,
         driverbirthdate,
         driverhiredate,
@@ -278,9 +277,12 @@ const updatedriver = async (req, res) => {
         substancesexpiry,
         trailerinfo:trailerinfo || existingtrailerinfo, // Use existing if new is not provided
         truckinfo:  truckinfo || existingtruckinfo  
-            
-
             };
+
+            if (password) {
+                updatedFields.password = md5(password);
+            }
+
               // Function to get the new filename or retain the existing one
         const getFileName = (existingFile, newFile) => {
             return newFile ? newFile[0].filename : existingFile;
